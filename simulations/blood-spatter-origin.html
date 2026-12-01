@@ -561,13 +561,7 @@
 
     <section class="panel" id="case" aria-labelledby="case-heading">
       <h2 id="case-heading">2. Solve a case</h2>
-      <p class="lede" id="case-story"></p>
-      <div class="toolbar">
-        <div class="toggle" role="group" aria-label="Choose a case">
-          <button type="button" id="case-floor" aria-pressed="true">Where on the floor?</button>
-          <button type="button" id="case-height" aria-pressed="false">How high was the source?</button>
-        </div>
-      </div>
+      <p class="lede" id="case-story">Two stains are on a bare floor. Find the angle and the direction first. The floor, then the height, open after that.</p>
       <div class="work">
         <div>
           <div class="toolbar" role="group" aria-label="Case view">
@@ -582,7 +576,7 @@
           <div class="stage" id="case-view" tabindex="0" aria-label="Crime scene. Drag to look around. Tap a stain to select it.">
             <p class="stage-fallback">The scene loads here.</p>
           </div>
-          <p class="hint" id="case-hint">Top view shows where the floor lines meet. That spot is the area of convergence. The raised strings show the height, the area of origin.</p>
+          <p class="hint" id="case-hint">Measure on the close-up. The tail shows direction.</p>
           <ul class="legend">
             <li><span class="swatch"></span> Stain (drawn large)</li>
             <li><span class="swatch string"></span> String back to the source</li>
@@ -591,46 +585,56 @@
         </div>
         <div>
           <ol class="steps" id="case-steps" aria-label="Progress">
-            <li id="step-measure">1 · Measure</li>
-            <li id="step-angle">2 · Angle</li>
-            <li id="step-string">3 · String</li>
-            <li id="step-choose">4 · Choose</li>
+            <li id="step-angle">1 · Angle</li>
+            <li id="step-floor">2 · Floor</li>
+            <li id="step-height">3 · Height</li>
           </ol>
           <p class="hint" id="case-coach"></p>
-          <div class="stain-list" id="case-stains" role="group" aria-label="Stains"></div>
-          <canvas id="case-closeup" class="mini-canvas measure" width="640" height="500" aria-hidden="true"></canvas>
-          <p class="hint">Drag the blue lines to the length of the oval and the teal lines to the width. Leave the tail out. Or type the millimeters.</p>
-          <div class="fields">
-            <label>Width W (mm)
-              <input id="in-w" type="number" inputmode="decimal" min="0" max="80" step="0.1" aria-describedby="measure-note">
-            </label>
-            <label>Length L (mm)
-              <input id="in-l" type="number" inputmode="decimal" min="0" max="120" step="0.1">
-            </label>
-          </div>
-          <button type="button" class="text-btn" id="check-measure">Check my ruler</button>
-          <p class="hint" id="measure-note" aria-live="polite"></p>
-          <div class="angle-field">
-            <div class="line">
-              <label>Impact angle (nearest tenth of a degree)
-                <input id="in-angle" type="number" inputmode="decimal" min="0" max="90" step="0.1">
+          <p class="hint" id="done-summary" hidden></p>
+
+          <div id="panel-angle">
+            <div class="stain-list" id="case-stains" role="group" aria-label="Stains"></div>
+            <canvas id="case-closeup" class="mini-canvas measure" width="640" height="500" aria-hidden="true"></canvas>
+            <p class="hint">Drag the blue lines to the length and the teal lines to the width. Leave the tail out. Or type the millimeters.</p>
+            <div class="fields">
+              <label>Width W (mm)
+                <input id="in-w" type="number" inputmode="decimal" min="0" max="80" step="0.1" aria-describedby="measure-note">
               </label>
-              <button type="button" class="action primary" id="calc-angle">Calculate</button>
+              <label>Length L (mm)
+                <input id="in-l" type="number" inputmode="decimal" min="0" max="120" step="0.1">
+              </label>
             </div>
+            <button type="button" class="text-btn" id="check-measure">Check my ruler</button>
+            <p class="hint" id="measure-note" aria-live="polite"></p>
+            <div class="angle-field">
+              <div class="line">
+                <label>Impact angle (nearest tenth)
+                  <input id="in-angle" type="number" inputmode="decimal" min="0" max="90" step="0.1">
+                </label>
+                <button type="button" class="action primary" id="calc-angle">Calculate</button>
+              </div>
+            </div>
+            <pre class="formula" id="angle-steps" hidden></pre>
+            <fieldset class="dir-pick">
+              <legend class="sr-only">Which way was the drop going?</legend>
+              <label><input type="radio" name="string-dir" id="dir-back" value="back"> Opposite the tail — back toward the source</label>
+              <label><input type="radio" name="string-dir" id="dir-forward" value="forward"> Same way as the tail</label>
+            </fieldset>
+            <canvas id="case-angle" class="mini-canvas" width="640" height="280" aria-label="Impact angle with the floor, without the height yet."></canvas>
           </div>
-          <pre class="formula" id="angle-steps" hidden></pre>
-          <fieldset class="dir-pick">
-            <legend class="sr-only">Which way should the string go?</legend>
-            <label><input type="radio" name="string-dir" id="dir-back" value="back"> Opposite the tail — back toward the source</label>
-            <label><input type="radio" name="string-dir" id="dir-forward" value="forward"> Same way as the tail</label>
-          </fieldset>
-          <button type="button" class="action primary" id="string-btn">String this drop</button>
-          <canvas id="case-angle" class="mini-canvas" width="640" height="380" aria-label="Protractor diagram for the selected drop."></canvas>
-          <button type="button" class="text-btn" id="height-btn">Estimate height from my strings</button>
-          <pre class="formula" id="height-out" hidden></pre>
-          <div class="choice-grid" id="case-choices" role="group" aria-label="Possible positions"></div>
-          <button type="button" class="action primary" id="check-answer">Check my answer</button>
-          <div class="feedback" id="feedback" aria-live="polite"></div>
+
+          <div id="panel-floor" hidden>
+            <div class="choice-grid stars" id="case-choices" role="group" aria-label="Possible positions"></div>
+            <button type="button" class="action primary" id="check-floor">Check the star</button>
+            <div class="feedback" id="floor-feedback" aria-live="polite"></div>
+          </div>
+
+          <div id="panel-height" hidden>
+            <pre class="formula" id="height-out"></pre>
+            <div class="choice-grid" id="height-choices" role="group" aria-label="How high was the source?"></div>
+            <button type="button" class="action primary" id="check-height">Check the height</button>
+            <div class="feedback" id="height-feedback" aria-live="polite"></div>
+          </div>
           <div class="row-btns" style="margin-top:0.7rem">
             <button type="button" class="text-btn" id="download">Download diagram</button>
             <button type="button" class="action reset" id="reset-case">Reset this case</button>

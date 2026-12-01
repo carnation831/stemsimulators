@@ -275,16 +275,20 @@
     world.arcs.push({ points: pts, color: 0xb45309, r: 0.35 });
   }
 
-  function pushString(world, g, thetaDeg, toward, arc) {
+  function pushString(world, g, thetaDeg, toward, opts) {
+    var raised = opts && opts.raised;
+    var arc = opts && opts.arc;
     var dir = g.travel + (toward ? Math.PI : 0);
     var end = traceRay(g.x, g.z, dir, thetaDeg, world.room);
-    world.segments.push({ a: { x: g.x, y: 4, z: g.z }, b: end, color: 0x0f766e, r: 0.85 });
     world.segments.push({
       a: { x: g.x, y: 0.8, z: g.z },
       b: { x: end.x, y: 0.8, z: end.z },
-      color: 0x115e59, r: 0.4
+      color: 0x115e59, r: 0.45
     });
-    if (arc) pushArc(world, g.x, g.z, dir, thetaDeg);
+    if (raised) {
+      world.segments.push({ a: { x: g.x, y: 4, z: g.z }, b: end, color: 0x0f766e, r: 0.85 });
+      if (arc) pushArc(world, g.x, g.z, dir, thetaDeg);
+    }
   }
 
   function selfCheck() {
@@ -710,10 +714,45 @@
     if (!opts || opts.thetaDeg == null || !isFinite(opts.thetaDeg)) {
       ctx.fillStyle = "#3d5168";
       ctx.font = "700 15px Nunito, sans-serif";
-      ctx.fillText("Enter an impact angle to see it here.", 12, h / 2);
+      ctx.fillText(opts && opts.angleOnly ? "Calculate the angle to see it here." : "The angle appears here.", 12, h / 2);
       return;
     }
     var theta = clamp(opts.thetaDeg, 0, 90);
+    if (opts.angleOnly) {
+      var originX = 56;
+      var baseY = h - 46;
+      var ray = Math.min(w - 100, h - 90);
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(originX, baseY);
+      ctx.lineTo(w - 24, baseY);
+      ctx.stroke();
+      ctx.strokeStyle = "#1d4ed8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(originX, baseY);
+      ctx.lineTo(originX + Math.cos(rad(theta)) * ray, baseY - Math.sin(rad(theta)) * ray);
+      ctx.stroke();
+      ctx.strokeStyle = "#b45309";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (var k = 0; k <= 16; k++) {
+        var ak = rad(theta) * (k / 16);
+        var px = originX + Math.cos(ak) * 48;
+        var py = baseY - Math.sin(ak) * 48;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.fillStyle = "#7c2d12";
+      ctx.font = "800 16px Nunito, sans-serif";
+      ctx.fillText(n1(theta) + "°", originX + 56, baseY - 18);
+      ctx.fillStyle = "#3d5168";
+      ctx.font = "700 13px Nunito, sans-serif";
+      ctx.fillText("angle with the floor", originX, baseY + 22);
+      return;
+    }
     var D = opts.distanceCm || 120;
     var H = opts.heightCm != null ? opts.heightCm : D * Math.tan(rad(theta));
     var pad = 36;
@@ -1528,15 +1567,13 @@
     drawWedge($("learn-angle"), { thetaDeg: ang, distanceCm: g.D, heightCm: g.H });
     var Hcheck = g.D * Math.tan(rad(ang));
     $("learn-math").textContent = [
-      "sin(θ) = W / L",
-      "W = " + n1(g.wMm) + " mm     width, the short side. It stays near the drop's diameter.",
-      "L = " + n1(g.lMm) + " mm     length, the long side. Do not include the tail.",
-      "sin(θ) = " + ratioFor(g.theta, ang),
-      "θ = arcsin(" + ratioFor(g.theta, ang) + ") = " + n1(ang) + "°",
+      "W = " + n1(g.wMm) + " mm",
+      "L = " + n1(g.lMm) + " mm",
+      "W / L = " + ratioFor(g.theta, ang),
+      "Angle = arcsin(W / L) = " + n1(ang) + "°",
       "",
-      "D = " + n1(g.D) + " cm     floor distance from the stain to the point under the source",
-      "H = " + n1(g.H) + " cm     height of the source",
-      "H ≈ D × tan(θ) = " + n1(g.D) + " × tan(" + n1(ang) + "°) = " + n1(Hcheck) + " cm"
+      "Height ≈ distance × tan(angle)",
+      "H ≈ " + n1(g.D) + " × tan(" + n1(ang) + "°) = " + n1(Hcheck) + " cm"
     ].join("\n");
   }
 
@@ -1544,7 +1581,20 @@
     $("learn-live").textContent = "Width " + $("stat-w").textContent + ", length " + $("stat-l").textContent + ", angle " + $("stat-angle").textContent + ". " + $("stat-dir").textContent;
   }
 
-  var caseState = { id: "floor", work: {}, selected: "1", choice: null, checked: false };
+  var caseState = {
+    id: "floor",
+    work: {},
+    selected: "1",
+    choice: null,
+    floorChecked: false,
+    heightChoice: null,
+    heightChecked: false
+  };
+  var HEIGHT_CHOICES = [
+    { id: "70", label: "About 70 cm above the floor" },
+    { id: "165", label: "Standing height, about 165 cm" },
+    { id: "0", label: "Right on the floor" }
+  ];
   var lastFeedback = "";
 
   function spec() { return CASES[caseState.id]; }
@@ -1561,28 +1611,21 @@
     addScale(world);
     if (s.chair) addChair(world, s.chair.x, s.chair.z);
     var scale = visualScale(built.map(function (g) { return g.lMm; }));
+    var step = phase();
     built.forEach(function (g) {
       var wk = caseState.work[g.id];
       pushStain(world, g, scale, g.id === caseState.selected, false);
-      if (wk && wk.strung && wk.angle != null && wk.toward != null) {
-        pushString(world, g, wk.angle, wk.toward, g.id === caseState.selected);
+      if (step !== "angle" && wk && wk.angle != null) {
+        pushString(world, g, wk.angle, true, {
+          raised: step === "height",
+          arc: step === "height" && g.id === caseState.selected
+        });
       }
     });
-    if (s.kind === "floor") {
-      s.choices.forEach(function (c) {
-        world.badges.push({ x: c.x, y: 10, z: c.z, text: c.id, bg: "#facc15", fg: "#142033", wCm: 26, hCm: 26, shape: "star" });
-      });
-    } else {
-      world.segments.push({ a: { x: 200, y: 0, z: 200 }, b: { x: 200, y: 165, z: 200 }, color: 0x94a3b8, r: 1.2 });
-      world.spheres.push({ x: 200, y: 100, z: 200, r: 5.2, color: 0x0f766e });
-      world.spheres.push({ x: 200, y: 165, z: 200, r: 5.2, color: 0x1d4ed8 });
-      world.badges.push({ x: 152, y: 100, z: 200, text: "Sitting · 100 cm", bg: "#ccfbf1", fg: "#134e4a", wCm: 62, hCm: 14, shape: "tag" });
-      world.badges.push({ x: 252, y: 165, z: 200, text: "Standing · 165 cm", bg: "#dbeafe", fg: "#1e3a8a", wCm: 68, hCm: 14, shape: "tag" });
-      world.segments.push({ a: { x: 42, y: 0, z: 200 }, b: { x: 42, y: 160, z: 200 }, color: 0x94a3b8, r: 1.2 });
-      world.spheres.push({ x: 42, y: 160, z: 200, r: 5.2, color: 0xd97706 });
-      world.badges.push({ x: 42, y: 178, z: 230, text: "Doorway · 160 cm", bg: "#ffedd5", fg: "#7c2d12", wCm: 70, hCm: 14, shape: "tag" });
-    }
-    if (caseState.checked) {
+    s.choices.forEach(function (c) {
+      world.badges.push({ x: c.x, y: 10, z: c.z, text: c.id, bg: "#facc15", fg: "#142033", wCm: 26, hCm: 26, shape: "star" });
+    });
+    if (caseState.heightChecked) {
       world.spheres.push({ x: s.origin.x, y: s.origin.y, z: s.origin.z, r: 4.2, color: 0xf59e0b });
       world.segments.push({
         a: { x: s.origin.x, y: 0, z: s.origin.z },
@@ -1590,9 +1633,7 @@
         color: 0xf59e0b, r: 0.55
       });
       world.badges.push({
-        x: s.origin.x + (s.kind === "height" ? 0 : 28),
-        y: s.origin.y + 18,
-        z: s.origin.z + (s.kind === "height" ? 28 : 0),
+        x: s.origin.x + 28, y: s.origin.y + 18, z: s.origin.z,
         text: "Origin · " + n1(s.origin.y) + " cm",
         bg: "#fef3c7", fg: "#78350f", wCm: 64, hCm: 14, shape: "tag"
       });
@@ -1627,7 +1668,7 @@
       var wk = caseState.work[btn.dataset.id];
       var drop = null;
       s.drops.forEach(function (d) { if (d.id === btn.dataset.id) drop = d; });
-      btn.textContent = drop.name + (wk && wk.strung ? " · strung" : "");
+      btn.textContent = drop.name + (drop && angleReady(drop, wk) ? " · done" : "");
       btn.setAttribute("aria-pressed", btn.dataset.id === caseState.selected ? "true" : "false");
     });
   }
@@ -1649,12 +1690,11 @@
         btn.appendChild(small);
       }
       btn.setAttribute("aria-pressed", caseState.choice === c.id ? "true" : "false");
-      if (caseState.checked && c.id === s.correct) btn.classList.add("is-right");
-      if (caseState.checked && c.id === caseState.choice && c.id !== s.correct) btn.classList.add("is-wrong");
+      if (caseState.floorChecked && c.id === s.correct) btn.classList.add("is-right");
       btn.addEventListener("click", function () {
+        if (caseState.floorChecked) return;
         caseState.choice = c.id;
         renderChoices();
-        updateCoach();
       });
       box.appendChild(btn);
     });
@@ -1664,8 +1704,7 @@
     caseState.selected = id;
     renderStainButtons();
     syncFields();
-    publishCase(false);
-    updateCoach();
+    refreshCase(false);
   }
 
   function syncFields() {
@@ -1695,21 +1734,9 @@
 
   function redrawCaseWedge() {
     var wk = caseState.work[caseState.selected];
-    var recon = reconstruct(caseBuilt(), caseState.work);
-    var distance = null;
-    var height = null;
-    if (recon && recon.per) {
-      for (var i = 0; i < recon.per.length; i++) {
-        if (recon.per[i].id === caseState.selected) {
-          distance = recon.per[i].D;
-          height = recon.per[i].H;
-        }
-      }
-    }
     drawWedge($("case-angle"), {
       thetaDeg: wk && wk.angle != null ? wk.angle : null,
-      distanceCm: distance,
-      heightCm: height
+      angleOnly: true
     });
   }
 
@@ -1734,53 +1761,80 @@
     return Math.abs(wk.angle - expect) <= 0.15;
   }
 
-  function updateSteps() {
+  function angleReady(drop, wk) {
+    return !!(wk && measuredWell(drop, wk) && angleMatches(wk) && wk.toward === true);
+  }
+
+  function angleDone() {
     var built = caseBuilt();
-    var measure = false;
-    var angle = false;
-    var strings = 0;
-    built.forEach(function (g) {
-      var wk = caseState.work[g.id];
-      if (measuredWell(g, wk)) measure = true;
-      if (angleMatches(wk)) angle = true;
-      if (wk.strung && wk.toward === true) strings += 1;
-    });
-    var choose = !!caseState.choice;
-    var flags = [measure, angle, strings >= 2, choose];
-    var ids = ["step-measure", "step-angle", "step-string", "step-choose"];
-    var marked = false;
-    for (var i = 0; i < ids.length; i++) {
-      var el = $(ids[i]);
-      el.classList.toggle("is-done", flags[i]);
-      var now = !flags[i] && !marked;
-      el.classList.toggle("is-now", now);
-      if (now) marked = true;
+    if (!built.length) return false;
+    for (var i = 0; i < built.length; i++) {
+      if (!angleReady(built[i], caseState.work[built[i].id])) return false;
+    }
+    return true;
+  }
+
+  function phase() {
+    if (!angleDone()) return "angle";
+    if (!caseState.floorChecked) return "floor";
+    return "height";
+  }
+
+  function updateSteps() {
+    var order = ["angle", "floor", "height"];
+    var now = order.indexOf(phase());
+    for (var i = 0; i < order.length; i++) {
+      var el = $("step-" + order[i]);
+      el.classList.toggle("is-done", i < now);
+      el.classList.toggle("is-now", i === now);
     }
   }
 
   function updateCoach() {
-    var built = caseBuilt();
-    var strings = 0;
-    var good = false;
-    built.forEach(function (g) {
-      var wk = caseState.work[g.id];
-      if (wk.strung && wk.toward === true) strings += 1;
-      if (measuredWell(g, wk)) good = true;
-    });
-    var text;
-    if (strings >= 2) text = "The floor lines meet at the area of convergence. The height of each string is the area of origin. Choose the position that fits.";
-    else if (strings === 1) text = "One string is a line, not a point. String a second drop the same way.";
-    else if (caseState.work[caseState.selected].angle != null) text = "The tail points where the drop was going. Send the string back the opposite way, lifted off the floor at your impact angle.";
-    else if (good) text = "Divide width by length, then take the inverse sine. Round to the nearest tenth of a degree. Calculate will do that step from your measurements.";
-    else text = "Drag the rulers to the edges of the oval. Width is the short way. Length is the long way. Leave the tail out.";
+    var step = phase();
+    var wk = caseState.work[caseState.selected];
+    var g = currentBuilt();
+    var text = "Drag the rulers to the edges of the oval. Width is the short way. Length is the long way. Leave the tail out.";
+    var hint = "Measure on the close-up. The tail shows direction.";
+    if (step === "angle" && wk && measuredWell(g, wk) && !angleMatches(wk)) {
+      text = "Divide width by length. The angle is the inverse sine of that number, to the nearest tenth.";
+    } else if (step === "angle" && wk && angleMatches(wk) && wk.toward !== true) {
+      text = "The tail points where the drop was going. The source is the opposite way.";
+    } else if (step === "angle" && angleReady(g, wk)) {
+      text = "This drop is done. Do the same measurements for the other drop.";
+    } else if (step === "floor") {
+      text = "The lines on the floor go back opposite each tail. Which star do they meet at?";
+      hint = "Top view shows where those floor lines meet. Height stays closed until you find that star.";
+    } else if (step === "height") {
+      text = "The strings now rise off the floor at the impact angle. How high do they meet?";
+      hint = "The raised strings show the height above the star you chose.";
+    }
     $("case-coach").textContent = text;
+    $("case-hint").textContent = hint;
+    var summary = $("done-summary");
+    if (step === "angle") {
+      summary.hidden = true;
+      summary.textContent = "";
+    } else {
+      var bits = caseBuilt().map(function (drop) {
+        var work = caseState.work[drop.id];
+        return drop.name + " · " + n1(work.angle) + "°";
+      });
+      if (step === "height") bits.push("floor spot C");
+      summary.hidden = false;
+      summary.textContent = bits.join("   ");
+    }
+    $("panel-angle").hidden = step !== "angle";
+    $("panel-floor").hidden = step !== "floor";
+    $("panel-height").hidden = step !== "height";
+    if (step === "height") writeHeightMath();
   }
 
   function reconstruct(built, work) {
     var used = [];
     built.forEach(function (g) {
       var wk = work[g.id];
-      if (!wk || !wk.strung || wk.angle == null || wk.toward == null) return;
+      if (!wk || wk.angle == null || wk.toward !== true) return;
       var dir = g.travel + (wk.toward ? Math.PI : 0);
       used.push({ id: g.id, name: g.name, x: g.x, z: g.z, angle: wk.angle, dir: dirVec(dir) });
     });
@@ -1844,8 +1898,8 @@
     return { ok: ok && close, choiceOk: ok, title: title, paragraphs: paras };
   }
 
-  function showFeedback(result) {
-    var box = $("feedback");
+  function showFeedback(id, result) {
+    var box = $(id);
     box.className = "feedback " + (result.choiceOk ? "ok" : "no");
     box.textContent = "";
     var h = document.createElement("h3");
@@ -1859,26 +1913,89 @@
     lastFeedback = result.title + " " + result.paragraphs.join(" ");
   }
 
-  function heightReport() {
-    var recon = reconstruct(caseBuilt(), caseState.work);
-    var lines = [];
-    if (!recon) {
-      lines.push("String at least two drops first.");
-      lines.push("Each string needs an angle and a direction.");
-    } else if (!recon.meet) {
-      lines.push("Those lines do not cross in front of the stains.");
-      lines.push("Aim each string opposite the tail, back toward the source.");
-    } else {
-      lines.push("Floor lines meet near x = " + n1(recon.x) + " cm, z = " + n1(recon.z) + " cm.");
-      recon.per.forEach(function (item) {
-        lines.push(item.name + ":  D = " + n1(item.D) + " cm,  θ = " + n1(item.angle) + "°,  H ≈ " + n1(item.D) + " × tan(" + n1(item.angle) + "°) = " + n1(item.H) + " cm");
+  function renderHeightChoices() {
+    var box = $("height-choices");
+    if (!box) return;
+    box.textContent = "";
+    HEIGHT_CHOICES.forEach(function (c) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.textContent = c.label;
+      btn.setAttribute("aria-pressed", caseState.heightChoice === c.id ? "true" : "false");
+      if (caseState.heightChecked && c.id === "70") btn.classList.add("is-right");
+      if (caseState.heightChecked && caseState.heightChoice === c.id && c.id !== "70") btn.classList.add("is-wrong");
+      btn.addEventListener("click", function () {
+        if (caseState.heightChecked) return;
+        caseState.heightChoice = c.id;
+        renderHeightChoices();
       });
-      if (recon.spread > 25) lines.push("Those heights do not agree yet.");
-      else lines.push("They agree at about " + n1(recon.H) + " cm up. Compare that with the marked heights.");
+      box.appendChild(btn);
+    });
+  }
+
+  function checkFloor() {
+    if (phase() !== "floor") return;
+    if (!caseState.choice) {
+      showFeedback("floor-feedback", {
+        choiceOk: false,
+        title: "Choose a star first.",
+        paragraphs: ["The lines cross at one of the stars, A through E."]
+      });
+      return;
     }
-    var out = $("height-out");
-    out.hidden = false;
-    out.textContent = lines.join("\n");
+    if (caseState.choice === spec().correct) {
+      caseState.floorChecked = true;
+      showFeedback("floor-feedback", {
+        choiceOk: true,
+        title: "The lines meet at C.",
+        paragraphs: ["That is the spot on the floor. The height step is open now."]
+      });
+      setPressed("case-", "3d");
+      refreshCase(true);
+      return;
+    }
+    showFeedback("floor-feedback", {
+      choiceOk: false,
+      title: "Not that star.",
+      paragraphs: ["Follow both lines back from the stains. They cross at one star."]
+    });
+  }
+
+  function checkHeight() {
+    if (phase() !== "height") return;
+    if (!caseState.heightChoice) {
+      showFeedback("height-feedback", {
+        choiceOk: false,
+        title: "Choose a height first.",
+        paragraphs: ["Use height ≈ distance × tan(angle)."]
+      });
+      return;
+    }
+    caseState.heightChecked = true;
+    var ok = caseState.heightChoice === "70";
+    showFeedback("height-feedback", ok ? {
+      choiceOk: true,
+      title: "About 70 cm up.",
+      paragraphs: ["Both strings meet near that height. That spot in the air is where the drops came from."]
+    } : {
+      choiceOk: false,
+      title: "Not that height.",
+      paragraphs: ["Standing height is about 165 cm. The floor is 0. These angles put the source about 70 cm up."]
+    });
+    renderHeightChoices();
+    publishCase(false);
+  }
+
+  function writeHeightMath() {
+    var recon = reconstruct(caseBuilt(), caseState.work);
+    var lines = ["Height ≈ distance × tan(angle)"];
+    if (recon && recon.per) {
+      recon.per.forEach(function (item) {
+        lines.push(item.name + ":  H ≈ " + n1(item.D) + " × tan(" + n1(item.angle) + "°) = " + n1(item.H) + " cm");
+      });
+    }
+    $("height-out").textContent = lines.join("\n");
   }
 
   function rulerMessage() {
@@ -1916,40 +2033,15 @@
       "W = " + n1(wl.w) + " mm",
       "L = " + n1(wl.l) + " mm",
       "W / L = " + shown,
-      "sin(θ) = W / L = " + shown,
-      "θ = arcsin(" + shown + ") = " + raw.toFixed(2) + "°",
-      "Nearest tenth: " + n1(ang) + "°"
+      "Angle = arcsin(W / L) = " + n1(ang) + "°"
     ].join("\n");
-    if (wk.strung) publishCase(false);
-    else { updateCoach(); updateSteps(); redrawCaseWedge(); }
+    refreshCase(false);
   }
 
-  function stringDrop() {
-    var wk = caseState.work[caseState.selected];
-    var note = $("measure-note");
-    if (wk.angle == null || !isFinite(wk.angle)) {
-      note.textContent = "Enter the impact angle first, or use Calculate.";
-      return;
-    }
-    if (wk.angle < 0 || wk.angle > 90) {
-      note.textContent = "The impact angle is between 0° and 90°.";
-      return;
-    }
-    if (wk.toward == null) {
-      note.textContent = "Choose a direction. The source is opposite the tail.";
-      return;
-    }
-    var wl = jawsToWL(wk.jaws);
-    if (wl.w > wl.l + 0.05) {
-      note.textContent = "Length should be the longer measurement before you string the drop.";
-      return;
-    }
-    wk.strung = true;
-    note.textContent = wk.toward
-      ? "The string goes back opposite the tail, rising at " + n1(wk.angle) + "°."
-      : "This string follows the tail, away from the source. It will not meet the others.";
-    publishCase(false);
+  function refreshCase(frame) {
+    publishCase(!!frame);
     updateCoach();
+    renderHeightChoices();
   }
 
   function loadCase(id) {
@@ -1957,22 +2049,23 @@
     caseState.work = freshWork(spec());
     caseState.selected = spec().drops[0].id;
     caseState.choice = null;
-    caseState.checked = false;
+    caseState.floorChecked = false;
+    caseState.heightChoice = null;
+    caseState.heightChecked = false;
     lastFeedback = "";
-    $("case-story").textContent = spec().story;
-    $("case-floor").setAttribute("aria-pressed", id === "floor" ? "true" : "false");
-    $("case-height").setAttribute("aria-pressed", id === "height" ? "true" : "false");
-    $("feedback").textContent = "";
-    $("feedback").className = "feedback";
+    $("floor-feedback").textContent = "";
+    $("floor-feedback").className = "feedback";
+    $("height-feedback").textContent = "";
+    $("height-feedback").className = "feedback";
     $("angle-steps").hidden = true;
-    $("height-out").hidden = true;
+    $("height-out").textContent = "";
     $("measure-note").textContent = "";
     setPressed("case-", "3d");
     renderChoices();
+    renderHeightChoices();
     renderStainButtons();
     syncFields();
-    publishCase(true);
-    updateCoach();
+    refreshCase(true);
   }
 
   function downloadDiagram() {
@@ -2007,14 +2100,15 @@
       var wl = jawsToWL(wk.jaws);
       var dir = wk.toward == null ? "direction not set" : (wk.toward ? "opposite the tail" : "same way as the tail");
       lines.push(g.name + ":  W " + n1(wl.w) + " mm,  L " + n1(wl.l) + " mm,  angle " + (wk.angle == null ? "—" : n1(wk.angle) + "°"));
-      lines.push("    " + dir + (wk.strung ? ", strung" : ", not strung"));
+      lines.push("    " + dir);
     });
     lines.push("");
-    lines.push("Choice: " + (caseState.choice || "not chosen"));
+    lines.push("Floor star: " + (caseState.choice || "not chosen"));
+    lines.push("Height: " + (caseState.heightChoice ? caseState.heightChoice + " cm" : "not chosen"));
     if (lastFeedback) lines.push(lastFeedback);
     lines.push("");
-    lines.push("sin(θ) = W / L");
-    lines.push("H ≈ D × tan(θ)");
+    lines.push("Angle = arcsin(W / L)");
+    lines.push("Height ≈ distance × tan(angle)");
     lines.push("Straight-line classroom model.");
     ctx.fillStyle = "#142033";
     ctx.font = "700 18px Nunito, sans-serif";
@@ -2190,8 +2284,8 @@
       $("in-w").value = n1(wl.w);
       $("in-l").value = n1(wl.l);
       redrawCasePlate();
-      updateSteps();
-      updateCoach();
+      if (angleDone()) refreshCase(false);
+      else { updateSteps(); updateCoach(); }
     });
     $("in-w").addEventListener("input", function () {
       var wk = caseState.work[caseState.selected];
@@ -2200,7 +2294,8 @@
         wk.jaws.w0 = -w / 2;
         wk.jaws.w1 = w / 2;
         redrawCasePlate();
-        updateSteps();
+        if (angleDone()) refreshCase(false);
+        else { updateSteps(); updateCoach(); }
       }
     });
     $("in-l").addEventListener("input", function () {
@@ -2210,43 +2305,30 @@
         wk.jaws.l0 = -l / 2;
         wk.jaws.l1 = l / 2;
         redrawCasePlate();
-        updateSteps();
+        if (angleDone()) refreshCase(false);
+        else { updateSteps(); updateCoach(); }
       }
     });
     $("in-angle").addEventListener("input", function () {
       var wk = caseState.work[caseState.selected];
       var a = parseFloat($("in-angle").value);
       wk.angle = isFinite(a) ? a : null;
-      if (wk.strung) publishCase(false);
-      else { redrawCaseWedge(); updateSteps(); updateCoach(); }
+      refreshCase(false);
     });
     $("check-measure").addEventListener("click", rulerMessage);
     $("calc-angle").addEventListener("click", calcAngle);
     $("dir-back").addEventListener("change", function () {
       caseState.work[caseState.selected].toward = true;
-      if (caseState.work[caseState.selected].strung) publishCase(false);
+      refreshCase(false);
     });
     $("dir-forward").addEventListener("change", function () {
       caseState.work[caseState.selected].toward = false;
-      if (caseState.work[caseState.selected].strung) publishCase(false);
+      refreshCase(false);
     });
-    $("string-btn").addEventListener("click", stringDrop);
-    $("height-btn").addEventListener("click", heightReport);
-    $("check-answer").addEventListener("click", function () {
-      if (!caseState.choice) {
-        showFeedback({ choiceOk: false, title: "Choose a position first.", paragraphs: ["The stars or the stories are the possible answers. Trace the stains, then pick one."] });
-        return;
-      }
-      caseState.checked = true;
-      var result = evaluate();
-      showFeedback(result);
-      renderChoices();
-      publishCase(false);
-    });
+    $("check-floor").addEventListener("click", checkFloor);
+    $("check-height").addEventListener("click", checkHeight);
     $("download").addEventListener("click", downloadDiagram);
-    $("reset-case").addEventListener("click", function () { loadCase(caseState.id); });
-    $("case-floor").addEventListener("click", function () { loadCase("floor"); });
-    $("case-height").addEventListener("click", function () { loadCase("height"); });
+    $("reset-case").addEventListener("click", function () { loadCase("floor"); });
 
     if (window.ResizeObserver) {
       new ResizeObserver(function () { publishLearn(false); }).observe($("learn-closeup"));
