@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      if (location.hostname !== "htmlpreview.github.io") return;
+      var q = location.search.slice(1);
+      try { q = decodeURIComponent(q); } catch (e) {}
+      var m = q.match(/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)\/[^/]+$/);
+      if (!m) return;
+      var base = document.createElement("base");
+      base.href = "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/" + m[3] + "/";
+      document.head.appendChild(base);
+    })();
+  </script>
+  <title>Bloodstain Angle and Origin | STEM Simulators</title>
+  <meta name="description" content="Interactive forensics lab. Measure a bloodstain's width and length, find the impact angle, and trace drops back to the area of origin.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
+    crossorigin="anonymous"
+    data-tag-for-age-treatment="1"></script>
+  <style>
+    .bpa-page {
+      width: min(1120px, calc(100% - 1.5rem));
+      margin: 1.25rem auto 2rem;
+      flex: 1;
+    }
+
+    .bpa-page button,
+    .bpa-page input {
+      font-family: inherit;
+    }
+
+    .bpa-page [hidden] {
+      display: none !important;
+    }
+
+    .bpa-intro { margin-bottom: 1.1rem; }
+
+    .bpa-intro h1 {
+      margin: 0.35rem 0 0.45rem;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .bpa-intro p {
+      margin: 0;
+      max-width: 70ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .jumps a {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      font-weight: 800;
+      font-size: 0.92rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .jumps a:hover { border-color: var(--blue); color: var(--blue); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 2px rgba(20, 32, 51, 0.04);
+      padding: clamp(0.9rem, 2vw, 1.25rem);
+      margin: 0 0 1.15rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .panel h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    .lede { margin: 0 0 0.9rem; color: var(--muted); max-width: 78ch; }
+
+    .rule {
+      margin: 0 0 1rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      font-weight: 800;
+    }
+
+    .note-warn {
+      background: #fff7ed;
+      color: #7c2d12;
+    }
+
+    .work {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .toolbar, .row-btns, .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .bpa-page .toggle {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      background: #e8eef5;
+      border-radius: 14px;
+    }
+
+    .toggle button, .tool-btn, .text-btn, .choice, .stain-btn, .action {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .toggle button[aria-pressed="true"] {
+      background: #fff;
+      color: var(--blue-text);
+      box-shadow: 0 1px 3px rgba(20, 32, 51, 0.12);
+    }
+
+    .tool-btn, .text-btn, .action, .stain-btn, .choice {
+      background: #fff;
+      border: 2px solid var(--line);
+      color: var(--ink);
+    }
+
+    .tool-btn:hover, .text-btn:hover, .action:hover, .stain-btn:hover, .choice:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .action.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .action.primary:hover { background: var(--blue-dark); color: #fff; }
+
+    .action.reset { color: #9f1239; border-color: #fecdd3; }
+
+    .stage {
+      position: relative;
+      height: 480px;
+      background: #d7e6f4;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .stage:active { cursor: grabbing; }
+    .stage.is-move { cursor: crosshair; }
+
+    .stage canvas { display: block; width: 100%; height: 100%; }
+
+    .stage-fallback {
+      margin: 0;
+      padding: 1rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .legend {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.9rem;
+      margin: 0.65rem 0 0;
+      padding: 0;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+    .swatch {
+      width: 18px;
+      height: 12px;
+      border-radius: 999px;
+      background: #9f1239;
+      flex: none;
+    }
+
+    .swatch.line, .swatch.string {
+      height: 0;
+      border-radius: 0;
+      background: transparent;
+      width: 22px;
+      border-top: 4px solid #1d4ed8;
+    }
+    .swatch.string { border-top-color: #0f766e; }
+    .swatch.star { width: 14px; height: 14px; background: #facc15; clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 78% 100%, 50% 78%, 22% 100%, 30% 60%, 0 38%, 38% 35%); border-radius: 0; }
+
+    .hint { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.92rem; font-weight: 700; }
+
+    .slider {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      font-weight: 800;
+      margin: 0.15rem 0;
+    }
+
+    .slider span:first-child { flex: 0 0 7.2rem; }
+    .slider input[type="range"] { flex: 1; min-width: 80px; height: 44px; accent-color: var(--blue); }
+    .slider output { flex: 0 0 4.6rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-weight: 800;
+      margin: 0.35rem 0;
+      min-height: 44px;
+    }
+
+    .check input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--blue); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      margin: 0.7rem 0;
+    }
+
+    .stats div {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.45rem 0.65rem;
+    }
+
+    .stats dt { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .stats dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+    .stats .wide { grid-column: 1 / -1; }
+
+    .mini-canvas {
+      width: 100%;
+      height: 230px;
+      display: block;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .mini-canvas.measure { touch-action: none; cursor: pointer; height: 250px; }
+
+    .formula {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 0.5rem 0 0;
+      color: var(--ink);
+    }
+
+    .learn-more {
+      margin: 0.75rem 0 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 0.15rem 0.9rem 0.75rem;
+    }
+
+    .learn-more summary {
+      cursor: pointer;
+      font-weight: 800;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.55rem 0; }
+
+    .fields label, .angle-field label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .fields input, .angle-field input {
+      min-height: 44px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 0.35rem 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .angle-field { margin: 0.4rem 0; }
+    .angle-field .line { display: flex; gap: 0.45rem; align-items: end; }
+    .angle-field .line label { flex: 1; }
+
+    .dir-pick { display: grid; gap: 0.4rem; margin: 0.45rem 0 0.6rem; }
+
+    .dir-pick label {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 0.55rem 0.65rem;
+      font-weight: 800;
+      background: #fff;
+      min-height: 44px;
+    }
+
+    .dir-pick input { margin-top: 0.2rem; accent-color: var(--blue); }
+    .dir-pick label:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+      margin: 0 0 0.7rem;
+      padding: 0;
+    }
+
+    .steps li {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      background: #eef2f6;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .steps li.is-now { background: var(--blue); color: #fff; }
+    .steps li.is-done { background: var(--teal-soft); color: var(--teal-text); }
+
+    .stain-list, .choice-grid { display: grid; gap: 0.45rem; margin: 0.4rem 0 0.7rem; }
+    .choice-grid.stars { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .stain-btn[aria-pressed="true"], .choice[aria-pressed="true"] {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: inset 0 0 0 2px var(--blue);
+      color: var(--ink);
+    }
+
+    .choice { text-align: left; }
+    .choice small { display: block; font-weight: 700; color: var(--muted); }
+    .choice.is-right { border-color: var(--teal); background: var(--teal-soft); }
+    .choice.is-wrong { border-color: #c2410c; background: #fff7ed; }
+
+    .feedback {
+      margin-top: 0.75rem;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--blue);
+      background: #f8fafc;
+    }
+
+    .feedback:empty { display: none; }
+    .feedback.ok { border-left-color: var(--teal); background: var(--teal-soft); }
+    .feedback.no { border-left-color: #c2410c; background: #fff7ed; }
+    .feedback h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+    .feedback p { margin: 0.35rem 0 0; color: var(--muted); }
+
+    .ideas { margin: 0; padding-left: 1.15rem; max-width: 72ch; }
+    .ideas li { margin: 0.5rem 0; color: var(--muted); }
+    .ideas strong { color: var(--ink); }
+
+    .vocab {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.7rem;
+      margin: 0.8rem 0 0;
+    }
+
+    .vocab div {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .vocab dt { font-weight: 800; margin-bottom: 0.2rem; }
+    .vocab dd { margin: 0; color: var(--muted); }
+
+    .motion-note { display: none; margin: 0 0 0.7rem; color: var(--muted); font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .work { grid-template-columns: 1fr; }
+      .stage { height: 340px; }
+    }
+
+    @media (max-width: 640px) {
+      .stage { height: 300px; }
+      .choice-grid.stars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .fields { grid-template-columns: 1fr; }
+      .slider span:first-child { flex-basis: 6.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-note { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="currentColor"/>
+          <circle cx="16" cy="16" r="3" fill="#fde68a"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" stroke-width="1.6"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(60 16 16)"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(120 16 16)"/>
+        </svg>
+        <span class="logo-word">STEM<span>Simulators</span>.org</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="../index.html#simulations">Simulations</a>
+        <a href="../index.html#practice">Practice Problems</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="bpa-page">
+    <div class="bpa-intro">
+      <p class="eyebrow">Forensics simulation</p>
+      <h1>Bloodstain Angle and Origin</h1>
+      <p>A drop hits a surface and leaves a stain. The shape tells you the angle. The tail tells you the direction. Two or more stains can be traced back to the spot they came from. Diagrams only — nothing graphic is shown.</p>
+      <nav class="jumps" aria-label="On this page">
+        <a href="#learn">Learn it</a>
+        <a href="#case">Solve a case</a>
+        <a href="#ideas">Key ideas</a>
+      </nav>
+    </div>
+
+    <noscript>
+      <p class="rule">This lab uses JavaScript for the 3D room and the tools. The key ideas below still explain the science: sin(θ) = width / length, and the height of the source is about distance × tan(θ).</p>
+    </noscript>
+    <p id="support-note" class="rule note-warn" hidden></p>
+
+    <section class="panel" id="learn" aria-labelledby="learn-heading">
+      <h2 id="learn-heading">1. Learn it</h2>
+      <p class="lede">Move the source. Watch the stain. A round stain means a steep hit, close to straight down. A long stain means a shallow hit. The tail points the way the drop was traveling, so the source is the other way.</p>
+      <p class="motion-note">Motion is reduced on this device, so the drop appears at the floor instead of flying.</p>
+      <div class="work">
+        <div>
+          <div class="toolbar" role="group" aria-label="Sandbox view">
+            <div class="toggle" role="group" aria-label="Viewpoint">
+              <button type="button" id="learn-3d" aria-pressed="true">3D</button>
+              <button type="button" id="learn-top" aria-pressed="false">Top</button>
+              <button type="button" id="learn-side" aria-pressed="false">Side</button>
+            </div>
+            <button type="button" class="tool-btn" id="learn-zoom-in">Zoom in</button>
+            <button type="button" class="tool-btn" id="learn-zoom-out">Zoom out</button>
+            <div class="toggle" role="group" aria-label="Pointer">
+              <button type="button" id="mode-look" aria-pressed="true">Look around</button>
+              <button type="button" id="mode-move" aria-pressed="false">Move source</button>
+            </div>
+          </div>
+          <div class="stage" id="learn-view" tabindex="0" aria-label="3D room. Drag to look around. In Move source, drag the floor to place the source.">
+            <p class="stage-fallback">The room loads here.</p>
+          </div>
+          <p class="hint" id="learn-hint">Drag to look around. The grid is 20 cm. Stains are drawn larger than real life so you can see the shape.</p>
+          <ul class="legend">
+            <li><span class="swatch"></span> Stain and tail</li>
+            <li><span class="swatch line"></span> Flight path</li>
+          </ul>
+        </div>
+        <div>
+          <label class="slider"><span>Height</span>
+            <input id="height" type="range" min="20" max="180" step="1" value="80">
+            <output id="height-val" for="height">80 cm</output>
+          </label>
+          <label class="slider"><span>Distance</span>
+            <input id="distance" type="range" min="12" max="220" step="1" value="80">
+            <output id="distance-val" for="distance">80 cm</output>
+          </label>
+          <label class="slider"><span>Drop width</span>
+            <input id="drop-width" type="range" min="6" max="14" step="0.5" value="10">
+            <output id="width-val" for="drop-width">10.0 mm</output>
+          </label>
+          <div class="presets" role="group" aria-label="Example setups">
+            <button type="button" class="tool-btn" id="preset-steep">Steep</button>
+            <button type="button" class="tool-btn" id="preset-45">45°</button>
+            <button type="button" class="tool-btn" id="preset-shallow">Shallow</button>
+            <button type="button" class="action primary" id="release">Release a drop</button>
+          </div>
+          <label class="check"><input type="checkbox" id="show-path" checked> Show the flight path</label>
+          <label class="check"><input type="checkbox" id="second-drop"> Add a second drop from the same source</label>
+          <div class="toggle" id="which-drop" role="group" aria-label="Which drop's numbers" hidden>
+            <button type="button" id="pick-drop-1" aria-pressed="true">Drop 1</button>
+            <button type="button" id="pick-drop-2" aria-pressed="false">Drop 2</button>
+          </div>
+          <dl class="stats" id="learn-stats">
+            <div><dt>Width W</dt><dd id="stat-w">—</dd></div>
+            <div><dt>Length L</dt><dd id="stat-l">—</dd></div>
+            <div><dt>Roundness W/L</dt><dd id="stat-ratio">—</dd></div>
+            <div><dt>Impact angle</dt><dd id="stat-angle">—</dd></div>
+            <div class="wide"><dt>Direction of travel</dt><dd id="stat-dir">—</dd></div>
+          </dl>
+          <p class="hint">The close-up is the true size, in millimeters. Width is the short way. Length is the long way. The tail is not part of the length.</p>
+          <canvas id="learn-closeup" class="mini-canvas" width="640" height="460" aria-label="Close-up of the stain at true size, with width and length marked."></canvas>
+          <canvas id="learn-angle" class="mini-canvas" width="640" height="420" aria-label="Side diagram of the flight path, the floor distance, and the height."></canvas>
+          <details class="learn-more" id="math-details">
+            <summary>Show the math</summary>
+            <pre class="formula" id="learn-math"></pre>
+          </details>
+          <p id="learn-live" class="sr-only" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="case" aria-labelledby="case-heading">
+      <h2 id="case-heading">2. Solve a case</h2>
+      <p class="lede" id="case-story"></p>
+      <div class="toolbar">
+        <div class="toggle" role="group" aria-label="Choose a case">
+          <button type="button" id="case-floor" aria-pressed="true">Where on the floor?</button>
+          <button type="button" id="case-height" aria-pressed="false">How high was the source?</button>
+        </div>
+      </div>
+      <div class="work">
+        <div>
+          <div class="toolbar" role="group" aria-label="Case view">
+            <div class="toggle" role="group" aria-label="Case viewpoint">
+              <button type="button" id="case-3d" aria-pressed="true">3D</button>
+              <button type="button" id="case-top" aria-pressed="false">Top</button>
+              <button type="button" id="case-side" aria-pressed="false">Side</button>
+            </div>
+            <button type="button" class="tool-btn" id="case-zoom-in">Zoom in</button>
+            <button type="button" class="tool-btn" id="case-zoom-out">Zoom out</button>
+          </div>
+          <div class="stage" id="case-view" tabindex="0" aria-label="Crime scene. Drag to look around. Tap a stain to select it.">
+            <p class="stage-fallback">The scene loads here.</p>
+          </div>
+          <p class="hint" id="case-hint">Top view shows where the floor lines meet. That spot is the area of convergence. The raised strings show the height, the area of origin.</p>
+          <ul class="legend">
+            <li><span class="swatch"></span> Stain (drawn large)</li>
+            <li><span class="swatch string"></span> String back to the source</li>
+            <li><span class="swatch star"></span> Possible position</li>
+          </ul>
+        </div>
+        <div>
+          <ol class="steps" id="case-steps" aria-label="Progress">
+            <li id="step-measure">1 · Measure</li>
+            <li id="step-angle">2 · Angle</li>
+            <li id="step-string">3 · String</li>
+            <li id="step-choose">4 · Choose</li>
+          </ol>
+          <p class="hint" id="case-coach"></p>
+          <div class="stain-list" id="case-stains" role="group" aria-label="Stains"></div>
+          <canvas id="case-closeup" class="mini-canvas measure" width="640" height="500" aria-hidden="true"></canvas>
+          <p class="hint">Drag the blue lines to the length of the oval and the teal lines to the width. Leave the tail out. Or type the millimeters.</p>
+          <div class="fields">
+            <label>Width W (mm)
+              <input id="in-w" type="number" inputmode="decimal" min="0" max="80" step="0.1" aria-describedby="measure-note">
+            </label>
+            <label>Length L (mm)
+              <input id="in-l" type="number" inputmode="decimal" min="0" max="120" step="0.1">
+            </label>
+          </div>
+          <button type="button" class="text-btn" id="check-measure">Check my ruler</button>
+          <p class="hint" id="measure-note" aria-live="polite"></p>
+          <div class="angle-field">
+            <div class="line">
+              <label>Impact angle (nearest tenth of a degree)
+                <input id="in-angle" type="number" inputmode="decimal" min="0" max="90" step="0.1">
+              </label>
+              <button type="button" class="action primary" id="calc-angle">Calculate</button>
+            </div>
+          </div>
+          <pre class="formula" id="angle-steps" hidden></pre>
+          <fieldset class="dir-pick">
+            <legend class="sr-only">Which way should the string go?</legend>
+            <label><input type="radio" name="string-dir" id="dir-back" value="back"> Opposite the tail — back toward the source</label>
+            <label><input type="radio" name="string-dir" id="dir-forward" value="forward"> Same way as the tail</label>
+          </fieldset>
+          <button type="button" class="action primary" id="string-btn">String this drop</button>
+          <canvas id="case-angle" class="mini-canvas" width="640" height="380" aria-label="Protractor diagram for the selected drop."></canvas>
+          <button type="button" class="text-btn" id="height-btn">Estimate height from my strings</button>
+          <pre class="formula" id="height-out" hidden></pre>
+          <div class="choice-grid" id="case-choices" role="group" aria-label="Possible positions"></div>
+          <button type="button" class="action primary" id="check-answer">Check my answer</button>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+          <div class="row-btns" style="margin-top:0.7rem">
+            <button type="button" class="text-btn" id="download">Download diagram</button>
+            <button type="button" class="action reset" id="reset-case">Reset this case</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="ideas" aria-labelledby="ideas-heading">
+      <h2 id="ideas-heading">3. Key ideas</h2>
+      <p class="lede">These are the same relationships as a paper lab where you measure a stain in millimeters and trace it with a protractor. Here the angle is up from the floor. It is not a compass direction on the map.</p>
+      <dl class="vocab">
+        <div>
+          <dt>Roundness ratio (W / L)</dt>
+          <dd>Width divided by length. Width is the short measurement, across the stain. Length is the long measurement, along the stain. A circle is about 1. A long skinny stain is much smaller than 1.</dd>
+        </div>
+        <div>
+          <dt>Impact angle (θ)</dt>
+          <dd>The angle between the drop's path and the surface it hits. Near 90° is steep, almost straight down, and the stain is round. A small angle is shallow, and the stain is long. sin(θ) = W / L.</dd>
+        </div>
+        <div>
+          <dt>Direction of travel</dt>
+          <dd>The tail points the way the drop was moving. The blood came from the opposite direction. On the old worksheet, that was "left" or "right."</dd>
+        </div>
+        <div>
+          <dt>Area of convergence</dt>
+          <dd>The place on the surface where lines drawn backward through two or more stains meet. In these scenes that place is on the floor. It is a flat, 2D spot.</dd>
+        </div>
+        <div>
+          <dt>Area of origin</dt>
+          <dd>The spot in the air where the drops came from. It sits above the area of convergence. Its height is about (distance from the stain to the convergence point) × tan(impact angle).</dd>
+        </div>
+        <div>
+          <dt>A simplified model</dt>
+          <dd>Real drops arc down because of gravity. Real stains can have extra spines, tiny satellite drops, and changes from the surface. Analysts account for those. This lab uses the straight-line classroom model.</dd>
+        </div>
+      </dl>
+      <ul class="ideas">
+        <li><strong>sin(θ) = W / L.</strong> Then θ = arcsin(W / L). Round the angle to the nearest tenth of a degree.</li>
+        <li><strong>H ≈ D × tan(θ).</strong> D is the floor distance from the stain to the area of convergence. H is the height of the area of origin.</li>
+        <li><strong>One stain is not enough.</strong> It gives a line the source could lie on. A second stain crosses that line and pins down a place.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="ad-banner-wrapper">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-slot">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4365444453795543"
+           data-ad-slot="4468511317"
+           data-ad-format="auto"
+           data-full-width-responsive="true"
+           data-tag-for-age-treatment="1"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 STEMSimulators.org. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/vendor/three.min.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/blood-spatter-origin.js" defer></script>
+</body>
+</html>
