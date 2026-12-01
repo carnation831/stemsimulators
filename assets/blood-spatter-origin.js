@@ -28,14 +28,14 @@
         { id: "2", name: "Drop 2", bearing: 32, wMm: 10, lMm: 23.7 }
       ],
       choices: [
-        { id: "A", label: "A", x: 70, z: 100 },
-        { id: "B", label: "B", x: 55, z: 255 },
-        { id: "C", label: "C", x: 180, z: 175 },
-        { id: "D", label: "D", x: 320, z: 120 },
-        { id: "E", label: "E", x: 300, z: 280 }
+        { id: "A", label: "A", x: 165, z: 110 },
+        { id: "B", label: "B", x: 95, z: 240 },
+        { id: "C", label: "C", x: 230, z: 130 },
+        { id: "D", label: "D", x: 228, z: 100 },
+        { id: "E", label: "E", x: 180, z: 175 }
       ],
-      correct: "C",
-      explain: "The tails point away from C. Lines drawn the other way cross at C. That spot on the floor is the area of convergence. The impact angles lift the strings to about 70 cm above C. That height is the area of origin. The stars mark the floor, not the height."
+      correct: "E",
+      explain: "The two strings cross at E. A and D each sit on only one of those lines, so one stain is not enough. The strings rise to about 70 cm above E. That height is where the drops came from."
     },
     height: {
       id: "height",
@@ -273,6 +273,17 @@
       });
     }
     world.arcs.push({ points: pts, color: 0xb45309, r: 0.35 });
+  }
+
+  function pushTick(world, g, toward) {
+    var dir = g.travel + (toward ? Math.PI : 0);
+    var len = 18;
+    world.segments.push({
+      a: { x: g.x, y: 0.9, z: g.z },
+      b: { x: g.x + Math.cos(dir) * len, y: 0.9, z: g.z + Math.sin(dir) * len },
+      color: 0x64748b,
+      r: 0.35
+    });
   }
 
   function pushString(world, g, thetaDeg, toward, opts) {
@@ -974,7 +985,7 @@
         group.add(ell);
         var shape = new THREE.Shape();
         var base = stain.lCm * M * 0.15;
-        var tip = stain.lCm * M * 1.15;
+        var tip = stain.lCm * M * 0.85;
         var half = Math.max(0.01, stain.wCm * M * 0.28);
         shape.moveTo(base, -half);
         shape.lineTo(tip, 0);
@@ -1588,7 +1599,8 @@
     choice: null,
     floorChecked: false,
     heightChoice: null,
-    heightChecked: false
+    heightChecked: false,
+    view: null
   };
   var HEIGHT_CHOICES = [
     { id: "70", label: "About 70 cm above the floor" },
@@ -1615,12 +1627,15 @@
     built.forEach(function (g) {
       var wk = caseState.work[g.id];
       pushStain(world, g, scale, g.id === caseState.selected, false);
-      if (step !== "angle" && wk && wk.angle != null) {
-        pushString(world, g, wk.angle, true, {
-          raised: step === "height",
-          arc: step === "height" && g.id === caseState.selected
-        });
+      if (!wk || wk.toward == null) return;
+      if (!wk.strung) {
+        pushTick(world, g, wk.toward === true);
+        return;
       }
+      pushString(world, g, wk.angle || 30, wk.toward === true, {
+        raised: step === "height" && wk.toward === true,
+        arc: step === "height" && wk.toward === true && g.id === caseState.selected
+      });
     });
     s.choices.forEach(function (c) {
       world.badges.push({ x: c.x, y: 10, z: c.z, text: c.id, bg: "#facc15", fg: "#142033", wCm: 26, hCm: 26, shape: "star" });
@@ -1645,7 +1660,15 @@
   function freshWork(s) {
     var work = {};
     s.drops.forEach(function (d) {
-      work[d.id] = { jaws: { l0: -2, l1: 2, w0: -2, w1: 2 }, angle: null, toward: null, strung: false };
+      work[d.id] = {
+        jaws: { l0: -2, l1: 2, w0: -2, w1: 2 },
+        ratio: null,
+        ratioChecked: false,
+        angle: null,
+        angleChecked: false,
+        toward: null,
+        strung: false
+      };
     });
     return work;
   }
@@ -1668,7 +1691,7 @@
       var wk = caseState.work[btn.dataset.id];
       var drop = null;
       s.drops.forEach(function (d) { if (d.id === btn.dataset.id) drop = d; });
-      btn.textContent = drop.name + (drop && angleReady(drop, wk) ? " · done" : "");
+      btn.textContent = drop.name + (drop ? " · " + dropStatus(drop, wk) : "");
       btn.setAttribute("aria-pressed", btn.dataset.id === caseState.selected ? "true" : "false");
     });
   }
@@ -1713,7 +1736,11 @@
     var wl = jawsToWL(wk.jaws);
     $("in-w").value = n1(wl.w);
     $("in-l").value = n1(wl.l);
+    $("in-ratio").value = wk.ratio == null ? "" : round2(wk.ratio).toFixed(2);
     $("in-angle").value = wk.angle == null ? "" : n1(wk.angle);
+    var ratioOpen = !!(wk.ratioChecked && ratioMatches(currentBuilt(), wk));
+    $("in-angle").disabled = !ratioOpen;
+    $("check-angle").disabled = !ratioOpen;
     $("dir-back").checked = wk.toward === true;
     $("dir-forward").checked = wk.toward === false;
     redrawCasePlate();
@@ -1748,21 +1775,46 @@
     updateSteps();
   }
 
-  function measuredWell(drop, wk) {
-    var wl = jawsToWL(wk.jaws);
-    return Math.abs(wl.w - drop.wMm) <= 0.6 && Math.abs(wl.l - drop.lMm) <= 0.6;
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function expectedRatio(drop) {
+    return round2(drop.wMm / drop.lMm);
   }
 
-  function angleMatches(wk) {
-    if (wk.angle == null) return false;
+  function expectedAngle(drop) {
+    return round1(deg(Math.asin(Math.min(1, expectedRatio(drop)))));
+  }
+
+  function measuredWell(drop, wk) {
     var wl = jawsToWL(wk.jaws);
-    if (!(wl.l > 0) || wl.w > wl.l) return false;
-    var expect = round1(deg(Math.asin(Math.min(1, wl.w / wl.l))));
-    return Math.abs(wk.angle - expect) <= 0.15;
+    return Math.abs(wl.w - drop.wMm) <= 1.5 && Math.abs(wl.l - drop.lMm) <= 1.5;
+  }
+
+  function ratioMatches(drop, wk) {
+    if (wk.ratio == null || !isFinite(wk.ratio)) return false;
+    var typed = round2(wk.ratio);
+    if (Math.abs(typed - expectedRatio(drop)) < 0.001) return true;
+    return Math.abs(typed - drop.wMm / drop.lMm) <= 0.005;
+  }
+
+  function angleMatches(drop, wk) {
+    if (!drop || wk.angle == null || !isFinite(wk.angle)) return false;
+    return Math.abs(wk.angle - expectedAngle(drop)) <= 0.05;
   }
 
   function angleReady(drop, wk) {
-    return !!(wk && measuredWell(drop, wk) && angleMatches(wk) && wk.toward === true);
+    return !!(wk && measuredWell(drop, wk) && wk.ratioChecked && ratioMatches(drop, wk) &&
+      wk.angleChecked && angleMatches(drop, wk) && wk.toward === true && wk.strung);
+  }
+
+  function dropStatus(drop, wk) {
+    if (!wk) return "measure";
+    if (angleReady(drop, wk)) return "done";
+    if (!measuredWell(drop, wk)) return "measure";
+    if (!wk.ratioChecked || !ratioMatches(drop, wk)) return "needs ratio";
+    if (!wk.angleChecked || !angleMatches(drop, wk)) return "needs angle";
+    if (wk.toward !== true) return "needs direction";
+    return "string it";
   }
 
   function angleDone() {
@@ -1780,39 +1832,62 @@
     return "height";
   }
 
+  function stepOrder() { return ["angle", "floor", "height"]; }
+
+  function shownStep() {
+    var order = stepOrder();
+    var view = caseState.view || phase();
+    if (order.indexOf(view) > order.indexOf(phase())) return phase();
+    return view;
+  }
+
   function updateSteps() {
-    var order = ["angle", "floor", "height"];
-    var now = order.indexOf(phase());
+    var order = stepOrder();
+    var unlocked = order.indexOf(phase());
+    var viewing = order.indexOf(shownStep());
     for (var i = 0; i < order.length; i++) {
       var el = $("step-" + order[i]);
-      el.classList.toggle("is-done", i < now);
-      el.classList.toggle("is-now", i === now);
+      var locked = i > unlocked;
+      el.classList.toggle("is-locked", locked);
+      el.classList.toggle("is-done", i < unlocked || (order[i] === "height" && caseState.heightChecked));
+      el.classList.toggle("is-now", i === viewing);
+      el.setAttribute("aria-disabled", locked ? "true" : "false");
+      el.setAttribute("aria-selected", i === viewing ? "true" : "false");
     }
   }
 
   function updateCoach() {
-    var step = phase();
+    var step = shownStep();
+    var real = phase();
     var wk = caseState.work[caseState.selected];
     var g = currentBuilt();
-    var text = "Drag the rulers to the edges of the oval. Width is the short way. Length is the long way. Leave the tail out.";
-    var hint = "Measure on the close-up. The tail shows direction.";
-    if (step === "angle" && wk && measuredWell(g, wk) && !angleMatches(wk)) {
-      text = "Divide width by length. The angle is the inverse sine of that number, to the nearest tenth.";
-    } else if (step === "angle" && wk && angleMatches(wk) && wk.toward !== true) {
-      text = "The tail points where the drop was going. The source is the opposite way.";
+    var text = "Measure the oval, then type the roundness ratio yourself. Width divided by length, to 2 decimals.";
+    var hint = "No answer lines yet. The tail only shows direction.";
+    if (step === "angle" && real !== "angle") {
+      text = "Both drops are done. Use Floor when you want to pick the star.";
+    } else if (step === "angle" && wk && !measuredWell(g, wk)) {
+      text = "Fit the rulers to the oval, or type the millimeters. Leave the tail out.";
+    } else if (step === "angle" && wk && !wk.ratioChecked) {
+      text = "Type W divided by L, rounded to 2 decimal places, then check it.";
+    } else if (step === "angle" && wk && wk.ratioChecked && !wk.angleChecked) {
+      text = "Now type the impact angle. It is the inverse sine of your ratio, to the nearest tenth.";
+    } else if (step === "angle" && wk && wk.angleChecked && wk.toward !== true) {
+      text = "The tail points where the drop was going. Choose the opposite way.";
+    } else if (step === "angle" && wk && wk.toward === true && !wk.strung) {
+      text = "String this drop. That draws your line back opposite the tail.";
     } else if (step === "angle" && angleReady(g, wk)) {
-      text = "This drop is done. Do the same measurements for the other drop.";
+      text = "This drop is done. Finish the other drop the same way.";
     } else if (step === "floor") {
-      text = "The lines on the floor go back opposite each tail. Which star do they meet at?";
-      hint = "Top view shows where those floor lines meet. Height stays closed until you find that star.";
+      text = "Your lines are on the floor. Which star do they meet at?";
+      hint = "Top view helps. Height stays locked until you pick the star.";
     } else if (step === "height") {
-      text = "The strings now rise off the floor at the impact angle. How high do they meet?";
+      text = "The strings now rise at the impact angle. How high do they meet?";
       hint = "The raised strings show the height above the star you chose.";
     }
     $("case-coach").textContent = text;
     $("case-hint").textContent = hint;
     var summary = $("done-summary");
-    if (step === "angle") {
+    if (real === "angle") {
       summary.hidden = true;
       summary.textContent = "";
     } else {
@@ -1820,7 +1895,7 @@
         var work = caseState.work[drop.id];
         return drop.name + " · " + n1(work.angle) + "°";
       });
-      if (step === "height") bits.push("floor spot C");
+      if (real === "height") bits.push("star " + spec().correct);
       summary.hidden = false;
       summary.textContent = bits.join("   ");
     }
@@ -1948,8 +2023,8 @@
       caseState.floorChecked = true;
       showFeedback("floor-feedback", {
         choiceOk: true,
-        title: "The lines meet at C.",
-        paragraphs: ["That is the spot on the floor. The height step is open now."]
+      title: "The lines meet at " + spec().correct + ".",
+      paragraphs: ["That is the spot on the floor. The height step is open now."]
       });
       setPressed("case-", "3d");
       refreshCase(true);
@@ -2010,38 +2085,140 @@
     $("measure-note").textContent = part("Width", wl.w, g.wMm, "Stop at the widest part of the oval.") + " " + part("Length", wl.l, g.lMm, "Do not include the tail.");
   }
 
-  function calcAngle() {
-    var wk = caseState.work[caseState.selected];
-    var wl = jawsToWL(wk.jaws);
+  function showSteps(text) {
     var steps = $("angle-steps");
     steps.hidden = false;
-    if (!(wl.w > 0) || !(wl.l > 0)) {
-      steps.textContent = "Measure the width and the length first.";
+    steps.textContent = text;
+  }
+
+  function checkRatio() {
+    var g = currentBuilt();
+    var wk = caseState.work[g.id];
+    var raw = parseFloat($("in-ratio").value);
+    wk.ratio = isFinite(raw) ? raw : null;
+    wk.ratioChecked = false;
+    wk.angleChecked = false;
+    wk.strung = false;
+    if (wk.ratio == null) {
+      showSteps("Type the roundness ratio to 2 decimal places. It is width divided by length.");
+      syncFields();
+      refreshCase(false);
       return;
     }
-    if (wl.w > wl.l + 0.05) {
-      steps.textContent = "Width cannot be greater than length.\nLength is the long side of the oval. Swap the two numbers if they got reversed.";
+    if (!ratioMatches(g, wk)) {
+      showSteps([
+        "Not quite. Divide the width by the length, then round to 2 decimals.",
+        "W = " + n1(g.wMm) + " mm",
+        "L = " + n1(g.lMm) + " mm",
+        "W / L = " + expectedRatio(g).toFixed(2)
+      ].join("\n"));
+      syncFields();
+      refreshCase(false);
       return;
     }
-    var ratio = wl.w / wl.l;
-    var raw = deg(Math.asin(Math.min(1, ratio)));
-    var ang = round1(raw);
-    wk.angle = ang;
-    $("in-angle").value = n1(ang);
-    var shown = ratioFor(Math.asin(Math.min(1, ratio)), ang);
-    steps.textContent = [
-      "W = " + n1(wl.w) + " mm",
-      "L = " + n1(wl.l) + " mm",
-      "W / L = " + shown,
-      "Angle = arcsin(W / L) = " + n1(ang) + "°"
-    ].join("\n");
+    wk.ratioChecked = true;
+    showSteps([
+      "W = " + n1(g.wMm) + " mm",
+      "L = " + n1(g.lMm) + " mm",
+      "W / L = " + expectedRatio(g).toFixed(2),
+      "Now type the angle: arcsin of that ratio, to the nearest tenth."
+    ].join("\n"));
+    syncFields();
     refreshCase(false);
   }
 
+  function checkAngle() {
+    var g = currentBuilt();
+    var wk = caseState.work[g.id];
+    if (!wk.ratioChecked || !ratioMatches(g, wk)) return;
+    var raw = parseFloat($("in-angle").value);
+    wk.angle = isFinite(raw) ? raw : null;
+    wk.angleChecked = false;
+    wk.strung = false;
+    var expect = expectedAngle(g);
+    var ratioText = expectedRatio(g).toFixed(2);
+    if (!angleMatches(g, wk)) {
+      showSteps([
+        "Not quite. Take the inverse sine of the ratio, to the nearest tenth of a degree.",
+        "W / L = " + ratioText,
+        "Angle = arcsin(" + ratioText + ") = " + n1(expect) + "°"
+      ].join("\n"));
+      syncFields();
+      refreshCase(false);
+      return;
+    }
+    wk.angleChecked = true;
+    showSteps([
+      "W / L = " + ratioText,
+      "Angle = arcsin(W / L) = " + n1(expect) + "°"
+    ].join("\n"));
+    syncFields();
+    refreshCase(false);
+  }
+
+  function stringDrop() {
+    var g = currentBuilt();
+    var wk = caseState.work[g.id];
+    var note = $("measure-note");
+    if (!wk.ratioChecked || !ratioMatches(g, wk)) {
+      note.textContent = "Check the roundness ratio before you string this drop.";
+      return;
+    }
+    if (!wk.angleChecked || !angleMatches(g, wk)) {
+      note.textContent = "Check the impact angle before you string this drop.";
+      return;
+    }
+    if (wk.toward == null) {
+      note.textContent = "Choose a direction. The source is opposite the tail.";
+      return;
+    }
+    var before = phase();
+    wk.strung = true;
+    note.textContent = wk.toward === true
+      ? "String placed, back opposite the tail."
+      : "That string follows the tail, away from the source. Choose the opposite way and string it again.";
+    refreshCase(false);
+    if (phase() !== before) scrollToEl($("panel-" + phase()));
+    else if (angleReady(g, wk)) scrollToEl($("case-stains"));
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    var root = document.documentElement;
+    var previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 96;
+    window.scrollTo(0, Math.max(0, y));
+    root.style.scrollBehavior = previous;
+  }
+
+  function goStep(name) {
+    var order = stepOrder();
+    if (order.indexOf(name) > order.indexOf(phase())) {
+      $("case-coach").textContent = name === "height"
+        ? "Height is locked until you choose the right star."
+        : "Floor is locked until both drops have a checked ratio, a checked angle, the right direction, and a string.";
+      return;
+    }
+    caseState.view = name;
+    updateCoach();
+    updateSteps();
+    scrollToEl($("panel-" + name) || $("case-steps"));
+  }
+
+  var casePhaseSeen = "angle";
+
   function refreshCase(frame) {
+    var next = phase();
+    var changed = next !== casePhaseSeen;
+    if (changed) {
+      caseState.view = next;
+      casePhaseSeen = next;
+    }
     publishCase(!!frame);
     updateCoach();
     renderHeightChoices();
+    if (changed && next !== "angle") scrollToEl($("panel-" + next));
   }
 
   function loadCase(id) {
@@ -2052,6 +2229,8 @@
     caseState.floorChecked = false;
     caseState.heightChoice = null;
     caseState.heightChecked = false;
+    caseState.view = null;
+    casePhaseSeen = "angle";
     lastFeedback = "";
     $("floor-feedback").textContent = "";
     $("floor-feedback").className = "feedback";
@@ -2313,17 +2492,43 @@
       var wk = caseState.work[caseState.selected];
       var a = parseFloat($("in-angle").value);
       wk.angle = isFinite(a) ? a : null;
-      refreshCase(false);
+      wk.angleChecked = false;
+      wk.strung = false;
+      updateSteps();
+      updateCoach();
+      renderStainButtons();
     });
     $("check-measure").addEventListener("click", rulerMessage);
-    $("calc-angle").addEventListener("click", calcAngle);
+    $("check-ratio").addEventListener("click", checkRatio);
+    $("check-angle").addEventListener("click", checkAngle);
+    $("string-btn").addEventListener("click", stringDrop);
+    $("in-ratio").addEventListener("input", function () {
+      var wk = caseState.work[caseState.selected];
+      var raw = parseFloat($("in-ratio").value);
+      wk.ratio = isFinite(raw) ? raw : null;
+      wk.ratioChecked = false;
+      wk.angleChecked = false;
+      wk.strung = false;
+      $("in-angle").disabled = true;
+      $("check-angle").disabled = true;
+      updateSteps();
+      updateCoach();
+      renderStainButtons();
+    });
     $("dir-back").addEventListener("change", function () {
-      caseState.work[caseState.selected].toward = true;
+      var wk = caseState.work[caseState.selected];
+      wk.toward = true;
+      wk.strung = false;
       refreshCase(false);
     });
     $("dir-forward").addEventListener("change", function () {
-      caseState.work[caseState.selected].toward = false;
+      var wk = caseState.work[caseState.selected];
+      wk.toward = false;
+      wk.strung = false;
       refreshCase(false);
+    });
+    ["angle", "floor", "height"].forEach(function (name) {
+      $("step-" + name).addEventListener("click", function () { goStep(name); });
     });
     $("check-floor").addEventListener("click", checkFloor);
     $("check-height").addEventListener("click", checkHeight);

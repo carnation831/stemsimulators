@@ -33,6 +33,13 @@
       font-family: inherit;
     }
 
+    .bpa-page button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #check-ratio { grid-column: 1 / -1; }
+
     .bpa-page [hidden] {
       display: none !important;
     }
@@ -356,23 +363,36 @@
       gap: 0.4rem;
       list-style: none;
       margin: 0 0 0.7rem;
-      padding: 0;
+      padding: 0.35rem 0;
+      position: sticky;
+      top: 4.5rem;
+      z-index: 6;
+      background: var(--surface);
     }
 
-    .steps li {
-      min-height: 32px;
+    .steps button {
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
-      padding: 0.15rem 0.65rem;
+      padding: 0.2rem 0.8rem;
       border-radius: 999px;
+      border: 2px solid transparent;
       background: #eef2f6;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 800;
+      cursor: pointer;
     }
 
-    .steps li.is-now { background: var(--blue); color: #fff; }
-    .steps li.is-done { background: var(--teal-soft); color: var(--teal-text); }
+    .steps button.is-now { background: var(--blue); color: #fff; }
+    .steps button.is-done { background: var(--teal-soft); color: var(--teal-text); border-color: #99f6e4; }
+    .steps button.is-locked {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border-style: dashed;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
+    }
 
     .stain-list, .choice-grid { display: grid; gap: 0.45rem; margin: 0.4rem 0 0.7rem; }
     .choice-grid.stars { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -432,10 +452,12 @@
     }
 
     @media (max-width: 640px) {
-      .stage { height: 300px; }
+      .stage { height: 280px; }
       .choice-grid.stars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .fields { grid-template-columns: 1fr; }
       .slider span:first-child { flex-basis: 6.2rem; }
+      .mini-canvas.measure, #case-angle { height: 200px; }
+      .steps { top: 4.2rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -584,11 +606,11 @@
           </ul>
         </div>
         <div>
-          <ol class="steps" id="case-steps" aria-label="Progress">
-            <li id="step-angle">1 · Angle</li>
-            <li id="step-floor">2 · Floor</li>
-            <li id="step-height">3 · Height</li>
-          </ol>
+          <div class="steps" id="case-steps" role="tablist" aria-label="Case steps">
+            <button type="button" id="step-angle" role="tab">1 · Angle</button>
+            <button type="button" id="step-floor" role="tab" aria-disabled="true">2 · Floor</button>
+            <button type="button" id="step-height" role="tab" aria-disabled="true">3 · Height</button>
+          </div>
           <p class="hint" id="case-coach"></p>
           <p class="hint" id="done-summary" hidden></p>
 
@@ -606,12 +628,18 @@
             </div>
             <button type="button" class="text-btn" id="check-measure">Check my ruler</button>
             <p class="hint" id="measure-note" aria-live="polite"></p>
-            <div class="angle-field">
+            <div class="fields">
+              <label>Roundness W/L (2 decimals)
+                <input id="in-ratio" type="number" inputmode="decimal" min="0" max="1" step="0.01" placeholder="0.00">
+              </label>
+              <button type="button" class="action primary" id="check-ratio">Check ratio</button>
+            </div>
+            <div class="angle-field" id="angle-block">
               <div class="line">
                 <label>Impact angle (nearest tenth)
-                  <input id="in-angle" type="number" inputmode="decimal" min="0" max="90" step="0.1">
+                  <input id="in-angle" type="number" inputmode="decimal" min="0" max="90" step="0.1" disabled>
                 </label>
-                <button type="button" class="action primary" id="calc-angle">Calculate</button>
+                <button type="button" class="action primary" id="check-angle" disabled>Check angle</button>
               </div>
             </div>
             <pre class="formula" id="angle-steps" hidden></pre>
@@ -620,7 +648,8 @@
               <label><input type="radio" name="string-dir" id="dir-back" value="back"> Opposite the tail — back toward the source</label>
               <label><input type="radio" name="string-dir" id="dir-forward" value="forward"> Same way as the tail</label>
             </fieldset>
-            <canvas id="case-angle" class="mini-canvas" width="640" height="280" aria-label="Impact angle with the floor, without the height yet."></canvas>
+            <button type="button" class="action primary" id="string-btn">String this drop</button>
+            <canvas id="case-angle" class="mini-canvas" width="640" height="220" aria-label="Impact angle with the floor, without the height yet."></canvas>
           </div>
 
           <div id="panel-floor" hidden>
