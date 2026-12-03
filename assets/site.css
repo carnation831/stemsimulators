@@ -181,6 +181,7 @@ img {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
 }
 
 .site-nav a:hover {
@@ -354,6 +355,24 @@ img {
   box-shadow: var(--shadow);
 }
 
+.card.is-placeholder {
+  border-style: dashed;
+  background: transparent;
+}
+
+.card.is-placeholder:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.card.is-placeholder .card-preview {
+  background: #eef3f8;
+}
+
+.card.is-placeholder .card-body p {
+  margin-bottom: 0;
+}
+
 .card-preview {
   height: 168px;
   background:
@@ -407,6 +426,11 @@ img {
   color: #3d5168;
 }
 
+.badge.resource {
+  background: #fef3c7;
+  color: #92400e;
+}
+
 .card-body h3 {
   margin: 0 0 0.4rem;
   font-size: 1.18rem;
@@ -451,6 +475,15 @@ img {
 
 .btn-practice:hover {
   background: var(--teal-dark);
+}
+
+.btn-resource {
+  background: #92400e;
+  color: #fff;
+}
+
+.btn-resource:hover {
+  background: #78350f;
 }
 
 .page-wrap {
@@ -561,7 +594,8 @@ img {
   text-decoration: underline;
 }
 
-@media (max-width: 760px) {
+/* The resources link needs the room; collapse before the row overflows. */
+@media (max-width: 1040px) {
   .nav-toggle {
     display: inline-flex;
   }
@@ -588,7 +622,9 @@ img {
   .site-nav a {
     border-radius: 12px;
   }
+}
 
+@media (max-width: 760px) {
   .hero {
     padding: 2.2rem 1rem 1.8rem;
   }
