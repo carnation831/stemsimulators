@@ -7,8 +7,8 @@
      Palm Oil                    0.199 - 0.142
    Weighted at the recipe percents (10 / 55 / 25 / 10) the mix is 0.1498 g NaOH
    per gram of oil. With 5% superfat that is 0.1498 * 0.95 = 0.14231 g NaOH per
-   gram of oil, and 5 g of oils need 0.7116 g of NaOH, which rounds to the
-   printed recipe's 0.71 g. No extra scale factor is applied.
+   gram of oil, and 5 g of oils need 0.7116 g of NaOH, which rounds to 0.71 g.
+   No extra scale factor is applied.
 
    Densities prefilled in the form (and overridable there):
      30% (w/w) NaOH solution  1.33 g/mL at about 20 C
@@ -225,8 +225,8 @@
 
     setText("out-lye-ml", formatAmount(lyeVolume));
     setText("out-lye-sub", formatAmount(lyeMass) + " g of solution: " + formatAmount(naohMass) + " g sodium hydroxide and " + formatAmount(waterMass) + " g water");
+    setText("out-palm-g", formatAmount(palmMass));
     setText("out-palm-ml", formatAmount(palmVolume));
-    setText("out-palm-sub", formatAmount(palmMass) + " g");
     setText("out-olive-ml", formatAmount(oliveVolume));
     setText("out-olive-sub", formatAmount(oliveMass) + " g");
     setText("out-coconut-g", formatAmount(coconutMass));
@@ -240,7 +240,7 @@
     resultsMessage.hidden = true;
     resultsMessage.classList.remove("is-bad");
     resultsBody.hidden = false;
-    resultsLive.textContent = "For " + formatAmount(volume.value) + " mL of soap: lye solution " + formatAmount(lyeVolume) + " mL, palm oil " + formatAmount(palmVolume) + " mL, olive oil " + formatAmount(oliveVolume) + " mL, coconut oil " + formatAmount(coconutMass) + " grams, beef tallow " + formatAmount(tallowMass) + " grams, fragrance " + formatAmount(fragranceMass) + " grams.";
+    resultsLive.textContent = "For " + formatAmount(volume.value) + " mL of soap: lye solution " + formatAmount(lyeVolume) + " mL, palm oil " + formatAmount(palmMass) + " grams and " + formatAmount(palmVolume) + " mL, olive oil " + formatAmount(oliveVolume) + " mL, coconut oil " + formatAmount(coconutMass) + " grams, beef tallow " + formatAmount(tallowMass) + " grams, fragrance " + formatAmount(fragranceMass) + " grams.";
   }
 
   form.addEventListener("input", render);
