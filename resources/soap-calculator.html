@@ -290,21 +290,6 @@
 
     .result-card.is-volume { border-top: 4px solid var(--blue); }
     .result-card.is-mass { border-top: 4px solid #b45309; }
-    .result-card.is-both { border-top: 4px solid var(--teal); }
-
-    .result-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      margin-top: 0.35rem;
-    }
-
-    .result-pair .result-value { margin: 0; }
-
-    .result-pair .result-value + .result-value {
-      border-left: 1px solid var(--line);
-      padding-left: 0.75rem;
-    }
 
     .result-kicker {
       display: block;
@@ -317,8 +302,6 @@
 
     .result-card.is-volume .result-kicker { color: var(--blue-text); }
     .result-card.is-mass .result-kicker { color: #92400e; }
-    .result-pair .result-value:first-child .result-kicker { color: #92400e; }
-    .result-pair .result-value:last-child .result-kicker { color: var(--blue-text); }
 
     .result-card h3 {
       margin: 0;
@@ -372,32 +355,20 @@
       .split,
       .advanced-grid { grid-template-columns: 1fr 1fr; }
       .result-grid { grid-template-columns: 1fr 1fr; }
-      .result-card.is-both { grid-column: 1 / -1; }
     }
 
     @media (min-width: 860px) {
       .result-grid {
         grid-template-columns: repeat(6, 1fr);
         grid-template-areas:
-          "lye lye lye olive olive olive"
-          "palm palm palm palm palm palm"
+          "lye lye olive olive palm palm"
           "coconut coconut coconut tallow tallow tallow";
       }
       .result-card.is-lye { grid-area: lye; }
       .result-card.is-olive { grid-area: olive; }
-      .result-card.is-both { grid-area: palm; }
+      .result-card.is-palm { grid-area: palm; }
       .result-card.is-coconut { grid-area: coconut; }
       .result-card.is-tallow { grid-area: tallow; }
-    }
-
-    @media (max-width: 360px) {
-      .result-pair { grid-template-columns: 1fr; }
-      .result-pair .result-value + .result-value {
-        border-left: 0;
-        padding-left: 0;
-        border-top: 1px solid var(--line);
-        padding-top: 0.55rem;
-      }
     }
 
     @media (max-width: 640px) {
@@ -564,8 +535,15 @@
               <span class="unit-tag">g/mL</span>
             </div>
           </div>
+          <div class="field">
+            <label for="coconut-density">Coconut oil density</label>
+            <div class="control">
+              <input id="coconut-density" type="number" inputmode="decimal" step="any" min="0" value="0.93" data-default="0.93">
+              <span class="unit-tag">g/mL</span>
+            </div>
+          </div>
         </div>
-        <p class="hint">A 30% sodium hydroxide solution is about 1.33 g/mL. Melted palm oil is about 0.89 g/mL. Olive oil is about 0.91 g/mL. Change these if your bottle lists a different number.</p>
+        <p class="hint">A 30% sodium hydroxide solution is about 1.33 g/mL. Melted palm oil is about 0.89 g/mL. Olive oil is about 0.91 g/mL. Fractionated coconut oil is about 0.93 g/mL. Change these if your bottle lists a different number.</p>
       </details>
 
       <div class="reset-row">
@@ -577,28 +555,25 @@
       <h2 id="results-heading">What to measure</h2>
       <p class="results-message" id="results-message">Enter a volume in milliliters to see the amounts.</p>
       <div id="results-body" hidden>
-        <p class="measure-note">Measure the lye solution and the olive oil by volume. Weigh the coconut oil and the beef tallow. Palm oil is shown in grams and in milliliters.</p>
+        <p class="measure-note">Measure the lye solution, the palm oil, the olive oil, and the coconut oil by volume. Weigh the beef tallow.</p>
         <div class="result-grid">
           <article class="result-card is-volume is-lye">
             <h3><span class="result-kicker">Volume</span>Lye solution</h3>
             <p class="result-value"><span id="out-lye-ml">—</span> <span class="unit">mL</span></p>
             <p class="result-sub" id="out-lye-sub"></p>
           </article>
-          <article class="result-card is-both">
-            <h3>Palm oil</h3>
-            <div class="result-pair">
-              <p class="result-value"><span class="result-kicker">Mass</span><span id="out-palm-g">—</span> <span class="unit">g</span></p>
-              <p class="result-value"><span class="result-kicker">Volume</span><span id="out-palm-ml">—</span> <span class="unit">mL</span></p>
-            </div>
+          <article class="result-card is-volume is-palm">
+            <h3><span class="result-kicker">Volume</span>Palm oil</h3>
+            <p class="result-value"><span id="out-palm-ml">—</span> <span class="unit">mL</span></p>
           </article>
           <article class="result-card is-volume is-olive">
             <h3><span class="result-kicker">Volume</span>Olive oil</h3>
             <p class="result-value"><span id="out-olive-ml">—</span> <span class="unit">mL</span></p>
             <p class="result-sub" id="out-olive-sub"></p>
           </article>
-          <article class="result-card is-mass is-coconut">
-            <h3><span class="result-kicker">Mass</span>Coconut oil (fractionated)</h3>
-            <p class="result-value"><span id="out-coconut-g">—</span> <span class="unit">g</span></p>
+          <article class="result-card is-volume is-coconut">
+            <h3><span class="result-kicker">Volume</span>Coconut oil (fractionated)</h3>
+            <p class="result-value"><span id="out-coconut-ml">—</span> <span class="unit">mL</span></p>
             <p class="result-sub" id="out-coconut-sub"></p>
           </article>
           <article class="result-card is-mass is-tallow">
@@ -621,7 +596,7 @@
         <li><strong>Split that mass into three parts:</strong> oils, lye solution, and fragrance. Fragrance is a percent of the oils. The page solves for the oil amount that makes the three parts add up to the soap.</li>
         <li><strong>Find the sodium hydroxide.</strong> Each oil has a SAP value: how many grams of sodium hydroxide one gram of that oil needs. Mix the four values by your percents, then leave some oil unreacted (the superfat) so the soap is milder.</li>
         <li><strong>Turn that into a solution.</strong> The lye is already dissolved in water. Divide the sodium hydroxide by the concentration to get the solution's mass, then divide by its density to get milliliters.</li>
-        <li><strong>Split the oils.</strong> Weigh the coconut oil and the beef tallow. Olive oil is shown in milliliters. Palm oil is shown in grams and in milliliters. Volume is the grams divided by the density.</li>
+        <li><strong>Split the oils.</strong> Weigh the beef tallow. Palm oil, olive oil, and coconut oil are shown in milliliters. Volume is the grams divided by the density.</li>
       </ol>
       <p>The SAP values are the ones SoapCalc publishes: fractionated coconut oil 0.232, beef tallow 0.143, olive oil 0.135, and palm oil 0.142 grams of sodium hydroxide per gram of oil. With these percents and 5% superfat, that is about 0.142 g of sodium hydroxide per gram of oil.</p>
     </details>

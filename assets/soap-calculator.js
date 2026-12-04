@@ -17,7 +17,9 @@
        (Codex STAN 33 relative density 0.910-0.916; Engineering Toolbox 0.911)
      Palm oil                 0.89 g/mL when melted
        (Codex STAN 210 relative density 0.891-0.899 at 50 C; palm oil is solid
-        at room temperature, so a volume is measured warm) */
+        at room temperature, so a volume is measured warm)
+     Fractionated coconut oil 0.93 g/mL
+       (liquid at room temperature; prefilled so the page can show milliliters) */
 (function () {
   var SAP = {
     coconut: 0.232,
@@ -145,7 +147,8 @@
       { id: "superfat", label: "Superfat", min: 0, max: 100 },
       { id: "lye-density", label: "Lye solution density", min: 0, exclusiveMin: true, advanced: true },
       { id: "palm-density", label: "Palm oil density", min: 0, exclusiveMin: true, advanced: true },
-      { id: "olive-density", label: "Olive oil density", min: 0, exclusiveMin: true, advanced: true }
+      { id: "olive-density", label: "Olive oil density", min: 0, exclusiveMin: true, advanced: true },
+      { id: "coconut-density", label: "Coconut oil density", min: 0, exclusiveMin: true, advanced: true }
     ];
 
     var values = {};
@@ -222,14 +225,14 @@
     var lyeVolume = lyeMass / values["lye-density"];
     var palmVolume = palmMass / values["palm-density"];
     var oliveVolume = oliveMass / values["olive-density"];
+    var coconutVolume = coconutMass / values["coconut-density"];
 
     setText("out-lye-ml", formatAmount(lyeVolume));
     setText("out-lye-sub", formatAmount(lyeMass) + " g of solution: " + formatAmount(naohMass) + " g sodium hydroxide and " + formatAmount(waterMass) + " g water");
-    setText("out-palm-g", formatAmount(palmMass));
     setText("out-palm-ml", formatAmount(palmVolume));
     setText("out-olive-ml", formatAmount(oliveVolume));
     setText("out-olive-sub", formatAmount(oliveMass) + " g");
-    setText("out-coconut-g", formatAmount(coconutMass));
+    setText("out-coconut-ml", formatAmount(coconutVolume));
     setText("out-coconut-sub", formatPlain(oilRows[0].percent) + "% of the oils");
     setText("out-tallow-g", formatAmount(tallowMass));
     setText("out-tallow-sub", formatPlain(oilRows[1].percent) + "% of the oils");
@@ -240,7 +243,7 @@
     resultsMessage.hidden = true;
     resultsMessage.classList.remove("is-bad");
     resultsBody.hidden = false;
-    resultsLive.textContent = "For " + formatAmount(volume.value) + " mL of soap: lye solution " + formatAmount(lyeVolume) + " mL, palm oil " + formatAmount(palmMass) + " grams and " + formatAmount(palmVolume) + " mL, olive oil " + formatAmount(oliveVolume) + " mL, coconut oil " + formatAmount(coconutMass) + " grams, beef tallow " + formatAmount(tallowMass) + " grams, fragrance " + formatAmount(fragranceMass) + " grams.";
+    resultsLive.textContent = "For " + formatAmount(volume.value) + " mL of soap: lye solution " + formatAmount(lyeVolume) + " mL, palm oil " + formatAmount(palmVolume) + " mL, olive oil " + formatAmount(oliveVolume) + " mL, coconut oil " + formatAmount(coconutVolume) + " mL, beef tallow " + formatAmount(tallowMass) + " grams, fragrance " + formatAmount(fragranceMass) + " grams.";
   }
 
   form.addEventListener("input", render);
