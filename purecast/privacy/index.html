@@ -104,7 +104,7 @@
   <header>
     <h1>Privacy Policy</h1>
     <p class="sub">Ad-free weather, snow day calculator, and outfit AI</p>
-    <p class="sub">Effective date: December 6, 2026</p>
+    <p class="sub">Effective date: December 7, 2026</p>
     <nav>
       <a href="#overview">Overview</a> ·
       <a href="#location">Location</a> ·
@@ -125,7 +125,7 @@
     <p>To provide a forecast, the app must send a location you choose—or, if you allow it, your device location—to independent weather and mapping services. Those requests are described below.</p>
 
     <h2 id="location">2. Location</h2>
-    <p>Location is used only to look up weather, air quality, alerts, place names, and (for the Snow Day Calculator) the school district that contains a point you selected. It is not used for advertising, analytics, or profiling.</p>
+    <p>Location is used only to look up weather, alerts, place names, radar maps, and (for the Snow Day Calculator) the school district that contains a point you selected. It is not used for advertising, analytics, or profiling.</p>
     <h3>Device location (optional)</h3>
     <p>If you tap the control to use your current location, PureCast may ask the operating system for permission to access your device’s precise location while you are using the app. If you grant permission, the app reads your current coordinates on the device and uses them to request a forecast and related data. You can deny this permission and still use PureCast by entering a U.S. ZIP code, a city name, coordinates, or a saved quick location.</p>
     <p>PureCast is designed to use location while the app is in use, or to reuse a location you already selected and saved on the device. It is not intended to track you continuously in the background.</p>
@@ -146,17 +146,12 @@
         <tr>
           <td>U.S. National Weather Service (<a href="https://api.weather.gov">api.weather.gov</a>)</td>
           <td>Latitude and longitude for the place you selected or, if you allowed it, your device location</td>
-          <td>Forecasts, observations, and severe weather alerts</td>
+          <td>Forecasts and severe weather alerts</td>
         </tr>
         <tr>
-          <td>Open-Meteo forecast and air-quality APIs</td>
-          <td>Latitude and longitude</td>
-          <td>Extended forecast details, ultraviolet index, pressure, and U.S. air-quality index</td>
-        </tr>
-        <tr>
-          <td>Open-Meteo Geocoding API</td>
-          <td>The city or place name you type</td>
-          <td>To turn a place name into coordinates</td>
+          <td>U.S. Census Bureau TIGERweb</td>
+          <td>The city or place name you type, or latitude and longitude</td>
+          <td>City search, and identifying the school district that contains a point for the Snow Day Calculator</td>
         </tr>
         <tr>
           <td>Zippopotam.us</td>
@@ -164,14 +159,20 @@
           <td>To turn a ZIP code into coordinates and a place name</td>
         </tr>
         <tr>
-          <td>U.S. Census Bureau TIGERweb School service</td>
-          <td>Latitude and longitude</td>
-          <td>To identify the school district that contains that point, for the Snow Day Calculator</td>
+          <td>Iowa Environmental Mesonet (IEM) and U.S. Geological Survey (USGS)</td>
+          <td>The visible map area (map tile position and zoom level) when you open the radar map</td>
+          <td>NEXRAD radar map tiles</td>
+        </tr>
+        <tr>
+          <td>Google Play</td>
+          <td>Purchase and tip requests, handled by Google</td>
+          <td>Paid download and optional tips</td>
         </tr>
       </tbody>
     </table>
     <p>The app may also load publicly available presentation resources (for example, fonts or charting libraries) when they are part of the interface. Those requests do not include your search text, ZIP code, or coordinates from PureCast, but they may receive standard technical data such as your IP address.</p>
-    <p>We do not sell your information. We do not share it with data brokers or advertisers. The only third parties that receive location or place information from the app are the services above, and they receive it solely so the app can show you weather, alerts, a place, or a school district.</p>
+    <p>We do not sell your information. We do not share it with data brokers or advertisers. The only third parties that receive location or place information from the app are the services above, and they receive it solely so the app can show you weather, alerts, a place, a radar map, or a school district.</p>
+    <p>PureCast does not currently show air-quality information. If a future version adds air quality, it would use the U.S. EPA AirNow API, and this policy will be updated first.</p>
 
     <h2 id="on-device">4. Information stored only on your device</h2>
     <p>PureCast stores the following on your device (for example, in the app’s local storage). This information is not uploaded to a PureCast server, because there is not one:</p>
