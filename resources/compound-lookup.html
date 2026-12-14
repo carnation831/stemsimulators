@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemical Compound Lookup | STEM Simulators</title>
+  <meta name="description" content="Look up a compound name or formula. Type water, NaCl, or baking soda and see the match, with the naming rule explained.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
+     crossorigin="anonymous"
+     data-tag-for-age-treatment="1"></script>
+  <style>
+    .lookup-page {
+      width: min(960px, calc(100% - 1.5rem));
+      margin: 1.25rem auto 2rem;
+      flex: 1;
+    }
+
+    .lookup-page h1 {
+      margin: 0.35rem 0 0.45rem;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .lede {
+      margin: 0 0 0.85rem;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .related {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15rem 1rem;
+      margin: 0 0 1rem;
+    }
+
+    .related a {
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .related a:hover { text-decoration: underline; }
+
+    .lookup-box {
+      border: 1px solid #93c5fd;
+      border-radius: 16px;
+      background: #f8fbff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.08);
+      padding: 0.95rem 1rem 1rem;
+      margin: 0 0 1rem;
+    }
+
+    .lookup-box label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .lookup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .lookup-row input {
+      font-family: inherit;
+      flex: 1 1 16rem;
+      min-width: 0;
+      width: 100%;
+      min-height: 52px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid #b7c6d6;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .lookup-row input:focus-visible { outline-offset: 2px; }
+
+    .lookup-row .btn {
+      width: auto;
+      min-width: 8.5rem;
+      flex: 0 0 auto;
+    }
+
+    .hint {
+      margin: 0.55rem 0 0.7rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip,
+    .text-button {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chip:hover,
+    .text-button:hover { border-color: var(--blue); color: var(--blue); }
+
+    .text-button {
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .lookup-message {
+      margin: 0;
+      padding: 0.85rem 0.95rem;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      font-weight: 800;
+    }
+
+    .lookup-message.is-bad {
+      background: #fef2f2;
+      border: 2px solid #b91c1c;
+      color: #7f1d1d;
+    }
+
+    .correction {
+      margin: 0 0 0.75rem;
+      color: var(--blue-text);
+      font-weight: 800;
+    }
+
+    .lookup-card,
+    .others,
+    .lesson {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1rem 1.1rem;
+      margin: 0 0 0.9rem;
+    }
+
+    .result-source {
+      margin: 0 0 0.25rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #92400e;
+    }
+
+    .lookup-card h2,
+    .others h3,
+    .lesson h2 {
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .lookup-card h2 { font-size: 1.55rem; }
+
+    .result-formula {
+      margin: 0.2rem 0 0;
+      font-family: var(--mono);
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .result-type {
+      display: inline-block;
+      margin: 0.45rem 0 0;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .result-note,
+    .result-aside,
+    .result-also,
+    .others-note {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .result-aside {
+      padding: 0.7rem 0.8rem;
+      border-radius: 12px;
+      background: #fff7ed;
+      color: #7c2d12;
+      font-weight: 700;
+    }
+
+    .result-also { font-weight: 700; }
+
+    .others h3 { font-size: 1.1rem; }
+
+    .others ul {
+      margin: 0.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .others li { margin: 0.35rem 0; }
+
+    .did-you-mean {
+      margin: 0.9rem 0 0.45rem;
+      font-size: 1.15rem;
+    }
+
+    .lesson h2 {
+      margin: 1.35rem 0 0.4rem;
+      font-size: 1.25rem;
+    }
+
+    .lesson h2:first-child { margin-top: 0; }
+
+    .lesson p,
+    .lesson li {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .lesson p { margin: 0 0 0.85rem; max-width: 68ch; }
+
+    .lesson ul, .lesson ol { margin: 0 0 0.9rem; padding-left: 1.25rem; max-width: 68ch; }
+
+    .lesson li { margin: 0.35rem 0; }
+
+    .lesson strong { color: var(--ink); }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 0.9rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+      min-width: 28rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.45rem 0.6rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    caption {
+      caption-side: bottom;
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-top: 0.4rem;
+    }
+
+    @media (max-width: 640px) {
+      .lookup-row .btn { width: 100%; }
+      table { min-width: 22rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="currentColor"/>
+          <circle cx="16" cy="16" r="3" fill="#fde68a"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" stroke-width="1.6"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(60 16 16)"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(120 16 16)"/>
+        </svg>
+        <span class="logo-word">STEM<span>Simulators</span>.org</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="../index.html#simulations">Simulations</a>
+        <a href="../index.html#practice">Practice Problems</a>
+        <a href="index.html">Resources &amp; Calculators</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="lookup-page">
+    <p class="eyebrow">Resources &amp; Calculators</p>
+    <h1>Chemical Compound Lookup</h1>
+    <p class="lede">Type a compound name or a formula. The page gives you the other one. Names are not case sensitive, and a small spelling slip is usually enough to get a match.</p>
+    <p class="related">
+      <a href="index.html">All resources</a>
+      <a href="../practice/ionic-covalent.html">Ionic vs covalent practice</a>
+    </p>
+
+    <form id="lookup-form" class="lookup-box" autocomplete="off">
+      <label for="lookup-query">Compound name or formula</label>
+      <div class="lookup-row">
+        <input id="lookup-query" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sodium chloride or NaCl">
+        <button type="submit" class="btn btn-resource">Look up</button>
+      </div>
+      <p class="hint" id="lookup-hint">Press Look up or Enter. Try a chip if you want a quick example.</p>
+      <div class="chips" aria-label="Examples">
+        <button type="button" class="chip" data-example="water">water</button>
+        <button type="button" class="chip" data-example="NaCl">NaCl</button>
+        <button type="button" class="chip" data-example="carbon dioxide">carbon dioxide</button>
+        <button type="button" class="chip" data-example="H2SO4">H<sub>2</sub>SO<sub>4</sub></button>
+        <button type="button" class="chip" data-example="baking soda">baking soda</button>
+        <button type="button" class="chip" data-example="Fe2O3">Fe<sub>2</sub>O<sub>3</sub></button>
+      </div>
+    </form>
+
+    <div id="lookup-results" aria-live="polite">
+      <p id="lookup-message" class="lookup-message">Type a name or a formula, then press Look up.</p>
+    </div>
+
+    <article class="lesson">
+      <h2>How to name an ionic compound</h2>
+      <p>An ionic compound pairs a positive ion, the cation, with a negative ion, the anion. The cation is usually a metal. Ammonium, NH<sub>4</sub><sup>+</sup>, counts as a cation even though it has no metal atom. Name the cation first.</p>
+      <p>If the anion is one atom, change the element ending to -ide. Chlorine becomes chloride, oxygen becomes oxide, and sulfur becomes sulfide. Sodium chloride is NaCl. Magnesium oxide is MgO.</p>
+      <p>If the anion is a polyatomic ion, keep the group's name and do not add -ide. Sodium nitrate is NaNO<sub>3</sub>. Calcium carbonate is CaCO<sub>3</sub>. A name ending in -ate has more oxygen than the matching -ite name: sulfate is SO<sub>4</sub><sup>2−</sup>, sulfite is SO<sub>3</sub><sup>2−</sup>, nitrate is NO<sub>3</sub><sup>−</sup>, and nitrite is NO<sub>2</sub><sup>−</sup>.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Common polyatomic ions. The charge belongs to the whole group.</caption>
+          <thead>
+            <tr><th scope="col">Name</th><th scope="col">Ion</th><th scope="col">Charge</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ammonium</td><td>NH<sub>4</sub><sup>+</sup></td><td>1+</td></tr>
+            <tr><td>hydroxide</td><td>OH<sup>−</sup></td><td>1−</td></tr>
+            <tr><td>nitrate</td><td>NO<sub>3</sub><sup>−</sup></td><td>1−</td></tr>
+            <tr><td>nitrite</td><td>NO<sub>2</sub><sup>−</sup></td><td>1−</td></tr>
+            <tr><td>sulfate</td><td>SO<sub>4</sub><sup>2−</sup></td><td>2−</td></tr>
+            <tr><td>sulfite</td><td>SO<sub>3</sub><sup>2−</sup></td><td>2−</td></tr>
+            <tr><td>carbonate</td><td>CO<sub>3</sub><sup>2−</sup></td><td>2−</td></tr>
+            <tr><td>hydrogen carbonate</td><td>HCO<sub>3</sub><sup>−</sup></td><td>1−</td></tr>
+            <tr><td>phosphate</td><td>PO<sub>4</sub><sup>3−</sup></td><td>3−</td></tr>
+            <tr><td>acetate</td><td>C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup></td><td>1−</td></tr>
+            <tr><td>cyanide</td><td>CN<sup>−</sup></td><td>1−</td></tr>
+            <tr><td>permanganate</td><td>MnO<sub>4</sub><sup>−</sup></td><td>1−</td></tr>
+            <tr><td>chromate</td><td>CrO<sub>4</sub><sup>2−</sup></td><td>2−</td></tr>
+            <tr><td>dichromate</td><td>Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup></td><td>2−</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Hydrogen carbonate is also called bicarbonate, so baking soda, NaHCO<sub>3</sub>, is sodium bicarbonate and sodium hydrogen carbonate. Some metals always have the same charge, so the name has no Roman numeral. Group 1 metals are 1+. Group 2 metals are 2+. Aluminum is 3+, zinc is 2+, silver is 1+, and cadmium is 2+. Write sodium chloride, not sodium(I) chloride.</p>
+
+      <h2>Roman numerals for transition metals</h2>
+      <p>Many transition metals form more than one ion. Iron can be Fe<sup>2+</sup> or Fe<sup>3+</sup>, copper can be Cu<sup>+</sup> or Cu<sup>2+</sup>, and lead and tin can be 2+ or 4+. The Roman numeral is that charge, written right after the metal. Fe<sub>2</sub>O<sub>3</sub> is iron(III) oxide. FeO is iron(II) oxide. The numeral is the charge, not the subscript.</p>
+      <p>Find an unknown charge by making the compound neutral. In Fe<sub>2</sub>O<sub>3</sub>, three oxide ions are 3 × 2−, which is 6−. Two iron atoms must add up to 6+, so each iron is 3+. Iron has a 3+ charge here, so the name uses (III).</p>
+      <p>Mercury(I) is special. The ion is Hg<sub>2</sub><sup>2+</sup>, two mercury atoms sharing a 2+ charge, so each mercury counts as 1+. Mercury(I) chloride is Hg<sub>2</sub>Cl<sub>2</sub>. Do not simplify it to HgCl.</p>
+
+      <h2>Prefixes for molecular compounds</h2>
+      <p>A binary molecular compound is two nonmetals, such as carbon dioxide, CO<sub>2</sub>, or dinitrogen tetroxide, N<sub>2</sub>O<sub>4</sub>. Greek prefixes count the atoms. Do not put Roman numerals on these compounds, and do not put prefixes on an ionic compound such as NaCl.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Greek prefixes from one atom through ten.</caption>
+          <thead>
+            <tr><th scope="col">Number</th><th scope="col">Prefix</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>mono</td><td>carbon monoxide, CO</td></tr>
+            <tr><td>2</td><td>di</td><td>carbon dioxide, CO<sub>2</sub></td></tr>
+            <tr><td>3</td><td>tri</td><td>sulfur trioxide, SO<sub>3</sub></td></tr>
+            <tr><td>4</td><td>tetra</td><td>carbon tetrachloride, CCl<sub>4</sub></td></tr>
+            <tr><td>5</td><td>penta</td><td>dinitrogen pentoxide, N<sub>2</sub>O<sub>5</sub></td></tr>
+            <tr><td>6</td><td>hexa</td><td>sulfur hexafluoride, SF<sub>6</sub></td></tr>
+            <tr><td>7</td><td>hepta</td><td>dichlorine heptoxide, Cl<sub>2</sub>O<sub>7</sub></td></tr>
+            <tr><td>8</td><td>octa</td><td>eight atoms</td></tr>
+            <tr><td>9</td><td>nona</td><td>nine atoms</td></tr>
+            <tr><td>10</td><td>deca</td><td>tetraphosphorus decoxide, P<sub>4</sub>O<sub>10</sub></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Skip mono on the first element only. CO is carbon monoxide, not monocarbon oxide, and N<sub>2</sub>O<sub>4</sub> is dinitrogen tetroxide. Drop a final a or o before oxide: monoxide, tetroxide, pentoxide, decoxide. H<sub>2</sub>O is water, NH<sub>3</sub> is ammonia, and CH<sub>4</sub> is methane. Dihydrogen monoxide is only a joke name for water.</p>
+
+      <h2>Naming acids</h2>
+      <p>A binary acid has hydrogen and one other nonmetal, and no oxygen. Start with hydro- and end with -ic acid. HCl is hydrochloric acid, HF is hydrofluoric acid, HBr is hydrobromic acid, and HI is hydroiodic acid. The gas HCl, before it dissolves, is hydrogen chloride. In water, the same formula is hydrochloric acid.</p>
+      <p>An oxyacid also has oxygen. An -ate ion makes an -ic acid, and an -ite ion makes an -ous acid. Sulfate gives sulfuric acid, H<sub>2</sub>SO<sub>4</sub>. Nitrate gives nitric acid, HNO<sub>3</sub>. Phosphate gives phosphoric acid, H<sub>3</sub>PO<sub>4</sub>. Sulfite gives sulfurous acid, and nitrite gives nitrous acid. The stems sulfuric, nitric, and phosphoric are worth memorizing. The element is phosphorus, but phosphorous acid, H<sub>3</sub>PO<sub>3</sub>, is spelled with an o.</p>
+
+      <h2>How to write a formula from a name</h2>
+      <p>Write both ions with their charges. The cation's charge becomes the anion's subscript, and the anion's charge becomes the cation's subscript. That swap is the criss-cross method. Divide both subscripts by any common factor. Never write the subscript 1. If a polyatomic ion has a subscript greater than 1, put the ion in parentheses. Then check: each subscript times that ion's charge should give totals that match, so the compound is neutral.</p>
+
+      <h2>Worked examples</h2>
+      <ol>
+        <li><strong>Aluminum sulfate.</strong> Aluminum is Al<sup>3+</sup> and sulfate is SO<sub>4</sub><sup>2−</sup>. Cross the 3 onto sulfate and the 2 onto aluminum to get Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>. Parentheses are required because three sulfate groups are present. Check: 2 × 3+ = 6+, and 3 × 2− = 6−.</li>
+        <li><strong>Copper(II) nitrate.</strong> The (II) means Cu<sup>2+</sup>. Nitrate is NO<sub>3</sub><sup>−</sup>. Cross the 2 onto nitrate and leave off the 1 to get Cu(NO<sub>3</sub>)<sub>2</sub>. One copper is 2+, and two nitrates are 2−.</li>
+        <li><strong>Ammonium phosphate.</strong> Ammonium is NH<sub>4</sub><sup>+</sup> and phosphate is PO<sub>4</sub><sup>3−</sup>. The 3 crosses onto ammonium, giving (NH<sub>4</sub>)<sub>3</sub>PO<sub>4</sub>. The group needs parentheses because its subscript is greater than 1.</li>
+        <li><strong>Calcium oxide.</strong> Calcium is Ca<sup>2+</sup> and oxide is O<sup>2−</sup>. Crossing gives Ca<sub>2</sub>O<sub>2</sub>, and dividing by 2 gives CaO. Use the smallest whole-number ratio.</li>
+      </ol>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Sodium chloride does not need a Roman numeral. Sodium(I) chloride is not the classroom name.</li>
+        <li>Iron oxide is incomplete. It could be FeO or Fe<sub>2</sub>O<sub>3</sub>, so write iron(II) oxide or iron(III) oxide.</li>
+        <li>NaCl is sodium chloride, not sodium monochloride. CO<sub>2</sub> is carbon dioxide, not carbon(IV) oxide.</li>
+        <li>Calcium nitrate is Ca(NO<sub>3</sub>)<sub>2</sub>. CaNO32 makes the last 2 look as if it belongs only to oxygen.</li>
+        <li>Simplify Mg<sub>2</sub>O<sub>2</sub> to MgO. Leave Hg<sub>2</sub>Cl<sub>2</sub> and Na<sub>2</sub>O<sub>2</sub> as written. Sodium oxide is Na<sub>2</sub>O, a different compound.</li>
+        <li>Sulfate, SO<sub>4</sub><sup>2−</sup>, has more oxygen than sulfite, SO<sub>3</sub><sup>2−</sup>. Sulfuric acid comes from sulfate.</li>
+        <li>A finished formula shows no charges. Magnesium chloride is MgCl<sub>2</sub>.</li>
+        <li>Ammonia, NH<sub>3</sub>, is a molecule. Ammonium, NH<sub>4</sub><sup>+</sup>, is the ion in NH<sub>4</sub>Cl.</li>
+      </ul>
+    </article>
+  </main>
+
+  <div class="ad-banner-wrapper">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-slot">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4365444453795543"
+           data-ad-slot="4468511317"
+           data-ad-format="auto"
+           data-full-width-responsive="true"
+           data-tag-for-age-treatment="1"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 STEMSimulators.org. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/compound-lookup.js?v=1" defer></script>
+</body>
+</html>
