@@ -374,7 +374,7 @@
   border: 3px solid #1e3a8a;
   border-radius: 12px;
   padding: 0.75rem 0.75rem 1.35rem;
-  max-height: min(78vh, 42rem);
+  max-height: min(88vh, 46rem);
   overflow: auto;
 }
 
@@ -384,8 +384,6 @@
 .pq-party-wrap > p { margin: 0 0 0.55rem; }
 .pq-party-panel.pq-party-inspect .pq-party-wrap > p { display: none; }
 .pq-party-wrap .pq-actions {
-  position: sticky;
-  bottom: 0;
   background: #f8fafc;
   padding-top: 0.4rem;
   padding-bottom: 0.35rem;
@@ -470,6 +468,10 @@
 }
 
 .pq-move-list li { margin: 0.18rem 0; }
+
+.pq-party-detail {
+  padding-bottom: 0.4rem;
+}
 
 .pq-party-detail-head {
   display: flex;
@@ -743,6 +745,9 @@
   .pq-shell { padding: 0.45rem; }
   .pq-party-card img,
   .pq-party-detail-head img { width: 56px; height: 56px; }
+  .pq-party-wrap { max-height: 88vh; }
+  .pq-party-detail p { margin: 0.15rem 0; }
+  .pq-move-list li { margin: 0.1rem 0; }
   .pq-move-btn { min-height: 38px; }
   .pq-move-btn small { font-size: 0.64rem; }
 }
