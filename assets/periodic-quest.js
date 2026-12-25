@@ -705,25 +705,30 @@
     sky.addColorStop(1, "#0f766e");
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    const pickerOpen = !!(battle && battle.menu === "glassware");
+    const foePlatY = pickerOpen ? 142 : 214;
+    const allyPlatY = pickerOpen ? 228 : 348;
+    const foeY = pickerOpen ? 98 : 162;
+    const allyY = pickerOpen ? 176 : 268;
     ctx.fillStyle = "#0f3d3a";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.72, 214, 118, 30, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.72, foePlatY, 118, 30, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#134e4a";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.72, 208, 104, 22, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.72, foePlatY - 6, 104, 22, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#0f3d3a";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.28, 348, 128, 32, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.28, allyPlatY, 128, 32, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#115e59";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.28, 340, 112, 24, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.28, allyPlatY - 8, 112, 24, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,0.10)";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.72, 202, 86, 14, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.72, foePlatY - 12, 86, 14, 0, 0, Math.PI * 2);
     ctx.fill();
     if (battle) {
       const foe = battle.foe;
@@ -733,10 +738,10 @@
       const foeLunge = battle.lunge === "foe" ? -18 : 0;
       const flashOn = battle.hit && Math.floor(animT / 70) % 2 === 0;
       if (foe && !(flashOn && battle.hit === "foe")) {
-        drawMon(foe.z, CANVAS_W * 0.72 + foeLunge, 162 + bob, 140, window.PQArt.foeFlip(foe.z), animT);
+        drawMon(foe.z, CANVAS_W * 0.72 + foeLunge, foeY + bob, pickerOpen ? 108 : 140, window.PQArt.foeFlip(foe.z), animT);
       }
       if (ally && !(flashOn && battle.hit === "ally")) {
-        drawMon(ally.z, CANVAS_W * 0.28 + allyLunge, 268 - bob, 148, window.PQArt.allyFlip(ally.z), animT);
+        drawMon(ally.z, CANVAS_W * 0.28 + allyLunge, allyY - bob, pickerOpen ? 112 : 148, window.PQArt.allyFlip(ally.z), animT);
       }
     }
     if (flash > 0) {
