@@ -15,7 +15,7 @@
     RM: "Reactive Metals",
     HA: "Halogens",
     NG: "Noble Gases",
-    TM: "Transition Metals",
+    TM: "Metals",
     NM: "Nonmetals",
     ML: "Metalloids",
     RA: "Rare Earth"
@@ -24,7 +24,7 @@
 
   const PROP = {
     TH: "Thermal",
-    OX: "Oxidizer",
+    OX: "Electron Puller",
     EL: "Electric",
     CR: "Crystal",
     CY: "Cryo",
@@ -45,7 +45,7 @@
   };
   const REGION1_PROP = {
     1: ["TH", 2.20], 2: ["CY", null], 3: ["EL", 0.98], 4: ["ST", 1.57],
-    5: ["CR", 2.04], 6: ["CR", 2.55], 7: ["CY", 3.04], 8: ["OX", 3.44],
+    5: ["CR", 2.04], 6: ["CR", 2.55], 7: ["OX", 3.04], 8: ["OX", 3.44],
     9: ["OX", 3.98], 10: ["EL", null], 11: ["TH", 0.93], 12: ["TH", 1.31],
     13: ["ST", 1.61], 14: ["EL", 1.90], 15: ["TH", 2.19], 16: ["CR", 2.58],
     17: ["OX", 3.16], 18: ["CY", null], 19: ["TH", 0.82], 20: ["ST", 1.00],
@@ -92,19 +92,19 @@
     spark: { name: "Spark Kick", type: "RM", power: 40, acc: 100 },
     valence: { name: "Valence Strike", type: "NM", power: 40, acc: 100 },
     snatch: { name: "Electron Snatch", type: "HA", power: 45, acc: 95 },
-    bond: { name: "Hydrogen Bond", type: "NM", power: 35, acc: 100 },
+    bond: { name: "Covalent Lash", type: "NM", power: 50, acc: 95 },
     burst: { name: "Exothermic Burst", type: "RM", power: 55, acc: 90 },
-    oxide: { name: "Oxide Shield", type: "NM", power: 0, acc: 100, buff: "def" },
+    oxide: { name: "Covalent Guard", type: "NM", power: 0, acc: 100, buff: "def" },
     catalyst: { name: "Catalyst Boost", type: "TM", power: 0, acc: 100, buff: "atk" },
     barrier: { name: "Inert Barrier", type: "NG", power: 0, acc: 100, buff: "def" },
-    flash: { name: "Neon Flash", type: "NG", power: 30, acc: 100 },
+    flash: { name: "Plasma Flash", type: "NG", power: 30, acc: 100 },
     chill: { name: "Cryo Chill", type: "NG", power: 35, acc: 100 },
     alloy: { name: "Alloy Bash", type: "TM", power: 45, acc: 100 },
     circuit: { name: "Circuit Pulse", type: "ML", power: 40, acc: 100 },
     ionize: { name: "Ion Trail", type: "RA", power: 50, acc: 90 },
-    rust: { name: "Oxidation Bite", type: "HA", power: 50, acc: 95 },
+    rust: { name: "Halide Fang", type: "HA", power: 50, acc: 95 },
     kindle: { name: "Kindle Charge", type: "RM", power: 0, acc: 100, buff: "atk" },
-    veil: { name: "Halide Veil", type: "HA", power: 0, acc: 100, buff: "def" },
+    veil: { name: "Halide Shell", type: "HA", power: 0, acc: 100, buff: "def" },
     lattice: { name: "Lattice Guard", type: "ML", power: 0, acc: 100, buff: "def" },
     surge: { name: "Orbital Surge", type: "RA", power: 0, acc: 100, buff: "atk" },
     aurora: { name: "Aurora Pulse", type: "NG", power: 40, acc: 100 },
@@ -113,19 +113,22 @@
     volt: { name: "Volt Arc", type: "EL", kind: "prop", power: 45, acc: 95 },
     shard: { name: "Lattice Shard", type: "CR", kind: "prop", power: 45, acc: 100 },
     frost: { name: "Absolute Frost", type: "CY", kind: "prop", power: 45, acc: 100 },
-    crush: { name: "Alloy Crush", type: "ST", kind: "prop", power: 45, acc: 100 },
+    crush: { name: "Tensile Slam", type: "ST", kind: "prop", power: 45, acc: 100 },
     flux: { name: "Flux Slam", type: "MG", kind: "prop", power: 45, acc: 95 },
-    decay: { name: "Gamma Decay", type: "RD", kind: "prop", power: 45, acc: 95 }
+    decay: { name: "Gamma Decay", type: "RD", kind: "prop", power: 45, acc: 95 },
+    cleave: { name: "Metallic Cleave", type: "TM", power: 52, acc: 95 },
+    bandgap: { name: "Bandgap Pulse", type: "ML", power: 52, acc: 95 },
+    flare: { name: "F-Orbital Flare", type: "RA", power: 55, acc: 90 }
   };
 
   const LEARN = {
     RM: ["spark", "kindle", "burst"],
     HA: ["snatch", "veil", "rust"],
     NG: ["flash", "barrier", "chill"],
-    TM: ["alloy", "catalyst", "oxide"],
+    TM: ["alloy", "catalyst", "cleave"],
     NM: ["valence", "oxide", "bond"],
-    ML: ["circuit", "lattice", "catalyst"],
-    RA: ["ionize", "surge", "oxide"]
+    ML: ["circuit", "lattice", "bandgap"],
+    RA: ["ionize", "surge", "flare"]
   };
 
   const PT_RAW = [
@@ -533,7 +536,7 @@
 
   function migrateCreature(mon) {
     if (!mon || !ELEMENTS[mon.z]) return;
-    mon.moves = movesFor(mon.z, mon.level || 1);
+    mon.moves = movesFor(mon.z, mon.level || 1).filter(function (id) { return !!MOVES[id]; });
   }
 
   function migratePartyMoves(data) {
@@ -2505,6 +2508,7 @@
       return { z: el.z, symbol: el.symbol, name: el.name, type: el.type, prop: el.prop, en: el.en, period: el.period };
     },
     movesFor: movesFor,
+    moveInfo: function (id) { return MOVES[id] ? { id: id, name: MOVES[id].name, type: MOVES[id].type, kind: MOVES[id].kind || "family", power: MOVES[id].power, acc: MOVES[id].acc, buff: MOVES[id].buff || null } : null; },
     talkCarneal: function () { talk({ id: "carneal" }); },
     talkBohr: function () { talk({ id: "bohr", leader: true }); },
     talkTsarnix: function () { talk({ id: "bohr", leader: true }); },
