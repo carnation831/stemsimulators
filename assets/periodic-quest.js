@@ -1,0 +1,1661 @@
+/* Periodic Quest — Region 1 playable preview.
+   Original classroom RPG. No external engine or sprite CDNs. */
+(function () {
+  "use strict";
+
+  const SAVE_KEY = "periodic-quest-save-v1";
+  const TILE = 16;
+  const VIEW_W = 20;
+  const VIEW_H = 15;
+  const CANVAS_W = VIEW_W * TILE;
+  const CANVAS_H = VIEW_H * TILE;
+  const STEP_MS = 140;
+
+  const TYPE = {
+    RM: "Reactive Metals",
+    HA: "Halogens",
+    NG: "Noble Gases",
+    TM: "Transition Metals",
+    NM: "Nonmetals",
+    ML: "Metalloids",
+    RA: "Rare Earth"
+  };
+  const TYPE_KEYS = ["RM", "HA", "NG", "TM", "NM", "ML", "RA"];
+
+  /* Attacker -> defender multipliers. Noble gases resist most hits. */
+  const CHART = {
+    RM: { RM: 1, HA: 0.5, NG: 0.5, TM: 1, NM: 2, ML: 2, RA: 1 },
+    HA: { RM: 2, HA: 1, NG: 0.5, TM: 2, NM: 1, ML: 1, RA: 1 },
+    NG: { RM: 0.5, HA: 0.5, NG: 0.5, TM: 0.5, NM: 0.5, ML: 0.5, RA: 0.5 },
+    TM: { RM: 1, HA: 0.5, NG: 0.5, TM: 1, NM: 2, ML: 2, RA: 1 },
+    NM: { RM: 2, HA: 0.5, NG: 0.5, TM: 0.5, NM: 1, ML: 1, RA: 2 },
+    ML: { RM: 0.5, HA: 1, NG: 2, TM: 0.5, NM: 1, ML: 1, RA: 1 },
+    RA: { RM: 1, HA: 1, NG: 2, TM: 2, NM: 0.5, ML: 1, RA: 1 }
+  };
+
+  const MOVES = {
+    spark: { name: "Spark Kick", type: "RM", power: 40, acc: 100 },
+    valence: { name: "Valence Strike", type: "NM", power: 40, acc: 100 },
+    snatch: { name: "Electron Snatch", type: "HA", power: 45, acc: 95 },
+    bond: { name: "Hydrogen Bond", type: "NM", power: 35, acc: 100 },
+    burst: { name: "Exothermic Burst", type: "RM", power: 55, acc: 90 },
+    oxide: { name: "Oxide Shield", type: "NM", power: 0, acc: 100, buff: "def" },
+    catalyst: { name: "Catalyst Boost", type: "TM", power: 0, acc: 100, buff: "atk" },
+    barrier: { name: "Inert Barrier", type: "NG", power: 0, acc: 100, buff: "def" },
+    flash: { name: "Neon Flash", type: "NG", power: 30, acc: 100 },
+    chill: { name: "Cryo Chill", type: "NG", power: 35, acc: 100 },
+    alloy: { name: "Alloy Bash", type: "TM", power: 45, acc: 100 },
+    circuit: { name: "Circuit Pulse", type: "ML", power: 40, acc: 100 },
+    ionize: { name: "Ion Trail", type: "RA", power: 50, acc: 90 },
+    rust: { name: "Oxidation Bite", type: "HA", power: 50, acc: 95 }
+  };
+
+  const LEARN = {
+    RM: ["spark", "burst", "oxide", "catalyst"],
+    HA: ["snatch", "rust", "burst", "oxide"],
+    NG: ["flash", "barrier", "chill", "bond"],
+    TM: ["alloy", "catalyst", "oxide", "spark"],
+    NM: ["valence", "bond", "burst", "oxide"],
+    ML: ["circuit", "oxide", "catalyst", "flash"],
+    RA: ["ionize", "flash", "barrier", "burst"]
+  };
+
+  const PT_RAW = [
+    [1, "H", "Hydrogen", "NM", 1], [2, "He", "Helium", "NG", 1],
+    [3, "Li", "Lithium", "RM", 2], [4, "Be", "Beryllium", "RM", 2],
+    [5, "B", "Boron", "ML", 2], [6, "C", "Carbon", "NM", 2],
+    [7, "N", "Nitrogen", "NM", 2], [8, "O", "Oxygen", "NM", 2],
+    [9, "F", "Fluorine", "HA", 2], [10, "Ne", "Neon", "NG", 2],
+    [11, "Na", "Sodium", "RM", 3], [12, "Mg", "Magnesium", "RM", 3],
+    [13, "Al", "Aluminum", "TM", 3], [14, "Si", "Silicon", "ML", 3],
+    [15, "P", "Phosphorus", "NM", 3], [16, "S", "Sulfur", "NM", 3],
+    [17, "Cl", "Chlorine", "HA", 3], [18, "Ar", "Argon", "NG", 3],
+    [19, "K", "Potassium", "RM", 4], [20, "Ca", "Calcium", "RM", 4],
+    [21, "Sc", "Scandium", "TM", 4], [22, "Ti", "Titanium", "TM", 4],
+    [23, "V", "Vanadium", "TM", 4], [24, "Cr", "Chromium", "TM", 4],
+    [25, "Mn", "Manganese", "TM", 4], [26, "Fe", "Iron", "TM", 4],
+    [27, "Co", "Cobalt", "TM", 4], [28, "Ni", "Nickel", "TM", 4],
+    [29, "Cu", "Copper", "TM", 4], [30, "Zn", "Zinc", "TM", 4],
+    [31, "Ga", "Gallium", "TM", 4], [32, "Ge", "Germanium", "ML", 4],
+    [33, "As", "Arsenic", "ML", 4], [34, "Se", "Selenium", "NM", 4],
+    [35, "Br", "Bromine", "HA", 4], [36, "Kr", "Krypton", "NG", 4],
+    [37, "Rb", "Rubidium", "RM", 5], [38, "Sr", "Strontium", "RM", 5],
+    [39, "Y", "Yttrium", "TM", 5], [40, "Zr", "Zirconium", "TM", 5],
+    [41, "Nb", "Niobium", "TM", 5], [42, "Mo", "Molybdenum", "TM", 5],
+    [43, "Tc", "Technetium", "TM", 5], [44, "Ru", "Ruthenium", "TM", 5],
+    [45, "Rh", "Rhodium", "TM", 5], [46, "Pd", "Palladium", "TM", 5],
+    [47, "Ag", "Silver", "TM", 5], [48, "Cd", "Cadmium", "TM", 5],
+    [49, "In", "Indium", "TM", 5], [50, "Sn", "Tin", "TM", 5],
+    [51, "Sb", "Antimony", "ML", 5], [52, "Te", "Tellurium", "ML", 5],
+    [53, "I", "Iodine", "HA", 5], [54, "Xe", "Xenon", "NG", 5],
+    [55, "Cs", "Cesium", "RM", 6], [56, "Ba", "Barium", "RM", 6],
+    [57, "La", "Lanthanum", "RA", 6], [58, "Ce", "Cerium", "RA", 6],
+    [59, "Pr", "Praseodymium", "RA", 6], [60, "Nd", "Neodymium", "RA", 6],
+    [61, "Pm", "Promethium", "RA", 6], [62, "Sm", "Samarium", "RA", 6],
+    [63, "Eu", "Europium", "RA", 6], [64, "Gd", "Gadolinium", "RA", 6],
+    [65, "Tb", "Terbium", "RA", 6], [66, "Dy", "Dysprosium", "RA", 6],
+    [67, "Ho", "Holmium", "RA", 6], [68, "Er", "Erbium", "RA", 6],
+    [69, "Tm", "Thulium", "RA", 6], [70, "Yb", "Ytterbium", "RA", 6],
+    [71, "Lu", "Lutetium", "RA", 6], [72, "Hf", "Hafnium", "TM", 6],
+    [73, "Ta", "Tantalum", "TM", 6], [74, "W", "Tungsten", "TM", 6],
+    [75, "Re", "Rhenium", "TM", 6], [76, "Os", "Osmium", "TM", 6],
+    [77, "Ir", "Iridium", "TM", 6], [78, "Pt", "Platinum", "TM", 6],
+    [79, "Au", "Gold", "TM", 6], [80, "Hg", "Mercury", "TM", 6],
+    [81, "Tl", "Thallium", "TM", 6], [82, "Pb", "Lead", "TM", 6],
+    [83, "Bi", "Bismuth", "TM", 6], [84, "Po", "Polonium", "ML", 6],
+    [85, "At", "Astatine", "HA", 6], [86, "Rn", "Radon", "NG", 6],
+    [87, "Fr", "Francium", "RM", 7], [88, "Ra", "Radium", "RM", 7],
+    [89, "Ac", "Actinium", "RA", 7], [90, "Th", "Thorium", "RA", 7],
+    [91, "Pa", "Protactinium", "RA", 7], [92, "U", "Uranium", "RA", 7],
+    [93, "Np", "Neptunium", "RA", 7], [94, "Pu", "Plutonium", "RA", 7],
+    [95, "Am", "Americium", "RA", 7], [96, "Cm", "Curium", "RA", 7],
+    [97, "Bk", "Berkelium", "RA", 7], [98, "Cf", "Californium", "RA", 7],
+    [99, "Es", "Einsteinium", "RA", 7], [100, "Fm", "Fermium", "RA", 7],
+    [101, "Md", "Mendelevium", "RA", 7], [102, "No", "Nobelium", "RA", 7],
+    [103, "Lr", "Lawrencium", "RA", 7], [104, "Rf", "Rutherfordium", "TM", 7],
+    [105, "Db", "Dubnium", "TM", 7], [106, "Sg", "Seaborgium", "TM", 7],
+    [107, "Bh", "Bohrium", "TM", 7], [108, "Hs", "Hassium", "TM", 7],
+    [109, "Mt", "Meitnerium", "TM", 7], [110, "Ds", "Darmstadtium", "TM", 7],
+    [111, "Rg", "Roentgenium", "TM", 7], [112, "Cn", "Copernicium", "TM", 7],
+    [113, "Nh", "Nihonium", "TM", 7], [114, "Fl", "Flerovium", "TM", 7],
+    [115, "Mc", "Moscovium", "TM", 7], [116, "Lv", "Livermorium", "TM", 7],
+    [117, "Ts", "Tennessine", "HA", 7], [118, "Og", "Oganesson", "NG", 7]
+  ];
+
+  const REGION1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 26, 29];
+
+  /* Approximate classroom values used only to shape battle stats. */
+  const PROPS = {
+    1: { rad: 53, en: 2.2, ie: 1312, mass: 1 },
+    2: { rad: 31, en: 0, ie: 2372, mass: 4 },
+    3: { rad: 167, en: 0.98, ie: 520, mass: 7 },
+    4: { rad: 112, en: 1.57, ie: 900, mass: 9 },
+    5: { rad: 87, en: 2.04, ie: 801, mass: 11 },
+    6: { rad: 67, en: 2.55, ie: 1086, mass: 12 },
+    7: { rad: 56, en: 3.04, ie: 1402, mass: 14 },
+    8: { rad: 48, en: 3.44, ie: 1314, mass: 16 },
+    9: { rad: 42, en: 3.98, ie: 1681, mass: 19 },
+    10: { rad: 38, en: 0, ie: 2081, mass: 20 },
+    11: { rad: 190, en: 0.93, ie: 496, mass: 23 },
+    12: { rad: 145, en: 1.31, ie: 738, mass: 24 },
+    13: { rad: 118, en: 1.61, ie: 578, mass: 27 },
+    14: { rad: 111, en: 1.9, ie: 786, mass: 28 },
+    15: { rad: 98, en: 2.19, ie: 1012, mass: 31 },
+    16: { rad: 88, en: 2.58, ie: 1000, mass: 32 },
+    17: { rad: 79, en: 3.16, ie: 1251, mass: 35 },
+    18: { rad: 71, en: 0, ie: 1521, mass: 40 },
+    19: { rad: 243, en: 0.82, ie: 419, mass: 39 },
+    20: { rad: 194, en: 1.0, ie: 590, mass: 40 },
+    26: { rad: 156, en: 1.83, ie: 762, mass: 56 },
+    29: { rad: 145, en: 1.9, ie: 745, mass: 64 }
+  };
+
+  const PALETTES = {
+    1: ["#f8fafc", "#38bdf8", "#0ea5e9", "#082f49"],
+    2: ["#fef9c3", "#fde047", "#eab308", "#713f12"],
+    3: ["#fecaca", "#f87171", "#dc2626", "#7f1d1d"],
+    4: ["#d9f99d", "#84cc16", "#4d7c0f", "#365314"],
+    5: ["#e9d5ff", "#a78bfa", "#7c3aed", "#4c1d95"],
+    6: ["#e5e7eb", "#6b7280", "#374151", "#111827"],
+    7: ["#bfdbfe", "#60a5fa", "#2563eb", "#1e3a8a"],
+    8: ["#fecdd3", "#fb7185", "#e11d48", "#881337"],
+    9: ["#fef08a", "#facc15", "#ca8a04", "#713f12"],
+    10: ["#fbcfe8", "#f472b6", "#db2777", "#831843"],
+    11: ["#fed7aa", "#fb923c", "#ea580c", "#7c2d12"],
+    12: ["#d1fae5", "#34d399", "#059669", "#064e3b"],
+    13: ["#e2e8f0", "#94a3b8", "#64748b", "#1e293b"],
+    14: ["#ddd6fe", "#818cf8", "#4f46e5", "#312e81"],
+    15: ["#fde68a", "#f59e0b", "#d97706", "#78350f"],
+    16: ["#fef08a", "#eab308", "#a16207", "#422006"],
+    17: ["#bbf7d0", "#4ade80", "#16a34a", "#14532d"],
+    18: ["#e0e7ff", "#818cf8", "#6366f1", "#312e81"],
+    19: ["#f5d0fe", "#e879f9", "#c026d3", "#701a75"],
+    20: ["#ffedd5", "#fdba74", "#f97316", "#9a3412"],
+    26: ["#fecaca", "#b91c1c", "#7f1d1d", "#450a0a"],
+    29: ["#fed7aa", "#d97706", "#b45309", "#78350f"]
+  };
+
+  const ELEMENTS = [null];
+  PT_RAW.forEach(function (row) {
+    ELEMENTS[row[0]] = {
+      z: row[0],
+      symbol: row[1],
+      name: row[2],
+      type: row[3],
+      period: row[4],
+      region1: REGION1.indexOf(row[0]) !== -1
+    };
+  });
+
+  const canvas = document.getElementById("pq-canvas");
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+
+  const ui = {
+    title: document.getElementById("pq-title"),
+    dialogue: document.getElementById("pq-dialogue"),
+    dialogueText: document.getElementById("pq-dialogue-text"),
+    starter: document.getElementById("pq-starter"),
+    battle: document.getElementById("pq-battle"),
+    battleLog: document.getElementById("pq-battle-log"),
+    battleMenu: document.getElementById("pq-battle-menu"),
+    foeHp: document.getElementById("pq-foe-hp"),
+    allyHp: document.getElementById("pq-ally-hp"),
+    menu: document.getElementById("pq-menu"),
+    index: document.getElementById("pq-index"),
+    indexGrid: document.getElementById("pq-index-grid"),
+    chart: document.getElementById("pq-chart"),
+    puzzle: document.getElementById("pq-puzzle"),
+    puzzleText: document.getElementById("pq-puzzle-text"),
+    puzzleChoices: document.getElementById("pq-puzzle-choices"),
+    save: document.getElementById("pq-save"),
+    saveCode: document.getElementById("pq-save-code"),
+    status: document.getElementById("pq-status")
+  };
+
+  const keys = {};
+  const touch = { up: false, down: false, left: false, right: false, a: false, b: false };
+  let lastTime = 0;
+  let animT = 0;
+  let mode = "title";
+  let game = null;
+  let moving = null;
+  let dialogueQueue = [];
+  let dialogueAfter = null;
+  let battle = null;
+  let puzzleIndex = 0;
+  let puzzleCorrect = 0;
+  let flash = 0;
+  let particles = [];
+  let pendingA = false;
+  let pendingB = false;
+  let pendingMenu = false;
+
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function defaultSave() {
+    return {
+      version: 1,
+      player: { map: "lab", x: 10, y: 10, dir: "up", name: "Student" },
+      flags: {
+        introDone: false,
+        starter: 0,
+        capsulesGiven: false,
+        gateCleared: false,
+        gymWon: false,
+        firstWild: false,
+        healedOnce: false
+      },
+      party: [],
+      box: [],
+      inventory: { capsules: 0 },
+      index: { seen: [], caught: [] },
+      badges: [false, false, false, false, false, false, false, false, false],
+      lastHeal: { map: "lab", x: 10, y: 10 }
+    };
+  }
+
+  function markSeen(z) {
+    if (game.index.seen.indexOf(z) === -1) game.index.seen.push(z);
+  }
+  function markCaught(z) {
+    markSeen(z);
+    if (game.index.caught.indexOf(z) === -1) game.index.caught.push(z);
+  }
+
+  function baseStats(z) {
+    const p = PROPS[z] || { rad: 100, en: 1.5, ie: 800, mass: 20 };
+    const el = ELEMENTS[z];
+    let hp = 28 + Math.round(p.mass / 3) + (el.type === "NG" ? 14 : 0) + (el.type === "TM" ? 8 : 0);
+    let atk = 10 + Math.round((4 - Math.min(p.en || 1, 4)) * 4) + Math.round((900 - Math.min(p.ie, 900)) / 80);
+    let def = 8 + Math.round(p.ie / 180) + (el.type === "NG" ? 8 : 0) + (el.type === "TM" ? 4 : 0);
+    let spd = 8 + Math.round((220 - Math.min(p.rad, 220)) / 18) + (el.type === "RM" ? 3 : 0);
+    if (el.type === "NG") atk = Math.max(6, atk - 6);
+    if (el.type === "HA") atk += 3;
+    if (z === 11) { atk += 4; spd += 4; }
+    if (z === 8) { hp += 2; atk += 1; def += 1; spd += 1; }
+    if (z === 17) { atk += 5; }
+    if (z === 1) { spd += 6; hp -= 4; }
+    return { hp: hp, atk: atk, def: def, spd: spd };
+  }
+
+  function statsAt(z, level) {
+    const b = baseStats(z);
+    return {
+      maxHp: b.hp + level * 3,
+      atk: b.atk + Math.floor(level * 1.4),
+      def: b.def + Math.floor(level * 1.2),
+      spd: b.spd + Math.floor(level * 1.1)
+    };
+  }
+
+  function makeCreature(z, level) {
+    const st = statsAt(z, level);
+    const moves = LEARN[ELEMENTS[z].type].slice(0, level >= 8 ? 4 : 3);
+    return {
+      id: "c" + z + "-" + Math.random().toString(36).slice(2, 8),
+      z: z,
+      level: level,
+      xp: 0,
+      hp: st.maxHp,
+      maxHp: st.maxHp,
+      moves: moves
+    };
+  }
+
+  function refreshStats(mon) {
+    const st = statsAt(mon.z, mon.level);
+    const ratio = mon.maxHp ? mon.hp / mon.maxHp : 1;
+    mon.maxHp = st.maxHp;
+    mon.hp = Math.max(1, Math.round(st.maxHp * ratio));
+    mon.moves = LEARN[ELEMENTS[mon.z].type].slice(0, mon.level >= 8 ? 4 : 3);
+  }
+
+  function xpNeed(level) { return 12 + level * 8; }
+
+  function gainXp(mon, amount) {
+    const notes = [];
+    mon.xp += amount;
+    while (mon.xp >= xpNeed(mon.level) && mon.level < 30) {
+      mon.xp -= xpNeed(mon.level);
+      mon.level += 1;
+      refreshStats(mon);
+      mon.hp = mon.maxHp;
+      notes.push(ELEMENTS[mon.z].name + " grew to Lv " + mon.level + "!");
+    }
+    return notes;
+  }
+
+  /* ---------- maps ---------- */
+  function fill(w, h, ch) {
+    const rows = [];
+    for (let y = 0; y < h; y++) rows.push(ch.repeat(w));
+    return rows;
+  }
+  function setTile(rows, x, y, ch) {
+    rows[y] = rows[y].substring(0, x) + ch + rows[y].substring(x + 1);
+  }
+  function rect(rows, x, y, w, h, ch) {
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) setTile(rows, x + i, y + j, ch);
+  }
+
+  function buildLab() {
+    const rows = fill(20, 15, ".");
+    rect(rows, 0, 0, 20, 1, "#");
+    rect(rows, 0, 14, 20, 1, "#");
+    rect(rows, 0, 0, 1, 15, "#");
+    rect(rows, 19, 0, 1, 15, "#");
+    rect(rows, 2, 2, 4, 2, "B");
+    rect(rows, 14, 2, 4, 2, "B");
+    rect(rows, 6, 5, 8, 1, "T");
+    setTile(rows, 8, 5, "1");
+    setTile(rows, 10, 5, "2");
+    setTile(rows, 12, 5, "3");
+    setTile(rows, 3, 8, "R");
+    setTile(rows, 9, 13, "D");
+    setTile(rows, 10, 13, "D");
+    return {
+      id: "lab",
+      name: "Mr. Carneal's Lab",
+      w: 20, h: 15, tiles: rows, indoor: true,
+      warps: [{ x: 9, y: 13, to: "town", tx: 11, ty: 6, dir: "down" }, { x: 10, y: 13, to: "town", tx: 12, ty: 6, dir: "down" }],
+      npcs: [{ id: "carneal", name: "Mr. Carneal", x: 10, y: 8, pal: "teacher" }]
+    };
+  }
+
+  function buildTown() {
+    const rows = fill(24, 18, ",");
+    rect(rows, 0, 0, 24, 1, "W");
+    rect(rows, 0, 17, 24, 1, "W");
+    rect(rows, 0, 0, 1, 18, "W");
+    rect(rows, 23, 0, 1, 18, "W");
+    rect(rows, 8, 2, 8, 4, "H");
+    setTile(rows, 11, 5, "D");
+    setTile(rows, 12, 5, "D");
+    rect(rows, 3, 8, 5, 4, "H");
+    rect(rows, 16, 9, 5, 4, "H");
+    rect(rows, 10, 6, 4, 10, "=");
+    rect(rows, 4, 12, 16, 2, "=");
+    setTile(rows, 6, 13, "R");
+    setTile(rows, 18, 13, "S");
+    rect(rows, 20, 12, 3, 2, "=");
+    setTile(rows, 22, 12, "E");
+    setTile(rows, 22, 13, "E");
+    return {
+      id: "town",
+      name: "Element Town",
+      w: 24, h: 18, tiles: rows, indoor: false,
+      warps: [
+        { x: 11, y: 5, to: "lab", tx: 9, ty: 12, dir: "up" },
+        { x: 12, y: 5, to: "lab", tx: 10, ty: 12, dir: "up" },
+        { x: 22, y: 12, to: "route1", tx: 2, ty: 10, dir: "right" },
+        { x: 22, y: 13, to: "route1", tx: 2, ty: 11, dir: "right" }
+      ],
+      npcs: [
+        { id: "maya", name: "Maya", x: 8, y: 12, pal: "studentA", lines: ["Reactive metals share their valence electrons easily.", "That makes sodium speedy and eager to react!"] },
+        { id: "leo", name: "Leo", x: 15, y: 14, pal: "studentB", lines: ["Halogens grab electrons. They are strong against metals.", "Noble gases mostly ignore everyone. Bring a metalloid!"] },
+        { id: "nurse", name: "Recharger Aide", x: 6, y: 12, pal: "aide", heal: true, lines: ["Town Recharger ready. Your team is fully restored!"] }
+      ]
+    };
+  }
+
+  function buildRoute() {
+    const rows = fill(32, 22, ",");
+    rect(rows, 0, 0, 32, 1, "W");
+    rect(rows, 0, 21, 32, 1, "W");
+    rect(rows, 0, 0, 1, 22, "W");
+    rect(rows, 31, 0, 1, 22, "W");
+    rect(rows, 1, 9, 30, 3, "=");
+    rect(rows, 4, 4, 6, 4, "\"");
+    rect(rows, 12, 13, 7, 4, "\"");
+    rect(rows, 20, 4, 6, 4, "\"");
+    rect(rows, 14, 3, 3, 3, "~");
+    setTile(rows, 1, 10, "E");
+    setTile(rows, 1, 11, "E");
+    setTile(rows, 24, 10, "G");
+    setTile(rows, 24, 11, "G");
+    rect(rows, 26, 7, 4, 5, "H");
+    setTile(rows, 27, 11, "D");
+    setTile(rows, 28, 11, "D");
+    setTile(rows, 22, 8, "S");
+    return {
+      id: "route1",
+      name: "Route 1: Atomic Trail",
+      w: 32, h: 22, tiles: rows, indoor: false,
+      warps: [
+        { x: 1, y: 10, to: "town", tx: 21, ty: 12, dir: "left" },
+        { x: 1, y: 11, to: "town", tx: 21, ty: 13, dir: "left" },
+        { x: 27, y: 11, to: "gym", tx: 9, ty: 12, dir: "up", needGate: true },
+        { x: 28, y: 11, to: "gym", tx: 10, ty: 12, dir: "up", needGate: true }
+      ],
+      npcs: [
+        { id: "guide", name: "Trail Guide", x: 6, y: 12, pal: "studentA", lines: ["Hydrogen likes the grass just outside town.", "Weaken a wild element before you toss a Chem Capsule."] }
+      ],
+      encounters: true
+    };
+  }
+
+  function buildGym() {
+    const rows = fill(20, 15, ".");
+    rect(rows, 0, 0, 20, 1, "#");
+    rect(rows, 0, 14, 20, 1, "#");
+    rect(rows, 0, 0, 1, 15, "#");
+    rect(rows, 19, 0, 1, 15, "#");
+    rect(rows, 4, 3, 12, 1, "T");
+    setTile(rows, 9, 13, "D");
+    setTile(rows, 10, 13, "D");
+    setTile(rows, 16, 4, "S");
+    return {
+      id: "gym",
+      name: "Lab Gym 1: Atomic Lab",
+      w: 20, h: 15, tiles: rows, indoor: true,
+      warps: [
+        { x: 9, y: 13, to: "route1", tx: 27, ty: 12, dir: "down" },
+        { x: 10, y: 13, to: "route1", tx: 28, ty: 12, dir: "down" }
+      ],
+      npcs: [
+        { id: "bohr", name: "Leader Bohr", x: 10, y: 4, pal: "leader", leader: true },
+        { id: "tease", name: "Lab Aide", x: 15, y: 8, pal: "aide", tease: true }
+      ]
+    };
+  }
+
+  const MAPS = { lab: buildLab(), town: buildTown(), route1: buildRoute(), gym: buildGym() };
+
+  const PUZZLES = [
+    {
+      q: "C.PM.1  Sodium has 11 electrons. Which ground-state configuration is correct?",
+      choices: ["1s2 2s2 2p6 3s1", "1s2 2s2 2p6 3s2", "1s2 2s2 2p5 3s2", "1s2 2s2 2p6 2s1"],
+      a: 0
+    },
+    {
+      q: "C.PM.2  Which atom is larger: sodium or chlorine?",
+      choices: ["Sodium, because it has fewer protons pulling the same shell", "Chlorine, because it has more electrons", "They are the same size", "Chlorine, because it is a halogen"],
+      a: 0
+    },
+    {
+      q: "C.PM.1  How many protons are in an oxygen atom?",
+      choices: ["6", "8", "16", "2"],
+      a: 1
+    }
+  ];
+
+  function tileAt(map, x, y) {
+    if (x < 0 || y < 0 || x >= map.w || y >= map.h) return "#";
+    return map.tiles[y][x];
+  }
+
+  function blocked(map, x, y) {
+    const t = tileAt(map, x, y);
+    if ("#WHTBR123~G".indexOf(t) !== -1) {
+      if (t === "G" && game.flags.gateCleared) return false;
+      return true;
+    }
+    for (let i = 0; i < map.npcs.length; i++) {
+      if (map.npcs[i].x === x && map.npcs[i].y === y) return true;
+    }
+    return false;
+  }
+
+  function warpAt(map, x, y) {
+    for (let i = 0; i < map.warps.length; i++) {
+      if (map.warps[i].x === x && map.warps[i].y === y) return map.warps[i];
+    }
+    return null;
+  }
+
+  /* ---------- drawing ---------- */
+  function px(x, y, c, s) {
+    ctx.fillStyle = c;
+    ctx.fillRect(x, y, s || 1, s || 1);
+  }
+
+  function drawSprite(rows, pal, x, y, scale) {
+    scale = scale || 1;
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = 0; c < rows[r].length; c++) {
+        const ch = rows[r][c];
+        if (ch === "." || ch === " ") continue;
+        const idx = ch === "0" ? 0 : ch === "1" ? 1 : ch === "2" ? 2 : 3;
+        px(x + c * scale, y + r * scale, pal[idx], scale);
+      }
+    }
+  }
+
+  const PLAYER = {
+    down: [
+      ["....0000....", "...011110...", "...012210...", "...011110...", "....0330....", "...033330...", "..03311330..", "..03.33.30..", "...0.00.0...", "...0....0..."],
+      ["....0000....", "...011110...", "...012210...", "...011110...", "....0330....", "...033330...", "..03311330..", "..03.33.30..", "....0..0....", "...0....0..."]
+    ],
+    up: [
+      ["....0000....", "...011110...", "...011110...", "...011110...", "....0330....", "...033330...", "..03333330..", "..03.33.30..", "...0.00.0...", "...0....0..."],
+      ["....0000....", "...011110...", "...011110...", "...011110...", "....0330....", "...033330...", "..03333330..", "..03.33.30..", "....0..0....", "...0....0..."]
+    ],
+    left: [
+      ["....0000....", "...011110...", "...021110...", "...011110...", "....0330....", "...033330...", "...033330...", "...03.330...", "...0..00....", "...0...0...."],
+      ["....0000....", "...011110...", "...021110...", "...011110...", "....0330....", "...033330...", "...033330...", "...03.330...", "....0.0.....", "...0...0...."]
+    ],
+    right: [
+      ["....0000....", "...011110...", "...011120...", "...011110...", "....0330....", "...033330...", "...033330...", "...033.30...", "....00..0...", "....0...0..."],
+      ["....0000....", "...011110...", "...011120...", "...011110...", "....0330....", "...033330...", "...033330...", "...033.30...", ".....0.0....", "....0...0..."]
+    ]
+  };
+  const PLAYER_PAL = ["#1e293b", "#fde68a", "#38bdf8", "#1d4ed8"];
+
+  const NPC_SPR = [
+    "....0000....", "...011110...", "...012210...", "...011110...", "....0330....", "...033330...", "..03333330..", "..03.33.30..", "...0.00.0...", "...0....0..."
+  ];
+  const NPC_PAL = {
+    teacher: ["#1e293b", "#f8fafc", "#38bdf8", "#0f766e"],
+    studentA: ["#1e293b", "#fdba74", "#f97316", "#9a3412"],
+    studentB: ["#1e293b", "#fde68a", "#a78bfa", "#5b21b6"],
+    aide: ["#1e293b", "#fecdd3", "#fb7185", "#9f1239"],
+    leader: ["#1e293b", "#e2e8f0", "#38bdf8", "#1e3a8a"]
+  };
+
+  function creatureRows(z) {
+    const el = ELEMENTS[z];
+    if (el.type === "NG") {
+      return [
+        "......11......", "....112211....", "...12222221...", "..1223223221..", "..1222222221..", "...12211221...", "....133331....", ".....1..1....."
+      ];
+    }
+    if (el.type === "HA") {
+      return [
+        ".....11.......", "...112211.....", "..12222221....", ".1223223221...", ".1222222221.1.", "..1221122111..", "...133331.....", "....1...1....."
+      ];
+    }
+    if (el.type === "RM") {
+      return [
+        ".1..........1.", ".11...11...11.", "..112222211...", "..12233221....", "..12222221....", "...123321.....", "...11..11.....", "...1....1....."
+      ];
+    }
+    if (el.type === "TM") {
+      return [
+        "...111111.....", "..12222221....", ".1232222321...", ".1222222221...", ".1233333321...", "..12222221....", "..11....11....", "..1......1...."
+      ];
+    }
+    if (el.type === "ML") {
+      return [
+        "......11......", ".....1221.....", "....122221....", "...12333321...", "....122221....", ".....1221.....", "......11......", ".....1..1....."
+      ];
+    }
+    return [
+      ".....1111.....", "....122221....", "...12233221...", "...12222221...", "....122221....", ".....1..1.....", "....1....1....", ".............."
+    ];
+  }
+
+  function drawTile(map, x, y, sx, sy) {
+    const t = tileAt(map, x, y);
+    const indoor = map.indoor;
+    if (t === "#") {
+      px(sx, sy, "#1e3a8a", 16);
+      ctx.fillStyle = "#1e40af";
+      ctx.fillRect(sx, sy, 16, 3);
+      ctx.fillStyle = "#172554";
+      ctx.fillRect(sx, sy + 13, 16, 3);
+      ctx.fillStyle = "#93c5fd";
+      ctx.fillRect(sx + 2, sy + 6, 3, 3);
+    } else if (t === "W") {
+      px(sx, sy, "#3f6212", 16);
+      ctx.fillStyle = "#166534";
+      ctx.fillRect(sx + 3, sy + 2, 10, 10);
+      ctx.fillStyle = "#14532d";
+      ctx.fillRect(sx + 7, sy + 10, 2, 6);
+    } else if (t === "H") {
+      px(sx, sy, "#9a3412", 16);
+      ctx.fillStyle = "#fdba74";
+      ctx.fillRect(sx + 3, sy + 4, 4, 4);
+      ctx.fillRect(sx + 9, sy + 4, 4, 4);
+    } else if (t === "~") {
+      const wave = Math.floor(animT / 280) % 2;
+      px(sx, sy, wave ? "#0369a1" : "#0284c7", 16);
+      ctx.fillStyle = "#7dd3fc";
+      ctx.fillRect(sx + 2 + wave, sy + 6, 6, 2);
+      ctx.fillRect(sx + 8, sy + 11 - wave, 5, 2);
+    } else if (t === "\"") {
+      px(sx, sy, "#4d7c0f", 16);
+      ctx.fillStyle = "#365314";
+      ctx.fillRect(sx + 2, sy + 4, 2, 8);
+      ctx.fillRect(sx + 7, sy + 2, 2, 10);
+      ctx.fillRect(sx + 12, sy + 5, 2, 8);
+    } else if (t === "=") {
+      px(sx, sy, "#d6d3d1", 16);
+      ctx.fillStyle = "#a8a29e";
+      ctx.fillRect(sx, sy + 7, 16, 1);
+    } else if (t === ",") {
+      px(sx, sy, "#65a30d", 16);
+      ctx.fillStyle = "#4d7c0f";
+      ctx.fillRect(sx + 4, sy + 9, 2, 2);
+    } else if (t === "B") {
+      px(sx, sy, indoor ? "#dbeafe" : "#65a30d", 16);
+      ctx.fillStyle = "#57534e";
+      ctx.fillRect(sx + 1, sy + 5, 14, 8);
+      ctx.fillStyle = "#a8a29e";
+      ctx.fillRect(sx + 2, sy + 6, 12, 2);
+    } else if (t === "T" || t === "1" || t === "2" || t === "3") {
+      px(sx, sy, "#dbeafe", 16);
+      ctx.fillStyle = "#78716c";
+      ctx.fillRect(sx, sy + 7, 16, 9);
+      ctx.fillStyle = "#a8a29e";
+      ctx.fillRect(sx, sy + 7, 16, 2);
+      if ((t === "1" || t === "2" || t === "3") && !game.flags.starter) {
+        const cols = t === "1" ? "#fb923c" : t === "2" ? "#fb7185" : "#4ade80";
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(sx + 4, sy + 2, 8, 10);
+        ctx.fillStyle = cols;
+        ctx.fillRect(sx + 5, sy + 3, 6, 8);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(sx + 6, sy + 4, 4, 2);
+      }
+    } else if (t === "R") {
+      px(sx, sy, indoor ? "#e2e8f0" : "#d6d3d1", 16);
+      const glow = Math.floor(animT / 200) % 2;
+      ctx.fillStyle = glow ? "#22d3ee" : "#67e8f9";
+      ctx.fillRect(sx + 3, sy + 2, 10, 12);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(sx + 6, sy + 6, 4, 4);
+    } else if (t === "D" || t === "E") {
+      px(sx, sy, t === "E" ? "#65a30d" : (indoor ? "#e2e8f0" : "#d6d3d1"), 16);
+      ctx.fillStyle = "#7c2d12";
+      ctx.fillRect(sx + 3, sy + 2, 10, 14);
+    } else if (t === "G") {
+      px(sx, sy, "#d6d3d1", 16);
+      if (!game.flags.gateCleared) {
+        ctx.fillStyle = "#7c3aed";
+        ctx.fillRect(sx + 2, sy + 1, 12, 14);
+        ctx.fillStyle = "#ddd6fe";
+        ctx.fillRect(sx + 6, sy + 5, 4, 4);
+      }
+    } else if (t === "S") {
+      px(sx, sy, indoor ? "#e2e8f0" : "#65a30d", 16);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(sx + 3, sy + 3, 10, 8);
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(sx + 7, sy + 11, 2, 4);
+    } else {
+      if (indoor) {
+        px(sx, sy, ((x + y) % 2) ? "#e0f2fe" : "#dbeafe", 16);
+      } else {
+        px(sx, sy, "#86efac", 16);
+      }
+    }
+  }
+
+  function camera() {
+    const map = MAPS[game.player.map];
+    let cx = game.player.x * TILE + TILE / 2 - CANVAS_W / 2;
+    let cy = game.player.y * TILE + TILE / 2 - CANVAS_H / 2;
+    if (moving) {
+      cx = moving.px + TILE / 2 - CANVAS_W / 2;
+      cy = moving.py + TILE / 2 - CANVAS_H / 2;
+    }
+    cx = Math.max(0, Math.min(cx, map.w * TILE - CANVAS_W));
+    cy = Math.max(0, Math.min(cy, map.h * TILE - CANVAS_H));
+    if (map.w * TILE < CANVAS_W) cx = (map.w * TILE - CANVAS_W) / 2;
+    if (map.h * TILE < CANVAS_H) cy = (map.h * TILE - CANVAS_H) / 2;
+    return { x: Math.round(cx), y: Math.round(cy) };
+  }
+
+  function drawWorld() {
+    const map = MAPS[game.player.map];
+    const cam = camera();
+    ctx.fillStyle = "#071018";
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    const x0 = Math.floor(cam.x / TILE) - 1;
+    const y0 = Math.floor(cam.y / TILE) - 1;
+    for (let y = y0; y < y0 + VIEW_H + 2; y++) {
+      for (let x = x0; x < x0 + VIEW_W + 2; x++) {
+        drawTile(map, x, y, x * TILE - cam.x, y * TILE - cam.y);
+      }
+    }
+    map.npcs.forEach(function (npc) {
+      drawSprite(NPC_SPR, NPC_PAL[npc.pal], npc.x * TILE - cam.x + 2, npc.y * TILE - cam.y + 4, 1);
+    });
+    let pxp = game.player.x * TILE;
+    let pyp = game.player.y * TILE;
+    let frame = 0;
+    if (moving) {
+      pxp = moving.px;
+      pyp = moving.py;
+      frame = Math.floor(animT / 90) % 2;
+    }
+    const dir = (moving && moving.dir) || game.player.dir;
+    drawSprite(PLAYER[dir][frame], PLAYER_PAL, Math.round(pxp - cam.x + 2), Math.round(pyp - cam.y + 3), 1);
+    particles.forEach(function (p) {
+      ctx.globalAlpha = p.life;
+      px(p.x - cam.x, p.y - cam.y, "#fef3c7", 2);
+      ctx.globalAlpha = 1;
+    });
+    ctx.fillStyle = "rgba(15,23,42,0.72)";
+    ctx.fillRect(0, 0, CANVAS_W, 12);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "8px monospace";
+    ctx.fillText(map.name, 4, 9);
+    if (flash > 0) {
+      ctx.fillStyle = "rgba(255,255,255," + Math.min(1, flash) + ")";
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    }
+  }
+
+  function drawTitleArt() {
+    ctx.fillStyle = "#0b1220";
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    for (let i = 0; i < 18; i++) {
+      const z = REGION1[i % REGION1.length];
+      const pal = PALETTES[z];
+      drawSprite(creatureRows(z), pal, 12 + (i % 6) * 50, 28 + Math.floor(i / 6) * 42, 2);
+    }
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "16px monospace";
+    ctx.fillText("PERIODIC QUEST", 78, 200);
+    ctx.fillStyle = "#7dd3fc";
+    ctx.font = "8px monospace";
+    ctx.fillText("Region 1 Preview", 118, 214);
+  }
+
+  function drawBattleScene() {
+    ctx.fillStyle = "#10203a";
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.fillStyle = "#1e3a5f";
+    ctx.fillRect(0, 120, CANVAS_W, 120);
+    ctx.fillStyle = "#0f766e";
+    ctx.beginPath();
+    ctx.ellipse(230, 92, 46, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#115e59";
+    ctx.beginPath();
+    ctx.ellipse(90, 168, 50, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (battle) {
+      const foe = battle.foe;
+      const ally = game.party[battle.allyIndex];
+      if (foe) {
+        drawSprite(creatureRows(foe.z), PALETTES[foe.z] || PALETTES[1], 188, 28, 4);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "10px monospace";
+        ctx.fillText(ELEMENTS[foe.z].symbol, 214, 24);
+      }
+      if (ally) {
+        drawSprite(creatureRows(ally.z), PALETTES[ally.z] || PALETTES[1], 42, 96, 4);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "10px monospace";
+        ctx.fillText(ELEMENTS[ally.z].symbol, 70, 92);
+      }
+    }
+    if (flash > 0) {
+      ctx.fillStyle = "rgba(255,255,255," + Math.min(1, flash) + ")";
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    }
+  }
+
+  /* ---------- UI helpers ---------- */
+  function hideAll() {
+    ["title", "dialogue", "starter", "battle", "menu", "index", "chart", "puzzle", "save"].forEach(function (k) {
+      if (ui[k]) ui[k].hidden = true;
+    });
+  }
+
+  function setStatus() {
+    if (!game) {
+      ui.status.textContent = "Region 1 preview · original classroom RPG";
+      return;
+    }
+    const caught = game.index.caught.length;
+    ui.status.textContent = MAPS[game.player.map].name + " · Capsules " + game.inventory.capsules + " · Caught " + caught + "/22 · Badge " + (game.badges[0] ? "Orbital" : "none");
+  }
+
+  function showDialogue(lines, after) {
+    dialogueQueue = lines.slice();
+    dialogueAfter = after || null;
+    mode = "dialogue";
+    hideAll();
+    ui.dialogue.hidden = false;
+    ui.dialogueText.textContent = dialogueQueue.shift() || "";
+  }
+
+  function advanceDialogue() {
+    if (dialogueQueue.length) {
+      ui.dialogueText.textContent = dialogueQueue.shift();
+      return;
+    }
+    ui.dialogue.hidden = true;
+    const cb = dialogueAfter;
+    dialogueAfter = null;
+    mode = "overworld";
+    if (cb) cb();
+    setStatus();
+  }
+
+  function saveGame(manual) {
+    if (!game) return;
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(game));
+      if (manual) showDialogue(["Progress saved in this browser."]);
+    } catch (err) {
+      if (manual) showDialogue(["Save failed. You can still export a save code."]);
+    }
+  }
+
+  function loadGame() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data || data.version !== 1) return null;
+      return data;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function encodeSave(data) {
+    return "PQ1." + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  }
+
+  function decodeSave(code) {
+    const trimmed = String(code || "").trim();
+    let json = trimmed;
+    if (trimmed.indexOf("PQ1.") === 0) {
+      json = decodeURIComponent(escape(atob(trimmed.slice(4))));
+    }
+    const data = JSON.parse(json);
+    if (!data || data.version !== 1 || !data.player || !data.party) throw new Error("bad save");
+    return data;
+  }
+
+  function startNewGame() {
+    game = defaultSave();
+    mode = "overworld";
+    hideAll();
+    showDialogue([
+      "Welcome to Periodic Quest!",
+      "I am Mr. Carneal. This lab is where young chemists meet the elements.",
+      "Three starter capsules sit on the table. Walk up and press A, or talk to me."
+    ], function () {
+      game.flags.introDone = true;
+      saveGame(false);
+    });
+    setStatus();
+  }
+
+  function continueGame() {
+    const data = loadGame();
+    if (!data) {
+      showTitle();
+      return;
+    }
+    game = data;
+    mode = "overworld";
+    hideAll();
+    setStatus();
+  }
+
+  function showTitle() {
+    mode = "title";
+    hideAll();
+    ui.title.hidden = false;
+    const cont = document.getElementById("pq-continue");
+    cont.disabled = !loadGame();
+    setStatus();
+  }
+
+  function openStarter() {
+    if (game.flags.starter) {
+      showDialogue(["You already chose a starter partner."]);
+      return;
+    }
+    mode = "starter";
+    hideAll();
+    ui.starter.hidden = false;
+  }
+
+  function pickStarter(z) {
+    game.flags.starter = z;
+    const mon = makeCreature(z, 5);
+    game.party = [mon];
+    markCaught(z);
+    game.inventory.capsules = 8;
+    game.flags.capsulesGiven = true;
+    ui.starter.hidden = true;
+    setStatus();
+    showDialogue([
+      ELEMENTS[z].name + " joined your team!",
+      "Take these Chem Capsules and your Periodic Index.",
+      "The Index tracks all 118 elements. Region 1 has 22 you can meet now.",
+      "Heal at a Recharger, then explore Element Town and Route 1."
+    ], function () { saveGame(false); });
+  }
+
+  function facingTile() {
+    const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[game.player.dir];
+    return { x: game.player.x + d[0], y: game.player.y + d[1] };
+  }
+
+  function npcAt(map, x, y) {
+    for (let i = 0; i < map.npcs.length; i++) {
+      if (map.npcs[i].x === x && map.npcs[i].y === y) return map.npcs[i];
+    }
+    return null;
+  }
+
+  function interact() {
+    const map = MAPS[game.player.map];
+    const f = facingTile();
+    const t = tileAt(map, f.x, f.y);
+    const npc = npcAt(map, f.x, f.y);
+    if (npc) {
+      talk(npc);
+      return;
+    }
+    if (t === "1" || t === "2" || t === "3" || (t === "T" && game.player.map === "lab")) {
+      openStarter();
+      return;
+    }
+    if (t === "R") {
+      healParty();
+      showDialogue(["The Recharger hums. Your element team is fully restored."]);
+      game.lastHeal = { map: game.player.map, x: game.player.x, y: game.player.y };
+      saveGame(false);
+      return;
+    }
+    if (t === "G" && !game.flags.gateCleared) {
+      openPuzzle();
+      return;
+    }
+    if (t === "S") {
+      if (game.player.map === "route1") {
+        showDialogue(["Spectrometer Barrier ahead.", "Solve the atomic structure lock to reach Lab Gym 1."]);
+      } else if (game.player.map === "gym") {
+        showDialogue([game.flags.gymWon ? "Region 2: Periodic Plains is still being charted. Come back soon!" : "Lab Leader Bohr waits with a team of three elements."]);
+      } else {
+        showDialogue(["Element Town notice: Route 1 grass is lively today."]);
+      }
+      return;
+    }
+    if (!game.flags.starter && game.player.map === "lab") {
+      showDialogue(["Choose a starter from the table first."]);
+    }
+  }
+
+  function talk(npc) {
+    if (npc.id === "carneal") {
+      if (!game.flags.starter) {
+        showDialogue(["Pick a starter capsule from Trio B: Sodium, Oxygen, or Chlorine."], openStarter);
+      } else if (!game.flags.gymWon) {
+        showDialogue(["Your Periodic Index is in the Menu.", "Route 1 is east of town. Hydrogen is a friendly first catch."]);
+      } else {
+        showDialogue(["You earned the Orbital Badge! Region 2 will open later."]);
+      }
+      return;
+    }
+    if (npc.heal) {
+      healParty();
+      game.lastHeal = { map: "town", x: 6, y: 13 };
+      showDialogue(npc.lines);
+      saveGame(false);
+      return;
+    }
+    if (npc.leader) {
+      if (game.flags.gymWon) {
+        showDialogue(["Leader Bohr: The Orbital Badge suits you. Study Region 2 when it arrives."]);
+      } else {
+        showDialogue(["Leader Bohr: Show me how well you know atomic structure in battle!"], function () {
+          startBattle({ kind: "leader", team: [makeCreature(4, 8), makeCreature(10, 9), makeCreature(18, 10)] });
+        });
+      }
+      return;
+    }
+    if (npc.tease) {
+      showDialogue([
+        game.flags.gymWon
+          ? "A trail marker points east: Region 2, Periodic Plains — coming soon."
+          : "Beat Leader Bohr to earn the Orbital Badge."
+      ]);
+      return;
+    }
+    showDialogue(npc.lines || ["Hello!"]);
+  }
+
+  function healParty() {
+    game.party.forEach(function (m) { m.hp = m.maxHp; });
+  }
+
+  function openPuzzle() {
+    mode = "puzzle";
+    puzzleIndex = 0;
+    puzzleCorrect = 0;
+    hideAll();
+    ui.puzzle.hidden = false;
+    renderPuzzle();
+  }
+
+  function renderPuzzle() {
+    const p = PUZZLES[puzzleIndex];
+    ui.puzzleText.textContent = "Spectrometer Barrier · " + (puzzleIndex + 1) + "/3  " + p.q;
+    ui.puzzleChoices.innerHTML = "";
+    p.choices.forEach(function (choice, i) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pq-choice ghost";
+      btn.textContent = choice;
+      btn.addEventListener("click", function () { answerPuzzle(i); });
+      ui.puzzleChoices.appendChild(btn);
+    });
+  }
+
+  function answerPuzzle(i) {
+    if (i === PUZZLES[puzzleIndex].a) puzzleCorrect += 1;
+    puzzleIndex += 1;
+    if (puzzleIndex < PUZZLES.length) {
+      renderPuzzle();
+      return;
+    }
+    ui.puzzle.hidden = true;
+    if (puzzleCorrect === 3) {
+      game.flags.gateCleared = true;
+      showDialogue(["The crystal lock clicks open!", "The path to Lab Gym 1 is clear."], function () { saveGame(false); });
+    } else {
+      showDialogue(["The barrier stays locked. Review electron configuration and periodic trends, then try again."]);
+    }
+  }
+
+  function tryMove(dir) {
+    if (mode !== "overworld" || moving) return;
+    game.player.dir = dir;
+    const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+    const nx = game.player.x + d[0];
+    const ny = game.player.y + d[1];
+    const map = MAPS[game.player.map];
+    if (blocked(map, nx, ny)) return;
+    moving = {
+      dir: dir,
+      t: 0,
+      sx: game.player.x * TILE,
+      sy: game.player.y * TILE,
+      tx: nx * TILE,
+      ty: ny * TILE,
+      px: game.player.x * TILE,
+      py: game.player.y * TILE,
+      nx: nx,
+      ny: ny
+    };
+  }
+
+  function finishMove() {
+    game.player.x = moving.nx;
+    game.player.y = moving.ny;
+    particles.push({ x: moving.tx + 6, y: moving.ty + 14, life: 1 });
+    const map = MAPS[game.player.map];
+    const warp = warpAt(map, game.player.x, game.player.y);
+    moving = null;
+    if (warp) {
+      if (warp.needGate && !game.flags.gateCleared) {
+        showDialogue(["The gym door is sealed until the Spectrometer Barrier opens."]);
+        return;
+      }
+      flash = 1;
+      game.player.map = warp.to;
+      game.player.x = warp.tx;
+      game.player.y = warp.ty;
+      game.player.dir = warp.dir;
+      saveGame(false);
+      setStatus();
+      return;
+    }
+    if (map.encounters && tileAt(map, game.player.x, game.player.y) === "\"") {
+      if (!game.flags.starter) return;
+      let chance = 0.16;
+      if (!game.flags.firstWild) chance = 1;
+      if (Math.random() < chance) startWild();
+    }
+  }
+
+  function wildPool() {
+    const x = game.player.x;
+    if (!game.flags.firstWild || x < 10) return [1, 1, 1, 2, 6, 7, 8];
+    if (x < 18) return [1, 3, 6, 7, 8, 9, 11, 12, 14];
+    return [5, 9, 10, 13, 15, 16, 17, 18, 19, 20, 26, 29, 4];
+  }
+
+  function startWild() {
+    const pool = wildPool();
+    const z = !game.flags.firstWild ? 1 : pool[Math.floor(Math.random() * pool.length)];
+    game.flags.firstWild = true;
+    markSeen(z);
+    const level = z === 1 ? 3 : 3 + Math.floor(Math.random() * 4);
+    startBattle({ kind: "wild", team: [makeCreature(z, level)] });
+  }
+
+  function startBattle(opts) {
+    flash = 1;
+    mode = "battle";
+    hideAll();
+    ui.battle.hidden = false;
+    battle = {
+      kind: opts.kind,
+      foes: opts.team,
+      foeIndex: 0,
+      allyIndex: firstHealthy(),
+      log: opts.kind === "wild" ? "A wild element appeared!" : "Leader Bohr sent out an element!",
+      menu: "main",
+      busy: false,
+      defBuff: 0,
+      atkBuff: 0
+    };
+    battle.foe = battle.foes[0];
+    markSeen(battle.foe.z);
+    renderBattle();
+  }
+
+  function firstHealthy() {
+    for (let i = 0; i < game.party.length; i++) if (game.party[i].hp > 0) return i;
+    return 0;
+  }
+
+  function hpClass(mon) {
+    const r = mon.hp / mon.maxHp;
+    return r < 0.25 ? "crit" : r < 0.5 ? "low" : "";
+  }
+
+  function renderBattle() {
+    const foe = battle.foe;
+    const ally = game.party[battle.allyIndex];
+    const fe = ELEMENTS[foe.z];
+    const ae = ELEMENTS[ally.z];
+    ui.foeHp.innerHTML = fe.name + " Lv" + foe.level + "<div class=\"bar " + hpClass(foe) + "\"><span style=\"width:" + Math.max(0, (foe.hp / foe.maxHp) * 100) + "%\"></span></div>";
+    ui.allyHp.innerHTML = ae.name + " Lv" + ally.level + "  " + ally.hp + "/" + ally.maxHp + "<div class=\"bar " + hpClass(ally) + "\"><span style=\"width:" + Math.max(0, (ally.hp / ally.maxHp) * 100) + "%\"></span></div>";
+    ui.battleLog.textContent = battle.log;
+    ui.battleMenu.innerHTML = "";
+    if (battle.busy) return;
+    if (battle.menu === "main") {
+      addBattleBtn("Fight", function () { battle.menu = "fight"; renderBattle(); });
+      addBattleBtn("Capsule", function () { tryCatch(); });
+      addBattleBtn("Party", function () { battle.menu = "party"; renderBattle(); });
+      addBattleBtn(battle.kind === "wild" ? "Run" : "Chart", function () {
+        if (battle.kind === "wild") endBattle("run");
+        else openChart();
+      });
+    } else if (battle.menu === "fight") {
+      ally.moves.forEach(function (id) {
+        addBattleBtn(MOVES[id].name, function () { useMove(id); });
+      });
+      addBattleBtn("Back", function () { battle.menu = "main"; renderBattle(); });
+    } else if (battle.menu === "party") {
+      game.party.forEach(function (m, i) {
+        addBattleBtn(ELEMENTS[m.z].symbol + " " + m.hp + "/" + m.maxHp, function () { switchTo(i); });
+      });
+      addBattleBtn("Back", function () { battle.menu = "main"; renderBattle(); });
+    }
+  }
+
+  function addBattleBtn(label, fn) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = label;
+    btn.addEventListener("click", fn);
+    ui.battleMenu.appendChild(btn);
+  }
+
+  function typeMult(atkType, defType) {
+    return (CHART[atkType] && CHART[atkType][defType]) || 1;
+  }
+
+  function damage(attacker, defender, move, atkBuff, defBuff) {
+    if (!move.power) return 0;
+    const aEl = ELEMENTS[attacker.z];
+    const dEl = ELEMENTS[defender.z];
+    const aSt = statsAt(attacker.z, attacker.level);
+    const dSt = statsAt(defender.z, defender.level);
+    const atk = aSt.atk * (1 + 0.3 * (atkBuff || 0));
+    const def = dSt.def * (1 + 0.3 * (defBuff || 0));
+    let dmg = Math.floor((((2 * attacker.level) / 5 + 2) * move.power * atk / Math.max(1, def)) / 50) + 2;
+    if (move.type === aEl.type) dmg = Math.floor(dmg * 1.25);
+    const mult = typeMult(move.type, dEl.type);
+    dmg = Math.floor(dmg * mult);
+    dmg = Math.floor(dmg * (0.85 + Math.random() * 0.15));
+    return { dmg: Math.max(1, dmg), mult: mult };
+  }
+
+  function useMove(id) {
+    if (battle.busy) return;
+    battle.busy = true;
+    const ally = game.party[battle.allyIndex];
+    const foe = battle.foe;
+    const move = MOVES[id];
+    const aSt = statsAt(ally.z, ally.level);
+    const fSt = statsAt(foe.z, foe.level);
+    const playerFirst = aSt.spd >= fSt.spd;
+    const foeMoveId = foe.moves[Math.floor(Math.random() * foe.moves.length)];
+    const sequence = playerFirst ? ["ally", "foe"] : ["foe", "ally"];
+    let i = 0;
+    function next() {
+      if (!battle) return;
+      if (ally.hp <= 0 || foe.hp <= 0 || i >= sequence.length) {
+        afterTurn();
+        return;
+      }
+      const who = sequence[i++];
+      if (who === "ally") {
+        if (move.buff === "atk") {
+          battle.atkBuff = Math.min(2, battle.atkBuff + 1);
+          battle.log = ELEMENTS[ally.z].name + " used " + move.name + "! Attack rose.";
+        } else if (move.buff === "def") {
+          battle.defBuff = Math.min(2, battle.defBuff + 1);
+          battle.log = ELEMENTS[ally.z].name + " used " + move.name + "! Defense rose.";
+        } else {
+          const hit = damage(ally, foe, move, battle.atkBuff, 0);
+          foe.hp = Math.max(0, foe.hp - hit.dmg);
+          battle.log = ELEMENTS[ally.z].name + " used " + move.name + "! " + (hit.mult > 1 ? "Strong matchup! " : hit.mult < 1 ? "Weak matchup. " : "") + hit.dmg + " damage.";
+        }
+      } else if (foe.hp > 0) {
+        const fm = MOVES[foeMoveId];
+        if (fm.buff) {
+          battle.log = "Wild " + ELEMENTS[foe.z].name + " used " + fm.name + ".";
+        } else {
+          const hit = damage(foe, ally, fm, 0, battle.defBuff);
+          ally.hp = Math.max(0, ally.hp - hit.dmg);
+          battle.log = ELEMENTS[foe.z].name + " used " + fm.name + "! " + hit.dmg + " damage.";
+        }
+      }
+      renderBattle();
+      setTimeout(next, 520);
+    }
+    next();
+  }
+
+  function afterTurn() {
+    const ally = game.party[battle.allyIndex];
+    const foe = battle.foe;
+    if (foe.hp <= 0) {
+      const notes = gainXp(ally, 8 + foe.level * 3);
+      battle.log = ELEMENTS[foe.z].name + " fainted! " + notes.join(" ");
+      battle.foeIndex += 1;
+      if (battle.foeIndex < battle.foes.length) {
+        battle.foe = battle.foes[battle.foeIndex];
+        markSeen(battle.foe.z);
+        battle.log += " Next foe: " + ELEMENTS[battle.foe.z].name + "!";
+        battle.busy = false;
+        battle.menu = "main";
+        renderBattle();
+        return;
+      }
+      renderBattle();
+      setTimeout(function () { endBattle("win"); }, 700);
+      return;
+    }
+    if (ally.hp <= 0) {
+      if (firstHealthyAlive()) {
+        battle.log = ELEMENTS[ally.z].name + " fainted! Choose another partner.";
+        battle.busy = false;
+        battle.menu = "party";
+        renderBattle();
+        return;
+      }
+      renderBattle();
+      setTimeout(function () { endBattle("lose"); }, 700);
+      return;
+    }
+    battle.busy = false;
+    battle.menu = "main";
+    renderBattle();
+  }
+
+  function firstHealthyAlive() {
+    return game.party.some(function (m) { return m.hp > 0; });
+  }
+
+  function switchTo(i) {
+    if (game.party[i].hp <= 0) return;
+    battle.allyIndex = i;
+    battle.menu = "main";
+    battle.log = "Go, " + ELEMENTS[game.party[i].z].name + "!";
+    renderBattle();
+  }
+
+  function tryCatch() {
+    if (battle.kind !== "wild") {
+      battle.log = "You can only capsule wild elements.";
+      renderBattle();
+      return;
+    }
+    if (game.inventory.capsules <= 0) {
+      battle.log = "No Chem Capsules left.";
+      renderBattle();
+      return;
+    }
+    battle.busy = true;
+    game.inventory.capsules -= 1;
+    const foe = battle.foe;
+    const hpFactor = 1 - foe.hp / foe.maxHp;
+    const chance = Math.min(0.9, 0.22 + hpFactor * 0.7 + (foe.z === 1 ? 0.15 : 0));
+    battle.log = "You tossed a Chem Capsule...";
+    renderBattle();
+    setTimeout(function () {
+      if (Math.random() < chance) {
+        markCaught(foe.z);
+        const caught = clone(foe);
+        caught.hp = Math.max(1, caught.hp);
+        if (game.party.length < 6) game.party.push(caught);
+        else game.box.push(caught);
+        battle.log = ELEMENTS[foe.z].name + " was captured!";
+        renderBattle();
+        setTimeout(function () { endBattle("catch"); }, 700);
+      } else {
+        battle.log = "The capsule opened. " + ELEMENTS[foe.z].name + " broke free!";
+        const fm = MOVES[foe.moves[0]];
+        const ally = game.party[battle.allyIndex];
+        if (fm.power) {
+          const hit = damage(foe, ally, fm, 0, battle.defBuff);
+          ally.hp = Math.max(0, ally.hp - hit.dmg);
+        }
+        battle.busy = false;
+        renderBattle();
+        if (ally.hp <= 0 && !firstHealthyAlive()) setTimeout(function () { endBattle("lose"); }, 600);
+      }
+    }, 700);
+  }
+
+  function endBattle(result) {
+    ui.battle.hidden = true;
+    battle = null;
+    if (result === "win" && game.player.map === "gym") {
+      game.flags.gymWon = true;
+      game.badges[0] = true;
+      showDialogue(["Leader Bohr: Excellent!", "You earned the Orbital Badge.", "A sign now hints at Region 2: Periodic Plains."], function () { saveGame(false); });
+    } else if (result === "win") {
+      showDialogue(["You won the battle!"], function () { saveGame(false); });
+    } else if (result === "catch") {
+      showDialogue(["Caught! Check your party or Lab Storage in the Menu."], function () { saveGame(false); });
+    } else if (result === "lose") {
+      healParty();
+      game.player.map = game.lastHeal.map;
+      game.player.x = game.lastHeal.x;
+      game.player.y = game.lastHeal.y;
+      showDialogue(["Your team needs a recharge. You return to the last Recharger."], function () { saveGame(false); });
+    } else {
+      mode = "overworld";
+      saveGame(false);
+    }
+    setStatus();
+  }
+
+  function openMenu() {
+    if (!game) return;
+    mode = "menu";
+    hideAll();
+    ui.menu.hidden = false;
+  }
+
+  function openIndex() {
+    hideAll();
+    mode = "index";
+    ui.index.hidden = false;
+    ui.indexGrid.innerHTML = "";
+    for (let z = 1; z <= 118; z++) {
+      const el = ELEMENTS[z];
+      const slot = document.createElement("button");
+      slot.type = "button";
+      slot.className = "pq-slot";
+      const caught = game.index.caught.indexOf(z) !== -1;
+      const seen = game.index.seen.indexOf(z) !== -1;
+      if (caught) slot.classList.add("caught");
+      else if (seen) slot.classList.add("seen");
+      if (!el.region1) slot.classList.add("later");
+      slot.textContent = caught || seen ? el.symbol : String(z);
+      slot.title = caught ? el.name + " · Caught" : seen ? el.name + " · Seen" : (el.region1 ? "Unknown Region 1 element" : "Later region");
+      ui.indexGrid.appendChild(slot);
+    }
+  }
+
+  function openChart() {
+    const prev = mode;
+    hideAll();
+    mode = "chart";
+    ui.chart.hidden = false;
+    ui.chart.dataset.prev = prev;
+    const table = document.getElementById("pq-chart-table");
+    let html = "<tr><th></th>" + TYPE_KEYS.map(function (k) { return "<th>" + k + "</th>"; }).join("") + "</tr>";
+    TYPE_KEYS.forEach(function (a) {
+      html += "<tr><th>" + a + "</th>" + TYPE_KEYS.map(function (d) {
+        return "<td>" + CHART[a][d] + "</td>";
+      }).join("") + "</tr>";
+    });
+    table.innerHTML = html;
+  }
+
+  function closeChart() {
+    ui.chart.hidden = true;
+    if (battle) {
+      mode = "battle";
+      ui.battle.hidden = false;
+      renderBattle();
+    } else {
+      openMenu();
+    }
+  }
+
+  function openSavePanel(fromTitle) {
+    hideAll();
+    mode = "save";
+    ui.save.hidden = false;
+    ui.save.dataset.from = fromTitle ? "title" : "menu";
+    ui.saveCode.value = game ? encodeSave(game) : "";
+  }
+
+  function closeSavePanel() {
+    ui.save.hidden = true;
+    if (ui.save.dataset.from === "title") showTitle();
+    else openMenu();
+  }
+
+  /* ---------- input ---------- */
+  function pressedDir() {
+    if (keys.ArrowUp || keys.w || keys.W || touch.up) return "up";
+    if (keys.ArrowDown || keys.s || keys.S || touch.down) return "down";
+    if (keys.ArrowLeft || keys.a || keys.A || touch.left) return "left";
+    if (keys.ArrowRight || keys.d || keys.D || touch.right) return "right";
+    return null;
+  }
+
+  function consumeA() {
+    const hit = pendingA || touch.a;
+    pendingA = false;
+    touch.a = false;
+    return hit;
+  }
+
+  document.addEventListener("keydown", function (e) {
+    const tag = document.activeElement ? document.activeElement.tagName : "";
+    if (tag === "TEXTAREA" || tag === "INPUT") return;
+    keys[e.key] = true;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "Enter"].indexOf(e.key) !== -1) e.preventDefault();
+    if (e.key === " " || e.key === "Enter") pendingA = true;
+    if (e.key === "b" || e.key === "B" || e.key === "Escape") pendingB = true;
+    if (e.key === "m" || e.key === "M") pendingMenu = true;
+  });
+  document.addEventListener("keyup", function (e) { keys[e.key] = false; });
+
+  function bindHold(el, prop) {
+    if (!el) return;
+    const on = function (ev) { ev.preventDefault(); touch[prop] = true; };
+    const off = function (ev) { ev.preventDefault(); touch[prop] = false; };
+    el.addEventListener("pointerdown", on);
+    el.addEventListener("pointerup", off);
+    el.addEventListener("pointerleave", off);
+    el.addEventListener("pointercancel", off);
+  }
+  bindHold(document.getElementById("pq-up"), "up");
+  bindHold(document.getElementById("pq-down"), "down");
+  bindHold(document.getElementById("pq-left"), "left");
+  bindHold(document.getElementById("pq-right"), "right");
+  document.getElementById("pq-btn-a").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingA = true; });
+  document.getElementById("pq-btn-b").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingB = true; });
+  document.getElementById("pq-btn-menu").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingMenu = true; });
+
+  document.getElementById("pq-new").addEventListener("click", startNewGame);
+  document.getElementById("pq-continue").addEventListener("click", continueGame);
+  document.getElementById("pq-title-import").addEventListener("click", function () { openSavePanel(true); });
+  document.getElementById("pq-dialogue-next").addEventListener("click", advanceDialogue);
+  document.getElementById("pq-pick-na").addEventListener("click", function () { pickStarter(11); });
+  document.getElementById("pq-pick-o").addEventListener("click", function () { pickStarter(8); });
+  document.getElementById("pq-pick-cl").addEventListener("click", function () { pickStarter(17); });
+  document.getElementById("pq-menu-resume").addEventListener("click", function () { ui.menu.hidden = true; mode = "overworld"; });
+  document.getElementById("pq-menu-index").addEventListener("click", openIndex);
+  document.getElementById("pq-menu-chart").addEventListener("click", openChart);
+  document.getElementById("pq-menu-save").addEventListener("click", function () { saveGame(true); ui.menu.hidden = true; });
+  document.getElementById("pq-menu-code").addEventListener("click", function () { openSavePanel(false); });
+  document.getElementById("pq-index-close").addEventListener("click", openMenu);
+  document.getElementById("pq-chart-close").addEventListener("click", closeChart);
+  document.getElementById("pq-save-close").addEventListener("click", closeSavePanel);
+  document.getElementById("pq-save-copy").addEventListener("click", function () {
+    ui.saveCode.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ui.saveCode.value);
+  });
+  document.getElementById("pq-save-download").addEventListener("click", function () {
+    if (!game) return;
+    const blob = new Blob([JSON.stringify(game, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "periodic-quest-save.json";
+    a.click();
+  });
+  document.getElementById("pq-save-import").addEventListener("click", function () {
+    try {
+      game = decodeSave(ui.saveCode.value);
+      localStorage.setItem(SAVE_KEY, JSON.stringify(game));
+      ui.save.hidden = true;
+      mode = "overworld";
+      hideAll();
+      showDialogue(["Save code imported."]);
+      setStatus();
+    } catch (err) {
+      ui.saveCode.value = "";
+      ui.saveCode.placeholder = "That code could not be read. Paste a PQ1. code or JSON save.";
+    }
+  });
+  document.getElementById("pq-save-file").addEventListener("change", function (e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () { ui.saveCode.value = String(reader.result || ""); };
+    reader.readAsText(file);
+  });
+
+  function handleUiButtons() {
+    if (pendingMenu) {
+      pendingMenu = false;
+      if (mode === "overworld") openMenu();
+      else if (mode === "menu") { ui.menu.hidden = true; mode = "overworld"; }
+    }
+    if (pendingB) {
+      pendingB = false;
+      if (mode === "dialogue") advanceDialogue();
+      else if (mode === "menu" || mode === "index") { hideAll(); mode = "overworld"; }
+      else if (mode === "chart") closeChart();
+      else if (mode === "save") closeSavePanel();
+      else if (mode === "starter" || mode === "puzzle") { hideAll(); mode = "overworld"; }
+    }
+    if (consumeA()) {
+      if (mode === "title") startNewGame();
+      else if (mode === "dialogue") advanceDialogue();
+      else if (mode === "overworld") interact();
+    }
+  }
+
+  function update(dt) {
+    animT += dt;
+    if (flash > 0) flash = Math.max(0, flash - dt / 280);
+    particles.forEach(function (p) { p.life -= dt / 280; });
+    particles = particles.filter(function (p) { return p.life > 0; });
+    handleUiButtons();
+    if (mode === "overworld") {
+      const dir = pressedDir();
+      if (dir) tryMove(dir);
+      if (moving) {
+        moving.t += dt;
+        const k = Math.min(1, moving.t / STEP_MS);
+        moving.px = moving.sx + (moving.tx - moving.sx) * k;
+        moving.py = moving.sy + (moving.ty - moving.sy) * k;
+        if (k >= 1) finishMove();
+      }
+    }
+  }
+
+  function draw() {
+    ctx.imageSmoothingEnabled = false;
+    if (mode === "title" || mode === "save" && !game) drawTitleArt();
+    else if (mode === "battle") drawBattleScene();
+    else if (game) drawWorld();
+    else drawTitleArt();
+  }
+
+  function loop(ts) {
+    const dt = Math.min(40, ts - lastTime || 16);
+    lastTime = ts;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  /* Test / classroom helpers. They drive the same systems the player uses. */
+  window.PQ = {
+    getState: function () {
+      return {
+        mode: mode,
+        map: game && game.player.map,
+        x: game && game.player.x,
+        y: game && game.player.y,
+        starter: game && game.flags.starter,
+        capsules: game && game.inventory.capsules,
+        party: game && game.party.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level }; }),
+        caught: game && game.index.caught.slice(),
+        gateCleared: game && game.flags.gateCleared,
+        gymWon: game && game.flags.gymWon,
+        badges: game && game.badges.slice(),
+        battle: battle && { kind: battle.kind, foe: battle.foe.z, foeHp: battle.foe.hp, log: battle.log }
+      };
+    },
+    newGame: startNewGame,
+    pickStarter: pickStarter,
+    warp: function (map, x, y, dir) {
+      if (!game) return;
+      game.player.map = map;
+      game.player.x = x;
+      game.player.y = y;
+      game.player.dir = dir || "down";
+      moving = null;
+      mode = "overworld";
+      hideAll();
+      setStatus();
+    },
+    startWild: function (z) {
+      if (!game) return;
+      markSeen(z || 1);
+      startBattle({ kind: "wild", team: [makeCreature(z || 1, 3)] });
+    },
+    weakenFoe: function () {
+      if (battle) {
+        battle.foe.hp = 1;
+        renderBattle();
+      }
+    },
+    catchNow: tryCatch,
+    openPuzzle: openPuzzle,
+    answerPuzzle: answerPuzzle,
+    save: function () { saveGame(false); },
+    exportCode: function () { return game ? encodeSave(game) : ""; },
+    importCode: function (code) {
+      game = decodeSave(code);
+      localStorage.setItem(SAVE_KEY, JSON.stringify(game));
+      mode = "overworld";
+      hideAll();
+      setStatus();
+    },
+    heal: healParty,
+    giveCapsules: function (n) { if (game) game.inventory.capsules = n; }
+  };
+
+  showTitle();
+  requestAnimationFrame(loop);
+})();
