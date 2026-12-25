@@ -742,6 +742,10 @@
     rect(rows, 14, 3, 3, 3, "~");
     setTile(rows, 1, 10, "E");
     setTile(rows, 1, 11, "E");
+    for (let y = 0; y < 22; y++) {
+      if (y !== 9 && y !== 10 && y !== 11) setTile(rows, 16, y, "W");
+      if (y !== 10 && y !== 11) setTile(rows, 24, y, "W");
+    }
     setTile(rows, 16, 9, "G");
     setTile(rows, 16, 10, "G");
     setTile(rows, 16, 11, "G");
@@ -785,6 +789,9 @@
     rect(rows, 17, 3, 5, 4, "\"");
     setTile(rows, 1, 8, "E");
     setTile(rows, 1, 9, "E");
+    for (let y = 0; y < 18; y++) {
+      if (y !== 8 && y !== 9) setTile(rows, 20, y, "W");
+    }
     setTile(rows, 20, 8, "G");
     setTile(rows, 20, 9, "G");
     setTile(rows, 22, 8, "E");
@@ -818,9 +825,9 @@
     rect(rows, 0, 15, 20, 1, "#");
     rect(rows, 0, 0, 1, 16, "#");
     rect(rows, 19, 0, 1, 16, "#");
-    rect(rows, 2, 11, 16, 1, "G");
-    rect(rows, 2, 8, 16, 1, "G");
-    rect(rows, 2, 5, 16, 1, "G");
+    rect(rows, 1, 11, 18, 1, "G");
+    rect(rows, 1, 8, 18, 1, "G");
+    rect(rows, 1, 5, 18, 1, "G");
     setTile(rows, 9, 11, "G");
     setTile(rows, 10, 11, "G");
     setTile(rows, 9, 8, "G");
@@ -2478,6 +2485,40 @@
     openGlassware: openGlassware,
     openPuzzle: openPuzzle,
     answerPuzzle: answerPuzzle,
+    mapTiles: function (mapId) {
+      const map = MAPS[mapId];
+      if (!map) return null;
+      return { id: map.id, w: map.w, h: map.h, tiles: map.tiles.slice() };
+    },
+    tilePathExists: function (mapId, sx, sy, tx, ty) {
+      const map = MAPS[mapId];
+      if (!map || !game) return false;
+      function tileBlocked(x, y) {
+        const t = tileAt(map, x, y);
+        if ("#WHTBR123~G".indexOf(t) !== -1) {
+          if (t === "G" && gateOpenAt(map, x, y)) return false;
+          return true;
+        }
+        return false;
+      }
+      if (tileBlocked(sx, sy) || tileBlocked(tx, ty)) return false;
+      const seen = {};
+      const queue = [[sx, sy]];
+      seen[sx + "," + sy] = true;
+      while (queue.length) {
+        const cur = queue.shift();
+        if (cur[0] === tx && cur[1] === ty) return true;
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+          const nx = cur[0] + d[0];
+          const ny = cur[1] + d[1];
+          const key = nx + "," + ny;
+          if (seen[key] || nx < 0 || ny < 0 || nx >= map.w || ny >= map.h || tileBlocked(nx, ny)) return;
+          seen[key] = true;
+          queue.push([nx, ny]);
+        });
+      }
+      return false;
+    },
     save: function () { saveGame(false); },
     exportCode: function () { return game ? encodeSave(game) : ""; },
     importCode: function (code) {
