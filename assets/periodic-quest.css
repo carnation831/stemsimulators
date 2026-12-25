@@ -160,6 +160,16 @@
 
 .pq-starter-grid { grid-template-columns: 1fr; }
 
+#pq-starter .pq-panel {
+  max-height: 94%;
+  overflow: auto;
+}
+
+#pq-starter .pq-choice img {
+  width: 56px;
+  height: 56px;
+}
+
 .pq-choice {
   display: flex;
   flex-direction: row;
@@ -372,6 +382,13 @@
 .pq-party-wrap h3 { margin: 0 0 0.35rem; }
 
 .pq-party-wrap > p { margin: 0 0 0.55rem; }
+.pq-party-panel.pq-party-inspect .pq-party-wrap > p { display: none; }
+.pq-party-wrap .pq-actions {
+  position: sticky;
+  bottom: 0;
+  background: #f8fafc;
+  padding-top: 0.4rem;
+}
 
 .pq-party-card {
   display: flex;

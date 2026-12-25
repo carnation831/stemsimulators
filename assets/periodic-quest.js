@@ -1677,6 +1677,7 @@
     if (!ui.partyList) return;
     ui.partyDetail.hidden = true;
     ui.partyDetail.innerHTML = "";
+    ui.party.classList.remove("pq-party-inspect");
     ui.partyList.hidden = false;
     ui.partyList.innerHTML = game.party.map(function (mon, i) { return partyCardHtml(mon, "party", i); }).join("") || "<p>No party elements yet.</p>";
     if (game.box.length) {
@@ -1711,6 +1712,7 @@
     const src = spriteSrc(String(mon.z));
     ui.partyList.hidden = true;
     ui.partyBox.hidden = true;
+    ui.party.classList.add("pq-party-inspect");
     ui.partyDetail.hidden = false;
     let actions = "<button type=\"button\" id=\"pq-party-back\">Back to Party</button>";
     if (source === "party" && index > 0) actions += "<button type=\"button\" id=\"pq-set-lead\">Set as Lead</button>";
@@ -2046,7 +2048,8 @@
         starter: game && game.flags.starter,
         capsules: game && game.inventory.glassware ? game.inventory.glassware.beaker : 0,
         glassware: game && game.inventory.glassware ? clone(game.inventory.glassware) : emptyGlassware(),
-        party: game && game.party.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level }; }),
+        party: game && game.party.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level, xp: m.xp, moves: (m.moves || []).slice() }; }),
+        box: game && game.box.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level, xp: m.xp, moves: (m.moves || []).slice() }; }),
         caught: game && game.index.caught.slice(),
         gateCleared: game && game.flags.gateCleared,
         gymWon: game && game.flags.gymWon,
