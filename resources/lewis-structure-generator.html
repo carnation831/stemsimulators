@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lewis Structure Generator | STEM Simulators</title>
-  <meta name="description" content="Look up an element, compound, or molecule and see its Lewis structure. Type water, NaCl, nitrate, or aspirin.">
+  <meta name="description" content="Look up an element, compound, or molecule and see its Lewis structure or a 3D model you can rotate. Type water, NaCl, nitrate, or aspirin.">
   <link rel="stylesheet" href="../assets/site.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
@@ -243,6 +243,113 @@
       overflow: visible;
     }
 
+    .view-switch {
+      display: inline-flex;
+      margin: 0.9rem 0 0;
+      padding: 0.2rem;
+      border: 1.5px solid #b7c6d6;
+      border-radius: 999px;
+      background: #fff;
+      gap: 0.15rem;
+    }
+
+    .view-switch button {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      min-height: 44px;
+      min-width: 7.2rem;
+      padding: 0.35rem 0.9rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .view-switch button[aria-pressed="true"] {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .view-switch button:focus-visible { outline-offset: 2px; }
+
+    .model-stage {
+      position: relative;
+      margin: 0.9rem 0 0;
+      border-radius: 14px;
+      background: #f4f7fb;
+      border: 1px solid #dbeafe;
+      overflow: hidden;
+    }
+
+    .model-stage canvas {
+      display: block;
+      width: 100%;
+      height: 380px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .model-stage canvas:active { cursor: grabbing; }
+
+    .model-hint {
+      position: absolute;
+      left: 0.7rem;
+      bottom: 0.55rem;
+      margin: 0;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .model-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin: 0.7rem 0 0;
+    }
+
+    .model-tools button {
+      font-family: inherit;
+      font-weight: 800;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .model-tools button:hover { border-color: var(--blue); color: var(--blue); }
+
+    .model-tools label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .model-tools input {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+
+    @media (max-width: 640px) {
+      .model-stage canvas { height: 320px; }
+      .view-switch { display: flex; width: 100%; }
+      .view-switch button { flex: 1 1 0; min-width: 0; }
+    }
+
     .toggle-row {
       display: flex;
       flex-wrap: wrap;
@@ -375,7 +482,7 @@
   <main id="main" class="lookup-page">
     <p class="eyebrow">Resources &amp; Calculators</p>
     <h1>Lewis Structure Generator</h1>
-    <p class="lede">Type an element, a compound name, or a formula. The page draws the Lewis structure or electron-dot symbol. Names are not case sensitive, and a small spelling slip is usually enough to get a match.</p>
+    <p class="lede">Type an element, a compound name, or a formula. The page draws the Lewis structure or electron-dot symbol, and you can switch to a 3D model you can rotate. Names are not case sensitive, and a small spelling slip is usually enough to get a match.</p>
     <p class="related">
       <a href="index.html">All resources</a>
       <a href="compound-lookup.html">Chemical Compound Lookup</a>
@@ -505,6 +612,6 @@
   </footer>
   <script src="../assets/site.js" defer></script>
   <script src="../assets/compound-lookup.js?v=1" defer></script>
-  <script src="../assets/lewis-structure-generator.js?v=1" defer></script>
+  <script src="../assets/lewis-structure-generator.js?v=2" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Lewis structure generator for middle and high school.
    Built-in drawings cover classroom elements, molecules, ions, and ionic
    compounds. A one-center generator fills in many other small formulas.
-   Larger names fall back to PubChem 2D coordinates. */
+   Larger names fall back to PubChem. A 3D model can be rotated beside the Lewis drawing. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -104,6 +104,12 @@
     return String(text).replace(/\d/g, function (digit) {
       return "₀₁₂₃₄₅₆₇₈₉".charAt(Number(digit));
     });
+  }
+
+  function chargeMark(charge) {
+    if (!charge) return "";
+    var n = Math.abs(charge);
+    return (n === 1 ? "" : String(n)) + (charge < 0 ? "−" : "+");
   }
 
   function chargeText(charge) {
@@ -1560,6 +1566,7 @@
       var el = Z_TO_SYMBOL[atoms.element[i]] || "X";
       idToIndex[aid] = mol.atoms.length;
       addAtom(mol, el, xs[i], -ys[i], { charge: charges[aid] || 0 });
+      mol.atoms[mol.atoms.length - 1].z = 0;
     }
     for (i = 0; i < (bonds.aid1 || []).length; i++) {
       addBond(mol, idToIndex[bonds.aid1[i]], idToIndex[bonds.aid2[i]], bonds.order[i] || 1);
@@ -1588,13 +1595,16 @@
         var cid = data && data.IdentifierList && (data.IdentifierList.CID || data.IdentifierList.CIDs) && (data.IdentifierList.CID || data.IdentifierList.CIDs)[0];
         if (!cid) return { status: "notfound", message: "Not found. Check the spelling and try again." };
         var recUrl = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/" + cid + "/record/JSON?record_type=2d";
+        var rec3Url = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/" + cid + "/record/JSON?record_type=3d";
         var propUrl = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/" + cid + "/property/Title,IUPACName,MolecularFormula/JSON";
         return Promise.all([
           fetchWithTimeout(recUrl, 8000).then(function (r) { return r.ok ? r.json() : null; }),
-          fetchWithTimeout(propUrl, 8000).then(function (r) { return r.ok ? r.json() : null; })
+          fetchWithTimeout(propUrl, 8000).then(function (r) { return r.ok ? r.json() : null; }),
+          fetchWithTimeout(rec3Url, 8000).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
         ]).then(function (pair) {
           var record = pair[0] && pair[0].PC_Compounds && pair[0].PC_Compounds[0];
           var props = pair[1] && pair[1].PropertyTable && pair[1].PropertyTable.Properties && pair[1].PropertyTable.Properties[0];
+          var record3 = pair[2] && pair[2].PC_Compounds && pair[2].PC_Compounds[0];
           if (!record) return { status: "notfound", message: "PubChem found a name, but the 2D structure could not be read." };
           var mol = molFromPubchem(record);
           if (!mol) return { status: "notfound", message: "PubChem found a name, but the 2D structure could not be read." };
@@ -1610,6 +1620,14 @@
             correction: String(raw).trim() !== name ? name : null
           });
           packed.main.pubchem = true;
+          var model3d = record3 ? molFromPubchem3d(record3) : null;
+          if (model3d) {
+            packed.main.model3d = model3d;
+            packed.main.model3dNote = "3D coordinates came from PubChem.";
+          } else {
+            packed.main.model3d = modelFromCoords(mol, "pubchem2d");
+            packed.main.model3dNote = "PubChem had no 3D conformer, so this model uses the flat 2D coordinates and can still be rotated.";
+          }
           return packed;
         });
       });
@@ -1655,9 +1673,10 @@
       var len = Math.sqrt(dx * dx + dy * dy) || 1;
       var ux = dx / len;
       var uy = dy / len;
-      var pad = 16;
-      x1 += ux * pad; y1 += uy * pad;
-      x2 -= ux * pad; y2 -= uy * pad;
+      var padA = (mol.pubchem && a.el === "C" && !showCH) ? 0 : 16;
+      var padB = (mol.pubchem && b.el === "C" && !showCH) ? 0 : 16;
+      x1 += ux * padA; y1 += uy * padA;
+      x2 -= ux * padB; y2 -= uy * padB;
       var px = -uy;
       var py = ux;
       var offsets = bond.order === 1 ? [0] : bond.order === 2 ? [-3.2, 3.2] : [-5, 0, 5];
@@ -1680,8 +1699,6 @@
         });
         text.textContent = label;
         svg.appendChild(text);
-      } else {
-        svg.appendChild(svgEl("circle", { cx: x, cy: y, r: 3.2, fill: "#142033" }));
       }
       if (showLone && atom.lone) {
         var loneR = mol.pubchem ? 18 : 27;
@@ -1937,6 +1954,808 @@
     appendFormula(node, formula);
   }
 
+
+  var CPK = {
+    H: "#f3f4f6", C: "#3f3f46", N: "#3050f8", O: "#e11d2e", S: "#e6c200", P: "#f97316",
+    F: "#4ade80", Cl: "#22c55e", Br: "#9f1239", I: "#7e22ce",
+    B: "#f0a3a3", Si: "#c2a36b", Se: "#c2410c", He: "#d1d5db", Ne: "#cbd5e1", Ar: "#cbd5e1"
+  };
+  var METAL_COLOR = {
+    Li: "#c4b5fd", Na: "#b7c0c9", K: "#c4b5fd", Rb: "#b7c0c9", Cs: "#94a3b8",
+    Be: "#8aa0a8", Mg: "#7f9aa3", Ca: "#6f8f99", Sr: "#6f8f99", Ba: "#5f7f8a",
+    Fe: "#5f8f8a", Cu: "#b87333", Zn: "#9aa7b2", Ag: "#c0c7ce", Au: "#d4b45a", Al: "#a8b4be"
+  };
+
+  function atomColor(el) {
+    if (CPK[el]) return CPK[el];
+    if (METAL_COLOR[el]) return METAL_COLOR[el];
+    if (METAL[el]) return "#94a3b8";
+    return "#94a3b8";
+  }
+
+  function atomRadius(el) {
+    if (el === "H") return 0.28;
+    if (el === "C") return 0.42;
+    if (el === "N" || el === "O") return 0.40;
+    if (el === "F") return 0.38;
+    if (el === "S" || el === "P" || el === "Cl") return 0.48;
+    if (el === "Br" || el === "I") return 0.52;
+    if (METAL[el]) return 0.50;
+    return 0.44;
+  }
+
+  function hexToRgb(hex) {
+    var h = String(hex || "#888888").replace("#", "");
+    return {
+      r: parseInt(h.slice(0, 2), 16),
+      g: parseInt(h.slice(2, 4), 16),
+      b: parseInt(h.slice(4, 6), 16)
+    };
+  }
+
+  function shade(hex, amount) {
+    var c = hexToRgb(hex);
+    function ch(v) { return Math.max(0, Math.min(255, Math.round(v + amount))); }
+    return "rgb(" + ch(c.r) + "," + ch(c.g) + "," + ch(c.b) + ")";
+  }
+
+  function labelInk(hex) {
+    var c = hexToRgb(hex);
+    var y = (c.r * 299 + c.g * 587 + c.b * 114) / 1000;
+    return y > 160 ? "#142033" : "#ffffff";
+  }
+
+  function v3(x, y, z) { return { x: x, y: y, z: z }; }
+  function vadd(a, b) { return v3(a.x + b.x, a.y + b.y, a.z + b.z); }
+  function vsub(a, b) { return v3(a.x - b.x, a.y - b.y, a.z - b.z); }
+  function vscale(a, s) { return v3(a.x * s, a.y * s, a.z * s); }
+  function vdot(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+  function vcross(a, b) {
+    return v3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+  }
+  function vlen(a) { return Math.sqrt(vdot(a, a)) || 1e-8; }
+  function vnorm(a) { var L = vlen(a); return v3(a.x / L, a.y / L, a.z / L); }
+
+  function bondLength3(a, b, order) {
+    if (a === "H" || b === "H") return 1.02;
+    if (order >= 3) return 1.20;
+    if (order === 2) return 1.28;
+    return 1.46;
+  }
+
+  function idealDirs(steric) {
+    var i, out = [];
+    if (steric <= 1) return [v3(1, 0, 0)];
+    if (steric === 2) return [v3(1, 0, 0), v3(-1, 0, 0)];
+    if (steric === 3) {
+      for (i = 0; i < 3; i++) {
+        var a = -Math.PI / 2 + i * 2 * Math.PI / 3;
+        out.push(v3(Math.cos(a), Math.sin(a), 0));
+      }
+      return out;
+    }
+    if (steric === 4) {
+      var t = 1 / Math.sqrt(3);
+      return [v3(t, t, t), v3(t, -t, -t), v3(-t, t, -t), v3(-t, -t, t)];
+    }
+    if (steric === 5) {
+      out = [v3(0, 0, 1), v3(0, 0, -1)];
+      for (i = 0; i < 3; i++) {
+        var e = i * 2 * Math.PI / 3;
+        out.push(v3(Math.cos(e), Math.sin(e), 0));
+      }
+      return out;
+    }
+    return [v3(1, 0, 0), v3(-1, 0, 0), v3(0, 1, 0), v3(0, -1, 0), v3(0, 0, 1), v3(0, 0, -1)];
+  }
+
+  function rotateOnto(from, to) {
+    var f = vnorm(from);
+    var t = vnorm(to);
+    var axis = vcross(f, t);
+    var c = vdot(f, t);
+    var s = vlen(axis);
+    if (s < 1e-6) {
+      if (c > 0) return function (p) { return p; };
+      var helper = Math.abs(f.x) < 0.9 ? v3(1, 0, 0) : v3(0, 1, 0);
+      axis = vnorm(vcross(f, helper));
+      return function (p) {
+        return vsub(vscale(axis, 2 * vdot(axis, p)), p);
+      };
+    }
+    axis = vnorm(axis);
+    return function (p) {
+      var term1 = vscale(p, c);
+      var term2 = vscale(vcross(axis, p), s);
+      var term3 = vscale(axis, vdot(axis, p) * (1 - c));
+      return vadd(vadd(term1, term2), term3);
+    };
+  }
+
+  function twistAround(axis, angle) {
+    var u = vnorm(axis);
+    var c = Math.cos(angle);
+    var s = Math.sin(angle);
+    return function (p) {
+      var term1 = vscale(p, c);
+      var term2 = vscale(vcross(u, p), s);
+      var term3 = vscale(u, vdot(u, p) * (1 - c));
+      return vadd(vadd(term1, term2), term3);
+    };
+  }
+
+  function cloneModel(model) {
+    return {
+      atoms: (model.atoms || []).map(function (a) {
+        return { el: a.el, x: a.x, y: a.y, z: a.z, charge: a.charge || 0, r: a.r || atomRadius(a.el) };
+      }),
+      bonds: (model.bonds || []).map(function (b) { return { a: b.a, b: b.b, order: b.order || 1 }; }),
+      electrons: (model.electrons || []).map(function (e) { return { x: e.x, y: e.y, z: e.z }; }),
+      charges: (model.charges || []).map(function (c) { return { x: c.x, y: c.y, z: c.z, text: c.text }; }),
+      source: model.source || "vsepr",
+      note: model.note || ""
+    };
+  }
+
+  function centerModel(model) {
+    if (!model.atoms.length) return model;
+    var cx = 0, cy = 0, cz = 0;
+    model.atoms.forEach(function (a) { cx += a.x; cy += a.y; cz += a.z; });
+    cx /= model.atoms.length; cy /= model.atoms.length; cz /= model.atoms.length;
+    function shift(p) { p.x -= cx; p.y -= cy; p.z -= cz; }
+    model.atoms.forEach(shift);
+    (model.electrons || []).forEach(shift);
+    (model.charges || []).forEach(shift);
+    return model;
+  }
+
+  function modelFromCoords(mol, source) {
+    var model = { atoms: [], bonds: [], electrons: [], charges: [], source: source || "coords", note: "" };
+    mol.atoms.forEach(function (atom) {
+      model.atoms.push({
+        el: atom.el,
+        x: atom.x,
+        y: atom.y,
+        z: atom.z || 0,
+        charge: atom.charge || 0,
+        r: atomRadius(atom.el)
+      });
+    });
+    mol.bonds.forEach(function (bond) {
+      model.bonds.push({ a: bond.a, b: bond.b, order: bond.order || 1 });
+    });
+    if (mol.brackets && mol.charge) {
+      var maxX = -Infinity;
+      model.atoms.forEach(function (a) { if (a.x > maxX) maxX = a.x; });
+      model.charges.push({ x: maxX + 0.85, y: 0.75, z: 0.2, text: chargeMark(mol.charge) });
+    }
+    return centerModel(model);
+  }
+
+  function relaxBonds(mol, pos, placed) {
+    var iter, i;
+    for (iter = 0; iter < 70; iter++) {
+      mol.bonds.forEach(function (bond) {
+        if (!placed[bond.a] || !placed[bond.b]) return;
+        var a = pos[bond.a];
+        var b = pos[bond.b];
+        var d = vsub(b, a);
+        var L = vlen(d);
+        var target = bondLength3(mol.atoms[bond.a].el, mol.atoms[bond.b].el, bond.order);
+        var diff = (L - target) / L * 0.45;
+        var move = vscale(d, diff);
+        pos[bond.a] = vadd(a, move);
+        pos[bond.b] = vsub(b, move);
+      });
+    }
+  }
+
+  function setPairAngle(pos, c, i, j, degrees) {
+    var center = pos[c];
+    var va = vsub(pos[i], center);
+    var vb = vsub(pos[j], center);
+    var la = vlen(va);
+    var lb = vlen(vb);
+    var axis = vcross(va, vb);
+    if (vlen(axis) < 1e-5) axis = v3(0, 0, 1);
+    var current = Math.acos(Math.max(-1, Math.min(1, vdot(vnorm(va), vnorm(vb)))));
+    var target = degrees * Math.PI / 180;
+    var rot = twistAround(axis, -(target - current) / 2);
+    var rot2 = twistAround(axis, (target - current) / 2);
+    pos[i] = vadd(center, vscale(vnorm(rot(va)), la));
+    pos[j] = vadd(center, vscale(vnorm(rot2(vb)), lb));
+  }
+
+  function applyClassroomAngles(mol, pos) {
+    mol.atoms.forEach(function (atom, i) {
+      var nbs = neighbors(mol, i);
+      var lone = atom.lone || 0;
+      if (nbs.length === 2 && lone === 2) {
+        setPairAngle(pos, i, nbs[0].j, nbs[1].j, atom.el === "S" ? 92 : 104.5);
+      } else if (nbs.length === 3 && lone === 1) {
+        var pass;
+        for (pass = 0; pass < 4; pass++) {
+          setPairAngle(pos, i, nbs[0].j, nbs[1].j, 107);
+          setPairAngle(pos, i, nbs[1].j, nbs[2].j, 107);
+          setPairAngle(pos, i, nbs[2].j, nbs[0].j, 107);
+        }
+      }
+    });
+  }
+
+  function buildMol3D(mol) {
+    if (!mol || !mol.atoms.length) return { atoms: [], bonds: [], electrons: [], charges: [], source: "vsepr" };
+    if (mol.pubchem && mol.atoms.some(function (atom) { return atom.z; })) {
+      return modelFromCoords(mol, mol.coordSource || "pubchem3d");
+    }
+    var n = mol.atoms.length;
+    var pos = new Array(n);
+    var placed = new Array(n);
+    var i;
+    for (i = 0; i < n; i++) placed[i] = false;
+
+    var root = 0;
+    mol.atoms.forEach(function (atom, idx) {
+      var score = neighbors(mol, idx).length * 10 + (atom.el === "H" ? 0 : 3);
+      var best = neighbors(mol, root).length * 10 + (mol.atoms[root].el === "H" ? 0 : 3);
+      if (score > best) root = idx;
+    });
+    pos[root] = v3(0, 0, 0);
+    placed[root] = true;
+    var queue = [root];
+
+    function placeAround(atomIndex) {
+      var nbs = neighbors(mol, atomIndex);
+      var known = [];
+      var unknown = [];
+      nbs.forEach(function (nb) {
+        if (placed[nb.j]) known.push(nb);
+        else unknown.push(nb);
+      });
+      if (!unknown.length) return;
+      var steric = Math.max(nbs.length + (mol.atoms[atomIndex].lone || 0), nbs.length, 1);
+      if (steric > 6) steric = 6;
+      var slots = idealDirs(steric).map(function (d) { return v3(d.x, d.y, d.z); });
+      var used = [];
+      if (known.length) {
+        var toKnown = vnorm(vsub(pos[known[0].j], pos[atomIndex]));
+        var align = rotateOnto(slots[0], toKnown);
+        slots = slots.map(align);
+        if (known.length === 1 && steric >= 3) {
+          var spin = twistAround(toKnown, (atomIndex % 5) * 0.7 + 0.35);
+          slots = slots.map(spin);
+        }
+        known.forEach(function (nb) {
+          var dir = vnorm(vsub(pos[nb.j], pos[atomIndex]));
+          var best = -1;
+          var bestDot = -2;
+          slots.forEach(function (slot, si) {
+            if (used[si]) return;
+            var d = vdot(slot, dir);
+            if (d > bestDot) { bestDot = d; best = si; }
+          });
+          if (best >= 0) used[best] = true;
+        });
+      }
+      unknown.forEach(function (nb, ui) {
+        var slotIndex = -1;
+        var s;
+        for (s = 0; s < slots.length; s++) {
+          if (!used[s]) { slotIndex = s; break; }
+        }
+        if (slotIndex < 0) slotIndex = ui % slots.length;
+        used[slotIndex] = true;
+        var dir = slots[slotIndex] || v3(1, 0, 0);
+        var len = bondLength3(mol.atoms[atomIndex].el, mol.atoms[nb.j].el, nb.order);
+        pos[nb.j] = vadd(pos[atomIndex], vscale(vnorm(dir), len));
+        placed[nb.j] = true;
+        queue.push(nb.j);
+      });
+    }
+
+    while (queue.length) placeAround(queue.shift());
+    for (i = 0; i < n; i++) {
+      if (!placed[i]) {
+        pos[i] = v3(i * 1.6, 2.2, 0);
+        placed[i] = true;
+        queue.push(i);
+        while (queue.length) placeAround(queue.shift());
+      }
+    }
+    relaxBonds(mol, pos, placed);
+    var maxSteric = 0;
+    mol.atoms.forEach(function (atom, idx) {
+      maxSteric = Math.max(maxSteric, neighbors(mol, idx).length + (atom.lone || 0));
+    });
+    if (maxSteric <= 3) {
+      for (i = 0; i < n; i++) pos[i].z = 0;
+      relaxBonds(mol, pos, placed);
+      for (i = 0; i < n; i++) pos[i].z = 0;
+    }
+    applyClassroomAngles(mol, pos);
+    mol.atoms.forEach(function (atom, idx) {
+      var nbs = neighbors(mol, idx);
+      if (nbs.length !== 1) return;
+      var host = nbs[0].j;
+      var d = vsub(pos[idx], pos[host]);
+      var L = vlen(d);
+      var target = bondLength3(atom.el, mol.atoms[host].el, nbs[0].order);
+      pos[idx] = vadd(pos[host], vscale(d, target / L));
+    });
+
+    var model = { atoms: [], bonds: [], electrons: [], charges: [], source: "vsepr", note: "" };
+    mol.atoms.forEach(function (atom, idx) {
+      model.atoms.push({
+        el: atom.el, x: pos[idx].x, y: pos[idx].y, z: pos[idx].z,
+        charge: atom.charge || 0, r: atomRadius(atom.el)
+      });
+    });
+    mol.bonds.forEach(function (bond) {
+      model.bonds.push({ a: bond.a, b: bond.b, order: bond.order || 1 });
+    });
+    if (mol.brackets && mol.charge) {
+      var maxX = -Infinity, maxY = -Infinity;
+      model.atoms.forEach(function (a) {
+        if (a.x > maxX) maxX = a.x;
+        if (a.y > maxY) maxY = a.y;
+      });
+      model.charges.push({ x: maxX + 0.7, y: maxY + 0.45, z: 0.25, text: chargeMark(mol.charge) });
+    }
+    return centerModel(model);
+  }
+
+  function elementElectrons(valence) {
+    var sites = idealDirs(valence <= 2 ? 2 : valence <= 4 ? 4 : valence <= 6 ? 6 : 8);
+    if (valence === 1) sites = [v3(0, 1, 0)];
+    var electrons = [];
+    var i;
+    if (valence <= 4) {
+      for (i = 0; i < valence; i++) {
+        var d = vnorm(sites[i % sites.length]);
+        electrons.push(vscale(d, 1.15));
+      }
+    } else {
+      var pairs = Math.floor(valence / 2);
+      var single = valence % 2;
+      for (i = 0; i < pairs; i++) {
+        var dir = vnorm(sites[i % sites.length]);
+        var side = vnorm(vcross(dir, Math.abs(dir.y) < 0.9 ? v3(0, 1, 0) : v3(1, 0, 0)));
+        electrons.push(vadd(vscale(dir, 1.15), vscale(side, 0.12)));
+        electrons.push(vadd(vscale(dir, 1.15), vscale(side, -0.12)));
+      }
+      if (single) electrons.push(vscale(vnorm(sites[pairs % sites.length]), 1.15));
+    }
+    return electrons;
+  }
+
+  function buildElement3D(rec) {
+    var model = {
+      atoms: [{ el: rec.symbol, x: 0, y: 0, z: 0, charge: 0, r: 0.72 }],
+      bonds: [],
+      electrons: elementElectrons(rec.valence),
+      charges: [],
+      source: "element",
+      note: "Valence electrons are shown around the atom so you can spin the model and count them."
+    };
+    return model;
+  }
+
+  function shiftModel(model, dx, dy, dz) {
+    function move(p) { p.x += dx; p.y += dy; p.z += dz; }
+    model.atoms.forEach(move);
+    (model.electrons || []).forEach(move);
+    (model.charges || []).forEach(move);
+    return model;
+  }
+
+  function appendModel(dest, src) {
+    var base = dest.atoms.length;
+    src.atoms.forEach(function (a) { dest.atoms.push(a); });
+    src.bonds.forEach(function (b) { dest.bonds.push({ a: b.a + base, b: b.b + base, order: b.order }); });
+    (src.electrons || []).forEach(function (e) { dest.electrons.push(e); });
+    (src.charges || []).forEach(function (c) { dest.charges.push(c); });
+  }
+
+  function monoIonModel(symbol, charge) {
+    var model = {
+      atoms: [{ el: symbol, x: 0, y: 0, z: 0, charge: charge, r: atomRadius(symbol) + 0.06 }],
+      bonds: [],
+      electrons: [],
+      charges: [{ x: 0.72, y: 0.62, z: 0.2, text: chargeMark(charge) }],
+      source: "ionic",
+      note: ""
+    };
+    return model;
+  }
+
+  function rockSaltModel(cation, anion, catCharge, anCharge) {
+    var model = { atoms: [], bonds: [], electrons: [], charges: [], source: "ionic", note: "A small piece of the ionic crystal. Opposite charges sit next to each other." };
+    var spots = [
+      [0, 0, 0, cation, catCharge], [1, 1, 0, cation, catCharge], [1, 0, 1, cation, catCharge], [0, 1, 1, cation, catCharge],
+      [1, 0, 0, anion, anCharge], [0, 1, 0, anion, anCharge], [0, 0, 1, anion, anCharge], [1, 1, 1, anion, anCharge]
+    ];
+    spots.forEach(function (sp) {
+      model.atoms.push({
+        el: sp[3], x: (sp[0] - 0.5) * 2.05, y: (sp[1] - 0.5) * 2.05, z: (sp[2] - 0.5) * 2.05,
+        charge: sp[4], r: atomRadius(sp[3])
+      });
+    });
+    model.charges.push({ x: 1.85, y: 1.55, z: 0.3, text: chargeMark(catCharge) + " / " + chargeMark(anCharge) });
+    return centerModel(model);
+  }
+
+  function buildIonic3D(ionic) {
+    var parsed = ionic && ionic.parsed;
+    var pieces = (ionic && ionic.pieces) || [];
+    if (parsed && !parsed.cation.poly && !parsed.anion.poly && parsed.catCount === 1 && parsed.anCount === 1) {
+      return rockSaltModel(parsed.cation.symbol, parsed.anion.symbol, parsed.cation.charge, parsed.anion.charge);
+    }
+    var model = { atoms: [], bonds: [], electrons: [], charges: [], source: "ionic", note: "Ions are shown as separate pieces. Spin the model to see each ion in 3D." };
+    var x = 0;
+    pieces.forEach(function (piece, idx) {
+      var part;
+      if (piece.mol) part = buildMol3D(piece.mol);
+      else if (piece.cation) part = monoIonModel(piece.cation, piece.charge);
+      else part = monoIonModel(piece.anion, piece.charge);
+      var minX = Infinity, maxX = -Infinity;
+      part.atoms.forEach(function (a) {
+        minX = Math.min(minX, a.x - a.r);
+        maxX = Math.max(maxX, a.x + a.r);
+      });
+      if (!isFinite(minX)) { minX = -0.5; maxX = 0.5; }
+      var width = maxX - minX;
+      shiftModel(part, x - minX, (idx % 2) * 0.15, (idx % 2 ? 0.25 : -0.15));
+      appendModel(model, part);
+      x += width + 1.15;
+    });
+    return centerModel(model);
+  }
+
+  function buildResult3D(result) {
+    if (!result || result.status !== "found") return null;
+    if (result.kind === "element") return buildElement3D(ELEMENTS[result.main.formula]);
+    if (result.kind === "ionic") return buildIonic3D(result.main.ionic);
+    if (result.main.model3d) return cloneModel(result.main.model3d);
+    if (result.main.mol) return buildMol3D(result.main.mol);
+    return null;
+  }
+
+  function molFromPubchem3d(record) {
+    var atoms = record.atoms;
+    var bonds = record.bonds || { aid1: [], aid2: [], order: [] };
+    var coords = record.coords && record.coords[0];
+    if (!atoms || !coords || !coords.conformers || !coords.conformers[0]) return null;
+    var conf = coords.conformers[0];
+    if (!conf.z || !conf.z.length) return null;
+    var mol = emptyMol();
+    var idToIndex = {};
+    var charges = {};
+    (atoms.charge || []).forEach(function (row) { charges[row.aid] = row.value; });
+    var i;
+    for (i = 0; i < atoms.aid.length; i++) {
+      idToIndex[atoms.aid[i]] = mol.atoms.length;
+      addAtom(mol, Z_TO_SYMBOL[atoms.element[i]] || "X", conf.x[i], conf.y[i], { charge: charges[atoms.aid[i]] || 0 });
+      mol.atoms[mol.atoms.length - 1].z = conf.z[i];
+    }
+    for (i = 0; i < (bonds.aid1 || []).length; i++) {
+      addBond(mol, idToIndex[bonds.aid1[i]], idToIndex[bonds.aid2[i]], bonds.order[i] || 1);
+    }
+    mol.pubchem = true;
+    mol.coordSource = "pubchem3d";
+    return modelFromCoords(mol, "pubchem3d");
+  }
+
+  function createViewer3D(canvas, model, options) {
+    options = options || {};
+    var state = {
+      yaw: 0.7,
+      pitch: 0.42,
+      zoom: 1,
+      auto: !!options.auto,
+      labels: options.labels !== false,
+      dragging: false
+    };
+
+    function scoreView(yaw, pitch) {
+      var cy = Math.cos(yaw), sy = Math.sin(yaw);
+      var cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var pts = model.atoms.map(function (atom) {
+        var x1 = atom.x * cy + atom.z * sy;
+        var z1 = -atom.x * sy + atom.z * cy;
+        var y2 = atom.y * cp - z1 * sp;
+        return { x: x1, y: y2, r: atom.r };
+      });
+      var score = 0;
+      var i, j;
+      for (i = 0; i < pts.length; i++) {
+        for (j = i + 1; j < pts.length; j++) {
+          var dx = pts[i].x - pts[j].x;
+          var dy = pts[i].y - pts[j].y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          var need = (pts[i].r + pts[j].r) * 0.92;
+          score += dist;
+          if (dist < need) score -= (need - dist) * 8;
+        }
+      }
+      return score;
+    }
+
+    (function pickView() {
+      var best = { yaw: state.yaw, pitch: state.pitch, score: -Infinity };
+      var yi, pi;
+      for (yi = 0; yi < 12; yi++) {
+        for (pi = 0; pi < 7; pi++) {
+          var yaw = yi * Math.PI / 6;
+          var pitch = -0.9 + pi * 0.3;
+          var score = scoreView(yaw, pitch);
+          if (score > best.score) best = { yaw: yaw, pitch: pitch, score: score };
+        }
+      }
+      state.yaw = best.yaw;
+      state.pitch = best.pitch;
+      state.homeYaw = best.yaw;
+      state.homePitch = best.pitch;
+    })();
+    var raf = 0;
+    var alive = true;
+    var pointers = {};
+    var lastPinch = 0;
+    var lockedScroll = null;
+
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.max(280, Math.round(rect.width));
+      var h = Math.max(260, Math.round(rect.height));
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      var ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx: ctx, w: w, h: h };
+    }
+
+    function project(p, view) {
+      var cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+      var x1 = p.x * cy + p.z * sy;
+      var z1 = -p.x * sy + p.z * cy;
+      var cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      var y2 = p.y * cp - z1 * sp;
+      var z2 = p.y * sp + z1 * cp;
+      var persp = 7.5 / (7.5 + z2);
+      return {
+        x: view.w / 2 + x1 * view.scale * persp,
+        y: view.h / 2 - y2 * view.scale * persp,
+        z: z2,
+        s: persp
+      };
+    }
+
+    function drawSphere(ctx, x, y, r, color) {
+      var g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.38, r * 0.12, x, y, r);
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.18, shade(color, 40));
+      g.addColorStop(0.62, color);
+      g.addColorStop(1, shade(color, -55));
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x - r * 0.28, y - r * 0.32, Math.max(1.4, r * 0.16), 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,0.72)";
+      ctx.fill();
+    }
+
+    function drawTube(ctx, a, b, radius, color) {
+      var dx = b.x - a.x;
+      var dy = b.y - a.y;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var px = -dy / len * radius;
+      var py = dx / len * radius;
+      ctx.beginPath();
+      ctx.moveTo(a.x + px, a.y + py);
+      ctx.lineTo(b.x + px, b.y + py);
+      ctx.arc(b.x, b.y, radius, Math.atan2(py, px), Math.atan2(-py, -px));
+      ctx.lineTo(a.x - px, a.y - py);
+      ctx.arc(a.x, a.y, radius, Math.atan2(-py, -px), Math.atan2(py, px));
+      ctx.closePath();
+      var grad = ctx.createLinearGradient(a.x + px, a.y + py, a.x - px, a.y - py);
+      grad.addColorStop(0, shade(color, 50));
+      grad.addColorStop(0.45, color);
+      grad.addColorStop(1, shade(color, -45));
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    function draw() {
+      if (!alive) return;
+      var view = resize();
+      var ctx = view.ctx;
+      ctx.clearRect(0, 0, view.w, view.h);
+      ctx.fillStyle = "#f4f7fb";
+      ctx.fillRect(0, 0, view.w, view.h);
+
+      var span = 1.6;
+      model.atoms.forEach(function (a) {
+        span = Math.max(span, Math.abs(a.x) + a.r, Math.abs(a.y) + a.r, Math.abs(a.z) + a.r);
+      });
+      (model.electrons || []).forEach(function (e) {
+        span = Math.max(span, Math.abs(e.x) + 0.2, Math.abs(e.y) + 0.2, Math.abs(e.z) + 0.2);
+      });
+      model.charges.forEach(function (ch) {
+        span = Math.max(span, Math.abs(ch.x) + 0.4, Math.abs(ch.y) + 0.4, Math.abs(ch.z) + 0.4);
+      });
+      view.scale = Math.min(view.w, view.h) * 0.46 / span * state.zoom;
+
+      var projected = model.atoms.map(function (atom) {
+        var p = project(atom, view);
+        p.r = Math.max(5, atom.r * view.scale * p.s);
+        p.atom = atom;
+        return p;
+      });
+
+      var items = [];
+      model.bonds.forEach(function (bond) {
+        var a = projected[bond.a];
+        var b = projected[bond.b];
+        if (!a || !b) return;
+        items.push({ kind: "bond", z: (a.z + b.z) / 2, bond: bond, a: a, b: b });
+      });
+      projected.forEach(function (p, idx) {
+        items.push({ kind: "atom", z: p.z, p: p, idx: idx });
+      });
+      (model.electrons || []).forEach(function (e) {
+        var p = project(e, view);
+        items.push({ kind: "electron", z: p.z, p: p });
+      });
+      items.sort(function (a, b) { return a.z - b.z; });
+
+      items.forEach(function (item) {
+        if (item.kind === "bond") {
+          var order = item.bond.order || 1;
+          var dx = item.b.x - item.a.x;
+          var dy = item.b.y - item.a.y;
+          var len = Math.sqrt(dx * dx + dy * dy) || 1;
+          var px = -dy / len;
+          var py = dx / len;
+          var radius = Math.max(2.2, 0.09 * view.scale * ((item.a.s + item.b.s) / 2));
+          var offsets = order === 1 ? [0] : order === 2 ? [-radius * 2.3, radius * 2.3] : [-radius * 3.1, 0, radius * 3.1];
+          offsets.forEach(function (off) {
+            drawTube(ctx,
+              { x: item.a.x + px * off, y: item.a.y + py * off },
+              { x: item.b.x + px * off, y: item.b.y + py * off },
+              order === 1 ? radius : radius * 0.62,
+              "#6b7280");
+          });
+        } else if (item.kind === "atom") {
+          drawSphere(ctx, item.p.x, item.p.y, item.p.r, atomColor(item.p.atom.el));
+          if (state.labels) {
+            ctx.fillStyle = labelInk(atomColor(item.p.atom.el));
+            ctx.font = "800 " + Math.max(11, Math.round(item.p.r * 0.95)) + "px Nunito, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(item.p.atom.el, item.p.x, item.p.y + 0.5);
+          }
+        } else if (item.kind === "electron") {
+          drawSphere(ctx, item.p.x, item.p.y, Math.max(3.2, 0.11 * view.scale * item.p.s), "#2563eb");
+        }
+      });
+
+      (model.charges || []).forEach(function (ch) {
+        var p = project(ch, view);
+        ctx.font = "800 20px Nunito, sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "rgba(255,255,255,0.92)";
+        ctx.strokeText(ch.text, p.x, p.y);
+        ctx.fillStyle = "#9a3412";
+        ctx.fillText(ch.text, p.x, p.y);
+      });
+    }
+
+    function tick() {
+      if (!alive) return;
+      if (state.auto && !state.dragging) state.yaw += 0.01;
+      draw();
+      raf = requestAnimationFrame(tick);
+    }
+
+    function pointerList() {
+      return Object.keys(pointers).map(function (k) { return pointers[k]; });
+    }
+
+    function onPointerDown(event) {
+      canvas.setPointerCapture(event.pointerId);
+      pointers[event.pointerId] = { x: event.clientX, y: event.clientY };
+      state.dragging = true;
+      lockedScroll = window.scrollY;
+      event.preventDefault();
+    }
+
+    function onPointerMove(event) {
+      if (!pointers[event.pointerId]) return;
+      var prev = pointers[event.pointerId];
+      var pts = pointerList();
+      if (pts.length >= 2) {
+        pointers[event.pointerId] = { x: event.clientX, y: event.clientY };
+        var now = pointerList();
+        var dx = now[0].x - now[1].x;
+        var dy = now[0].y - now[1].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (lastPinch) {
+          state.zoom = Math.max(0.45, Math.min(2.8, state.zoom * (dist / lastPinch)));
+        }
+        lastPinch = dist;
+      } else {
+        state.yaw += (event.clientX - prev.x) * 0.01;
+        state.pitch += (event.clientY - prev.y) * 0.01;
+        state.pitch = Math.max(-1.4, Math.min(1.4, state.pitch));
+        pointers[event.pointerId] = { x: event.clientX, y: event.clientY };
+      }
+      if (lockedScroll != null && window.scrollY !== lockedScroll) window.scrollTo(0, lockedScroll);
+      event.preventDefault();
+    }
+
+    function onPointerUp(event) {
+      delete pointers[event.pointerId];
+      if (!pointerList().length) {
+        state.dragging = false;
+        lastPinch = 0;
+        var keep = lockedScroll;
+        lockedScroll = null;
+        if (keep != null) {
+          window.scrollTo(0, keep);
+          requestAnimationFrame(function () { window.scrollTo(0, keep); });
+        }
+      }
+    }
+
+    function onWheel(event) {
+      event.preventDefault();
+      state.zoom = Math.max(0.45, Math.min(2.8, state.zoom * (event.deltaY > 0 ? 0.92 : 1.08)));
+    }
+
+    function blockScroll(event) { event.preventDefault(); }
+    canvas.addEventListener("pointerdown", onPointerDown);
+    canvas.addEventListener("pointermove", onPointerMove);
+    canvas.addEventListener("pointerup", onPointerUp);
+    canvas.addEventListener("pointercancel", onPointerUp);
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+    canvas.addEventListener("touchstart", blockScroll, { passive: false });
+    canvas.addEventListener("touchmove", blockScroll, { passive: false });
+    window.addEventListener("resize", draw);
+
+    tick();
+
+    return {
+      zoomBy: function (factor) {
+        state.zoom = Math.max(0.45, Math.min(2.8, state.zoom * factor));
+      },
+      reset: function () {
+        state.yaw = state.homeYaw;
+        state.pitch = state.homePitch;
+        state.zoom = 1;
+      },
+      setAuto: function (on) { state.auto = !!on; },
+      setLabels: function (on) { state.labels = !!on; },
+      getState: function () { return { yaw: state.yaw, pitch: state.pitch, zoom: state.zoom }; },
+      stop: function () {
+        alive = false;
+        if (raf) cancelAnimationFrame(raf);
+        canvas.removeEventListener("pointerdown", onPointerDown);
+        canvas.removeEventListener("pointermove", onPointerMove);
+        canvas.removeEventListener("pointerup", onPointerUp);
+        canvas.removeEventListener("pointercancel", onPointerUp);
+        canvas.removeEventListener("wheel", onWheel);
+        canvas.removeEventListener("touchstart", blockScroll);
+        canvas.removeEventListener("touchmove", blockScroll);
+        window.removeEventListener("resize", draw);
+      }
+    };
+  }
+
+
   function mount() {
     var form = document.getElementById("lewis-form");
     var input = document.getElementById("lewis-query");
@@ -1945,8 +2764,19 @@
     var token = 0;
     var lastResult = null;
     var opts = { lone: true, charge: true, explicitH: false };
+    var viewMode = "2d";
+    var view3d = { auto: false, labels: true };
+    var viewer = null;
+
+    function stopViewer() {
+      if (viewer) {
+        viewer.stop();
+        viewer = null;
+      }
+    }
 
     function showMessage(text, kind) {
+      stopViewer();
       box.textContent = "";
       var p = document.createElement("p");
       p.id = "lookup-message";
@@ -1969,6 +2799,7 @@
     }
 
     function render(result) {
+      stopViewer();
       lastResult = result;
       box.textContent = "";
       if (!result || result.status === "empty") {
@@ -2036,7 +2867,27 @@
         typeNode.textContent = type;
         card.appendChild(typeNode);
       }
-      if (result.kind !== "element") {
+      var switcher = document.createElement("div");
+      switcher.className = "view-switch";
+      switcher.setAttribute("role", "group");
+      switcher.setAttribute("aria-label", "Structure view");
+      function addModeButton(mode, label) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.setAttribute("aria-pressed", viewMode === mode ? "true" : "false");
+        button.addEventListener("click", function () {
+          if (viewMode === mode) return;
+          viewMode = mode;
+          render(lastResult);
+        });
+        switcher.appendChild(button);
+      }
+      addModeButton("2d", "2D Lewis");
+      addModeButton("3d", "3D Model");
+      card.appendChild(switcher);
+
+      if (viewMode === "2d" && result.kind !== "element") {
         var toggles = document.createElement("div");
         toggles.className = "toggle-row";
         function addToggle(key, label, checked) {
@@ -2057,12 +2908,76 @@
         if (result.main.pubchem) addToggle("explicitH", "Show hydrogens on carbon", opts.explicitH);
         card.appendChild(toggles);
       }
-      var stage = document.createElement("div");
-      stage.className = "lewis-stage";
-      stage.id = "lewis-stage";
-      var svg = renderSvg(result, opts);
-      if (svg) stage.appendChild(svg);
-      card.appendChild(stage);
+
+      if (viewMode === "3d") {
+        var model = buildResult3D(result);
+        var modelStage = document.createElement("div");
+        modelStage.className = "model-stage";
+        modelStage.id = "lewis-stage";
+        var canvas = document.createElement("canvas");
+        canvas.id = "lewis-3d";
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "Rotatable 3D model of " + (result.main.name || result.main.formula));
+        canvas.tabIndex = 0;
+        modelStage.appendChild(canvas);
+        var hint = document.createElement("p");
+        hint.className = "model-hint";
+        hint.textContent = "Drag to rotate · Scroll or pinch to zoom";
+        modelStage.appendChild(hint);
+        card.appendChild(modelStage);
+
+        var tools = document.createElement("div");
+        tools.className = "model-tools";
+        function addTool(label, onClick) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.textContent = label;
+          button.addEventListener("click", onClick);
+          tools.appendChild(button);
+          return button;
+        }
+        card.appendChild(tools);
+        if (model) {
+          addTool("+", function () { if (viewer) viewer.zoomBy(1.15); }).setAttribute("aria-label", "Zoom in");
+          addTool("−", function () { if (viewer) viewer.zoomBy(1 / 1.15); }).setAttribute("aria-label", "Zoom out");
+          addTool("Reset view", function () { if (viewer) viewer.reset(); });
+          var autoLab = document.createElement("label");
+          var autoCb = document.createElement("input");
+          autoCb.type = "checkbox";
+          autoCb.checked = view3d.auto;
+          autoCb.addEventListener("change", function () {
+            view3d.auto = autoCb.checked;
+            if (viewer) viewer.setAuto(view3d.auto);
+          });
+          autoLab.appendChild(autoCb);
+          autoLab.appendChild(document.createTextNode("Auto-rotate"));
+          tools.appendChild(autoLab);
+          var labelLab = document.createElement("label");
+          var labelCb = document.createElement("input");
+          labelCb.type = "checkbox";
+          labelCb.checked = view3d.labels;
+          labelCb.addEventListener("change", function () {
+            view3d.labels = labelCb.checked;
+            if (viewer) viewer.setLabels(view3d.labels);
+          });
+          labelLab.appendChild(labelCb);
+          labelLab.appendChild(document.createTextNode("Show atom labels"));
+          tools.appendChild(labelLab);
+        }
+        if (result.main.model3dNote || (model && model.note)) {
+          var modelNote = document.createElement("p");
+          modelNote.className = "result-note";
+          modelNote.textContent = result.main.model3dNote || model.note;
+          card.appendChild(modelNote);
+        }
+      } else {
+        var stage = document.createElement("div");
+        stage.className = "lewis-stage";
+        stage.id = "lewis-stage";
+        var svg = renderSvg(result, opts);
+        if (svg) stage.appendChild(svg);
+        card.appendChild(stage);
+      }
       var grid = document.createElement("div");
       grid.className = "fact-grid";
       if (result.kind === "element") {
@@ -2109,6 +3024,11 @@
         card.appendChild(steps);
       }
       box.appendChild(card);
+      if (viewMode === "3d") {
+        var liveCanvas = document.getElementById("lewis-3d");
+        var liveModel = buildResult3D(result);
+        if (liveCanvas && liveModel) viewer = createViewer3D(liveCanvas, liveModel, view3d);
+      }
     }
 
     function run(query) {
@@ -2152,6 +3072,7 @@
     lookupOffline: lookupOffline,
     searchPubChem: searchPubChem,
     renderSvg: renderSvg,
+    buildResult3D: buildResult3D,
     mount: mount,
     parseFormula: parseFormula,
     ELEMENTS: ELEMENTS
