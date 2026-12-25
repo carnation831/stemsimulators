@@ -18,7 +18,7 @@
   <title>Periodic Quest | STEM Simulators</title>
   <meta name="description" content="Play Periodic Quest Region 1, an original chemistry RPG. Catch wild elements, solve the spectrometer gate, and earn the Orbital Badge.">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/periodic-quest.css?v=6">
+  <link rel="stylesheet" href="../assets/periodic-quest.css?v=7">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
      data-tag-for-age-treatment="1"></script>
@@ -90,9 +90,9 @@
           <div class="pq-panel">
             <h2>Choose your starter element</h2>
             <div class="pq-starter-grid">
-              <button type="button" class="pq-choice" id="pq-pick-na"><img data-sprite="11" alt="Sodium creature"><span class="pq-choice-copy"><strong>Sodium · Na · #11</strong><span>Reactive Metal · fast, high attack</span></span></button>
-              <button type="button" class="pq-choice" id="pq-pick-o"><img data-sprite="8" alt="Oxygen creature"><span class="pq-choice-copy"><strong>Oxygen · O · #8</strong><span>Nonmetal · balanced and versatile</span></span></button>
-              <button type="button" class="pq-choice" id="pq-pick-cl"><img data-sprite="17" alt="Chlorine creature"><span class="pq-choice-copy"><strong>Chlorine · Cl · #17</strong><span>Halogen · aggressive electron-grabber</span></span></button>
+              <button type="button" class="pq-choice" id="pq-pick-na"><img data-sprite="11" alt="Sodium creature"><span class="pq-choice-copy"><strong>Sodium · Na · #11</strong><span>Primary: Reactive Metal · Secondary Attack: Halogens</span><span>Fast, high attack · halide salt former</span></span></button>
+              <button type="button" class="pq-choice" id="pq-pick-o"><img data-sprite="8" alt="Oxygen creature"><span class="pq-choice-copy"><strong>Oxygen · O · #8</strong><span>Primary: Nonmetal · Secondary Attack: Reactive Metals</span><span>Balanced · combustion and exothermic reactions</span></span></button>
+              <button type="button" class="pq-choice" id="pq-pick-cl"><img data-sprite="17" alt="Chlorine creature"><span class="pq-choice-copy"><strong>Chlorine · Cl · #17</strong><span>Primary: Halogen · Secondary Attack: Nonmetals</span><span>Aggressive electron-grabber · covalent bleach chemistry</span></span></button>
             </div>
           </div>
         </div>
@@ -114,6 +114,7 @@
             <h2>Menu</h2>
             <p class="pq-menu-inv" id="pq-menu-inv"></p>
             <div class="pq-menu-grid">
+              <button type="button" id="pq-menu-party">Party</button>
               <button type="button" id="pq-menu-index">Periodic Table</button>
               <button type="button" id="pq-menu-chart">Type Chart</button>
               <button type="button" id="pq-menu-save">Save</button>
@@ -154,6 +155,22 @@
               <button type="button" class="ghost" id="pq-save-close">Close</button>
             </div>
             <p style="margin-top:0.5rem"><label>Load a JSON file <input type="file" id="pq-save-file" accept=".json,application/json,text/plain"></label></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pq-party-panel" id="pq-party" hidden>
+        <div class="pq-party-wrap">
+          <h2>Party</h2>
+          <p>Inspect stats and moves, set a lead, or swap with Lab Storage.</p>
+          <div id="pq-party-list"></div>
+          <div id="pq-party-box" hidden>
+            <h3>Storage Box</h3>
+            <div id="pq-box-list"></div>
+          </div>
+          <div class="pq-party-detail" id="pq-party-detail" hidden></div>
+          <div class="pq-actions">
+            <button type="button" id="pq-party-close">Close</button>
           </div>
         </div>
       </div>
@@ -200,7 +217,7 @@
       <ul>
         <li><strong>Move:</strong> WASD or arrow keys. On a phone, use the D-pad under the canvas.</li>
         <li><strong>Talk / interact:</strong> Space, Enter, or the A button. Face Mr. Carneal, a starter element, a Recharger, a sign, a Lab Supply pickup, or the crystal gate.</li>
-        <li><strong>Menu:</strong> M, Esc, or the Menu button. Open the Periodic Table, type chart, Save, or Save Code. The menu also lists your Lab Glassware.</li>
+        <li><strong>Menu:</strong> M, Esc, or the Menu button. Open Party to inspect stats, moves, and Lab Storage, plus the Periodic Table, type chart, Save, or Save Code. The menu also lists your Lab Glassware.</li>
         <li><strong>Start:</strong> In the lab, pick Sodium, Oxygen, or Chlorine. You receive 8 Beakers and the Periodic Table.</li>
         <li><strong>Catch:</strong> Walk in Route 1 grass. Weaken a wild element, then open Glassware and throw a Beaker, Graduated Cylinder, Erlenmeyer Flask, or Volumetric Flask. Better glassware has a higher catch rate. Party holds 6; extras go to Lab Storage.</li>
         <li><strong>Heal:</strong> Use the Recharger in the lab or Element Town.</li>
@@ -242,7 +259,7 @@
   </footer>
   <script src="../assets/site.js" defer></script>
   <script src="../assets/periodic-quest-sprites.js?v=3" defer></script>
-  <script src="../assets/periodic-quest-art.js?v=6" defer></script>
-  <script src="../assets/periodic-quest.js?v=6" defer></script>
+  <script src="../assets/periodic-quest-art.js?v=7" defer></script>
+  <script src="../assets/periodic-quest.js?v=7" defer></script>
 </body>
 </html>

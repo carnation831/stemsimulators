@@ -47,18 +47,40 @@
     alloy: { name: "Alloy Bash", type: "TM", power: 45, acc: 100 },
     circuit: { name: "Circuit Pulse", type: "ML", power: 40, acc: 100 },
     ionize: { name: "Ion Trail", type: "RA", power: 50, acc: 90 },
-    rust: { name: "Oxidation Bite", type: "HA", power: 50, acc: 95 }
+    rust: { name: "Oxidation Bite", type: "HA", power: 50, acc: 95 },
+    kindle: { name: "Kindle Charge", type: "RM", power: 0, acc: 100, buff: "atk" },
+    veil: { name: "Halide Veil", type: "HA", power: 0, acc: 100, buff: "def" },
+    lattice: { name: "Lattice Guard", type: "ML", power: 0, acc: 100, buff: "def" },
+    surge: { name: "Orbital Surge", type: "RA", power: 0, acc: 100, buff: "atk" }
   };
 
   const LEARN = {
-    RM: ["spark", "burst", "oxide", "catalyst"],
-    HA: ["snatch", "rust", "burst", "oxide"],
-    NG: ["flash", "barrier", "chill", "bond"],
-    TM: ["alloy", "catalyst", "oxide", "spark"],
-    NM: ["valence", "bond", "burst", "oxide"],
-    ML: ["circuit", "oxide", "catalyst", "flash"],
-    RA: ["ionize", "flash", "barrier", "burst"]
+    RM: ["spark", "kindle", "burst"],
+    HA: ["snatch", "veil", "rust"],
+    NG: ["flash", "barrier", "chill"],
+    TM: ["alloy", "catalyst"],
+    NM: ["valence", "oxide", "bond"],
+    ML: ["circuit", "lattice"],
+    RA: ["ionize", "surge"]
   };
+
+  const SECONDARY_ATTACK = {
+    RM: ["burst", "spark"],
+    HA: ["rust", "snatch"],
+    NG: ["chill", "flash"],
+    TM: ["alloy"],
+    NM: ["valence", "bond"],
+    ML: ["circuit"],
+    RA: ["ionize"]
+  };
+
+  const SECONDARY_REGION1 = {
+    1: "RM", 2: "RA", 3: "ML", 4: "TM", 5: "NM", 6: "ML", 7: "NG", 8: "RM",
+    9: "RM", 10: "ML", 11: "HA", 12: "TM", 13: "RM", 14: "NM", 15: "RM", 16: "HA",
+    17: "NM", 18: "TM", 19: "NM", 20: "TM", 26: "HA", 29: "ML"
+  };
+
+  const SECONDARY_DEFAULT = { TM: "ML", RM: "TM", HA: "NM", NG: "ML", NM: "HA", ML: "NM", RA: "TM" };
 
   const PT_RAW = [
     [1, "H", "Hydrogen", "NM", 1], [2, "He", "Helium", "NG", 1],
@@ -239,6 +261,7 @@
       symbol: row[1],
       name: row[2],
       type: row[3],
+      secondaryType: SECONDARY_REGION1[row[0]] || SECONDARY_DEFAULT[row[3]] || "NM",
       period: row[4],
       region1: REGION1.indexOf(row[0]) !== -1
     };
@@ -269,6 +292,11 @@
     lanthanides: document.getElementById("pq-lanthanides"),
     actinides: document.getElementById("pq-actinides"),
     detail: document.getElementById("pq-detail"),
+    party: document.getElementById("pq-party"),
+    partyList: document.getElementById("pq-party-list"),
+    partyBox: document.getElementById("pq-party-box"),
+    boxList: document.getElementById("pq-box-list"),
+    partyDetail: document.getElementById("pq-party-detail"),
     chart: document.getElementById("pq-chart"),
     puzzle: document.getElementById("pq-puzzle"),
     puzzleText: document.getElementById("pq-puzzle-text"),
@@ -330,7 +358,43 @@
     }
     data.inventory.glassware = next;
     delete data.inventory.capsules;
+    migratePartyMoves(data);
     return data;
+  }
+
+  function firstUnused(ids, used) {
+    for (let i = 0; i < ids.length; i++) {
+      if (used.indexOf(ids[i]) === -1) return ids[i];
+    }
+    return null;
+  }
+
+  function movesFor(z, level) {
+    const el = ELEMENTS[z];
+    if (!el) return [];
+    const primary = LEARN[el.type] || LEARN.NM;
+    const moves = [];
+    if (primary[0]) moves.push(primary[0]);
+    if (primary[1] && moves.indexOf(primary[1]) === -1) moves.push(primary[1]);
+    const secondary = firstUnused(SECONDARY_ATTACK[el.secondaryType] || SECONDARY_ATTACK.NM, moves);
+    if (secondary) moves.push(secondary);
+    if (level >= 8) {
+      const fourth = firstUnused(primary, moves) ||
+        firstUnused(SECONDARY_ATTACK[el.secondaryType] || [], moves) ||
+        firstUnused(["oxide", "catalyst", "barrier", "bond"], moves);
+      if (fourth) moves.push(fourth);
+    }
+    return moves;
+  }
+
+  function migrateCreature(mon) {
+    if (!mon || !ELEMENTS[mon.z]) return;
+    mon.moves = movesFor(mon.z, mon.level || 1);
+  }
+
+  function migratePartyMoves(data) {
+    (data.party || []).forEach(migrateCreature);
+    (data.box || []).forEach(migrateCreature);
   }
 
   function restoreWorldFlags() {
@@ -401,7 +465,6 @@
 
   function makeCreature(z, level) {
     const st = statsAt(z, level);
-    const moves = LEARN[ELEMENTS[z].type].slice(0, level >= 8 ? 4 : 3);
     return {
       id: "c" + z + "-" + Math.random().toString(36).slice(2, 8),
       z: z,
@@ -409,7 +472,7 @@
       xp: 0,
       hp: st.maxHp,
       maxHp: st.maxHp,
-      moves: moves
+      moves: movesFor(z, level)
     };
   }
 
@@ -418,7 +481,7 @@
     const ratio = mon.maxHp ? mon.hp / mon.maxHp : 1;
     mon.maxHp = st.maxHp;
     mon.hp = Math.max(1, Math.round(st.maxHp * ratio));
-    mon.moves = LEARN[ELEMENTS[mon.z].type].slice(0, mon.level >= 8 ? 4 : 3);
+    mon.moves = movesFor(mon.z, mon.level);
   }
 
   function xpNeed(level) { return 12 + level * 8; }
@@ -705,7 +768,7 @@
     sky.addColorStop(1, "#0f766e");
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-    const pickerOpen = !!(battle && battle.menu === "glassware");
+    const pickerOpen = !!(battle && (battle.menu === "glassware" || battle.menu === "fight"));
     const foePlatY = pickerOpen ? 142 : 214;
     const allyPlatY = pickerOpen ? 228 : 348;
     const foeY = pickerOpen ? 98 : 162;
@@ -752,7 +815,7 @@
 
   /* ---------- UI helpers ---------- */
   function hideAll() {
-    ["title", "dialogue", "starter", "battle", "menu", "index", "chart", "puzzle", "save"].forEach(function (k) {
+    ["title", "dialogue", "starter", "battle", "menu", "party", "index", "chart", "puzzle", "save"].forEach(function (k) {
       if (ui[k]) ui[k].hidden = true;
     });
   }
@@ -1225,7 +1288,7 @@
     ui.battleLog.textContent = battle.log;
     ui.battleMenu.innerHTML = "";
     ui.battleMenu.classList.toggle("pq-glass-grid", battle.menu === "glassware");
-    ui.battle.classList.toggle("pq-glass-open", battle.menu === "glassware");
+    ui.battle.classList.toggle("pq-glass-open", battle.menu === "glassware" || battle.menu === "fight");
     if (ui.throwPreview) {
       if (battle.throwId && GLASSWARE[battle.throwId]) {
         ui.throwPreview.hidden = false;
@@ -1245,8 +1308,8 @@
         else openChart();
       });
     } else if (battle.menu === "fight") {
-      ally.moves.forEach(function (id) {
-        addBattleBtn(MOVES[id].name, function () { useMove(id); });
+      (ally.moves && ally.moves.length ? ally.moves : movesFor(ally.z, ally.level)).forEach(function (id) {
+        addMoveBtn(id, function () { useMove(id); });
       });
       addBattleBtn("Back", function () { battle.menu = "main"; renderBattle(); });
     } else if (battle.menu === "party") {
@@ -1271,6 +1334,28 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.textContent = label;
+    btn.addEventListener("click", fn);
+    ui.battleMenu.appendChild(btn);
+  }
+
+  function movePowerLabel(move) {
+    if (!move) return "";
+    if (move.buff === "atk") return "Buff: +ATK";
+    if (move.buff === "def") return "Buff: +DEF";
+    return "Power " + move.power;
+  }
+
+  function addMoveBtn(id, fn) {
+    const move = MOVES[id];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pq-move-btn";
+    btn.setAttribute("data-move", id);
+    if (!move) {
+      btn.textContent = id;
+    } else {
+      btn.innerHTML = "<strong>" + move.name + "</strong><small>" + move.type + " · " + movePowerLabel(move) + " · Acc " + move.acc + "</small>";
+    }
     btn.addEventListener("click", fn);
     ui.battleMenu.appendChild(btn);
   }
@@ -1312,7 +1397,7 @@
     const atk = aSt.atk * (1 + 0.3 * (atkBuff || 0));
     const def = dSt.def * (1 + 0.3 * (defBuff || 0));
     let dmg = Math.floor((((2 * attacker.level) / 5 + 2) * move.power * atk / Math.max(1, def)) / 50) + 2;
-    if (move.type === aEl.type) dmg = Math.floor(dmg * 1.25);
+    if (move.type === aEl.type || move.type === aEl.secondaryType) dmg = Math.floor(dmg * 1.25);
     const mult = typeMult(move.type, dEl.type);
     dmg = Math.floor(dmg * mult);
     dmg = Math.floor(dmg * (0.85 + Math.random() * 0.15));
@@ -1549,17 +1634,139 @@
     if (!caught && !seen) return;
     const mon = ownedCreature(z);
     const st = mon ? statsAt(z, mon.level) : baseStats(z);
-    const moves = (mon ? mon.moves : LEARN[el.type].slice(0, 3)).map(function (id) {
-      return MOVES[id] ? MOVES[id].name : id;
-    }).join(", ");
+    const moveIds = mon ? mon.moves : movesFor(z, 5);
     const src = spriteSrc(String(z));
     ui.detail.hidden = false;
     ui.detail.innerHTML = (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "<div></div>") +
       "<div><h3>" + el.name + " · " + el.symbol + " · #" + z + "</h3>" +
-      "<p>" + TYPE[el.type] + " · Period " + el.period + (caught ? " · Caught" : " · Seen") + "</p>" +
+      "<p>Primary Type: " + TYPE[el.type] + " · Secondary Attack Type: " + TYPE[el.secondaryType] + " · Period " + el.period + (caught ? " · Caught" : " · Seen") + "</p>" +
       "<p>HP " + (st.maxHp || st.hp) + " · Atk " + st.atk + " · Def " + st.def + " · Spd " + st.spd + (mon ? " · Lv " + mon.level : "") + "</p>" +
-      "<p>Moves: " + moves + "</p>" +
+      moveListHtml(moveIds) +
       "<p>" + (FACTS[z] || (el.name + " is element " + z + " on the periodic table.")) + "</p></div>";
+  }
+
+  function typeBadge(code) {
+    return "<span class=\"pq-type-badge type-" + code + "\">" + code + " · " + TYPE[code] + "</span>";
+  }
+
+  function moveListHtml(ids) {
+    return "<ul class=\"pq-move-list\">" + (ids || []).map(function (id) {
+      const move = MOVES[id];
+      if (!move) return "<li>" + id + "</li>";
+      return "<li><strong>" + move.name + "</strong> <span class=\"pq-type-badge type-" + move.type + "\">" + move.type + "</span> · " + movePowerLabel(move) + " · Acc " + move.acc + "</li>";
+    }).join("") + "</ul>";
+  }
+
+  function hpBarHtml(mon) {
+    const pct = Math.max(0, Math.round((mon.hp / Math.max(1, mon.maxHp)) * 100));
+    return "<div class=\"pq-mini-hp\"><span style=\"width:" + pct + "%\"></span></div><small>" + mon.hp + "/" + mon.maxHp + " HP</small>";
+  }
+
+  function partyCardHtml(mon, source, index) {
+    const el = ELEMENTS[mon.z];
+    const src = spriteSrc(String(mon.z));
+    return "<button type=\"button\" class=\"pq-party-card\" data-source=\"" + source + "\" data-index=\"" + index + "\">" +
+      (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "") +
+      "<span class=\"pq-party-copy\"><strong>" + el.name + " · " + el.symbol + " · #" + mon.z + "</strong>" +
+      "<span>Lv " + mon.level + (source === "party" && index === 0 ? " · Lead" : "") + "</span>" +
+      hpBarHtml(mon) +
+      "<span class=\"pq-badge-row\">" + typeBadge(el.type) + typeBadge(el.secondaryType) + "</span></span></button>";
+  }
+
+  function renderPartyScreen() {
+    if (!ui.partyList) return;
+    ui.partyDetail.hidden = true;
+    ui.partyDetail.innerHTML = "";
+    ui.partyList.hidden = false;
+    ui.partyList.innerHTML = game.party.map(function (mon, i) { return partyCardHtml(mon, "party", i); }).join("") || "<p>No party elements yet.</p>";
+    if (game.box.length) {
+      ui.partyBox.hidden = false;
+      ui.boxList.innerHTML = game.box.map(function (mon, i) { return partyCardHtml(mon, "box", i); }).join("");
+    } else {
+      ui.partyBox.hidden = true;
+      ui.boxList.innerHTML = "";
+    }
+    ui.partyList.querySelectorAll(".pq-party-card").forEach(function (btn) {
+      btn.addEventListener("click", function () { openPartyDetail(btn.getAttribute("data-source"), parseInt(btn.getAttribute("data-index"), 10)); });
+    });
+    ui.boxList.querySelectorAll(".pq-party-card").forEach(function (btn) {
+      btn.addEventListener("click", function () { openPartyDetail(btn.getAttribute("data-source"), parseInt(btn.getAttribute("data-index"), 10)); });
+    });
+  }
+
+  function openParty() {
+    if (!game) return;
+    hideAll();
+    mode = "party";
+    ui.party.hidden = false;
+    renderPartyScreen();
+  }
+
+  function openPartyDetail(source, index) {
+    const list = source === "box" ? game.box : game.party;
+    const mon = list[index];
+    if (!mon) return;
+    const el = ELEMENTS[mon.z];
+    const st = statsAt(mon.z, mon.level);
+    const src = spriteSrc(String(mon.z));
+    ui.partyList.hidden = true;
+    ui.partyBox.hidden = true;
+    ui.partyDetail.hidden = false;
+    let actions = "<button type=\"button\" id=\"pq-party-back\">Back to Party</button>";
+    if (source === "party" && index > 0) actions += "<button type=\"button\" id=\"pq-set-lead\">Set as Lead</button>";
+    if (source === "party" && game.party.length > 1) actions += "<button type=\"button\" class=\"ghost\" id=\"pq-move-box\">Move to Box</button>";
+    if (source === "box") actions += "<button type=\"button\" id=\"pq-add-party\">Add to Party</button>";
+    ui.partyDetail.innerHTML =
+      "<div class=\"pq-party-detail-head\">" +
+      (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "") +
+      "<div><h3>" + el.name + " · " + el.symbol + " · #" + mon.z + "</h3>" +
+      "<p>Lv " + mon.level + " · XP " + mon.xp + " / " + xpNeed(mon.level) + "</p>" +
+      "<p>Primary Type: " + TYPE[el.type] + "</p>" +
+      "<p>Secondary Attack Type: " + TYPE[el.secondaryType] + "</p>" +
+      "<div class=\"pq-badge-row\">" + typeBadge(el.type) + typeBadge(el.secondaryType) + "</div></div></div>" +
+      "<p>HP " + mon.hp + " / " + mon.maxHp + "</p>" + hpBarHtml(mon) +
+      "<p>Attack " + st.atk + " · Defense " + st.def + " · Speed " + st.spd + "</p>" +
+      "<h3>Moves</h3>" + moveListHtml(mon.moves) +
+      "<div class=\"pq-actions\">" + actions + "</div>";
+    document.getElementById("pq-party-back").addEventListener("click", renderPartyScreen);
+    const leadBtn = document.getElementById("pq-set-lead");
+    if (leadBtn) leadBtn.addEventListener("click", function () { setLead(index); });
+    const boxBtn = document.getElementById("pq-move-box");
+    if (boxBtn) boxBtn.addEventListener("click", function () { moveToBox(index); });
+    const addBtn = document.getElementById("pq-add-party");
+    if (addBtn) addBtn.addEventListener("click", function () { addToParty(index); });
+  }
+
+  function setLead(index) {
+    if (index <= 0 || index >= game.party.length) return;
+    const mon = game.party.splice(index, 1)[0];
+    game.party.unshift(mon);
+    saveGame(false);
+    openPartyDetail("party", 0);
+  }
+
+  function moveToBox(index) {
+    if (game.party.length <= 1) return;
+    const mon = game.party.splice(index, 1)[0];
+    game.box.push(mon);
+    saveGame(false);
+    renderPartyScreen();
+  }
+
+  function addToParty(index) {
+    const mon = game.box[index];
+    if (!mon) return;
+    if (game.party.length < 6) {
+      game.box.splice(index, 1);
+      game.party.push(mon);
+    } else {
+      const swapped = game.party.pop();
+      game.box.splice(index, 1);
+      game.party.push(mon);
+      game.box.push(swapped);
+    }
+    saveGame(false);
+    renderPartyScreen();
   }
 
   function makeSlot(z) {
@@ -1728,6 +1935,8 @@
   document.getElementById("pq-pick-o").addEventListener("click", function () { pickStarter(8); });
   document.getElementById("pq-pick-cl").addEventListener("click", function () { pickStarter(17); });
   document.getElementById("pq-menu-resume").addEventListener("click", function () { ui.menu.hidden = true; mode = "overworld"; });
+  document.getElementById("pq-menu-party").addEventListener("click", openParty);
+  document.getElementById("pq-party-close").addEventListener("click", openMenu);
   document.getElementById("pq-menu-index").addEventListener("click", openIndex);
   document.getElementById("pq-menu-chart").addEventListener("click", openChart);
   document.getElementById("pq-menu-save").addEventListener("click", function () { saveGame(true); ui.menu.hidden = true; });
@@ -1779,7 +1988,7 @@
     if (pendingB) {
       pendingB = false;
       if (mode === "dialogue") advanceDialogue();
-      else if (mode === "menu" || mode === "index") { hideAll(); mode = "overworld"; }
+      else if (mode === "menu" || mode === "index" || mode === "party") { hideAll(); mode = "overworld"; }
       else if (mode === "chart") closeChart();
       else if (mode === "save") closeSavePanel();
       else if (mode === "starter" || mode === "puzzle") { hideAll(); mode = "overworld"; }
@@ -1893,6 +2102,8 @@
       setStatus();
     },
     openIndex: openIndex,
+    openParty: openParty,
+    movesFor: movesFor,
     talkCarneal: function () { talk({ id: "carneal" }); },
     talkBohr: function () { talk({ id: "bohr", leader: true }); },
     spritesReady: function () {
