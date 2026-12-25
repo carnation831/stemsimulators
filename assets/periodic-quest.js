@@ -4,7 +4,7 @@
   "use strict";
 
   const SAVE_KEY = "periodic-quest-save-v1";
-  const TILE = 16;
+  const TILE = 32;
   const VIEW_W = 20;
   const VIEW_H = 15;
   const CANVAS_W = VIEW_W * TILE;
@@ -188,8 +188,10 @@
   });
 
   const canvas = document.getElementById("pq-canvas");
+  canvas.width = CANVAS_W;
+  canvas.height = CANVAS_H;
   const ctx = canvas.getContext("2d");
-  ctx.imageSmoothingEnabled = false;
+  ctx.imageSmoothingEnabled = true;
 
   const ui = {
     title: document.getElementById("pq-title"),
@@ -204,6 +206,7 @@
     menu: document.getElementById("pq-menu"),
     index: document.getElementById("pq-index"),
     indexGrid: document.getElementById("pq-index-grid"),
+    portraitRow: document.getElementById("pq-portrait-row"),
     chart: document.getElementById("pq-chart"),
     puzzle: document.getElementById("pq-puzzle"),
     puzzleText: document.getElementById("pq-puzzle-text"),
@@ -464,17 +467,17 @@
 
   const PUZZLES = [
     {
-      q: "C.PM.1  Sodium has 11 electrons. Which ground-state configuration is correct?",
+      q: "Sodium has 11 electrons. Which ground-state configuration is correct?",
       choices: ["1s2 2s2 2p6 3s1", "1s2 2s2 2p6 3s2", "1s2 2s2 2p5 3s2", "1s2 2s2 2p6 2s1"],
       a: 0
     },
     {
-      q: "C.PM.2  Which atom is larger: sodium or chlorine?",
+      q: "Which atom is larger: sodium or chlorine?",
       choices: ["Sodium, because it has fewer protons pulling the same shell", "Chlorine, because it has more electrons", "They are the same size", "Chlorine, because it is a halogen"],
       a: 0
     },
     {
-      q: "C.PM.1  How many protons are in an oxygen atom?",
+      q: "How many protons are in an oxygen atom?",
       choices: ["6", "8", "16", "2"],
       a: 1
     }
@@ -510,176 +513,8 @@
     ctx.fillRect(x, y, s || 1, s || 1);
   }
 
-  function drawSprite(rows, pal, x, y, scale) {
-    scale = scale || 1;
-    for (let r = 0; r < rows.length; r++) {
-      for (let c = 0; c < rows[r].length; c++) {
-        const ch = rows[r][c];
-        if (ch === "." || ch === " ") continue;
-        const idx = ch === "0" ? 0 : ch === "1" ? 1 : ch === "2" ? 2 : 3;
-        px(x + c * scale, y + r * scale, pal[idx], scale);
-      }
-    }
-  }
-
-  const PLAYER = {
-    down: [
-      ["....0000....", "...011110...", "...012210...", "...011110...", "....0330....", "...033330...", "..03311330..", "..03.33.30..", "...0.00.0...", "...0....0..."],
-      ["....0000....", "...011110...", "...012210...", "...011110...", "....0330....", "...033330...", "..03311330..", "..03.33.30..", "....0..0....", "...0....0..."]
-    ],
-    up: [
-      ["....0000....", "...011110...", "...011110...", "...011110...", "....0330....", "...033330...", "..03333330..", "..03.33.30..", "...0.00.0...", "...0....0..."],
-      ["....0000....", "...011110...", "...011110...", "...011110...", "....0330....", "...033330...", "..03333330..", "..03.33.30..", "....0..0....", "...0....0..."]
-    ],
-    left: [
-      ["....0000....", "...011110...", "...021110...", "...011110...", "....0330....", "...033330...", "...033330...", "...03.330...", "...0..00....", "...0...0...."],
-      ["....0000....", "...011110...", "...021110...", "...011110...", "....0330....", "...033330...", "...033330...", "...03.330...", "....0.0.....", "...0...0...."]
-    ],
-    right: [
-      ["....0000....", "...011110...", "...011120...", "...011110...", "....0330....", "...033330...", "...033330...", "...033.30...", "....00..0...", "....0...0..."],
-      ["....0000....", "...011110...", "...011120...", "...011110...", "....0330....", "...033330...", "...033330...", "...033.30...", ".....0.0....", "....0...0..."]
-    ]
-  };
-  const PLAYER_PAL = ["#1e293b", "#fde68a", "#38bdf8", "#1d4ed8"];
-
-  const NPC_SPR = [
-    "....0000....", "...011110...", "...012210...", "...011110...", "....0330....", "...033330...", "..03333330..", "..03.33.30..", "...0.00.0...", "...0....0..."
-  ];
-  const NPC_PAL = {
-    teacher: ["#1e293b", "#f8fafc", "#38bdf8", "#0f766e"],
-    studentA: ["#1e293b", "#fdba74", "#f97316", "#9a3412"],
-    studentB: ["#1e293b", "#fde68a", "#a78bfa", "#5b21b6"],
-    aide: ["#1e293b", "#fecdd3", "#fb7185", "#9f1239"],
-    leader: ["#1e293b", "#e2e8f0", "#38bdf8", "#1e3a8a"]
-  };
-
-  function creatureRows(z) {
-    const el = ELEMENTS[z];
-    if (el.type === "NG") {
-      return [
-        "......11......", "....112211....", "...12222221...", "..1223223221..", "..1222222221..", "...12211221...", "....133331....", ".....1..1....."
-      ];
-    }
-    if (el.type === "HA") {
-      return [
-        ".....11.......", "...112211.....", "..12222221....", ".1223223221...", ".1222222221.1.", "..1221122111..", "...133331.....", "....1...1....."
-      ];
-    }
-    if (el.type === "RM") {
-      return [
-        ".1..........1.", ".11...11...11.", "..112222211...", "..12233221....", "..12222221....", "...123321.....", "...11..11.....", "...1....1....."
-      ];
-    }
-    if (el.type === "TM") {
-      return [
-        "...111111.....", "..12222221....", ".1232222321...", ".1222222221...", ".1233333321...", "..12222221....", "..11....11....", "..1......1...."
-      ];
-    }
-    if (el.type === "ML") {
-      return [
-        "......11......", ".....1221.....", "....122221....", "...12333321...", "....122221....", ".....1221.....", "......11......", ".....1..1....."
-      ];
-    }
-    return [
-      ".....1111.....", "....122221....", "...12233221...", "...12222221...", "....122221....", ".....1..1.....", "....1....1....", ".............."
-    ];
-  }
-
   function drawTile(map, x, y, sx, sy) {
-    const t = tileAt(map, x, y);
-    const indoor = map.indoor;
-    if (t === "#") {
-      px(sx, sy, "#1e3a8a", 16);
-      ctx.fillStyle = "#1e40af";
-      ctx.fillRect(sx, sy, 16, 3);
-      ctx.fillStyle = "#172554";
-      ctx.fillRect(sx, sy + 13, 16, 3);
-      ctx.fillStyle = "#93c5fd";
-      ctx.fillRect(sx + 2, sy + 6, 3, 3);
-    } else if (t === "W") {
-      px(sx, sy, "#3f6212", 16);
-      ctx.fillStyle = "#166534";
-      ctx.fillRect(sx + 3, sy + 2, 10, 10);
-      ctx.fillStyle = "#14532d";
-      ctx.fillRect(sx + 7, sy + 10, 2, 6);
-    } else if (t === "H") {
-      px(sx, sy, "#9a3412", 16);
-      ctx.fillStyle = "#fdba74";
-      ctx.fillRect(sx + 3, sy + 4, 4, 4);
-      ctx.fillRect(sx + 9, sy + 4, 4, 4);
-    } else if (t === "~") {
-      const wave = Math.floor(animT / 280) % 2;
-      px(sx, sy, wave ? "#0369a1" : "#0284c7", 16);
-      ctx.fillStyle = "#7dd3fc";
-      ctx.fillRect(sx + 2 + wave, sy + 6, 6, 2);
-      ctx.fillRect(sx + 8, sy + 11 - wave, 5, 2);
-    } else if (t === "\"") {
-      px(sx, sy, "#4d7c0f", 16);
-      ctx.fillStyle = "#365314";
-      ctx.fillRect(sx + 2, sy + 4, 2, 8);
-      ctx.fillRect(sx + 7, sy + 2, 2, 10);
-      ctx.fillRect(sx + 12, sy + 5, 2, 8);
-    } else if (t === "=") {
-      px(sx, sy, "#d6d3d1", 16);
-      ctx.fillStyle = "#a8a29e";
-      ctx.fillRect(sx, sy + 7, 16, 1);
-    } else if (t === ",") {
-      px(sx, sy, "#65a30d", 16);
-      ctx.fillStyle = "#4d7c0f";
-      ctx.fillRect(sx + 4, sy + 9, 2, 2);
-    } else if (t === "B") {
-      px(sx, sy, indoor ? "#dbeafe" : "#65a30d", 16);
-      ctx.fillStyle = "#57534e";
-      ctx.fillRect(sx + 1, sy + 5, 14, 8);
-      ctx.fillStyle = "#a8a29e";
-      ctx.fillRect(sx + 2, sy + 6, 12, 2);
-    } else if (t === "T" || t === "1" || t === "2" || t === "3") {
-      px(sx, sy, "#dbeafe", 16);
-      ctx.fillStyle = "#78716c";
-      ctx.fillRect(sx, sy + 7, 16, 9);
-      ctx.fillStyle = "#a8a29e";
-      ctx.fillRect(sx, sy + 7, 16, 2);
-      if ((t === "1" || t === "2" || t === "3") && !game.flags.starter) {
-        const cols = t === "1" ? "#fb923c" : t === "2" ? "#fb7185" : "#4ade80";
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(sx + 4, sy + 2, 8, 10);
-        ctx.fillStyle = cols;
-        ctx.fillRect(sx + 5, sy + 3, 6, 8);
-        ctx.fillStyle = "#f8fafc";
-        ctx.fillRect(sx + 6, sy + 4, 4, 2);
-      }
-    } else if (t === "R") {
-      px(sx, sy, indoor ? "#e2e8f0" : "#d6d3d1", 16);
-      const glow = Math.floor(animT / 200) % 2;
-      ctx.fillStyle = glow ? "#22d3ee" : "#67e8f9";
-      ctx.fillRect(sx + 3, sy + 2, 10, 12);
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(sx + 6, sy + 6, 4, 4);
-    } else if (t === "D" || t === "E") {
-      px(sx, sy, t === "E" ? "#65a30d" : (indoor ? "#e2e8f0" : "#d6d3d1"), 16);
-      ctx.fillStyle = "#7c2d12";
-      ctx.fillRect(sx + 3, sy + 2, 10, 14);
-    } else if (t === "G") {
-      px(sx, sy, "#d6d3d1", 16);
-      if (!game.flags.gateCleared) {
-        ctx.fillStyle = "#7c3aed";
-        ctx.fillRect(sx + 2, sy + 1, 12, 14);
-        ctx.fillStyle = "#ddd6fe";
-        ctx.fillRect(sx + 6, sy + 5, 4, 4);
-      }
-    } else if (t === "S") {
-      px(sx, sy, indoor ? "#e2e8f0" : "#65a30d", 16);
-      ctx.fillStyle = "#f8fafc";
-      ctx.fillRect(sx + 3, sy + 3, 10, 8);
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(sx + 7, sy + 11, 2, 4);
-    } else {
-      if (indoor) {
-        px(sx, sy, ((x + y) % 2) ? "#e0f2fe" : "#dbeafe", 16);
-      } else {
-        px(sx, sy, "#86efac", 16);
-      }
-    }
+    window.PQArt.drawTile(ctx, map, tileAt(map, x, y), x, y, sx, sy, animT, !!(game && game.flags.starter), !!(game && game.flags.gateCleared));
   }
 
   function camera() {
@@ -710,7 +545,7 @@
       }
     }
     map.npcs.forEach(function (npc) {
-      drawSprite(NPC_SPR, NPC_PAL[npc.pal], npc.x * TILE - cam.x + 2, npc.y * TILE - cam.y + 4, 1);
+      window.PQArt.drawPerson(ctx, npc.pal === "teacher" ? "teacher" : npc.pal, "down", 0, npc.x * TILE - cam.x, npc.y * TILE - cam.y);
     });
     let pxp = game.player.x * TILE;
     let pyp = game.player.y * TILE;
@@ -721,17 +556,17 @@
       frame = Math.floor(animT / 90) % 2;
     }
     const dir = (moving && moving.dir) || game.player.dir;
-    drawSprite(PLAYER[dir][frame], PLAYER_PAL, Math.round(pxp - cam.x + 2), Math.round(pyp - cam.y + 3), 1);
+    window.PQArt.drawPerson(ctx, "player", dir, frame, Math.round(pxp - cam.x), Math.round(pyp - cam.y));
     particles.forEach(function (p) {
       ctx.globalAlpha = p.life;
-      px(p.x - cam.x, p.y - cam.y, "#fef3c7", 2);
+      px(p.x - cam.x, p.y - cam.y, "#fef3c7", 3);
       ctx.globalAlpha = 1;
     });
     ctx.fillStyle = "rgba(15,23,42,0.72)";
-    ctx.fillRect(0, 0, CANVAS_W, 12);
+    ctx.fillRect(0, 0, CANVAS_W, 22);
     ctx.fillStyle = "#f8fafc";
-    ctx.font = "8px monospace";
-    ctx.fillText(map.name, 4, 9);
+    ctx.font = "14px Nunito, sans-serif";
+    ctx.fillText(map.name, 8, 16);
     if (flash > 0) {
       ctx.fillStyle = "rgba(255,255,255," + Math.min(1, flash) + ")";
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
@@ -743,44 +578,45 @@
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     for (let i = 0; i < 18; i++) {
       const z = REGION1[i % REGION1.length];
-      const pal = PALETTES[z];
-      drawSprite(creatureRows(z), pal, 12 + (i % 6) * 50, 28 + Math.floor(i / 6) * 42, 2);
+      window.PQArt.drawCreature(ctx, z, 70 + (i % 6) * 100, 70 + Math.floor(i / 6) * 90, 78, animT, false);
     }
     ctx.fillStyle = "#fde68a";
-    ctx.font = "16px monospace";
-    ctx.fillText("PERIODIC QUEST", 78, 200);
+    ctx.font = "28px Nunito, sans-serif";
+    ctx.fillText("PERIODIC QUEST", 196, 400);
     ctx.fillStyle = "#7dd3fc";
-    ctx.font = "8px monospace";
-    ctx.fillText("Region 1 Preview", 118, 214);
+    ctx.font = "16px Nunito, sans-serif";
+    ctx.fillText("Region 1 Preview", 248, 424);
   }
 
   function drawBattleScene() {
-    ctx.fillStyle = "#10203a";
+    const sky = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
+    sky.addColorStop(0, "#1e3a5f");
+    sky.addColorStop(0.55, "#16324f");
+    sky.addColorStop(1, "#0f766e");
+    ctx.fillStyle = sky;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-    ctx.fillStyle = "#1e3a5f";
-    ctx.fillRect(0, 120, CANVAS_W, 120);
-    ctx.fillStyle = "#0f766e";
+    ctx.fillStyle = "#134e4a";
     ctx.beginPath();
-    ctx.ellipse(230, 92, 46, 14, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.72, 210, 110, 28, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#115e59";
     ctx.beginPath();
-    ctx.ellipse(90, 168, 50, 16, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.28, 340, 120, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.beginPath();
+    ctx.ellipse(CANVAS_W * 0.72, 204, 90, 16, 0, 0, Math.PI * 2);
     ctx.fill();
     if (battle) {
       const foe = battle.foe;
       const ally = game.party[battle.allyIndex];
+      const bob = Math.sin(animT / 260) * 5;
+      const lunge = battle.busy ? Math.sin(animT / 80) * 6 : 0;
       if (foe) {
-        drawSprite(creatureRows(foe.z), PALETTES[foe.z] || PALETTES[1], 188, 28, 4);
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "10px monospace";
-        ctx.fillText(ELEMENTS[foe.z].symbol, 214, 24);
+        window.PQArt.drawCreature(ctx, foe.z, CANVAS_W * 0.72, 168 + bob, 132, animT, true);
       }
       if (ally) {
-        drawSprite(creatureRows(ally.z), PALETTES[ally.z] || PALETTES[1], 42, 96, 4);
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "10px monospace";
-        ctx.fillText(ELEMENTS[ally.z].symbol, 70, 92);
+        window.PQArt.drawCreature(ctx, ally.z, CANVAS_W * 0.28 + lunge, 268 - bob, 148, animT, false);
       }
     }
     if (flash > 0) {
@@ -981,7 +817,7 @@
   function talk(npc) {
     if (npc.id === "carneal") {
       if (!game.flags.starter) {
-        showDialogue(["Pick a starter capsule from Trio B: Sodium, Oxygen, or Chlorine."], openStarter);
+        showDialogue(["Pick a starter capsule: Sodium, Oxygen, or Chlorine."], openStarter);
       } else if (!game.flags.gymWon) {
         showDialogue(["Your Periodic Index is in the Menu.", "Route 1 is east of town. Hydrogen is a friendly first catch."]);
       } else {
@@ -1085,7 +921,7 @@
   function finishMove() {
     game.player.x = moving.nx;
     game.player.y = moving.ny;
-    particles.push({ x: moving.tx + 6, y: moving.ty + 14, life: 1 });
+    particles.push({ x: moving.tx + TILE / 2, y: moving.ty + TILE - 4, life: 1 });
     const map = MAPS[game.player.map];
     const warp = warpAt(map, game.player.x, game.player.y);
     moving = null;
@@ -1392,6 +1228,26 @@
     mode = "index";
     ui.index.hidden = false;
     ui.indexGrid.innerHTML = "";
+    if (ui.portraitRow) {
+      ui.portraitRow.innerHTML = "";
+      const portraitIds = game.index.caught.concat(game.index.seen.filter(function (z) {
+        return game.index.caught.indexOf(z) === -1;
+      }));
+      portraitIds.forEach(function (z) {
+        if (!ELEMENTS[z] || !ELEMENTS[z].region1) return;
+        const card = document.createElement("div");
+        card.className = "pq-portrait";
+        const mini = document.createElement("canvas");
+        mini.width = 64;
+        mini.height = 64;
+        window.PQArt.drawPortrait(mini, z, animT);
+        const label = document.createElement("span");
+        label.textContent = ELEMENTS[z].symbol;
+        card.appendChild(mini);
+        card.appendChild(label);
+        ui.portraitRow.appendChild(card);
+      });
+    }
     for (let z = 1; z <= 118; z++) {
       const el = ELEMENTS[z];
       const slot = document.createElement("button");
@@ -1583,7 +1439,7 @@
   }
 
   function draw() {
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = true;
     if (mode === "title" || mode === "save" && !game) drawTitleArt();
     else if (mode === "battle") drawBattleScene();
     else if (game) drawWorld();

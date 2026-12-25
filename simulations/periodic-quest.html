@@ -16,9 +16,9 @@
     })();
   </script>
   <title>Periodic Quest | STEM Simulators</title>
-  <meta name="description" content="Play Periodic Quest Region 1, an original pixel-art chemistry RPG aligned to Ohio C.PM.1 and C.PM.2. Catch elements, solve a spectrometer gate, and earn the Orbital Badge.">
+  <meta name="description" content="Play Periodic Quest Region 1, an original chemistry RPG. Catch wild elements, solve the spectrometer gate, and earn the Orbital Badge.">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/periodic-quest.css?v=1">
+  <link rel="stylesheet" href="../assets/periodic-quest.css?v=3">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
      data-tag-for-age-treatment="1"></script>
@@ -55,12 +55,12 @@
     <div class="pq-intro">
       <p class="pq-kicker">Chemistry RPG · Region 1 preview</p>
       <h1>Periodic Quest</h1>
-      <p>Explore Mr. Carneal's lab, choose a starter element, and travel Route 1 in this original top-down chemistry adventure aligned to Ohio's Learning Standards for Chemistry.</p>
+      <p>Explore Mr. Carneal's lab, choose a starter element, and travel Route 1 in this original top-down chemistry adventure.</p>
     </div>
 
     <div class="pq-shell" id="pq-shell">
       <div class="pq-stage" id="pq-stage">
-        <canvas id="pq-canvas" width="320" height="240" aria-label="Periodic Quest game canvas"></canvas>
+        <canvas id="pq-canvas" width="640" height="480" aria-label="Periodic Quest game canvas"></canvas>
 
         <div class="pq-overlay pq-center" id="pq-title">
           <div class="pq-panel pq-title-card">
@@ -85,7 +85,7 @@
 
         <div class="pq-overlay pq-center" id="pq-starter" hidden>
           <div class="pq-panel">
-            <h2>Choose a starter from Trio B</h2>
+            <h2>Choose your starter element</h2>
             <div class="pq-starter-grid">
               <button type="button" class="pq-choice" id="pq-pick-na"><strong>Sodium · Na · #11</strong><span>Reactive Metal · fast, high attack</span></button>
               <button type="button" class="pq-choice" id="pq-pick-o"><strong>Oxygen · O · #8</strong><span>Nonmetal · balanced and versatile</span></button>
@@ -122,6 +122,7 @@
           <div class="pq-index-wrap">
             <h2>Periodic Index</h2>
             <p>Caught, seen, or still unknown. Dim slots are later-region goals.</p>
+            <div class="pq-portrait-row" id="pq-portrait-row"></div>
             <div class="pq-index-grid" id="pq-index-grid"></div>
             <p class="pq-legend"><span>Teal = Caught</span><span>Gold = Seen</span><span>Gray = Unknown</span></p>
             <div class="pq-actions">
@@ -182,10 +183,9 @@
     </div>
 
     <section class="pq-help" id="how-to-play">
-      <h2>How to Play &amp; Ohio Chemistry Standards Covered</h2>
-      <p>Periodic Quest is a classroom preview. Battles are strategy only — no mid-battle quizzes. The roadblock gate is the short standards check.</p>
+      <h2>How to Play</h2>
+      <p>Periodic Quest is a classroom preview. Battles are strategy only. The Spectrometer Barrier asks a few chemistry questions before the gym road opens.</p>
 
-      <h3>How to play</h3>
       <ul>
         <li><strong>Move:</strong> WASD or arrow keys. On a phone, use the D-pad under the canvas.</li>
         <li><strong>Talk / interact:</strong> Space, Enter, or the A button. Face Mr. Carneal, a capsule, a Recharger, a sign, or the crystal gate.</li>
@@ -193,15 +193,8 @@
         <li><strong>Start:</strong> In the lab, pick Sodium, Oxygen, or Chlorine. You receive Chem Capsules and the 118-slot Periodic Index.</li>
         <li><strong>Catch:</strong> Walk in Route 1 grass. Weaken a wild element, then toss a Chem Capsule. Party holds 6; extras go to Lab Storage.</li>
         <li><strong>Heal:</strong> Use the Recharger in the lab or Element Town.</li>
-        <li><strong>Gate:</strong> Answer three atomic-structure and periodic-trend questions to open the Spectrometer Barrier.</li>
+        <li><strong>Gate:</strong> Answer three questions about atoms and periodic trends to open the Spectrometer Barrier.</li>
         <li><strong>Gym:</strong> Beat Leader Bohr's team of three to earn the Orbital Badge.</li>
-      </ul>
-
-      <h3>Ohio standards in this preview</h3>
-      <ul>
-        <li><strong>C.PM.1 Atomic structure:</strong> protons, atomic number, and electron configurations for Period 1–3 elements, including the sodium lock question.</li>
-        <li><strong>C.PM.2 Periodic table:</strong> groups and families, metals / nonmetals / metalloids, atomic radius, and why sodium is larger than chlorine.</li>
-        <li><strong>Type matchups as property clues:</strong> reactive metals, halogens, noble gases, and the other families behave like classroom trends, not magic.</li>
       </ul>
 
       <h3>Region 1 elements</h3>
@@ -236,6 +229,7 @@
     </div>
   </footer>
   <script src="../assets/site.js" defer></script>
-  <script src="../assets/periodic-quest.js?v=1" defer></script>
+  <script src="../assets/periodic-quest-art.js?v=3" defer></script>
+  <script src="../assets/periodic-quest.js?v=3" defer></script>
 </body>
 </html>
