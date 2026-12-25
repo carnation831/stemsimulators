@@ -124,6 +124,38 @@
 
   const REGION1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 26, 29];
 
+  const GLASSWARE_KEYS = ["beaker", "graduated_cylinder", "erlenmeyer_flask", "volumetric_flask"];
+  const GLASSWARE = {
+    beaker: {
+      name: "Beaker",
+      article: "a",
+      rate: 1.0,
+      rateLabel: "1.0x",
+      svg: "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M8 6h16l-1.2 3H9.2L8 6zm1.4 4.2h13.2L24 26.5A2 2 0 0 1 22 28H10a2 2 0 0 1-2-1.5L9.4 10.2z\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><path d=\"M10.2 16h11.6\" stroke=\"#38bdf8\" stroke-width=\"1.2\"/><path d=\"M11 8.5h10\" stroke=\"#93c5fd\" stroke-width=\"1\"/></svg>"
+    },
+    graduated_cylinder: {
+      name: "Graduated Cylinder",
+      article: "a",
+      rate: 1.4,
+      rateLabel: "1.4x",
+      svg: "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"12\" y=\"4\" width=\"8\" height=\"22\" rx=\"1.4\" fill=\"#e0f2fe\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><rect x=\"10\" y=\"26\" width=\"12\" height=\"2.4\" rx=\"0.6\" fill=\"#1e3a8a\"/><path d=\"M13.2 8h3.2M13.2 11.5h4.4M13.2 15h3.2M13.2 18.5h4.4M13.2 22h3.2\" stroke=\"#0369a1\" stroke-width=\"1\"/></svg>"
+    },
+    erlenmeyer_flask: {
+      name: "Erlenmeyer Flask",
+      article: "an",
+      rate: 1.8,
+      rateLabel: "1.8x",
+      svg: "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M13 4h6v7.2L25.5 26A2 2 0 0 1 23.7 28H8.3A2 2 0 0 1 6.5 26L13 11.2V4z\" fill=\"#dcfce7\" stroke=\"#14532d\" stroke-width=\"1.4\"/><path d=\"M12.2 4h7.6\" stroke=\"#14532d\" stroke-width=\"1.6\"/><path d=\"M10.4 20.5h11.2\" stroke=\"#22c55e\" stroke-width=\"1.2\"/></svg>"
+    },
+    volumetric_flask: {
+      name: "Volumetric Flask",
+      article: "a",
+      rate: 2.6,
+      rateLabel: "2.6x",
+      svg: "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M14 3.5h4v9.2c3.8 1.4 6.2 4.6 6.2 8.3A8.2 8.2 0 0 1 16 29a8.2 8.2 0 0 1-8.2-8c0-3.7 2.4-6.9 6.2-8.3V3.5z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.4\"/><path d=\"M13.2 3.5h5.6\" stroke=\"#92400e\" stroke-width=\"1.6\"/><path d=\"M14 12.2h4\" stroke=\"#d97706\" stroke-width=\"1.3\"/><circle cx=\"16\" cy=\"21.5\" r=\"3.4\" fill=\"#fde68a\"/></svg>"
+    }
+  };
+
   const FACTS = {
     1: "Hydrogen is the lightest element and the most abundant atom in the universe.",
     2: "Helium is a noble gas with a full outer shell, so it rarely forms compounds.",
@@ -227,6 +259,8 @@
     battle: document.getElementById("pq-battle"),
     battleLog: document.getElementById("pq-battle-log"),
     battleMenu: document.getElementById("pq-battle-menu"),
+    throwPreview: document.getElementById("pq-throw-preview"),
+    menuInv: document.getElementById("pq-menu-inv"),
     foeHp: document.getElementById("pq-foe-hp"),
     allyHp: document.getElementById("pq-ally-hp"),
     menu: document.getElementById("pq-menu"),
@@ -265,6 +299,45 @@
 
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
+  function emptyGlassware() {
+    return { beaker: 0, graduated_cylinder: 0, erlenmeyer_flask: 0, volumetric_flask: 0 };
+  }
+
+  function totalGlassware() {
+    if (!game || !game.inventory || !game.inventory.glassware) return 0;
+    return GLASSWARE_KEYS.reduce(function (sum, key) {
+      return sum + (game.inventory.glassware[key] || 0);
+    }, 0);
+  }
+
+  function glasswareSummary() {
+    if (!game || !game.inventory || !game.inventory.glassware) return "Lab Glassware: none yet";
+    return "Lab Glassware · " + GLASSWARE_KEYS.map(function (key) {
+      return GLASSWARE[key].name + " " + (game.inventory.glassware[key] || 0);
+    }).join(" · ");
+  }
+
+  function normalizeSave(data) {
+    if (!data.flags) data.flags = {};
+    if (!data.inventory) data.inventory = {};
+    const next = emptyGlassware();
+    if (data.inventory.glassware && typeof data.inventory.glassware === "object") {
+      GLASSWARE_KEYS.forEach(function (key) {
+        next[key] = Math.max(0, parseInt(data.inventory.glassware[key], 10) || 0);
+      });
+    } else if (typeof data.inventory.capsules === "number") {
+      next.beaker = Math.max(0, data.inventory.capsules | 0);
+    }
+    data.inventory.glassware = next;
+    delete data.inventory.capsules;
+    return data;
+  }
+
+  function restoreWorldFlags() {
+    if (!game) return;
+    setTile(MAPS.route1.tiles, 18, 10, game.flags.routeFlaskTaken ? "=" : "L");
+  }
+
   function defaultSave() {
     return {
       version: 1,
@@ -273,6 +346,11 @@
         introDone: false,
         starter: 0,
         capsulesGiven: false,
+        glasswareGiven: false,
+        gradGiven: false,
+        flasksGiven: false,
+        gymFlaskGiven: false,
+        routeFlaskTaken: false,
         gateCleared: false,
         gymWon: false,
         firstWild: false,
@@ -280,7 +358,7 @@
       },
       party: [],
       box: [],
-      inventory: { capsules: 0 },
+      inventory: { glassware: emptyGlassware() },
       index: { seen: [], caught: [] },
       badges: [false, false, false, false, false, false, false, false, false],
       lastHeal: { map: "lab", x: 10, y: 10 }
@@ -426,7 +504,8 @@
       npcs: [
         { id: "maya", name: "Maya", x: 8, y: 12, pal: "studentA", lines: ["Reactive metals share their valence electrons easily.", "That makes sodium speedy and eager to react!"] },
         { id: "leo", name: "Leo", x: 15, y: 14, pal: "studentB", lines: ["Halogens grab electrons. They are strong against metals.", "Noble gases mostly ignore everyone. Bring a metalloid!"] },
-        { id: "nurse", name: "Recharger Aide", x: 6, y: 12, pal: "aide", heal: true, lines: ["Town Recharger ready. Your team is fully restored!"] }
+        { id: "nurse", name: "Recharger Aide", x: 6, y: 12, pal: "aide", heal: true, lines: ["Town Recharger ready. Your team is fully restored!"] },
+        { id: "labtech", name: "Lab Tech", x: 18, y: 12, pal: "aide", labtech: true }
       ]
     };
   }
@@ -450,6 +529,7 @@
     setTile(rows, 27, 11, "D");
     setTile(rows, 28, 11, "D");
     setTile(rows, 22, 8, "S");
+    setTile(rows, 18, 10, "L");
     return {
       id: "route1",
       name: "Route 1: Atomic Trail",
@@ -461,7 +541,7 @@
         { x: 28, y: 11, to: "gym", tx: 10, ty: 12, dir: "up", needGate: true }
       ],
       npcs: [
-        { id: "guide", name: "Trail Guide", x: 6, y: 12, pal: "studentA", lines: ["Hydrogen likes the grass just outside town.", "Weaken a wild element before you toss a Chem Capsule."] }
+        { id: "guide", name: "Trail Guide", x: 6, y: 12, pal: "studentA", lines: ["Hydrogen likes the grass just outside town.", "Weaken a wild element, then open Glassware and throw a Beaker or better flask."] }
       ],
       encounters: true
     };
@@ -678,7 +758,7 @@
       return;
     }
     const caught = game.index.caught.length;
-    ui.status.textContent = MAPS[game.player.map].name + " · Capsules " + game.inventory.capsules + " · Caught " + caught + "/22 · Badge " + (game.badges[0] ? "Orbital" : "none");
+    ui.status.textContent = MAPS[game.player.map].name + " · Glassware " + totalGlassware() + " · Caught " + caught + "/22 · Badge " + (game.badges[0] ? "Orbital" : "none");
   }
 
   function spriteSrc(key) {
@@ -751,7 +831,7 @@
       if (!raw) return null;
       const data = JSON.parse(raw);
       if (!data || data.version !== 1) return null;
-      return data;
+      return normalizeSave(data);
     } catch (err) {
       return null;
     }
@@ -769,7 +849,7 @@
     }
     const data = JSON.parse(json);
     if (!data || data.version !== 1 || !data.player || !data.party) throw new Error("bad save");
-    return data;
+    return normalizeSave(data);
   }
 
   function startNewGame() {
@@ -779,11 +859,12 @@
     showDialogue([
       "Welcome to Periodic Quest!",
       "I am Mr. Carneal. This lab is where young chemists meet the elements.",
-      "Three starter capsules sit on the table. Walk up and press A, or talk to me."
+      "Three starter elements sit on the table. Walk up and press A, or talk to me."
     ], function () {
       game.flags.introDone = true;
       saveGame(false);
     }, "carneal");
+    restoreWorldFlags();
     setStatus();
   }
 
@@ -793,7 +874,8 @@
       showTitle();
       return;
     }
-    game = data;
+    game = normalizeSave(data);
+    restoreWorldFlags();
     mode = "overworld";
     hideAll();
     setStatus();
@@ -823,13 +905,16 @@
     const mon = makeCreature(z, 5);
     game.party = [mon];
     markCaught(z);
-    game.inventory.capsules = 8;
+    game.inventory.glassware = emptyGlassware();
+    game.inventory.glassware.beaker = 8;
     game.flags.capsulesGiven = true;
+    game.flags.glasswareGiven = true;
     ui.starter.hidden = true;
     setStatus();
     showDialogue([
       ELEMENTS[z].name + " joined your team!",
-      "Take these Chem Capsules and your Periodic Table.",
+      "Take these 8 Beakers and your Periodic Table.",
+      "Beakers are starter Lab Glassware. Better glassware catches more reliably.",
       "The table tracks all 118 elements. Region 1 has 22 you can meet now.",
       "Heal at a Recharger, then explore Element Town and Route 1."
     ], function () { saveGame(false); }, "carneal");
@@ -871,6 +956,10 @@
       openPuzzle();
       return;
     }
+    if (t === "L") {
+      collectRouteFlask();
+      return;
+    }
     if (t === "S") {
       if (game.player.map === "route1") {
         showDialogue(["Spectrometer Barrier ahead.", "Solve the atomic structure lock to reach Lab Gym 1."]);
@@ -889,11 +978,37 @@
   function talk(npc) {
     if (npc.id === "carneal") {
       if (!game.flags.starter) {
-        showDialogue(["Pick a starter capsule: Sodium, Oxygen, or Chlorine."], openStarter, "carneal");
-      } else if (!game.flags.gymWon) {
-        showDialogue(["Your Periodic Table is in the Menu.", "Route 1 is east of town. Hydrogen is a friendly first catch."], null, "carneal");
+        showDialogue(["Pick a starter element: Sodium, Oxygen, or Chlorine."], openStarter, "carneal");
       } else {
-        showDialogue(["You earned the Orbital Badge! Region 2 will open later."], null, "carneal");
+        const lines = game.flags.gymWon
+          ? ["You earned the Orbital Badge! Region 2 will open later."]
+          : ["Your Periodic Table is in the Menu.", "Route 1 is east of town. Hydrogen is a friendly first catch.", "Throw Lab Glassware to catch wild elements. Beakers are a good start."];
+        if ((game.inventory.glassware.beaker || 0) < 8) {
+          game.inventory.glassware.beaker = 8;
+          lines.push("I topped up your Beakers. You have 8 again.");
+          saveGame(false);
+          setStatus();
+        } else {
+          lines.push("If you run low on Beakers, come back and I will restock you.");
+        }
+        showDialogue(lines, null, "carneal");
+      }
+      return;
+    }
+    if (npc.labtech) {
+      if (!game.flags.starter) {
+        showDialogue(["Lab Tech: Pick a starter in Mr. Carneal's Lab first."]);
+        return;
+      }
+      if (!game.flags.gradGiven) {
+        game.flags.gradGiven = true;
+        game.inventory.glassware.graduated_cylinder += 2;
+        showDialogue([
+          "Lab Tech: Beakers work, but Graduated Cylinders are more precise.",
+          "You received 2 Graduated Cylinders! Catch rate 1.4x."
+        ], function () { saveGame(false); setStatus(); });
+      } else {
+        showDialogue(["Lab Tech: Graduated Cylinders catch more reliably than Beakers. Good luck on Route 1!"]);
       }
       return;
     }
@@ -929,6 +1044,21 @@
     game.party.forEach(function (m) { m.hp = m.maxHp; });
   }
 
+  function collectRouteFlask() {
+    if (!game || game.flags.routeFlaskTaken) {
+      showDialogue(["The Lab Supply glow has already faded."]);
+      return;
+    }
+    game.flags.routeFlaskTaken = true;
+    game.inventory.glassware.volumetric_flask += 1;
+    setTile(MAPS.route1.tiles, 18, 10, "=");
+    setStatus();
+    showDialogue([
+      "You found a glowing Lab Supply!",
+      "Inside is 1 Volumetric Flask. Catch rate 2.6x."
+    ], function () { saveGame(false); });
+  }
+
   function openPuzzle() {
     mode = "puzzle";
     puzzleIndex = 0;
@@ -962,7 +1092,13 @@
     ui.puzzle.hidden = true;
     if (puzzleCorrect === 3) {
       game.flags.gateCleared = true;
-      showDialogue(["The crystal lock clicks open!", "The path to Lab Gym 1 is clear."], function () { saveGame(false); });
+      const lines = ["The crystal lock clicks open!", "The path to Lab Gym 1 is clear."];
+      if (!game.flags.flasksGiven) {
+        game.flags.flasksGiven = true;
+        game.inventory.glassware.erlenmeyer_flask += 2;
+        lines.push("A lab cache opens: you received 2 Erlenmeyer Flasks! Catch rate 1.8x.");
+      }
+      showDialogue(lines, function () { saveGame(false); setStatus(); });
     } else {
       showDialogue(["The barrier stays locked. Review electron configuration and periodic trends, then try again."]);
     }
@@ -1011,6 +1147,10 @@
       setStatus();
       return;
     }
+    if (tileAt(map, game.player.x, game.player.y) === "L") {
+      collectRouteFlask();
+      return;
+    }
     if (map.encounters && tileAt(map, game.player.x, game.player.y) === "\"") {
       if (!game.flags.starter) return;
       let chance = 0.16;
@@ -1051,7 +1191,9 @@
       defBuff: 0,
       atkBuff: 0,
       lunge: null,
-      hit: null
+      hit: null,
+      throwId: null,
+      throwLabel: ""
     };
     battle.foe = battle.foes[0];
     markSeen(battle.foe.z);
@@ -1077,10 +1219,21 @@
     ui.allyHp.innerHTML = ae.name + " Lv" + ally.level + "  " + ally.hp + "/" + ally.maxHp + "<div class=\"bar " + hpClass(ally) + "\"><span style=\"width:" + Math.max(0, (ally.hp / ally.maxHp) * 100) + "%\"></span></div>";
     ui.battleLog.textContent = battle.log;
     ui.battleMenu.innerHTML = "";
+    ui.battleMenu.classList.toggle("pq-glass-grid", battle.menu === "glassware");
+    ui.battle.classList.toggle("pq-glass-open", battle.menu === "glassware");
+    if (ui.throwPreview) {
+      if (battle.throwId && GLASSWARE[battle.throwId]) {
+        ui.throwPreview.hidden = false;
+        ui.throwPreview.innerHTML = GLASSWARE[battle.throwId].svg + "<span>" + battle.throwLabel + "</span>";
+      } else {
+        ui.throwPreview.hidden = true;
+        ui.throwPreview.innerHTML = "";
+      }
+    }
     if (battle.busy) return;
     if (battle.menu === "main") {
       addBattleBtn("Fight", function () { battle.menu = "fight"; renderBattle(); });
-      addBattleBtn("Capsule", function () { tryCatch(); });
+      addBattleBtn("Glassware", function () { openGlassware(); });
       addBattleBtn("Party", function () { battle.menu = "party"; renderBattle(); });
       addBattleBtn(battle.kind === "wild" ? "Run" : "Chart", function () {
         if (battle.kind === "wild") endBattle("run");
@@ -1096,6 +1249,16 @@
         addBattleBtn(ELEMENTS[m.z].symbol + " " + m.hp + "/" + m.maxHp, function () { switchTo(i); });
       });
       addBattleBtn("Back", function () { battle.menu = "main"; renderBattle(); });
+    } else if (battle.menu === "glassware") {
+      GLASSWARE_KEYS.forEach(function (key) {
+        addGlassBtn(key, function () { tryCatch(key); });
+      });
+      const back = document.createElement("button");
+      back.type = "button";
+      back.textContent = "Back";
+      back.style.gridColumn = "1 / -1";
+      back.addEventListener("click", function () { battle.menu = "main"; renderBattle(); });
+      ui.battleMenu.appendChild(back);
     }
   }
 
@@ -1105,6 +1268,30 @@
     btn.textContent = label;
     btn.addEventListener("click", fn);
     ui.battleMenu.appendChild(btn);
+  }
+
+  function addGlassBtn(key, fn) {
+    const spec = GLASSWARE[key];
+    const qty = (game.inventory.glassware && game.inventory.glassware[key]) || 0;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pq-glass-btn";
+    btn.disabled = qty <= 0;
+    btn.setAttribute("data-glassware", key);
+    btn.innerHTML = spec.svg + "<span><strong>" + spec.name + "</strong><small>" + spec.rateLabel + " catch · " + qty + " left</small></span>";
+    btn.addEventListener("click", fn);
+    ui.battleMenu.appendChild(btn);
+  }
+
+  function openGlassware() {
+    if (battle.kind !== "wild") {
+      battle.log = "You can only catch wild elements with Lab Glassware.";
+      renderBattle();
+      return;
+    }
+    battle.menu = "glassware";
+    battle.log = "Choose Lab Glassware.";
+    renderBattle();
   }
 
   function typeMult(atkType, defType) {
@@ -1230,36 +1417,47 @@
     renderBattle();
   }
 
-  function tryCatch() {
+  function tryCatch(tierKey) {
+    const key = GLASSWARE[tierKey] ? tierKey : "beaker";
+    const spec = GLASSWARE[key];
     if (battle.kind !== "wild") {
-      battle.log = "You can only capsule wild elements.";
+      battle.log = "You can only catch wild elements with Lab Glassware.";
       renderBattle();
       return;
     }
-    if (game.inventory.capsules <= 0) {
-      battle.log = "No Chem Capsules left.";
+    if (!game.inventory.glassware || (game.inventory.glassware[key] || 0) <= 0) {
+      battle.log = "No " + spec.name + "s left.";
+      battle.menu = "glassware";
       renderBattle();
       return;
     }
     battle.busy = true;
-    game.inventory.capsules -= 1;
+    battle.menu = "main";
+    game.inventory.glassware[key] -= 1;
     const foe = battle.foe;
     const hpFactor = 1 - foe.hp / foe.maxHp;
-    const chance = Math.min(0.9, 0.22 + hpFactor * 0.7 + (foe.z === 1 ? 0.15 : 0));
-    battle.log = "You tossed a Chem Capsule...";
+    const base = Math.min(0.9, 0.22 + hpFactor * 0.7 + (foe.z === 1 ? 0.15 : 0));
+    const chance = Math.min(0.98, base * spec.rate);
+    battle.throwId = key;
+    battle.throwLabel = "Threw " + spec.article + " " + spec.name + "!";
+    battle.log = battle.throwLabel;
+    setStatus();
     renderBattle();
     setTimeout(function () {
+      if (!battle) return;
       if (Math.random() < chance) {
         markCaught(foe.z);
         const caught = clone(foe);
         caught.hp = Math.max(1, caught.hp);
         if (game.party.length < 6) game.party.push(caught);
         else game.box.push(caught);
-        battle.log = ELEMENTS[foe.z].name + " was captured!";
+        battle.throwLabel = "Caught " + ELEMENTS[foe.z].name + " in " + spec.article + " " + spec.name + "!";
+        battle.log = battle.throwLabel;
         renderBattle();
         setTimeout(function () { endBattle("catch"); }, 700);
       } else {
-        battle.log = "The capsule opened. " + ELEMENTS[foe.z].name + " broke free!";
+        battle.throwLabel = "The " + spec.name + " could not hold it. " + ELEMENTS[foe.z].name + " broke free!";
+        battle.log = battle.throwLabel;
         const fm = MOVES[foe.moves[0]];
         const ally = game.party[battle.allyIndex];
         if (fm.power) {
@@ -1267,6 +1465,7 @@
           ally.hp = Math.max(0, ally.hp - hit.dmg);
         }
         battle.busy = false;
+        battle.throwId = null;
         renderBattle();
         if (ally.hp <= 0 && !firstHealthyAlive()) setTimeout(function () { endBattle("lose"); }, 600);
       }
@@ -1279,7 +1478,14 @@
     if (result === "win" && game.player.map === "gym") {
       game.flags.gymWon = true;
       game.badges[0] = true;
-      showDialogue(["Leader Bohr: Excellent!", "You earned the Orbital Badge.", "A sign now hints at Region 2: Periodic Plains."], function () { saveGame(false); }, "bohr");
+      const gymLines = ["Leader Bohr: Excellent!", "You earned the Orbital Badge."];
+      if (!game.flags.gymFlaskGiven) {
+        game.flags.gymFlaskGiven = true;
+        game.inventory.glassware.volumetric_flask += 1;
+        gymLines.push("Take this Volumetric Flask. Catch rate 2.6x.");
+      }
+      gymLines.push("A sign now hints at Region 2: Periodic Plains.");
+      showDialogue(gymLines, function () { saveGame(false); setStatus(); }, "bohr");
     } else if (result === "win") {
       showDialogue(["You won the battle!"], function () { saveGame(false); });
     } else if (result === "catch") {
@@ -1301,6 +1507,7 @@
     if (!game) return;
     mode = "menu";
     hideAll();
+    if (ui.menuInv) ui.menuInv.textContent = glasswareSummary();
     ui.menu.hidden = false;
   }
 
@@ -1538,6 +1745,7 @@
   document.getElementById("pq-save-import").addEventListener("click", function () {
     try {
       game = decodeSave(ui.saveCode.value);
+      restoreWorldFlags();
       localStorage.setItem(SAVE_KEY, JSON.stringify(game));
       ui.save.hidden = true;
       mode = "overworld";
@@ -1622,7 +1830,8 @@
         x: game && game.player.x,
         y: game && game.player.y,
         starter: game && game.flags.starter,
-        capsules: game && game.inventory.capsules,
+        capsules: game && game.inventory.glassware ? game.inventory.glassware.beaker : 0,
+        glassware: game && game.inventory.glassware ? clone(game.inventory.glassware) : emptyGlassware(),
         party: game && game.party.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level }; }),
         caught: game && game.index.caught.slice(),
         gateCleared: game && game.flags.gateCleared,
@@ -1655,20 +1864,29 @@
         renderBattle();
       }
     },
-    catchNow: tryCatch,
+    catchNow: function (tierKey) { tryCatch(tierKey || "beaker"); },
+    openGlassware: openGlassware,
     openPuzzle: openPuzzle,
     answerPuzzle: answerPuzzle,
     save: function () { saveGame(false); },
     exportCode: function () { return game ? encodeSave(game) : ""; },
     importCode: function (code) {
       game = decodeSave(code);
+      restoreWorldFlags();
       localStorage.setItem(SAVE_KEY, JSON.stringify(game));
       mode = "overworld";
       hideAll();
       setStatus();
     },
     heal: healParty,
-    giveCapsules: function (n) { if (game) game.inventory.capsules = n; },
+    giveCapsules: function (n) { if (game) game.inventory.glassware.beaker = n; },
+    giveGlassware: function (counts) {
+      if (!game) return;
+      GLASSWARE_KEYS.forEach(function (key) {
+        if (counts && typeof counts[key] === "number") game.inventory.glassware[key] = counts[key];
+      });
+      setStatus();
+    },
     openIndex: openIndex,
     talkCarneal: function () { talk({ id: "carneal" }); },
     talkBohr: function () { talk({ id: "bohr", leader: true }); },

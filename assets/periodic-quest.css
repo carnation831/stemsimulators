@@ -234,6 +234,7 @@
 
 .pq-hp.foe { top: 0.5rem; left: 0.5rem; }
 .pq-hp.ally { right: 0.5rem; left: auto; bottom: 11.2rem; }
+#pq-battle.pq-glass-open .pq-hp.ally { bottom: 15.6rem; }
 
 .pq-hp .bar {
   height: 8px;
@@ -273,6 +274,63 @@
 }
 
 .pq-battle-grid { grid-template-columns: 1fr 1fr; }
+
+.pq-throw-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.15rem 0 0.35rem;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.pq-throw-preview[hidden] { display: none !important; }
+
+.pq-throw-preview svg,
+.pq-glass-btn svg {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.pq-battle-grid.pq-glass-grid { grid-template-columns: 1fr 1fr; }
+
+.pq-glass-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: left;
+  padding: 0.25rem 0.4rem;
+  min-height: 48px;
+}
+
+.pq-glass-btn span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.pq-glass-btn small {
+  font-weight: 700;
+  color: #3d5168;
+}
+
+.pq-glass-btn strong {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 520px) {
+  .pq-glass-btn { min-height: 44px; padding: 0.2rem 0.3rem; }
+  .pq-glass-btn strong { font-size: 0.7rem; }
+  .pq-glass-btn small { font-size: 0.64rem; }
+}
+
+.pq-menu-inv {
+  margin: 0 0 0.55rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #1e3a8a;
+}
 
 .pq-battle-grid button,
 .pq-menu-grid button {
@@ -515,6 +573,7 @@
 @media (max-width: 820px), (pointer: coarse) {
   .pq-touch { display: grid; }
   .pq-hp.ally { right: 0.45rem; left: auto; bottom: 11.5rem; }
+  #pq-battle.pq-glass-open .pq-hp.ally { bottom: 16.2rem; }
 }
 
 @media (max-width: 520px) {

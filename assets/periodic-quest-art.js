@@ -320,8 +320,8 @@
     ctx.restore();
   }
 
-  const FACE_LEFT = { 1: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 13: 1, 15: 1, 16: 1, 17: 1, 20: 1 };
-  const FACE_RIGHT = { 11: 1, 12: 1 };
+  const FACE_LEFT = { 2: 1, 3: 1, 4: 1, 5: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 15: 1, 16: 1, 17: 1, 19: 1, 20: 1 };
+  const FACE_RIGHT = { 1: 1, 6: 1 };
   const images = {};
 
   function preloadSprites() {
@@ -502,6 +502,22 @@
       ctx.fillRect(sx + 6, sy + 6, 20, 14);
       ctx.fillStyle = "#1e293b";
       ctx.fillRect(sx + 14, sy + 20, 4, 10);
+    } else if (tile === "L") {
+      tileFloor(ctx, sx, sy, indoor, checker);
+      glow(ctx, sx + 16, sy + 16, 14, "rgba(125,211,252,0.7)");
+      ctx.fillStyle = "#e0f2fe";
+      ctx.fillRect(sx + 14, sy + 6, 4, 8);
+      ctx.beginPath();
+      ctx.moveTo(sx + 12, sy + 14);
+      ctx.lineTo(sx + 20, sy + 14);
+      ctx.lineTo(sx + 23, sy + 26);
+      ctx.lineTo(sx + 9, sy + 26);
+      ctx.closePath();
+      ctx.fillStyle = "#7dd3fc";
+      ctx.fill();
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
     } else {
       tileFloor(ctx, sx, sy, indoor, checker);
     }
@@ -515,7 +531,7 @@
     ctx.imageSmoothingEnabled = false;
     const pal = {
       player: { hair: "#1d4ed8", hairDark: "#1e3a8a", skin: "#f6d7a8", shirt: "#2563eb", shirtDark: "#1e40af", pants: "#1e293b", coat: null, accent: "#f59e0b", pack: "#0f766e", shoe: "#0f172a" },
-      teacher: { hair: "#52525b", hairDark: "#3f3f46", skin: "#f0c7a0", shirt: "#0f766e", shirtDark: "#115e59", pants: "#1e293b", coat: "#f8fafc", accent: "#38bdf8", pack: null, shoe: "#0f172a" },
+      teacher: { hair: "#8b5a2b", hairDark: "#6b3f1d", skin: "#f0c7a0", shirt: "#1e3a8a", shirtDark: "#172554", pants: "#1e293b", coat: "#f8fafc", accent: "#f8fafc", pack: null, shoe: "#0f172a" },
       studentA: { hair: "#9a3412", hairDark: "#7c2d12", skin: "#fdba74", shirt: "#ea580c", shirtDark: "#c2410c", pants: "#1e3a8a", coat: null, accent: "#fde68a", pack: "#7c2d12", shoe: "#0f172a" },
       studentB: { hair: "#6d28d9", hairDark: "#5b21b6", skin: "#fde68a", shirt: "#7c3aed", shirtDark: "#6d28d9", pants: "#1e293b", coat: null, accent: "#c4b5fd", pack: "#4c1d95", shoe: "#0f172a" },
       aide: { hair: "#9f1239", hairDark: "#881337", skin: "#fecdd3", shirt: "#e11d48", shirtDark: "#be123c", pants: "#1e293b", coat: "#fff1f2", accent: "#fb7185", pack: null, shoe: "#0f172a" },
@@ -557,8 +573,10 @@
       r(4, 22 + step, 4, 2, pal.skin);
       r(24, 22 + (step ? 0 : 1), 4, 2, pal.skin);
       if (kind === "teacher") {
-        r(8, 16, 3, 5, "#e2e8f0");
-        r(21, 16, 3, 5, "#e2e8f0");
+        r(14, 15, 4, 1, "#f8fafc");
+        r(14, 17, 4, 1, "#f8fafc");
+        r(14, 19, 4, 1, "#f8fafc");
+        r(14, 21, 4, 1, "#f8fafc");
       }
       if (kind === "leader") {
         r(7, 13, 18, 2, pal.shirtDark);
@@ -588,6 +606,12 @@
         r(10, 5, 3, 4, pal.hair);
         r(19, 5, 3, 4, pal.hair);
       }
+      if (kind === "teacher") {
+        r(9, 4, 2, 3, pal.hair);
+        r(21, 4, 2, 3, pal.hair);
+        r(12, 2, 3, 2, pal.hairDark);
+        r(17, 2, 3, 2, pal.hair);
+      }
     }
 
     if (dir !== "up") {
@@ -605,16 +629,6 @@
       }
     }
 
-    if (kind === "teacher" && dir !== "up") {
-      ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(12.5, 8.5, 4, 3);
-      ctx.strokeRect(17.5, 8.5, 4, 3);
-      ctx.beginPath();
-      ctx.moveTo(16.5, 10);
-      ctx.lineTo(17.5, 10);
-      ctx.stroke();
-    }
     ctx.restore();
   }
 
