@@ -1,0 +1,2159 @@
+/* Lewis structure generator for middle and high school.
+   Built-in drawings cover classroom elements, molecules, ions, and ionic
+   compounds. A one-center generator fills in many other small formulas.
+   Larger names fall back to PubChem 2D coordinates. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.LewisGenerator = api;
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { api.mount(); });
+    } else api.mount();
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  var SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
+  var SUPER = { "⁺": "+", "⁻": "-", "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+
+  var ELEMENT_ROWS = [
+    [1, "H", "hydrogen", 1, 1, 1], [2, "He", "helium", 18, 1, 2],
+    [3, "Li", "lithium", 1, 2, 1], [4, "Be", "beryllium", 2, 2, 2], [5, "B", "boron", 13, 2, 3],
+    [6, "C", "carbon", 14, 2, 4], [7, "N", "nitrogen", 15, 2, 5], [8, "O", "oxygen", 16, 2, 6],
+    [9, "F", "fluorine", 17, 2, 7], [10, "Ne", "neon", 18, 2, 8],
+    [11, "Na", "sodium", 1, 3, 1], [12, "Mg", "magnesium", 2, 3, 2], [13, "Al", "aluminum", 13, 3, 3],
+    [14, "Si", "silicon", 14, 3, 4], [15, "P", "phosphorus", 15, 3, 5], [16, "S", "sulfur", 16, 3, 6],
+    [17, "Cl", "chlorine", 17, 3, 7], [18, "Ar", "argon", 18, 3, 8],
+    [19, "K", "potassium", 1, 4, 1], [20, "Ca", "calcium", 2, 4, 2], [21, "Sc", "scandium", 3, 4, 3],
+    [22, "Ti", "titanium", 4, 4, 4], [23, "V", "vanadium", 5, 4, 5], [24, "Cr", "chromium", 6, 4, 6],
+    [25, "Mn", "manganese", 7, 4, 7], [26, "Fe", "iron", 8, 4, 8], [27, "Co", "cobalt", 9, 4, 9],
+    [28, "Ni", "nickel", 10, 4, 10], [29, "Cu", "copper", 11, 4, 11], [30, "Zn", "zinc", 12, 4, 12],
+    [31, "Ga", "gallium", 13, 4, 3], [32, "Ge", "germanium", 14, 4, 4], [33, "As", "arsenic", 15, 4, 5],
+    [34, "Se", "selenium", 16, 4, 6], [35, "Br", "bromine", 17, 4, 7], [36, "Kr", "krypton", 18, 4, 8],
+    [37, "Rb", "rubidium", 1, 5, 1], [38, "Sr", "strontium", 2, 5, 2], [39, "Y", "yttrium", 3, 5, 3],
+    [40, "Zr", "zirconium", 4, 5, 4], [41, "Nb", "niobium", 5, 5, 5], [42, "Mo", "molybdenum", 6, 5, 6],
+    [43, "Tc", "technetium", 7, 5, 7], [44, "Ru", "ruthenium", 8, 5, 8], [45, "Rh", "rhodium", 9, 5, 9],
+    [46, "Pd", "palladium", 10, 5, 10], [47, "Ag", "silver", 11, 5, 11], [48, "Cd", "cadmium", 12, 5, 12],
+    [49, "In", "indium", 13, 5, 3], [50, "Sn", "tin", 14, 5, 4], [51, "Sb", "antimony", 15, 5, 5],
+    [52, "Te", "tellurium", 16, 5, 6], [53, "I", "iodine", 17, 5, 7], [54, "Xe", "xenon", 18, 5, 8],
+    [55, "Cs", "cesium", 1, 6, 1], [56, "Ba", "barium", 2, 6, 2], [57, "La", "lanthanum", 3, 6, 3],
+    [58, "Ce", "cerium", 0, 6, 4], [59, "Pr", "praseodymium", 0, 6, 5], [60, "Nd", "neodymium", 0, 6, 6],
+    [61, "Pm", "promethium", 0, 6, 7], [62, "Sm", "samarium", 0, 6, 8], [63, "Eu", "europium", 0, 6, 9],
+    [64, "Gd", "gadolinium", 0, 6, 10], [65, "Tb", "terbium", 0, 6, 11], [66, "Dy", "dysprosium", 0, 6, 12],
+    [67, "Ho", "holmium", 0, 6, 13], [68, "Er", "erbium", 0, 6, 14], [69, "Tm", "thulium", 0, 6, 15],
+    [70, "Yb", "ytterbium", 0, 6, 16], [71, "Lu", "lutetium", 3, 6, 3],
+    [72, "Hf", "hafnium", 4, 6, 4], [73, "Ta", "tantalum", 5, 6, 5], [74, "W", "tungsten", 6, 6, 6],
+    [75, "Re", "rhenium", 7, 6, 7], [76, "Os", "osmium", 8, 6, 8], [77, "Ir", "iridium", 9, 6, 9],
+    [78, "Pt", "platinum", 10, 6, 10], [79, "Au", "gold", 11, 6, 11], [80, "Hg", "mercury", 12, 6, 12],
+    [81, "Tl", "thallium", 13, 6, 3], [82, "Pb", "lead", 14, 6, 4], [83, "Bi", "bismuth", 15, 6, 5],
+    [84, "Po", "polonium", 16, 6, 6], [85, "At", "astatine", 17, 6, 7], [86, "Rn", "radon", 18, 6, 8],
+    [87, "Fr", "francium", 1, 7, 1], [88, "Ra", "radium", 2, 7, 2], [89, "Ac", "actinium", 3, 7, 3],
+    [90, "Th", "thorium", 0, 7, 4], [91, "Pa", "protactinium", 0, 7, 5], [92, "U", "uranium", 0, 7, 6],
+    [93, "Np", "neptunium", 0, 7, 7], [94, "Pu", "plutonium", 0, 7, 8], [95, "Am", "americium", 0, 7, 9],
+    [96, "Cm", "curium", 0, 7, 10], [97, "Bk", "berkelium", 0, 7, 11], [98, "Cf", "californium", 0, 7, 12],
+    [99, "Es", "einsteinium", 0, 7, 13], [100, "Fm", "fermium", 0, 7, 14], [101, "Md", "mendelevium", 0, 7, 15],
+    [102, "No", "nobelium", 0, 7, 16], [103, "Lr", "lawrencium", 3, 7, 3],
+    [104, "Rf", "rutherfordium", 4, 7, 4], [105, "Db", "dubnium", 5, 7, 5], [106, "Sg", "seaborgium", 6, 7, 6],
+    [107, "Bh", "bohrium", 7, 7, 7], [108, "Hs", "hassium", 8, 7, 8], [109, "Mt", "meitnerium", 9, 7, 9],
+    [110, "Ds", "darmstadtium", 10, 7, 10], [111, "Rg", "roentgenium", 11, 7, 11], [112, "Cn", "copernicium", 12, 7, 12],
+    [113, "Nh", "nihonium", 13, 7, 3], [114, "Fl", "flerovium", 14, 7, 4], [115, "Mc", "moscovium", 15, 7, 5],
+    [116, "Lv", "livermorium", 16, 7, 6], [117, "Ts", "tennessine", 17, 7, 7], [118, "Og", "oganesson", 18, 7, 8]
+  ];
+
+  var ELEMENTS = {};
+  var ELEMENT_BY_NAME = {};
+  var Z_TO_SYMBOL = {};
+  var BY_LOWER = {};
+  ELEMENT_ROWS.forEach(function (row) {
+    var rec = { z: row[0], symbol: row[1], name: row[2], group: row[3], period: row[4], valence: row[5] };
+    ELEMENTS[rec.symbol] = rec;
+    ELEMENT_BY_NAME[rec.name] = rec;
+    Z_TO_SYMBOL[rec.z] = rec.symbol;
+    BY_LOWER[rec.symbol.toLowerCase()] = rec.symbol;
+  });
+  ELEMENT_BY_NAME.aluminium = ELEMENTS.Al;
+  ELEMENT_BY_NAME.caesium = ELEMENTS.Cs;
+  ELEMENT_BY_NAME.sulfur = ELEMENTS.S;
+  ELEMENT_BY_NAME.sulphur = ELEMENTS.S;
+
+  var METAL = {
+    Li: 1, Na: 1, K: 1, Rb: 1, Cs: 1, Fr: 1, Be: 1, Mg: 1, Ca: 1, Sr: 1, Ba: 1, Ra: 1,
+    Al: 1, Ga: 1, In: 1, Sn: 1, Tl: 1, Pb: 1, Bi: 1, Zn: 1, Cd: 1, Ag: 1, Sc: 1, Ti: 1,
+    V: 1, Cr: 1, Mn: 1, Fe: 1, Co: 1, Ni: 1, Cu: 1, Y: 1, Zr: 1, Au: 1, Hg: 1, Pt: 1
+  };
+
+  var EN = {
+    H: 2.2, He: 0, Li: 1.0, Be: 1.6, B: 2.0, C: 2.6, N: 3.0, O: 3.4, F: 4.0, Ne: 0,
+    Na: 0.9, Mg: 1.3, Al: 1.6, Si: 1.9, P: 2.2, S: 2.6, Cl: 3.2, Ar: 0,
+    K: 0.8, Ca: 1.0, Fe: 1.8, Cu: 1.9, Zn: 1.7, Br: 3.0, I: 2.7, Xe: 2.6
+  };
+
+  function cap(s) {
+    s = String(s || "");
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  }
+
+  function fromUnicode(s) {
+    return String(s == null ? "" : s)
+      .replace(/[₀-₉]/g, function (ch) { return SUB[ch]; })
+      .replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (ch) { return SUPER[ch]; });
+  }
+
+  function subDigits(text) {
+    return String(text).replace(/\d/g, function (digit) {
+      return "₀₁₂₃₄₅₆₇₈₉".charAt(Number(digit));
+    });
+  }
+
+  function chargeText(charge) {
+    if (!charge) return "";
+    var n = Math.abs(charge);
+    var sign = charge < 0 ? "⁻" : "⁺";
+    var digits = n === 1 ? "" : String(n).replace(/\d/g, function (digit) {
+      return "⁰¹²³⁴⁵⁶⁷⁸⁹".charAt(Number(digit));
+    });
+    return digits + sign;
+  }
+
+  function damerau(a, b) {
+    var al = a.length;
+    var bl = b.length;
+    if (Math.abs(al - bl) > 4) return 9;
+    var dp = [];
+    var i, j;
+    for (i = 0; i <= al; i++) {
+      dp[i] = new Array(bl + 1);
+      dp[i][0] = i;
+    }
+    for (j = 0; j <= bl; j++) dp[0][j] = j;
+    for (i = 1; i <= al; i++) {
+      for (j = 1; j <= bl; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        var v = dp[i - 1][j] + 1;
+        if (dp[i][j - 1] + 1 < v) v = dp[i][j - 1] + 1;
+        if (dp[i - 1][j - 1] + cost < v) v = dp[i - 1][j - 1] + cost;
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
+          if (dp[i - 2][j - 2] + 1 < v) v = dp[i - 2][j - 2] + 1;
+        }
+        dp[i][j] = v;
+      }
+    }
+    return dp[al][bl];
+  }
+
+  function maxDist(len) {
+    if (len <= 3) return 0;
+    if (len <= 5) return 1;
+    if (len <= 12) return 2;
+    return 3;
+  }
+
+  function soften(raw) {
+    var s = fromUnicode(raw).trim().toLowerCase();
+    s = s.replace(/[‐‑‒–—−]/g, "-");
+    s = s.replace(/aluminium/g, "aluminum").replace(/caesium/g, "cesium").replace(/sulph/g, "sulf");
+    s = s.replace(/\s+/g, " ").trim();
+    return s;
+  }
+
+  function parseChargeToken(text) {
+    var raw = fromUnicode(text).trim().replace(/\[|\]/g, "");
+    var spaced = raw.replace(/\s+/g, " ");
+    var m = spaced.match(/^(.*?)\s+(\d+)\s*([+-])$/);
+    if (m) return { body: m[1].replace(/\s+/g, ""), charge: (m[3] === "-" ? -1 : 1) * parseInt(m[2], 10) };
+    var s = spaced.replace(/\s+/g, "");
+    m = s.match(/^(.*?)\^(\d+)?([+-])$/);
+    if (m) return { body: m[1], charge: (m[3] === "-" ? -1 : 1) * (m[2] ? parseInt(m[2], 10) : 1) };
+    m = s.match(/^(.*?)([+-])(\d+)$/);
+    if (m) return { body: m[1], charge: (m[2] === "-" ? -1 : 1) * parseInt(m[3], 10) };
+    m = s.match(/^(.*\d)([+-])$/);
+    if (m) return { body: m[1], charge: m[2] === "-" ? -1 : 1 };
+    m = s.match(/^(.*?[A-Za-z\)])([+-])$/);
+    if (m) return { body: m[1], charge: m[2] === "-" ? -1 : 1 };
+    return { body: s, charge: 0 };
+  }
+
+  function parseFormula(formula) {
+    var s = fromUnicode(formula).replace(/\s+/g, "").replace(/[·•].*$/, "");
+    var i = 0;
+    function readNum() {
+      var n = "";
+      while (i < s.length && s.charAt(i) >= "0" && s.charAt(i) <= "9") n += s.charAt(i++);
+      return n ? parseInt(n, 10) : 1;
+    }
+    function readGroup(stop) {
+      var counts = {};
+      while (i < s.length && s.charAt(i) !== stop) {
+        if (s.charAt(i) === "(") {
+          i++;
+          var inner = readGroup(")");
+          var mul = readNum();
+          Object.keys(inner).forEach(function (el) {
+            counts[el] = (counts[el] || 0) + inner[el] * mul;
+          });
+          continue;
+        }
+        var two = s.slice(i, i + 2);
+        var el = null;
+        if (two.length === 2 && ELEMENTS[two]) {
+          el = two;
+          i += 2;
+        } else if (ELEMENTS[s.charAt(i)]) {
+          el = s.charAt(i);
+          i += 1;
+        } else return null;
+        counts[el] = (counts[el] || 0) + readNum();
+      }
+      if (stop && s.charAt(i) === stop) i++;
+      return counts;
+    }
+    var counts = readGroup("");
+    if (!counts || i < s.length) return null;
+    return counts;
+  }
+
+  function countsTotal(counts) {
+    var n = 0;
+    Object.keys(counts || {}).forEach(function (el) { n += counts[el]; });
+    return n;
+  }
+
+  function valenceOf(sym) {
+    return ELEMENTS[sym] ? ELEMENTS[sym].valence : 4;
+  }
+
+  function valenceSum(counts, charge) {
+    var n = 0;
+    Object.keys(counts).forEach(function (el) { n += valenceOf(el) * counts[el]; });
+    return n - (charge || 0);
+  }
+
+  function canExpand(sym) {
+    return ELEMENTS[sym] && ELEMENTS[sym].period >= 3 && !METAL[sym];
+  }
+
+  function electronegativity(sym) {
+    if (EN[sym] != null) return EN[sym];
+    if (METAL[sym]) return 1.4;
+    return 2.2;
+  }
+
+  function cloneMol(mol) {
+    return JSON.parse(JSON.stringify(mol));
+  }
+
+  function addAtom(mol, el, x, y, extra) {
+    extra = extra || {};
+    mol.atoms.push({
+      el: el,
+      x: x,
+      y: y,
+      lone: extra.lone || 0,
+      charge: extra.charge || 0,
+      hide: !!extra.hide
+    });
+    return mol.atoms.length - 1;
+  }
+
+  function addBond(mol, a, b, order) {
+    mol.bonds.push({ a: a, b: b, order: order || 1 });
+  }
+
+  function emptyMol() {
+    return { atoms: [], bonds: [], brackets: false, charge: 0, ionic: false, pieces: null };
+  }
+
+  function neighbors(mol, i) {
+    var out = [];
+    mol.bonds.forEach(function (bond) {
+      if (bond.a === i) out.push({ j: bond.b, order: bond.order });
+      if (bond.b === i) out.push({ j: bond.a, order: bond.order });
+    });
+    return out;
+  }
+
+  function bondOrderSum(mol, i) {
+    var n = 0;
+    neighbors(mol, i).forEach(function (nb) { n += nb.order; });
+    return n;
+  }
+
+  function recomputeLoneAndCharge(mol) {
+    mol.atoms.forEach(function (atom, i) {
+      var v = valenceOf(atom.el);
+      var bonds = bondOrderSum(mol, i);
+      var target = atom.el === "H" || atom.el === "He" ? 2 : 8;
+      if (canExpand(atom.el) && bonds > 4) target = bonds * 2;
+      var loneElectrons;
+      if (atom.el === "H") loneElectrons = 0;
+      else if (mol.keepLone) {
+        loneElectrons = (atom.lone || 0) * 2;
+      } else {
+        var used = bonds * 2;
+        var need = Math.max(0, target - used);
+        loneElectrons = need;
+      }
+      atom.lone = Math.round(loneElectrons / 2);
+      var nonbonding = atom.lone * 2;
+      atom.charge = v - nonbonding - bonds;
+      if (atom.el === "H") atom.charge = 1 - bonds;
+    });
+  }
+
+  function assignElectrons(mol, totalValence) {
+    var remaining = totalValence;
+    mol.bonds.forEach(function (bond) { remaining -= bond.order * 2; });
+    mol.atoms.forEach(function (atom) { atom.lone = 0; });
+    var terminals = [];
+    var centrals = [];
+    mol.atoms.forEach(function (atom, i) {
+      if (atom.el === "H") return;
+      if (neighbors(mol, i).length <= 1 && mol.atoms.length > 1) terminals.push(i);
+      else centrals.push(i);
+    });
+    if (!centrals.length) centrals = terminals.splice(0, 1);
+    terminals.forEach(function (i) {
+      var atom = mol.atoms[i];
+      var need = Math.max(0, 8 - bondOrderSum(mol, i) * 2);
+      var give = Math.min(need, remaining);
+      atom.lone = Math.floor(give / 2);
+      remaining -= atom.lone * 2;
+    });
+    centrals.forEach(function (i) {
+      var atom = mol.atoms[i];
+      var target = atom.el === "He" ? 2 : 8;
+      var need = Math.max(0, target - bondOrderSum(mol, i) * 2);
+      var give = Math.min(need, remaining);
+      atom.lone = Math.floor(give / 2);
+      remaining -= atom.lone * 2;
+    });
+    if (remaining > 0 && centrals.length) {
+      mol.atoms[centrals[0]].lone += Math.floor(remaining / 2);
+      remaining = remaining % 2;
+    }
+    function octetGap(i) {
+      var atom = mol.atoms[i];
+      if (atom.el === "H") return 0;
+      var have = bondOrderSum(mol, i) * 2 + atom.lone * 2;
+      var target = canExpand(atom.el) ? Math.max(8, have) : 8;
+      if (atom.el === "B" || atom.el === "Be" || atom.el === "Al") return 0;
+      return Math.max(0, target - have);
+    }
+    var guard = 0;
+    while (guard++ < 12) {
+      var needy = centrals.filter(function (i) { return octetGap(i) >= 2; })[0];
+      if (needy == null) break;
+      var donor = -1;
+      neighbors(mol, needy).forEach(function (nb) {
+        if (donor !== -1) return;
+        if (mol.atoms[nb.j].lone > 0 && mol.atoms[nb.j].el !== "H") donor = nb.j;
+      });
+      if (donor < 0) break;
+      mol.atoms[donor].lone -= 1;
+      mol.bonds.forEach(function (bond) {
+        if ((bond.a === needy && bond.b === donor) || (bond.b === needy && bond.a === donor)) {
+          bond.order += 1;
+        }
+      });
+    }
+    recomputeLoneAndCharge(mol);
+    mol.keepLone = true;
+    mol.atoms.forEach(function (atom, i) {
+      var v = valenceOf(atom.el);
+      var bonds = bondOrderSum(mol, i);
+      atom.charge = v - atom.lone * 2 - bonds;
+    });
+    mol.radical = remaining === 1;
+  }
+
+  function angleDiff(a, b) {
+    return Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+  }
+
+  function placeLonePairs(mol) {
+    mol.atoms.forEach(function (atom, i) {
+      atom.loneDirs = [];
+      atom.chargeDir = -Math.PI / 4;
+      if (!atom.lone && !atom.charge) return;
+      var nbs = neighbors(mol, i);
+      var used = nbs.map(function (nb) {
+        return Math.atan2(mol.atoms[nb.j].y - atom.y, mol.atoms[nb.j].x - atom.x);
+      });
+      var candidates = [];
+      var k;
+      for (k = 0; k < 16; k++) candidates.push((k * Math.PI) / 8);
+      function minGap(angle, extra) {
+        var pool = used.concat(extra || []);
+        if (!pool.length) return Math.PI;
+        var best = Math.PI;
+        pool.forEach(function (u) {
+          var d = angleDiff(angle, u);
+          if (d < best) best = d;
+        });
+        return best;
+      }
+      var chosen = [];
+      if (nbs.length === 1) {
+        var bond = used[0];
+        var outward = bond + Math.PI;
+        if (atom.lone === 1) chosen = [outward];
+        else if (atom.lone === 2) chosen = [bond + Math.PI / 2, bond - Math.PI / 2];
+        else if (atom.lone === 3) chosen = [outward, bond + Math.PI / 2, bond - Math.PI / 2];
+        else if (atom.lone >= 4) chosen = [bond, bond + Math.PI / 2, bond + Math.PI, bond - Math.PI / 2].slice(0, atom.lone);
+      }
+      if (!chosen.length && nbs.length === 2 && atom.lone) {
+        var bx = Math.cos(used[0]) + Math.cos(used[1]);
+        var by = Math.sin(used[0]) + Math.sin(used[1]);
+        var open = Math.atan2(by, bx) + Math.PI;
+        if (atom.lone === 1) chosen = [open];
+        else if (atom.lone === 2) chosen = [open - 0.55, open + 0.55];
+        else chosen = [open - 0.7, open, open + 0.7].slice(0, atom.lone);
+      }
+      if (!chosen.length) {
+        for (k = 0; k < atom.lone; k++) {
+          var bestA = -Math.PI / 2;
+          var bestG = -1;
+          candidates.forEach(function (angle) {
+            var g = minGap(angle, chosen);
+            if (g > bestG + 0.01) {
+              bestG = g;
+              bestA = angle;
+            }
+          });
+          chosen.push(bestA);
+        }
+      }
+      atom.loneDirs = chosen;
+      var chargeBest = -Math.PI / 4;
+      var chargeGap = -1;
+      if (nbs.length === 1 && atom.lone === 3) {
+        chargeBest = used[0] + Math.PI + 0.7;
+      } else {
+        candidates.forEach(function (angle) {
+          var g = minGap(angle, chosen);
+          if (g > chargeGap) {
+            chargeGap = g;
+            chargeBest = angle;
+          }
+        });
+      }
+      atom.chargeDir = chargeBest;
+    });
+  }
+
+  function layoutOneCenter(center, terminals) {
+    var mol = emptyMol();
+    var c = addAtom(mol, center, 0, 0);
+    var n = terminals.length;
+    var i;
+    if (n === 1) {
+      addBond(mol, c, addAtom(mol, terminals[0], 1.35, 0), 1);
+    } else if (n === 2) {
+      addBond(mol, c, addAtom(mol, terminals[0], -1.35, 0), 1);
+      addBond(mol, c, addAtom(mol, terminals[1], 1.35, 0), 1);
+    } else if (n === 3) {
+      var angs = [-Math.PI / 2, Math.PI / 6, Math.PI - Math.PI / 6];
+      for (i = 0; i < 3; i++) {
+        addBond(mol, c, addAtom(mol, terminals[i], Math.cos(angs[i]) * 1.35, Math.sin(angs[i]) * 1.35), 1);
+      }
+    } else if (n === 4) {
+      var dirs = [[0, -1.4], [1.4, 0], [0, 1.4], [-1.4, 0]];
+      for (i = 0; i < 4; i++) addBond(mol, c, addAtom(mol, terminals[i], dirs[i][0], dirs[i][1]), 1);
+    } else if (n === 5) {
+      var five = [[0, -1.45], [1.4, -0.35], [0.85, 1.25], [-0.85, 1.25], [-1.4, -0.35]];
+      for (i = 0; i < 5; i++) addBond(mol, c, addAtom(mol, terminals[i], five[i][0], five[i][1]), 1);
+    } else {
+      var six = [[0, -1.5], [1.5, 0], [0, 1.5], [-1.5, 0], [1.15, -1.15], [-1.15, 1.15]];
+      for (i = 0; i < n; i++) {
+        var p = six[i] || [Math.cos(i) * 1.5, Math.sin(i) * 1.5];
+        addBond(mol, c, addAtom(mol, terminals[i], p[0], p[1]), 1);
+      }
+    }
+    return mol;
+  }
+
+  function bendIfNeeded(mol) {
+    if (mol.atoms.length !== 3) return;
+    var c = 0;
+    if (neighbors(mol, 1).length === 2) c = 1;
+    if (neighbors(mol, 2).length === 2) c = 2;
+    var nbs = neighbors(mol, c);
+    if (nbs.length !== 2) return;
+    var lone = mol.atoms[c].lone || 0;
+    if (lone <= 0 && bondOrderSum(mol, c) === 4) return;
+    if (lone <= 0) return;
+    var a = mol.atoms[nbs[0].j];
+    var b = mol.atoms[nbs[1].j];
+    a.x = -1.15; a.y = 0.7;
+    b.x = 1.15; b.y = 0.7;
+    mol.atoms[c].x = 0; mol.atoms[c].y = 0;
+  }
+
+  function attachHydrogens(mol, hydrogens) {
+    var oxy = [];
+    mol.atoms.forEach(function (atom, i) {
+      if (atom.el === "O" && neighbors(mol, i).length === 1) oxy.push(i);
+    });
+    var h = hydrogens;
+    var k = 0;
+    while (h > 0 && oxy.length) {
+      var oi = oxy[k % oxy.length];
+      var o = mol.atoms[oi];
+      var dx = o.x;
+      var dy = o.y;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var hx = o.x + (dx / len) * 1.15;
+      var hy = o.y + (dy / len) * 1.15;
+      addBond(mol, oi, addAtom(mol, "H", hx, hy), 1);
+      h--;
+      k++;
+      if (k > 12) break;
+    }
+    return h === 0;
+  }
+
+  function generateFromCounts(counts, charge) {
+    counts = JSON.parse(JSON.stringify(counts || {}));
+    var els = Object.keys(counts);
+    if (!els.length) return null;
+    if (els.length === 1 && counts[els[0]] === 1) return null;
+    var hydrogens = counts.H || 0;
+    var heavy = [];
+    els.forEach(function (el) {
+      if (el === "H") return;
+      for (var i = 0; i < counts[el]; i++) heavy.push(el);
+    });
+    if (!heavy.length) {
+      var hmol = emptyMol();
+      addBond(hmol, addAtom(hmol, "H", -0.7, 0), addAtom(hmol, "H", 0.7, 0), 1);
+      assignElectrons(hmol, 2);
+      return hmol;
+    }
+    if (heavy.length === 1 && hydrogens) {
+      var molH = layoutOneCenter(heavy[0], Array(hydrogens).fill("H"));
+      if (hydrogens === 2 && (heavy[0] === "O" || heavy[0] === "S")) {
+        molH.atoms[1].x = -1.15; molH.atoms[1].y = 0.7;
+        molH.atoms[2].x = 1.15; molH.atoms[2].y = 0.7;
+      }
+      assignElectrons(molH, valenceSum(counts, charge));
+      return molH;
+    }
+    if (heavy.length === 2 && !hydrogens) {
+      var d = emptyMol();
+      addBond(d, addAtom(d, heavy[0], -0.75, 0), addAtom(d, heavy[1], 0.75, 0), 1);
+      assignElectrons(d, valenceSum(counts, charge));
+      return d;
+    }
+    var central = heavy[0];
+    heavy.forEach(function (el) {
+      if (el === "C") central = "C";
+    });
+    if (central !== "C") {
+      heavy.forEach(function (el) {
+        if (electronegativity(el) < electronegativity(central) && el !== "H") central = el;
+      });
+    }
+    var terminals = heavy.filter(function (el, idx) {
+      if (el !== central) return true;
+      return heavy.indexOf(central) !== idx;
+    });
+    var oxyCount = counts.O || 0;
+    var otherHeavy = heavy.filter(function (el) { return el !== "O" && el !== central; });
+    if (hydrogens && oxyCount && otherHeavy.length === 0 && heavy.filter(function (el) { return el === central; }).length === 1) {
+      var oxyTerms = Array(oxyCount).fill("O");
+      var molO = layoutOneCenter(central, oxyTerms);
+      attachHydrogens(molO, hydrogens);
+      assignElectrons(molO, valenceSum(counts, charge));
+      minimizeFormal(molO);
+      return molO;
+    }
+    if (terminals.length + 1 === heavy.length && hydrogens === 0) {
+      var molC = layoutOneCenter(central, terminals);
+      assignElectrons(molC, valenceSum(counts, charge));
+      bendIfNeeded(molC);
+      minimizeFormal(molC);
+      return molC;
+    }
+    if (counts.C && countsTotal(counts) <= 16) {
+      return generateCarbonChain(counts, charge);
+    }
+    return null;
+  }
+
+  function minimizeFormal(mol) {
+    var guard = 0;
+    while (guard++ < 8) {
+      var best = null;
+      mol.bonds.forEach(function (bond, bi) {
+        var a = mol.atoms[bond.a];
+        var b = mol.atoms[bond.b];
+        if (bond.order >= 3) return;
+        var donor = a.lone > 0 && a.charge < 0 ? bond.a : (b.lone > 0 && b.charge < 0 ? bond.b : -1);
+        var acceptor = donor === bond.a ? bond.b : bond.a;
+        if (donor < 0) {
+          if (a.lone > 0 && b.charge > 0) { donor = bond.a; acceptor = bond.b; }
+          else if (b.lone > 0 && a.charge > 0) { donor = bond.b; acceptor = bond.a; }
+        }
+        if (donor < 0) return;
+        var acc = mol.atoms[acceptor];
+        if (acc.el === "H") return;
+        if (!canExpand(acc.el) && bondOrderSum(mol, acceptor) >= 4) return;
+        best = { bond: bond, donor: donor };
+      });
+      if (!best) break;
+      mol.atoms[best.donor].lone -= 1;
+      best.bond.order += 1;
+      mol.atoms.forEach(function (atom, i) {
+        atom.charge = valenceOf(atom.el) - atom.lone * 2 - bondOrderSum(mol, i);
+      });
+    }
+    mol.keepLone = true;
+  }
+
+  function generateCarbonChain(counts, charge) {
+    var carbons = counts.C || 0;
+    if (!carbons) return null;
+    var mol = emptyMol();
+    var ids = [];
+    var i;
+    for (i = 0; i < carbons; i++) ids.push(addAtom(mol, "C", i * 1.4, 0));
+    for (i = 1; i < carbons; i++) addBond(mol, ids[i - 1], ids[i], 1);
+    var others = [];
+    Object.keys(counts).forEach(function (el) {
+      if (el === "C" || el === "H") return;
+      for (var k = 0; k < counts[el]; k++) others.push(el);
+    });
+    others.forEach(function (el, idx) {
+      var host = ids[Math.min(ids.length - 1, idx)];
+      var y = idx % 2 === 0 ? -1.25 : 1.25;
+      addBond(mol, host, addAtom(mol, el, mol.atoms[host].x, y), 1);
+    });
+    var hLeft = counts.H || 0;
+    ids.forEach(function (cid) {
+      var used = bondOrderSum(mol, cid);
+      var need = Math.max(0, 4 - used);
+      for (var n = 0; n < need && hLeft > 0; n++) {
+        var dir = n === 0 ? -1 : 1;
+        addBond(mol, cid, addAtom(mol, "H", mol.atoms[cid].x, dir * 1.15), 1);
+        hLeft--;
+      }
+    });
+    mol.atoms.forEach(function (atom, idx) {
+      if (atom.el === "O" && neighbors(mol, idx).length === 1 && hLeft > 0) {
+        addBond(mol, idx, addAtom(mol, "H", atom.x, atom.y + (atom.y >= 0 ? 1.15 : -1.15)), 1);
+        hLeft--;
+      }
+    });
+    assignElectrons(mol, valenceSum(counts, charge));
+    minimizeFormal(mol);
+    return mol;
+  }
+
+  function builtIn() {
+    var lib = {};
+    function put(keys, mol, meta) {
+      keys.forEach(function (key) { lib[key] = { mol: mol, meta: meta }; });
+    }
+
+    function diatomic(a, b, order, loneA, loneB, chargeA, chargeB) {
+      var mol = emptyMol();
+      addAtom(mol, a, -0.8, 0, { lone: loneA, charge: chargeA || 0 });
+      addAtom(mol, b, 0.8, 0, { lone: loneB, charge: chargeB || 0 });
+      addBond(mol, 0, 1, order);
+      mol.keepLone = true;
+      return mol;
+    }
+
+    put(["h2", "H2"], diatomic("H", "H", 1, 0, 0), { name: "hydrogen", formula: "H2", kind: "covalent", geometry: "linear", angle: "180°", polar: "nonpolar", resonance: 1 });
+    put(["n2", "N2"], diatomic("N", "N", 3, 1, 1), { name: "nitrogen", formula: "N2", kind: "covalent", geometry: "linear", angle: "180°", polar: "nonpolar" });
+    put(["o2", "O2"], diatomic("O", "O", 2, 2, 2), { name: "oxygen", formula: "O2", kind: "covalent", geometry: "linear", angle: "180°", polar: "nonpolar" });
+    put(["f2", "F2"], diatomic("F", "F", 1, 3, 3), { name: "fluorine", formula: "F2", kind: "covalent", geometry: "linear", polar: "nonpolar" });
+    put(["cl2", "Cl2"], diatomic("Cl", "Cl", 1, 3, 3), { name: "chlorine", formula: "Cl2", kind: "covalent", geometry: "linear", polar: "nonpolar" });
+    put(["br2", "Br2"], diatomic("Br", "Br", 1, 3, 3), { name: "bromine", formula: "Br2", kind: "covalent", geometry: "linear", polar: "nonpolar" });
+    put(["i2", "I2"], diatomic("I", "I", 1, 3, 3), { name: "iodine", formula: "I2", kind: "covalent", geometry: "linear", polar: "nonpolar" });
+    put(["co", "CO", "carbon monoxide"], diatomic("C", "O", 3, 1, 1, -1, 1), { name: "carbon monoxide", formula: "CO", kind: "covalent", geometry: "linear", polar: "polar" });
+    put(["hcl", "HCl", "hydrogen chloride"], diatomic("H", "Cl", 1, 0, 3), { name: "hydrogen chloride", formula: "HCl", kind: "covalent", geometry: "linear", polar: "polar" });
+    put(["hf", "HF"], diatomic("H", "F", 1, 0, 3), { name: "hydrogen fluoride", formula: "HF", kind: "covalent", polar: "polar" });
+    put(["hbr", "HBr"], diatomic("H", "Br", 1, 0, 3), { name: "hydrogen bromide", formula: "HBr", kind: "covalent", polar: "polar" });
+    put(["hi", "HI"], diatomic("H", "I", 1, 0, 3), { name: "hydrogen iodide", formula: "HI", kind: "covalent", polar: "polar" });
+
+    var water = emptyMol();
+    addAtom(water, "O", 0, 0, { lone: 2 });
+    addAtom(water, "H", -1.15, 0.75);
+    addAtom(water, "H", 1.15, 0.75);
+    addBond(water, 0, 1, 1); addBond(water, 0, 2, 1);
+    water.keepLone = true;
+    put(["h2o", "H2O", "water"], water, { name: "water", formula: "H2O", kind: "covalent", geometry: "bent", angle: "about 104.5°", polar: "polar" });
+
+    var co2 = emptyMol();
+    addAtom(co2, "O", -1.5, 0, { lone: 2 });
+    addAtom(co2, "C", 0, 0, { lone: 0 });
+    addAtom(co2, "O", 1.5, 0, { lone: 2 });
+    addBond(co2, 0, 1, 2); addBond(co2, 1, 2, 2);
+    co2.keepLone = true;
+    put(["co2", "CO2", "carbon dioxide"], co2, { name: "carbon dioxide", formula: "CO2", kind: "covalent", geometry: "linear", angle: "180°", polar: "nonpolar" });
+
+    var nh3 = emptyMol();
+    addAtom(nh3, "N", 0, 0, { lone: 1 });
+    addAtom(nh3, "H", 0, -1.25);
+    addAtom(nh3, "H", -1.15, 0.7);
+    addAtom(nh3, "H", 1.15, 0.7);
+    addBond(nh3, 0, 1, 1); addBond(nh3, 0, 2, 1); addBond(nh3, 0, 3, 1);
+    nh3.keepLone = true;
+    put(["nh3", "NH3", "ammonia"], nh3, { name: "ammonia", formula: "NH3", kind: "covalent", geometry: "trigonal pyramidal", angle: "about 107°", polar: "polar" });
+
+    var ch4 = layoutOneCenter("C", ["H", "H", "H", "H"]);
+    ch4.keepLone = true;
+    put(["ch4", "CH4", "methane"], ch4, { name: "methane", formula: "CH4", kind: "covalent", geometry: "tetrahedral", angle: "109.5°", polar: "nonpolar" });
+
+    var bf3 = emptyMol();
+    addAtom(bf3, "B", 0, 0, { lone: 0 });
+    addAtom(bf3, "F", 0, -1.35, { lone: 3 });
+    addAtom(bf3, "F", 1.2, 0.7, { lone: 3 });
+    addAtom(bf3, "F", -1.2, 0.7, { lone: 3 });
+    addBond(bf3, 0, 1, 1); addBond(bf3, 0, 2, 1); addBond(bf3, 0, 3, 1);
+    bf3.keepLone = true;
+    put(["bf3", "BF3", "boron trifluoride"], bf3, { name: "boron trifluoride", formula: "BF3", kind: "covalent", geometry: "trigonal planar", angle: "120°", polar: "nonpolar", note: "Boron has only six electrons around it. That incomplete octet is the usual classroom drawing." });
+
+    var sf6 = layoutOneCenter("S", ["F", "F", "F", "F", "F", "F"]);
+    sf6.atoms.forEach(function (atom, i) { if (i) atom.lone = 3; });
+    sf6.keepLone = true;
+    put(["sf6", "SF6", "sulfur hexafluoride"], sf6, { name: "sulfur hexafluoride", formula: "SF6", kind: "covalent", geometry: "octahedral", angle: "90°", polar: "nonpolar", note: "Sulfur has an expanded octet of 12 electrons." });
+
+    var h2so4 = emptyMol();
+    addAtom(h2so4, "S", 0, 0, { lone: 0 });
+    addAtom(h2so4, "O", 0, -1.4, { lone: 2 });
+    addAtom(h2so4, "O", 0, 1.4, { lone: 2 });
+    addAtom(h2so4, "O", -1.4, 0, { lone: 2 });
+    addAtom(h2so4, "O", 1.4, 0, { lone: 2 });
+    addAtom(h2so4, "H", -2.5, 0);
+    addAtom(h2so4, "H", 2.5, 0);
+    addBond(h2so4, 0, 1, 2); addBond(h2so4, 0, 2, 2); addBond(h2so4, 0, 3, 1); addBond(h2so4, 0, 4, 1);
+    addBond(h2so4, 3, 5, 1); addBond(h2so4, 4, 6, 1);
+    h2so4.keepLone = true;
+    put(["h2so4", "H2SO4", "sulfuric acid"], h2so4, { name: "sulfuric acid", formula: "H2SO4", kind: "covalent", geometry: "tetrahedral around sulfur", angle: "about 109.5°", polar: "polar" });
+
+    var so2 = emptyMol();
+    addAtom(so2, "S", 0, 0, { lone: 1 });
+    addAtom(so2, "O", -1.3, 0.55, { lone: 2, charge: 0 });
+    addAtom(so2, "O", 1.3, 0.55, { lone: 3, charge: -1 });
+    addBond(so2, 0, 1, 2); addBond(so2, 0, 2, 1);
+    so2.atoms[0].charge = 1;
+    so2.keepLone = true;
+    put(["so2", "SO2", "sulfur dioxide"], so2, { name: "sulfur dioxide", formula: "SO2", kind: "covalent", geometry: "bent", angle: "about 119°", polar: "polar", resonance: 2 });
+
+    var o3 = emptyMol();
+    addAtom(o3, "O", 0, 0, { lone: 1, charge: 1 });
+    addAtom(o3, "O", -1.3, 0.55, { lone: 2 });
+    addAtom(o3, "O", 1.3, 0.55, { lone: 3, charge: -1 });
+    addBond(o3, 0, 1, 2); addBond(o3, 0, 2, 1);
+    o3.keepLone = true;
+    put(["o3", "O3", "ozone"], o3, { name: "ozone", formula: "O3", kind: "covalent", geometry: "bent", polar: "polar", resonance: 2 });
+
+    var hcn = emptyMol();
+    addAtom(hcn, "H", -1.7, 0);
+    addAtom(hcn, "C", -0.45, 0, { lone: 0 });
+    addAtom(hcn, "N", 0.9, 0, { lone: 1 });
+    addBond(hcn, 0, 1, 1); addBond(hcn, 1, 2, 3);
+    hcn.keepLone = true;
+    put(["hcn", "HCN", "hydrogen cyanide"], hcn, { name: "hydrogen cyanide", formula: "HCN", kind: "covalent", geometry: "linear", angle: "180°", polar: "polar" });
+
+    var ccl4 = layoutOneCenter("C", ["Cl", "Cl", "Cl", "Cl"]);
+    ccl4.atoms.forEach(function (atom, i) { if (i) atom.lone = 3; });
+    ccl4.keepLone = true;
+    put(["ccl4", "CCl4", "carbon tetrachloride"], ccl4, { name: "carbon tetrachloride", formula: "CCl4", kind: "covalent", geometry: "tetrahedral", angle: "109.5°", polar: "nonpolar" });
+
+    var pcl5 = layoutOneCenter("P", ["Cl", "Cl", "Cl", "Cl", "Cl"]);
+    pcl5.atoms.forEach(function (atom, i) { if (i) atom.lone = 3; });
+    pcl5.keepLone = true;
+    put(["pcl5", "PCl5"], pcl5, { name: "phosphorus pentachloride", formula: "PCl5", kind: "covalent", geometry: "trigonal bipyramidal", note: "Phosphorus has an expanded octet." });
+
+    var pcl3 = emptyMol();
+    addAtom(pcl3, "P", 0, 0, { lone: 1 });
+    addAtom(pcl3, "Cl", 0, -1.35, { lone: 3 });
+    addAtom(pcl3, "Cl", -1.2, 0.7, { lone: 3 });
+    addAtom(pcl3, "Cl", 1.2, 0.7, { lone: 3 });
+    addBond(pcl3, 0, 1, 1); addBond(pcl3, 0, 2, 1); addBond(pcl3, 0, 3, 1);
+    pcl3.keepLone = true;
+    put(["pcl3", "PCl3"], pcl3, { name: "phosphorus trichloride", formula: "PCl3", kind: "covalent", geometry: "trigonal pyramidal", polar: "polar" });
+
+    function ionMol(builder, charge) {
+      var mol = builder();
+      mol.brackets = true;
+      mol.charge = charge;
+      mol.keepLone = true;
+      return mol;
+    }
+
+    var oh = emptyMol();
+    addAtom(oh, "O", -0.55, 0, { lone: 3, charge: -1 });
+    addAtom(oh, "H", 0.75, 0);
+    addBond(oh, 0, 1, 1);
+    oh.keepLone = true; oh.brackets = true; oh.charge = -1;
+    put(["oh-", "OH-", "hydroxide", "oh"], oh, { name: "hydroxide", formula: "OH-", kind: "ion", polar: "polar" });
+
+    var cn = diatomic("C", "N", 3, 1, 1, -1, 0);
+    cn.brackets = true; cn.charge = -1;
+    put(["cn-", "CN-", "cyanide"], cn, { name: "cyanide", formula: "CN-", kind: "ion" });
+
+    var nh4 = layoutOneCenter("N", ["H", "H", "H", "H"]);
+    nh4.atoms[0].charge = 1;
+    nh4.keepLone = true; nh4.brackets = true; nh4.charge = 1;
+    put(["nh4+", "NH4+", "ammonium", "nh4"], nh4, { name: "ammonium", formula: "NH4+", kind: "ion", geometry: "tetrahedral", angle: "109.5°" });
+
+    var no3 = emptyMol();
+    addAtom(no3, "N", 0, 0, { lone: 0, charge: 1 });
+    addAtom(no3, "O", 0, -1.35, { lone: 2 });
+    addAtom(no3, "O", 1.2, 0.7, { lone: 3, charge: -1 });
+    addAtom(no3, "O", -1.2, 0.7, { lone: 3, charge: -1 });
+    addBond(no3, 0, 1, 2); addBond(no3, 0, 2, 1); addBond(no3, 0, 3, 1);
+    no3.keepLone = true; no3.brackets = true; no3.charge = -1;
+    put(["no3-", "NO3-", "nitrate", "no3"], no3, { name: "nitrate", formula: "NO3-", kind: "ion", geometry: "trigonal planar", angle: "120°", resonance: 3 });
+
+    var no2 = emptyMol();
+    addAtom(no2, "N", 0, 0, { lone: 1 });
+    addAtom(no2, "O", -1.25, 0.55, { lone: 2 });
+    addAtom(no2, "O", 1.25, 0.55, { lone: 3, charge: -1 });
+    addBond(no2, 0, 1, 2); addBond(no2, 0, 2, 1);
+    no2.keepLone = true; no2.brackets = true; no2.charge = -1;
+    put(["no2-", "NO2-", "nitrite"], no2, { name: "nitrite", formula: "NO2-", kind: "ion", geometry: "bent", resonance: 2 });
+
+    var so4 = emptyMol();
+    addAtom(so4, "S", 0, 0, { lone: 0 });
+    addAtom(so4, "O", 0, -1.4, { lone: 2 });
+    addAtom(so4, "O", 0, 1.4, { lone: 2 });
+    addAtom(so4, "O", -1.4, 0, { lone: 3, charge: -1 });
+    addAtom(so4, "O", 1.4, 0, { lone: 3, charge: -1 });
+    addBond(so4, 0, 1, 2); addBond(so4, 0, 2, 2); addBond(so4, 0, 3, 1); addBond(so4, 0, 4, 1);
+    so4.keepLone = true; so4.brackets = true; so4.charge = -2;
+    put(["so4-2", "so42-", "SO4^2-", "SO4 2-", "SO42-", "sulfate", "so4"], so4, { name: "sulfate", formula: "SO4^2-", kind: "ion", geometry: "tetrahedral", angle: "109.5°", resonance: 6 });
+
+    var so3 = emptyMol();
+    addAtom(so3, "S", 0, 0, { lone: 0, charge: 1 });
+    addAtom(so3, "O", 0, -1.35, { lone: 2 });
+    addAtom(so3, "O", 1.2, 0.7, { lone: 3, charge: -1 });
+    addAtom(so3, "O", -1.2, 0.7, { lone: 3, charge: -1 });
+    addBond(so3, 0, 1, 2); addBond(so3, 0, 2, 1); addBond(so3, 0, 3, 1);
+    so3.keepLone = true; so3.brackets = true; so3.charge = -2;
+    put(["so3-2", "SO3^2-", "sulfite", "so3 2-"], so3, { name: "sulfite", formula: "SO3^2-", kind: "ion", geometry: "trigonal pyramidal", resonance: 3 });
+
+    var so3m = emptyMol();
+    addAtom(so3m, "S", 0, 0, { lone: 0 });
+    addAtom(so3m, "O", 0, -1.35, { lone: 2 });
+    addAtom(so3m, "O", 1.2, 0.7, { lone: 2 });
+    addAtom(so3m, "O", -1.2, 0.7, { lone: 2 });
+    addBond(so3m, 0, 1, 2); addBond(so3m, 0, 2, 2); addBond(so3m, 0, 3, 2);
+    so3m.keepLone = true;
+    put(["so3", "SO3", "sulfur trioxide"], so3m, { name: "sulfur trioxide", formula: "SO3", kind: "covalent", geometry: "trigonal planar", angle: "120°", polar: "nonpolar", resonance: 3 });
+
+    var co3 = emptyMol();
+    addAtom(co3, "C", 0, 0, { lone: 0 });
+    addAtom(co3, "O", 0, -1.35, { lone: 2 });
+    addAtom(co3, "O", 1.2, 0.7, { lone: 3, charge: -1 });
+    addAtom(co3, "O", -1.2, 0.7, { lone: 3, charge: -1 });
+    addBond(co3, 0, 1, 2); addBond(co3, 0, 2, 1); addBond(co3, 0, 3, 1);
+    co3.keepLone = true; co3.brackets = true; co3.charge = -2;
+    put(["co3-2", "CO3^2-", "carbonate", "co3"], co3, { name: "carbonate", formula: "CO3^2-", kind: "ion", geometry: "trigonal planar", angle: "120°", resonance: 3 });
+
+    var po4 = emptyMol();
+    addAtom(po4, "P", 0, 0, { lone: 0, charge: 1 });
+    addAtom(po4, "O", 0, -1.4, { lone: 2 });
+    addAtom(po4, "O", 1.4, 0, { lone: 3, charge: -1 });
+    addAtom(po4, "O", 0, 1.4, { lone: 3, charge: -1 });
+    addAtom(po4, "O", -1.4, 0, { lone: 3, charge: -1 });
+    addBond(po4, 0, 1, 2); addBond(po4, 0, 2, 1); addBond(po4, 0, 3, 1); addBond(po4, 0, 4, 1);
+    po4.keepLone = true; po4.brackets = true; po4.charge = -3;
+    put(["po4-3", "PO4^3-", "phosphate", "po4"], po4, { name: "phosphate", formula: "PO4^3-", kind: "ion", geometry: "tetrahedral", resonance: 4 });
+
+    var hno3 = emptyMol();
+    addAtom(hno3, "N", 0, 0, { lone: 0, charge: 1 });
+    addAtom(hno3, "O", 0, -1.35, { lone: 2 });
+    addAtom(hno3, "O", 1.25, 0.65, { lone: 3, charge: -1 });
+    addAtom(hno3, "O", -1.25, 0.65, { lone: 2 });
+    addAtom(hno3, "H", -2.3, 0.65);
+    addBond(hno3, 0, 1, 2); addBond(hno3, 0, 2, 1); addBond(hno3, 0, 3, 1); addBond(hno3, 3, 4, 1);
+    hno3.keepLone = true;
+    put(["hno3", "HNO3", "nitric acid"], hno3, { name: "nitric acid", formula: "HNO3", kind: "covalent", geometry: "trigonal planar around nitrogen", polar: "polar", resonance: 2 });
+
+    var acetic = emptyMol();
+    addAtom(acetic, "C", -0.7, 0);
+    addAtom(acetic, "C", 0.7, 0);
+    addAtom(acetic, "O", 1.7, -0.9, { lone: 2 });
+    addAtom(acetic, "O", 1.7, 0.9, { lone: 2 });
+    addAtom(acetic, "H", 2.7, 0.9);
+    addAtom(acetic, "H", -1.5, -0.9);
+    addAtom(acetic, "H", -1.5, 0.9);
+    addAtom(acetic, "H", -0.7, 1.2);
+    addBond(acetic, 0, 1, 1); addBond(acetic, 1, 2, 2); addBond(acetic, 1, 3, 1); addBond(acetic, 3, 4, 1);
+    addBond(acetic, 0, 5, 1); addBond(acetic, 0, 6, 1); addBond(acetic, 0, 7, 1);
+    acetic.keepLone = true;
+    acetic.atoms[0].lone = 0; acetic.atoms[1].lone = 0;
+    put(["ch3cooh", "CH3COOH", "acetic acid", "ethanoic acid", "vinegar", "hc2h3o2"], acetic, { name: "acetic acid", formula: "CH3COOH", kind: "covalent", polar: "polar" });
+
+    var ethanol = emptyMol();
+    addAtom(ethanol, "C", -0.7, 0);
+    addAtom(ethanol, "C", 0.7, 0);
+    addAtom(ethanol, "O", 1.8, 0.7, { lone: 2 });
+    addAtom(ethanol, "H", 2.8, 0.7);
+    addAtom(ethanol, "H", -1.5, -0.9);
+    addAtom(ethanol, "H", -1.5, 0.9);
+    addAtom(ethanol, "H", -0.7, 1.2);
+    addAtom(ethanol, "H", 0.7, -1.2);
+    addAtom(ethanol, "H", 0.7, 1.2);
+    addBond(ethanol, 0, 1, 1); addBond(ethanol, 1, 2, 1); addBond(ethanol, 2, 3, 1);
+    addBond(ethanol, 0, 4, 1); addBond(ethanol, 0, 5, 1); addBond(ethanol, 0, 6, 1);
+    addBond(ethanol, 1, 7, 1); addBond(ethanol, 1, 8, 1);
+    ethanol.keepLone = true;
+    put(["c2h5oh", "C2H5OH", "ethanol", "ethyl alcohol"], ethanol, { name: "ethanol", formula: "C2H5OH", kind: "covalent", polar: "polar" });
+
+    var methanol = emptyMol();
+    addAtom(methanol, "C", 0, 0);
+    addAtom(methanol, "O", 1.3, 0, { lone: 2 });
+    addAtom(methanol, "H", 2.3, 0);
+    addAtom(methanol, "H", -0.7, -1.1);
+    addAtom(methanol, "H", -0.7, 1.1);
+    addAtom(methanol, "H", 0, -1.25);
+    addBond(methanol, 0, 1, 1); addBond(methanol, 1, 2, 1);
+    addBond(methanol, 0, 3, 1); addBond(methanol, 0, 4, 1); addBond(methanol, 0, 5, 1);
+    methanol.keepLone = true;
+    put(["ch3oh", "CH3OH", "methanol"], methanol, { name: "methanol", formula: "CH3OH", kind: "covalent", polar: "polar" });
+
+    var ethene = emptyMol();
+    addAtom(ethene, "C", -0.7, 0);
+    addAtom(ethene, "C", 0.7, 0);
+    addAtom(ethene, "H", -1.5, -0.9);
+    addAtom(ethene, "H", -1.5, 0.9);
+    addAtom(ethene, "H", 1.5, -0.9);
+    addAtom(ethene, "H", 1.5, 0.9);
+    addBond(ethene, 0, 1, 2);
+    addBond(ethene, 0, 2, 1); addBond(ethene, 0, 3, 1); addBond(ethene, 1, 4, 1); addBond(ethene, 1, 5, 1);
+    ethene.keepLone = true;
+    put(["c2h4", "C2H4", "ethene", "ethylene"], ethene, { name: "ethene", formula: "C2H4", kind: "covalent", geometry: "trigonal planar around each carbon", polar: "nonpolar" });
+
+    var ethyne = emptyMol();
+    addAtom(ethyne, "H", -2.1, 0);
+    addAtom(ethyne, "C", -0.75, 0);
+    addAtom(ethyne, "C", 0.75, 0);
+    addAtom(ethyne, "H", 2.1, 0);
+    addBond(ethyne, 0, 1, 1); addBond(ethyne, 1, 2, 3); addBond(ethyne, 2, 3, 1);
+    ethyne.keepLone = true;
+    put(["c2h2", "C2H2", "ethyne", "acetylene"], ethyne, { name: "ethyne", formula: "C2H2", kind: "covalent", geometry: "linear", angle: "180°", polar: "nonpolar" });
+
+    var benzene = emptyMol();
+    var bang = [];
+    var bi;
+    for (bi = 0; bi < 6; bi++) {
+      var ang = -Math.PI / 2 + bi * Math.PI / 3;
+      bang.push(ang);
+      addAtom(benzene, "C", Math.cos(ang) * 1.2, Math.sin(ang) * 1.2);
+    }
+    for (bi = 0; bi < 6; bi++) addBond(benzene, bi, (bi + 1) % 6, bi % 2 === 0 ? 2 : 1);
+    for (bi = 0; bi < 6; bi++) {
+      addAtom(benzene, "H", Math.cos(bang[bi]) * 2.15, Math.sin(bang[bi]) * 2.15);
+      addBond(benzene, bi, 6 + bi, 1);
+    }
+    benzene.keepLone = true;
+    put(["c6h6", "C6H6", "benzene"], benzene, { name: "benzene", formula: "C6H6", kind: "covalent", geometry: "planar ring", polar: "nonpolar", resonance: 2 });
+
+    var h2s = cloneMol(water);
+    h2s.atoms[0].el = "S";
+    put(["h2s", "H2S", "hydrogen sulfide"], h2s, { name: "hydrogen sulfide", formula: "H2S", kind: "covalent", geometry: "bent", polar: "polar" });
+
+    var h2o2 = emptyMol();
+    addAtom(h2o2, "O", -0.7, 0, { lone: 2 });
+    addAtom(h2o2, "O", 0.7, 0, { lone: 2 });
+    addAtom(h2o2, "H", -1.6, -0.8);
+    addAtom(h2o2, "H", 1.6, 0.8);
+    addBond(h2o2, 0, 1, 1); addBond(h2o2, 0, 2, 1); addBond(h2o2, 1, 3, 1);
+    h2o2.keepLone = true;
+    put(["h2o2", "H2O2", "hydrogen peroxide"], h2o2, { name: "hydrogen peroxide", formula: "H2O2", kind: "covalent", polar: "polar" });
+
+    return lib;
+  }
+
+  var LIBRARY = builtIn();
+
+  var ION_BY_NAME = {
+    ammonium: "NH4+", hydronium: "H3O+", hydroxide: "OH-", cyanide: "CN-",
+    nitrate: "NO3-", nitrite: "NO2-", sulfate: "SO4^2-", sulph: "SO4^2-",
+    sulfite: "SO3^2-", carbonate: "CO3^2-", phosphate: "PO4^3-",
+    "hydrogen carbonate": "HCO3-", bicarbonate: "HCO3-", acetate: "C2H3O2-",
+    permanganate: "MnO4-", chromate: "CrO4^2-", peroxide: "O2^2-"
+  };
+
+  var POLY_ANIONS = [
+    { symbol: "C2H3O2", charge: -1, name: "acetate" },
+    { symbol: "H2PO4", charge: -1, name: "dihydrogen phosphate" },
+    { symbol: "HCO3", charge: -1, name: "hydrogen carbonate" },
+    { symbol: "HSO4", charge: -1, name: "hydrogen sulfate" },
+    { symbol: "HSO3", charge: -1, name: "hydrogen sulfite" },
+    { symbol: "HPO4", charge: -2, name: "hydrogen phosphate" },
+    { symbol: "Cr2O7", charge: -2, name: "dichromate" },
+    { symbol: "MnO4", charge: -1, name: "permanganate" },
+    { symbol: "ClO4", charge: -1, name: "perchlorate" },
+    { symbol: "ClO3", charge: -1, name: "chlorate" },
+    { symbol: "ClO2", charge: -1, name: "chlorite" },
+    { symbol: "ClO", charge: -1, name: "hypochlorite" },
+    { symbol: "NO3", charge: -1, name: "nitrate" },
+    { symbol: "NO2", charge: -1, name: "nitrite" },
+    { symbol: "SO4", charge: -2, name: "sulfate" },
+    { symbol: "SO3", charge: -2, name: "sulfite" },
+    { symbol: "CO3", charge: -2, name: "carbonate" },
+    { symbol: "PO4", charge: -3, name: "phosphate" },
+    { symbol: "CrO4", charge: -2, name: "chromate" },
+    { symbol: "C2O4", charge: -2, name: "oxalate" },
+    { symbol: "SCN", charge: -1, name: "thiocyanate" },
+    { symbol: "OH", charge: -1, name: "hydroxide" },
+    { symbol: "CN", charge: -1, name: "cyanide" },
+    { symbol: "NH4", charge: 1, name: "ammonium" }
+  ];
+
+  var MONO_ANION_CHARGE = { F: -1, Cl: -1, Br: -1, I: -1, O: -2, S: -2, N: -3, P: -3, H: -1, Se: -2 };
+
+  function libKey(s) {
+    return soften(s).replace(/\s+/g, "").replace(/\^/g, "").replace(/\[|\]/g, "");
+  }
+
+  function findLibrary(query) {
+    var raw = String(query || "");
+    var keys = [raw, soften(raw), libKey(raw), fromUnicode(raw).replace(/\s+/g, "")];
+    var charged = parseChargeToken(raw);
+    if (charged.charge) {
+      keys.push(charged.body + (charged.charge > 0 ? "+" : "-") + (Math.abs(charged.charge) === 1 ? "" : String(Math.abs(charged.charge))));
+      keys.push(libKey(charged.body) + (charged.charge < 0 ? "-" : "+") + (Math.abs(charged.charge) === 1 ? "" : String(Math.abs(charged.charge))));
+      keys.push(charged.body);
+    }
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (LIBRARY[k]) return LIBRARY[k];
+      var lower = String(k).toLowerCase();
+      if (LIBRARY[lower]) return LIBRARY[lower];
+    }
+    return null;
+  }
+
+  function elementFromQuery(raw) {
+    var soft = soften(raw).replace(/[^a-z]/g, "");
+    var compact = fromUnicode(raw).replace(/\s+/g, "");
+    if (BY_LOWER[compact.toLowerCase()] && compact.length <= 2 && !/\d/.test(compact)) {
+      return ELEMENTS[BY_LOWER[compact.toLowerCase()]];
+    }
+    if (ELEMENT_BY_NAME[soft]) return ELEMENT_BY_NAME[soft];
+    if (soft.length >= 4) {
+      var best = null;
+      Object.keys(ELEMENT_BY_NAME).forEach(function (name) {
+        var dist = damerau(soft, name);
+        if (dist && dist <= maxDist(soft.length) && dist / Math.max(soft.length, name.length) <= 0.34) {
+          if (!best || dist < best.dist) best = { rec: ELEMENT_BY_NAME[name], dist: dist, name: name };
+        }
+      });
+      if (best) return best.rec;
+    }
+    return null;
+  }
+
+  function monatomicIon(raw) {
+    var parsed = parseChargeToken(raw);
+    if (!parsed.charge) return null;
+    var body = parsed.body;
+    var rec = ELEMENTS[body] || (BY_LOWER[body.toLowerCase()] ? ELEMENTS[BY_LOWER[body.toLowerCase()]] : null);
+    if (!rec) return null;
+    return { element: rec, charge: parsed.charge };
+  }
+
+  function ionFromQuery(raw) {
+    var soft = soften(raw);
+    if (ION_BY_NAME[soft]) return ION_BY_NAME[soft];
+    var parsed = parseChargeToken(raw);
+    if (parsed.charge) {
+      var body = parsed.body.replace(/[^A-Za-z0-9()]/g, "");
+      var hit = findLibrary(body + (parsed.charge > 0 ? "+" : "-") + (Math.abs(parsed.charge) > 1 ? Math.abs(parsed.charge) : ""));
+      if (hit) return hit;
+      var counts = parseFormula(body);
+      if (counts) return { counts: counts, charge: parsed.charge, formula: body, name: body };
+    }
+    return null;
+  }
+
+  function looksIonicFormula(formula) {
+    var s = fromUnicode(formula).replace(/\s+/g, "");
+    if (/^NH4/.test(s) || /^\(NH4\)/.test(s)) return true;
+    var two = s.slice(0, 2);
+    if (ELEMENTS[two] && METAL[two]) return true;
+    if (ELEMENTS[s.charAt(0)] && METAL[s.charAt(0)]) return true;
+    return false;
+  }
+
+  function parseIonic(formula) {
+    var s = fromUnicode(formula).replace(/\s+/g, "").replace(/[·•].*$/, "");
+    var cat = null;
+    var catCount = 1;
+    var rest = s;
+    if (/^\(NH4\)/.test(s)) {
+      cat = { symbol: "NH4", name: "ammonium", charge: 1, poly: true };
+      rest = s.slice(5);
+      var m = rest.match(/^(\d+)/);
+      if (m) { catCount = parseInt(m[1], 10); rest = rest.slice(m[1].length); }
+    } else if (/^NH4/.test(s)) {
+      cat = { symbol: "NH4", name: "ammonium", charge: 1, poly: true };
+      rest = s.slice(3);
+    } else {
+      var two = s.slice(0, 2);
+      var sym = ELEMENTS[two] && METAL[two] ? two : (ELEMENTS[s.charAt(0)] && METAL[s.charAt(0)] ? s.charAt(0) : null);
+      if (!sym) return null;
+      rest = s.slice(sym.length);
+      var cm = rest.match(/^(\d+)/);
+      if (cm && rest.charAt(cm[1].length) !== "(" && !/^[A-Z]/.test(rest.charAt(0))) {
+        catCount = parseInt(cm[1], 10);
+        rest = rest.slice(cm[1].length);
+      } else if (cm && /^[A-Z(]/.test(rest.slice(cm[1].length))) {
+        catCount = parseInt(cm[1], 10);
+        rest = rest.slice(cm[1].length);
+      }
+      cat = { symbol: sym, name: ELEMENTS[sym].name, charge: 0, poly: false };
+    }
+    if (!rest) return null;
+    var anCount = 1;
+    var anSym = rest;
+    var wrapped = rest.match(/^\((.+)\)(\d+)?$/);
+    if (wrapped) {
+      anSym = wrapped[1];
+      anCount = wrapped[2] ? parseInt(wrapped[2], 10) : 1;
+    } else {
+      var poly = POLY_ANIONS.filter(function (ion) { return ion.charge < 0; }).sort(function (a, b) { return b.symbol.length - a.symbol.length; });
+      var found = null;
+      poly.forEach(function (ion) {
+        if (found) return;
+        if (rest === ion.symbol) found = { ion: ion, count: 1 };
+        var mm = rest.match(new RegExp("^" + ion.symbol + "(\\d+)$"));
+        if (mm) found = { ion: ion, count: parseInt(mm[1], 10) };
+      });
+      if (found) {
+        anSym = found.ion.symbol;
+        anCount = found.count;
+        var anCharge = found.ion.charge;
+        if (!cat.charge) cat.charge = Math.abs(anCharge) * anCount / catCount;
+        return { cation: cat, anion: { symbol: anSym, name: found.ion.name, charge: anCharge, poly: true }, catCount: catCount, anCount: anCount };
+      }
+      var counts = parseFormula(rest);
+      if (!counts) return null;
+      var keys = Object.keys(counts);
+      if (keys.length === 1 && MONO_ANION_CHARGE[keys[0]]) {
+        anSym = keys[0];
+        anCount = counts[keys[0]];
+        var ch = MONO_ANION_CHARGE[keys[0]];
+        if (!cat.charge) cat.charge = Math.abs(ch) * anCount / catCount;
+        return { cation: cat, anion: { symbol: anSym, name: anSym, charge: ch, poly: false }, catCount: catCount, anCount: anCount };
+      }
+      return null;
+    }
+    var polyHit = POLY_ANIONS.filter(function (ion) { return ion.symbol === anSym; })[0];
+    if (!polyHit) return null;
+    if (!cat.charge) cat.charge = Math.abs(polyHit.charge) * anCount / catCount;
+    return { cation: cat, anion: { symbol: anSym, name: polyHit.name, charge: polyHit.charge, poly: true }, catCount: catCount, anCount: anCount };
+  }
+
+  function anionDots(sym, charge) {
+    var v = valenceOf(sym) + Math.abs(charge);
+    return Math.round(v / 2);
+  }
+
+  function structureForIonSymbol(symbol, charge) {
+    var hit = findLibrary(symbol + (charge > 0 ? "+" : "-") + (Math.abs(charge) > 1 ? String(Math.abs(charge)) : ""));
+    if (!hit) hit = findLibrary(symbol);
+    if (hit && hit.mol) {
+      var mol = cloneMol(hit.mol);
+      mol.brackets = true;
+      mol.charge = charge;
+      return mol;
+    }
+    var counts = parseFormula(symbol);
+    if (!counts) return null;
+    var gen = generateFromCounts(counts, charge);
+    if (!gen) return null;
+    gen.brackets = true;
+    gen.charge = charge;
+    return gen;
+  }
+
+  function vseprFor(mol) {
+    if (!mol || !mol.atoms.length) return {};
+    var best = 0;
+    mol.atoms.forEach(function (atom, i) {
+      if (neighbors(mol, i).length > neighbors(mol, best).length) best = i;
+    });
+    var groups = neighbors(mol, best).length + (mol.atoms[best].lone || 0);
+    var bonds = neighbors(mol, best).length;
+    var lone = mol.atoms[best].lone || 0;
+    var geometry = "";
+    var angle = "";
+    if (groups === 2) { geometry = "linear"; angle = "180°"; }
+    else if (groups === 3) {
+      geometry = lone ? "bent" : "trigonal planar";
+      angle = lone ? "about 120°" : "120°";
+    } else if (groups === 4) {
+      geometry = lone === 0 ? "tetrahedral" : lone === 1 ? "trigonal pyramidal" : "bent";
+      angle = lone === 0 ? "109.5°" : lone === 1 ? "about 107°" : "about 104.5°";
+    } else if (groups === 5) { geometry = "trigonal bipyramidal"; angle = "90° and 120°"; }
+    else if (groups === 6) { geometry = "octahedral"; angle = "90°"; }
+    return { geometry: geometry, angle: angle, central: mol.atoms[best].el, groups: groups, bonds: bonds };
+  }
+
+  function countPairs(mol) {
+    var bonding = 0;
+    var lone = 0;
+    mol.bonds.forEach(function (bond) { bonding += bond.order; });
+    mol.atoms.forEach(function (atom) { lone += atom.lone || 0; });
+    return { bonding: bonding, lone: lone };
+  }
+
+  function formulaFromMol(mol) {
+    var counts = {};
+    mol.atoms.forEach(function (atom) { counts[atom.el] = (counts[atom.el] || 0) + 1; });
+    var order = ["C", "H"];
+    var keys = Object.keys(counts).sort(function (a, b) {
+      var ia = order.indexOf(a); var ib = order.indexOf(b);
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      return a.localeCompare(b);
+    });
+    return keys.map(function (el) { return el + (counts[el] > 1 ? counts[el] : ""); }).join("");
+  }
+
+  function buildSteps(info) {
+    var steps = [];
+    if (info.kind === "element") {
+      steps.push(cap(info.name) + " has " + info.valence + " valence electron" + (info.valence === 1 ? "" : "s") + ".");
+      steps.push("Place one electron on each side of the symbol before pairing any side.");
+      steps.push("The finished electron-dot symbol shows those " + info.valence + " valence electrons.");
+      return steps;
+    }
+    if (info.kind === "ionic") {
+      steps.push("This compound is ionic, so the Lewis diagram shows transferred electrons, not shared bonds.");
+      steps.push("The cation is drawn in brackets with its positive charge and no leftover valence dots.");
+      steps.push("The anion is drawn in brackets with a full valence shell and its negative charge.");
+      return steps;
+    }
+    steps.push("Count the valence electrons: " + info.valenceElectrons + ".");
+    steps.push("Draw the skeleton and connect the atoms with bonds.");
+    steps.push("Place leftover electrons as lone pairs, then add multiple bonds if an atom still needs an octet.");
+    if (info.resonance > 1) steps.push("This species has " + info.resonance + " resonance forms. The drawing shows one of them.");
+    if (info.charge) steps.push("Put the finished ion in brackets and write the overall charge outside.");
+    return steps;
+  }
+
+  function elementResult(rec, correction) {
+    return {
+      status: "found",
+      source: "builtin",
+      kind: "element",
+      correction: correction || null,
+      main: {
+        name: rec.name,
+        formula: rec.symbol,
+        type: "element",
+        z: rec.z,
+        group: rec.group,
+        period: rec.period,
+        valence: rec.valence,
+        note: cap(rec.name) + " is element " + rec.z + ". The Lewis symbol shows its " + rec.valence + " valence electron" + (rec.valence === 1 ? "" : "s") + "."
+      }
+    };
+  }
+
+  function packStructure(opts) {
+    var mol = opts.mol;
+    if (mol && !mol.keepLone) recomputeLoneAndCharge(mol);
+    if (mol) {
+      mol.atoms.forEach(function (atom, i) {
+        if (atom.charge == null) atom.charge = valenceOf(atom.el) - (atom.lone || 0) * 2 - bondOrderSum(mol, i);
+      });
+      placeLonePairs(mol);
+    }
+    var pairs = mol ? countPairs(mol) : { bonding: 0, lone: 0 };
+    if (!mol && opts.ionic && opts.ionic.pieces) {
+      opts.ionic.pieces.forEach(function (piece) {
+        if (piece.mol) {
+          placeLonePairs(piece.mol);
+          var part = countPairs(piece.mol);
+          pairs.bonding += part.bonding;
+          pairs.lone += part.lone;
+        } else if (piece.anion) {
+          pairs.lone += piece.lone || 0;
+        }
+      });
+    }
+    var shape = mol && opts.kind !== "ionic" ? vseprFor(mol) : {};
+    var counts = mol ? parseFormula(formulaFromMol(mol).replace(/[+-].*$/, "")) : null;
+    var valenceElectrons = opts.valenceElectrons;
+    if (valenceElectrons == null && counts) valenceElectrons = valenceSum(counts, opts.charge || 0);
+    var main = {
+      name: opts.name,
+      formula: opts.formula,
+      type: opts.kind,
+      note: opts.note || "",
+      mol: mol,
+      ionic: opts.ionic || null,
+      geometry: opts.geometry || shape.geometry || "",
+      angle: opts.angle || shape.angle || "",
+      polar: opts.polar || "",
+      resonance: opts.resonance || 1,
+      valenceElectrons: valenceElectrons,
+      bondingPairs: pairs.bonding,
+      lonePairs: pairs.lone,
+      charge: opts.charge || 0,
+      steps: []
+    };
+    main.steps = buildSteps({
+      kind: opts.kind,
+      name: opts.name,
+      valence: opts.valence,
+      valenceElectrons: valenceElectrons,
+      resonance: main.resonance,
+      charge: main.charge
+    });
+    return {
+      status: "found",
+      source: opts.source || "builtin",
+      kind: opts.kind,
+      correction: opts.correction || null,
+      main: main
+    };
+  }
+
+  function ionicResult(parsed, name, formula, correction, source) {
+    var pieces = [];
+    var i;
+    for (i = 0; i < parsed.catCount; i++) {
+      if (parsed.cation.poly) {
+        pieces.push({ mol: structureForIonSymbol(parsed.cation.symbol, parsed.cation.charge), charge: parsed.cation.charge, label: parsed.cation.symbol });
+      } else {
+        pieces.push({ cation: parsed.cation.symbol, charge: parsed.cation.charge });
+      }
+    }
+    for (i = 0; i < parsed.anCount; i++) {
+      if (parsed.anion.poly) {
+        pieces.push({ mol: structureForIonSymbol(parsed.anion.symbol, parsed.anion.charge), charge: parsed.anion.charge, label: parsed.anion.symbol });
+      } else {
+        pieces.push({ anion: parsed.anion.symbol, charge: parsed.anion.charge, lone: anionDots(parsed.anion.symbol, parsed.anion.charge) });
+      }
+    }
+    return packStructure({
+      name: name || (parsed.cation.name + " " + parsed.anion.name),
+      formula: formula,
+      kind: "ionic",
+      ionic: { parsed: parsed, pieces: pieces },
+      correction: correction,
+      source: source || "builtin",
+      note: "Ionic compounds are drawn as separate ions in brackets, with the charges written outside."
+    });
+  }
+
+  function fromLibraryHit(hit, correction, source) {
+    var meta = hit.meta || {};
+    var mol = cloneMol(hit.mol);
+    return packStructure({
+      name: meta.name,
+      formula: meta.formula,
+      kind: meta.kind || "covalent",
+      mol: mol,
+      geometry: meta.geometry,
+      angle: meta.angle,
+      polar: meta.polar,
+      resonance: meta.resonance || 1,
+      note: meta.note || "",
+      charge: mol.charge || 0,
+      correction: correction,
+      source: source || "builtin"
+    });
+  }
+
+  function lookupOffline(raw) {
+    var text = String(raw == null ? "" : raw);
+    if (!text.trim()) return { status: "empty" };
+
+    var ionGuess = ionFromQuery(text);
+    if (ionGuess && ionGuess.mol) {
+      var ionCorr = null;
+      if (ionGuess.meta && soften(text) !== ionGuess.meta.name && libKey(text) !== libKey(ionGuess.meta.formula) && libKey(text) !== libKey(ionGuess.meta.name)) {
+        ionCorr = ionGuess.meta.name;
+      }
+      return fromLibraryHit(ionGuess, ionCorr);
+    }
+    if (ionGuess && ionGuess.counts) {
+      var genIon = generateFromCounts(ionGuess.counts, ionGuess.charge);
+      if (genIon) {
+        genIon.brackets = true;
+        genIon.charge = ionGuess.charge;
+        return packStructure({
+          name: ionGuess.name,
+          formula: ionGuess.formula + chargeText(ionGuess.charge),
+          kind: "ion",
+          mol: genIon,
+          charge: ionGuess.charge
+        });
+      }
+    }
+    if (typeof ionGuess === "string") {
+      var libIon = findLibrary(ionGuess);
+      if (libIon) return fromLibraryHit(libIon, soften(text) !== libIon.meta.name ? libIon.meta.name : null);
+    }
+
+    var mono = monatomicIon(text);
+    if (mono) {
+      var molIon = emptyMol();
+      var lone = mono.charge < 0 ? anionDots(mono.element.symbol, mono.charge) : 0;
+      addAtom(molIon, mono.element.symbol, 0, 0, { lone: lone, charge: mono.charge });
+      molIon.keepLone = true;
+      molIon.brackets = true;
+      molIon.charge = mono.charge;
+      return packStructure({
+        name: mono.element.name + " ion",
+        formula: mono.element.symbol + chargeText(mono.charge),
+        kind: "ion",
+        mol: molIon,
+        charge: mono.charge,
+        note: mono.charge > 0
+          ? "A metal cation is drawn with no valence dots, because those electrons were lost."
+          : "A monatomic anion is drawn with a full octet of dots."
+      });
+    }
+
+    var el = elementFromQuery(text);
+    var compact = fromUnicode(text).replace(/\s+/g, "");
+    var isBareElement = el && (!/\d/.test(compact) || compact.toLowerCase() === el.symbol.toLowerCase()) && !parseChargeToken(text).charge;
+    if (isBareElement && compact.length <= 20) {
+      var corr = null;
+      if (soften(text) !== el.name && compact.toLowerCase() !== el.symbol.toLowerCase()) corr = el.name;
+      return elementResult(el, corr);
+    }
+
+    var lib = findLibrary(text);
+    if (lib) {
+      var correction = null;
+      if (lib.meta && soften(text) !== lib.meta.name && libKey(text) !== libKey(lib.meta.formula)) correction = lib.meta.name;
+      return fromLibraryHit(lib, correction);
+    }
+
+    var lookup = rootLookup();
+    if (lookup) {
+      var found = lookup.lookupOffline(text);
+      if (found && found.status === "ambiguous") return found;
+      if (found && found.status === "found" && found.main) {
+        return fromCompound(found, text);
+      }
+      if (found && found.status === "notfound" && found.skipRemote && !found.remote) {
+        /* Compound lookup treats bare elements as misses. Lewis lookup already handled those. */
+      }
+    }
+
+    var charged = parseChargeToken(text);
+    var formulaBody = charged.body.replace(/[^A-Za-z0-9()]/g, "");
+    if (looksIonicFormula(formulaBody) && !charged.charge) {
+      var ionic = parseIonic(formulaBody);
+      if (ionic) return ionicResult(ionic, null, formulaBody, formulaBody !== fromUnicode(text).replace(/\s+/g, "") ? formulaBody : null, "rules");
+    }
+    var counts = parseFormula(formulaBody);
+    if (counts && countsTotal(counts) > 1 && countsTotal(counts) <= 20) {
+      var gen = generateFromCounts(counts, charged.charge);
+      if (gen) {
+        if (charged.charge) { gen.brackets = true; gen.charge = charged.charge; }
+        return packStructure({
+          name: formulaBody,
+          formula: formulaBody + (charged.charge ? chargeText(charged.charge) : ""),
+          kind: charged.charge ? "ion" : "covalent",
+          mol: gen,
+          charge: charged.charge,
+          source: "rules"
+        });
+      }
+    }
+
+    var remote = remotePlan(text);
+    return {
+      status: "notfound",
+      message: "Not found. Check the spelling and try again.",
+      remote: remote
+    };
+  }
+
+  function rootLookup() {
+    if (typeof CompoundLookup !== "undefined") return CompoundLookup;
+    if (typeof globalThis !== "undefined" && globalThis.CompoundLookup) return globalThis.CompoundLookup;
+    return null;
+  }
+
+  function fromCompound(found, raw) {
+    var formula = found.main.formula || "";
+    var name = found.main.name || formula;
+    var correction = found.correction || null;
+    var lib = findLibrary(formula) || findLibrary(name);
+    if (lib) return fromLibraryHit(lib, correction, found.source);
+    if (found.main.type === "ionic" || looksIonicFormula(formula)) {
+      var ionic = parseIonic(formula.replace(/[·•].*$/, ""));
+      if (ionic) return ionicResult(ionic, name, formula, correction, found.source || "classroom");
+    }
+    var counts = parseFormula(formula.replace(/[·•].*$/, ""));
+    if (counts && countsTotal(counts) <= 16 && found.main.type !== "organic") {
+      var gen = generateFromCounts(counts, 0);
+      if (gen) {
+        return packStructure({
+          name: name,
+          formula: formula,
+          kind: "covalent",
+          mol: gen,
+          correction: correction,
+          source: found.source || "rules",
+          note: found.main.note || ""
+        });
+      }
+    }
+    return {
+      status: "needRemote",
+      query: name || raw,
+      name: name,
+      formula: formula,
+      correction: correction,
+      note: found.main.note || ""
+    };
+  }
+
+  function remotePlan(raw) {
+    var lookup = rootLookup();
+    if (lookup && lookup.lookupOffline) {
+      var offline = lookup.lookupOffline(raw);
+      if (offline && offline.remote) return offline.remote;
+    }
+    var soft = soften(raw);
+    var cleaned = fromUnicode(raw).replace(/\s+/g, "");
+    if (/\d/.test(cleaned) && /[A-Za-z]/.test(cleaned)) return { mode: "formula", query: cleaned };
+    if (/[aeiou]/.test(soft) && soft.replace(/[^a-z]/g, "").length >= 4) return { mode: "name", query: soft };
+    return { mode: "name", query: soft };
+  }
+
+  function fetchWithTimeout(url, ms) {
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, ms);
+    return fetch(url, controller ? { signal: controller.signal } : {}).then(function (res) {
+      clearTimeout(timer);
+      return res;
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function molFromPubchem(record) {
+    var atoms = record.atoms;
+    var bonds = record.bonds || { aid1: [], aid2: [], order: [] };
+    var coords = record.coords && record.coords[0];
+    if (!atoms || !coords) return null;
+    var idToIndex = {};
+    var mol = emptyMol();
+    var charges = {};
+    (atoms.charge || []).forEach(function (row) { charges[row.aid] = row.value; });
+    var xs = coords.conformers[0].x;
+    var ys = coords.conformers[0].y;
+    var i;
+    for (i = 0; i < atoms.aid.length; i++) {
+      var aid = atoms.aid[i];
+      var el = Z_TO_SYMBOL[atoms.element[i]] || "X";
+      idToIndex[aid] = mol.atoms.length;
+      addAtom(mol, el, xs[i], -ys[i], { charge: charges[aid] || 0 });
+    }
+    for (i = 0; i < (bonds.aid1 || []).length; i++) {
+      addBond(mol, idToIndex[bonds.aid1[i]], idToIndex[bonds.aid2[i]], bonds.order[i] || 1);
+    }
+    mol.atoms.forEach(function (atom, idx) {
+      var v = valenceOf(atom.el);
+      var b = bondOrderSum(mol, idx);
+      var nonbonding = v - (atom.charge || 0) - b;
+      atom.lone = Math.max(0, Math.round(nonbonding / 2));
+    });
+    mol.keepLone = true;
+    mol.pubchem = true;
+    placeLonePairs(mol);
+    return mol;
+  }
+
+  function searchPubChem(raw, plan) {
+    plan = plan || remotePlan(raw) || { mode: "name", query: soften(raw) };
+    var query = plan.query || soften(raw);
+    var cidUrl = plan.mode === "formula"
+      ? "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/fastformula/" + encodeURIComponent(query) + "/cids/JSON?MaxRecords=1"
+      : "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/" + encodeURIComponent(query) + "/cids/JSON";
+    return fetchWithTimeout(cidUrl, 8000).then(function (res) {
+      if (!res.ok) return { status: "notfound", message: "Not found. Check the spelling and try again." };
+      return res.json().then(function (data) {
+        var cid = data && data.IdentifierList && (data.IdentifierList.CID || data.IdentifierList.CIDs) && (data.IdentifierList.CID || data.IdentifierList.CIDs)[0];
+        if (!cid) return { status: "notfound", message: "Not found. Check the spelling and try again." };
+        var recUrl = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/" + cid + "/record/JSON?record_type=2d";
+        var propUrl = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/" + cid + "/property/Title,IUPACName,MolecularFormula/JSON";
+        return Promise.all([
+          fetchWithTimeout(recUrl, 8000).then(function (r) { return r.ok ? r.json() : null; }),
+          fetchWithTimeout(propUrl, 8000).then(function (r) { return r.ok ? r.json() : null; })
+        ]).then(function (pair) {
+          var record = pair[0] && pair[0].PC_Compounds && pair[0].PC_Compounds[0];
+          var props = pair[1] && pair[1].PropertyTable && pair[1].PropertyTable.Properties && pair[1].PropertyTable.Properties[0];
+          if (!record) return { status: "notfound", message: "PubChem found a name, but the 2D structure could not be read." };
+          var mol = molFromPubchem(record);
+          if (!mol) return { status: "notfound", message: "PubChem found a name, but the 2D structure could not be read." };
+          var name = (props && props.Title) || query;
+          var formula = (props && props.MolecularFormula) || formulaFromMol(mol);
+          var packed = packStructure({
+            name: name,
+            formula: formula,
+            kind: "covalent",
+            mol: mol,
+            source: "pubchem",
+            note: "This structure came from PubChem, a free chemistry database. Lone pairs were calculated from valence electrons, bonds, and formal charge.",
+            correction: String(raw).trim() !== name ? name : null
+          });
+          packed.main.pubchem = true;
+          return packed;
+        });
+      });
+    }).catch(function () {
+      return {
+        status: "notfound",
+        offline: true,
+        message: "Not found. Check the spelling and try again. The PubChem backup could not be reached, so only the classroom list was searched."
+      };
+    });
+  }
+
+  function svgEl(name, attrs) {
+    var node = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.keys(attrs || {}).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    return node;
+  }
+
+  function drawMol(svg, mol, ox, oy, scale, opts) {
+    opts = opts || {};
+    var showLone = opts.lone !== false;
+    var showCharge = opts.charge !== false;
+    var showCH = opts.explicitH !== false;
+    var hideCarbonH = mol.pubchem && !showCH;
+    var skip = {};
+    if (hideCarbonH) {
+      mol.atoms.forEach(function (atom, i) {
+        if (atom.el !== "H") return;
+        var nbs = neighbors(mol, i);
+        if (nbs.length === 1 && mol.atoms[nbs[0].j].el === "C") skip[i] = true;
+      });
+    }
+    mol.bonds.forEach(function (bond) {
+      if (skip[bond.a] || skip[bond.b]) return;
+      var a = mol.atoms[bond.a];
+      var b = mol.atoms[bond.b];
+      var x1 = ox + a.x * scale;
+      var y1 = oy + a.y * scale;
+      var x2 = ox + b.x * scale;
+      var y2 = oy + b.y * scale;
+      var dx = x2 - x1;
+      var dy = y2 - y1;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ux = dx / len;
+      var uy = dy / len;
+      var pad = 16;
+      x1 += ux * pad; y1 += uy * pad;
+      x2 -= ux * pad; y2 -= uy * pad;
+      var px = -uy;
+      var py = ux;
+      var offsets = bond.order === 1 ? [0] : bond.order === 2 ? [-3.2, 3.2] : [-5, 0, 5];
+      offsets.forEach(function (off) {
+        svg.appendChild(svgEl("line", {
+          x1: x1 + px * off, y1: y1 + py * off, x2: x2 + px * off, y2: y2 + py * off,
+          stroke: "#142033", "stroke-width": 2.4, "stroke-linecap": "round"
+        }));
+      });
+    });
+    mol.atoms.forEach(function (atom, i) {
+      if (skip[i]) return;
+      var x = ox + atom.x * scale;
+      var y = oy + atom.y * scale;
+      var label = atom.el;
+      if (!(mol.pubchem && atom.el === "C" && !showCH)) {
+        var text = svgEl("text", {
+          x: x, y: y + 6, "text-anchor": "middle",
+          fill: "#142033", "font-family": "Nunito, sans-serif", "font-size": 22, "font-weight": 800
+        });
+        text.textContent = label;
+        svg.appendChild(text);
+      } else {
+        svg.appendChild(svgEl("circle", { cx: x, cy: y, r: 3.2, fill: "#142033" }));
+      }
+      if (showLone && atom.lone) {
+        var loneR = mol.pubchem ? 18 : 27;
+        (atom.loneDirs || []).forEach(function (ang) {
+          var cx = x + Math.cos(ang) * loneR;
+          var cy = y + Math.sin(ang) * loneR;
+          var px = -Math.sin(ang);
+          var py = Math.cos(ang);
+          svg.appendChild(svgEl("circle", { cx: cx + px * 3.4, cy: cy + py * 3.4, r: 2.3, fill: "#1d4ed8" }));
+          svg.appendChild(svgEl("circle", { cx: cx - px * 3.4, cy: cy - py * 3.4, r: 2.3, fill: "#1d4ed8" }));
+        });
+      }
+      if (showCharge && atom.charge) {
+        var mark = atom.charge > 0 ? (atom.charge === 1 ? "+" : atom.charge + "+") : (atom.charge === -1 ? "−" : Math.abs(atom.charge) + "−");
+        var cang = atom.chargeDir == null ? -Math.PI / 4 : atom.chargeDir;
+        var chargeR = mol.pubchem ? 30 : 40;
+        var ch = svgEl("text", {
+          x: x + Math.cos(cang) * chargeR, y: y + Math.sin(cang) * chargeR + 4,
+          "text-anchor": "middle", fill: "#b45309", "font-family": "Nunito, sans-serif", "font-size": 14, "font-weight": 800
+        });
+        ch.textContent = mark;
+        svg.appendChild(ch);
+      }
+    });
+  }
+
+  function molBounds(mol, scale, opts) {
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    mol.atoms.forEach(function (atom) {
+      minX = Math.min(minX, atom.x * scale - 52);
+      maxX = Math.max(maxX, atom.x * scale + 52);
+      minY = Math.min(minY, atom.y * scale - 52);
+      maxY = Math.max(maxY, atom.y * scale + 52);
+    });
+    if (mol.brackets) {
+      minX -= 18; maxX += 28; minY -= 10; maxY += 10;
+    }
+    return { minX: minX, minY: minY, maxX: maxX, maxY: maxY, w: maxX - minX, h: maxY - minY };
+  }
+
+  function drawBrackets(svg, x1, y1, x2, y2, charge) {
+    var h = y2 - y1;
+    svg.appendChild(svgEl("path", {
+      d: "M" + (x1 + 10) + " " + y1 + " H" + x1 + " V" + y2 + " H" + (x1 + 10),
+      fill: "none", stroke: "#142033", "stroke-width": 2.4
+    }));
+    svg.appendChild(svgEl("path", {
+      d: "M" + (x2 - 10) + " " + y1 + " H" + x2 + " V" + y2 + " H" + (x2 - 10),
+      fill: "none", stroke: "#142033", "stroke-width": 2.4
+    }));
+    if (charge) {
+      var t = svgEl("text", {
+        x: x2 + 6, y: y1 + 8, fill: "#142033", "font-family": "Nunito, sans-serif", "font-size": 16, "font-weight": 800
+      });
+      t.textContent = chargeText(charge);
+      svg.appendChild(t);
+    }
+  }
+
+  function renderElementSvg(rec) {
+    var svg = svgEl("svg", { viewBox: "0 0 280 220", role: "img", "aria-label": "Lewis electron-dot symbol for " + rec.name });
+    var cx = 140, cy = 110;
+    var text = svgEl("text", {
+      x: cx, y: cy + 10, "text-anchor": "middle", fill: "#142033",
+      "font-family": "Nunito, sans-serif", "font-size": 42, "font-weight": 800
+    });
+    text.textContent = rec.symbol;
+    svg.appendChild(text);
+    var sides = [
+      { x: 0, y: -1 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }
+    ];
+    var remaining = rec.valence;
+    var placed = [0, 0, 0, 0];
+    var s;
+    for (s = 0; s < 4 && remaining; s++) { placed[s] = 1; remaining--; }
+    for (s = 0; s < 4 && remaining; s++) { placed[s] = 2; remaining--; }
+    var extraSide = 0;
+    while (remaining > 0) {
+      placed[extraSide % 4] += 1;
+      extraSide++;
+      remaining--;
+    }
+    placed.forEach(function (count, i) {
+      if (!count) return;
+      var dir = sides[i];
+      var bx = cx + dir.x * 48;
+      var by = cy + dir.y * 48;
+      var px = -dir.y;
+      var py = dir.x;
+      if (count === 1) {
+        svg.appendChild(svgEl("circle", { cx: bx, cy: by, r: 4, fill: "#1d4ed8" }));
+      } else {
+        var n;
+        for (n = 0; n < count; n++) {
+          var off = (n - (count - 1) / 2) * 10;
+          svg.appendChild(svgEl("circle", { cx: bx + px * off, cy: by + py * off, r: 4, fill: "#1d4ed8" }));
+        }
+      }
+    });
+    return svg;
+  }
+
+  function renderMolSvg(mol, opts) {
+    opts = opts || {};
+    var scale = mol.pubchem ? 42 : 70;
+    var b = molBounds(mol, scale, opts);
+    var pad = 28;
+    var width = Math.max(260, b.w + pad * 2);
+    var height = Math.max(180, b.h + pad * 2);
+    var svg = svgEl("svg", {
+      viewBox: "0 0 " + width + " " + height,
+      role: "img",
+      "aria-label": "Lewis structure"
+    });
+    var ox = pad - b.minX;
+    var oy = pad - b.minY;
+    drawMol(svg, mol, ox, oy, scale, opts);
+    if (mol.brackets) drawBrackets(svg, pad - 8, pad - 8, width - pad + 8, height - pad + 8, mol.charge);
+    return svg;
+  }
+
+  function drawIonicPiece(svg, piece, x, y, w, h, opts) {
+    if (piece.mol) {
+      var b = molBounds(piece.mol, 58);
+      drawMol(svg, piece.mol, x + w / 2 - (b.minX + b.maxX) / 2, y + h / 2 - (b.minY + b.maxY) / 2, 58, opts);
+      drawBrackets(svg, x, y + 16, x + w, y + h - 16, piece.charge);
+    } else if (piece.cation) {
+      var t = svgEl("text", {
+        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#142033",
+        "font-family": "Nunito, sans-serif", "font-size": 28, "font-weight": 800
+      });
+      t.textContent = piece.cation;
+      svg.appendChild(t);
+      drawBrackets(svg, x, y + 22, x + w, y + h - 22, piece.charge);
+    } else if (piece.anion) {
+      var t2 = svgEl("text", {
+        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#142033",
+        "font-family": "Nunito, sans-serif", "font-size": 28, "font-weight": 800
+      });
+      t2.textContent = piece.anion;
+      svg.appendChild(t2);
+      if (opts.lone !== false) {
+        var cx = x + w / 2, cy = y + h / 2;
+        var spots = [[0, -32], [32, 0], [0, 32], [-32, 0]];
+        var pairs = piece.lone || 4;
+        spots.forEach(function (sp, si) {
+          if (si >= pairs) return;
+          svg.appendChild(svgEl("circle", { cx: cx + sp[0] - 3, cy: cy + sp[1], r: 2.4, fill: "#1d4ed8" }));
+          svg.appendChild(svgEl("circle", { cx: cx + sp[0] + 3, cy: cy + sp[1], r: 2.4, fill: "#1d4ed8" }));
+        });
+      }
+      drawBrackets(svg, x, y + 22, x + w, y + h - 22, piece.charge);
+    }
+  }
+
+  function renderIonicSvg(ionic, opts) {
+    var pieces = ionic.pieces || [];
+    var widths = [];
+    var heights = [];
+    pieces.forEach(function (piece) {
+      if (piece.mol) {
+        var b = molBounds(piece.mol, 58);
+        widths.push(Math.max(140, b.w + 56));
+        heights.push(Math.max(180, b.h + 56));
+      } else {
+        widths.push(120);
+        heights.push(150);
+      }
+    });
+    var stacked = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
+    var svg;
+    if (stacked) {
+      var width = 40;
+      widths.forEach(function (w) { width = Math.max(width, w + 40); });
+      var height = 16;
+      heights.forEach(function (h) { height += h + 12; });
+      svg = svgEl("svg", { viewBox: "0 0 " + width + " " + height, role: "img", "aria-label": "Ionic Lewis diagram" });
+      var y = 12;
+      pieces.forEach(function (piece, i) {
+        var w = widths[i];
+        drawIonicPiece(svg, piece, (width - w) / 2, y, w, heights[i], opts);
+        y += heights[i] + 12;
+      });
+      return svg;
+    }
+    var total = 30;
+    widths.forEach(function (w) { total += w + 16; });
+    var rowH = 220;
+    heights.forEach(function (h) { rowH = Math.max(rowH, h); });
+    svg = svgEl("svg", { viewBox: "0 0 " + Math.max(320, total) + " " + rowH, role: "img", "aria-label": "Ionic Lewis diagram" });
+    var x = 20;
+    pieces.forEach(function (piece, i) {
+      drawIonicPiece(svg, piece, x, 0, widths[i], rowH, opts);
+      x += widths[i] + 16;
+    });
+    return svg;
+  }
+
+  function renderSvg(result, opts) {
+    if (!result || result.status !== "found") return null;
+    if (result.kind === "element") return renderElementSvg(ELEMENTS[result.main.formula]);
+    if (result.kind === "ionic") return renderIonicSvg(result.main.ionic, opts);
+    return renderMolSvg(result.main.mol, opts);
+  }
+
+  function sourceLabel(source) {
+    if (source === "pubchem") return "from PubChem";
+    if (source === "rules") return "built from Lewis rules";
+    if (source === "classroom" || source === "list") return "from the classroom list";
+    return "from the built-in list";
+  }
+
+  function typeLabel(kind) {
+    if (kind === "element") return "Element";
+    if (kind === "ionic") return "Ionic compound";
+    if (kind === "ion") return "Polyatomic ion";
+    if (kind === "covalent") return "Covalent molecule";
+    return "";
+  }
+
+  function appendFormula(node, formula) {
+    var text = String(formula || "");
+    var i = 0;
+    while (i < text.length) {
+      var ch = text.charAt(i);
+      if ((ch === "^" || ch === "+" || ch === "-" || ch === "−") && i > 0) {
+        var rest = text.slice(i).replace("^", "");
+        var sup = document.createElement("sup");
+        sup.textContent = rest.replace("-", "−");
+        node.appendChild(sup);
+        break;
+      }
+      if (ch >= "0" && ch <= "9") {
+        var j = i;
+        while (j < text.length && text.charAt(j) >= "0" && text.charAt(j) <= "9") j++;
+        var prev = i > 0 ? text.charAt(i - 1) : "";
+        var num = text.slice(i, j);
+        if (/[A-Za-z\)]/.test(prev)) {
+          var sub = document.createElement("sub");
+          sub.textContent = num;
+          node.appendChild(sub);
+        } else node.appendChild(document.createTextNode(num));
+        i = j;
+      } else {
+        node.appendChild(document.createTextNode(ch));
+        i++;
+      }
+    }
+  }
+
+  function fillFormula(node, formula) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+    appendFormula(node, formula);
+  }
+
+  function mount() {
+    var form = document.getElementById("lewis-form");
+    var input = document.getElementById("lewis-query");
+    var box = document.getElementById("lewis-results");
+    if (!form || !input || !box) return;
+    var token = 0;
+    var lastResult = null;
+    var opts = { lone: true, charge: true, explicitH: false };
+
+    function showMessage(text, kind) {
+      box.textContent = "";
+      var p = document.createElement("p");
+      p.id = "lookup-message";
+      p.className = "lookup-message" + (kind ? " is-" + kind : "");
+      p.textContent = text;
+      box.appendChild(p);
+    }
+
+    function addFact(grid, label, value) {
+      if (!value && value !== 0) return;
+      var wrap = document.createElement("div");
+      wrap.className = "fact";
+      var dt = document.createElement("dt");
+      dt.textContent = label;
+      var dd = document.createElement("dd");
+      dd.textContent = String(value);
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      grid.appendChild(wrap);
+    }
+
+    function render(result) {
+      lastResult = result;
+      box.textContent = "";
+      if (!result || result.status === "empty") {
+        showMessage("Type a name, symbol, or formula, then press Look up.");
+        return;
+      }
+      if (result.status === "ambiguous") {
+        var ask = document.createElement("p");
+        ask.className = "lookup-message";
+        ask.textContent = result.message || "Not sure which one you mean. Check the spelling, or pick a close match.";
+        box.appendChild(ask);
+        var heading = document.createElement("h2");
+        heading.className = "did-you-mean";
+        heading.textContent = "Did you mean";
+        box.appendChild(heading);
+        var row = document.createElement("div");
+        row.className = "chips";
+        (result.alternatives || []).slice(0, 3).forEach(function (name) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "chip";
+          button.textContent = name;
+          button.addEventListener("click", function () {
+            input.value = name;
+            run(name);
+          });
+          row.appendChild(button);
+        });
+        box.appendChild(row);
+        return;
+      }
+      if (result.status !== "found" || !result.main) {
+        showMessage(result.message || "Not found. Check the spelling and try again.", "bad");
+        return;
+      }
+      if (result.correction) {
+        var line = document.createElement("p");
+        line.id = "correction";
+        line.className = "correction";
+        line.appendChild(document.createTextNode("Showing results for: "));
+        var strong = document.createElement("strong");
+        strong.textContent = result.correction;
+        line.appendChild(strong);
+        box.appendChild(line);
+      }
+      var card = document.createElement("article");
+      card.className = "lookup-card";
+      var kicker = document.createElement("p");
+      kicker.className = "result-source";
+      kicker.textContent = sourceLabel(result.source);
+      card.appendChild(kicker);
+      var name = document.createElement("h2");
+      name.id = "result-name";
+      name.textContent = result.main.name;
+      card.appendChild(name);
+      var formula = document.createElement("p");
+      formula.id = "result-formula";
+      formula.className = "result-formula";
+      fillFormula(formula, result.main.formula);
+      card.appendChild(formula);
+      var type = typeLabel(result.kind);
+      if (type) {
+        var typeNode = document.createElement("p");
+        typeNode.className = "result-type";
+        typeNode.textContent = type;
+        card.appendChild(typeNode);
+      }
+      if (result.kind !== "element") {
+        var toggles = document.createElement("div");
+        toggles.className = "toggle-row";
+        function addToggle(key, label, checked) {
+          var lab = document.createElement("label");
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = checked;
+          cb.addEventListener("change", function () {
+            opts[key] = cb.checked;
+            render(lastResult);
+          });
+          lab.appendChild(cb);
+          lab.appendChild(document.createTextNode(label));
+          toggles.appendChild(lab);
+        }
+        addToggle("lone", "Show lone pairs", opts.lone);
+        addToggle("charge", "Show formal charges", opts.charge);
+        if (result.main.pubchem) addToggle("explicitH", "Show hydrogens on carbon", opts.explicitH);
+        card.appendChild(toggles);
+      }
+      var stage = document.createElement("div");
+      stage.className = "lewis-stage";
+      stage.id = "lewis-stage";
+      var svg = renderSvg(result, opts);
+      if (svg) stage.appendChild(svg);
+      card.appendChild(stage);
+      var grid = document.createElement("div");
+      grid.className = "fact-grid";
+      if (result.kind === "element") {
+        addFact(grid, "Atomic number", result.main.z);
+        addFact(grid, "Group", result.main.group || "f-block");
+        addFact(grid, "Valence electrons", result.main.valence);
+      } else {
+        addFact(grid, "Valence electrons", result.main.valenceElectrons);
+        if (result.kind !== "ionic") addFact(grid, "Bonding pairs", result.main.bondingPairs);
+        addFact(grid, "Lone pairs", result.main.lonePairs);
+        if (!result.main.pubchem && result.main.mol && result.main.mol.atoms.length >= 3) {
+          addFact(grid, "Geometry", result.main.geometry);
+          addFact(grid, "Bond angle", result.main.angle);
+        }
+        addFact(grid, "Polarity", result.main.polar);
+        if (result.main.resonance > 1) addFact(grid, "Resonance forms", result.main.resonance);
+      }
+      card.appendChild(grid);
+      if (result.main.note) {
+        var note = document.createElement("p");
+        note.className = "result-note";
+        note.textContent = result.main.note;
+        card.appendChild(note);
+      }
+      if (result.main.resonance > 1) {
+        var aside = document.createElement("p");
+        aside.className = "result-aside";
+        aside.textContent = "This species has " + result.main.resonance + " resonance forms. The drawing shows one common form. The real bonds are an average of those forms.";
+        card.appendChild(aside);
+      }
+      if (result.main.steps && result.main.steps.length) {
+        var steps = document.createElement("div");
+        steps.className = "build-steps";
+        var h = document.createElement("h3");
+        h.textContent = "How it's built";
+        steps.appendChild(h);
+        var ol = document.createElement("ol");
+        result.main.steps.forEach(function (step) {
+          var li = document.createElement("li");
+          li.textContent = step;
+          ol.appendChild(li);
+        });
+        steps.appendChild(ol);
+        card.appendChild(steps);
+      }
+      box.appendChild(card);
+    }
+
+    function run(query) {
+      var current = ++token;
+      var offline = lookupOffline(query);
+      if (offline.status === "needRemote") {
+        showMessage("Checking PubChem…");
+        searchPubChem(offline.query || query, { mode: "name", query: offline.query || query }).then(function (remote) {
+          if (current !== token) return;
+          if (remote.status === "found" && offline.correction) remote.correction = offline.correction;
+          render(remote);
+        });
+        return;
+      }
+      if (offline.status !== "notfound" || !offline.remote) {
+        render(offline);
+        return;
+      }
+      showMessage("Checking PubChem…");
+      searchPubChem(query, offline.remote).then(function (remote) {
+        if (current !== token) return;
+        render(remote);
+      });
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      run(input.value);
+    });
+    var chips = document.querySelectorAll("[data-example]");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].addEventListener("click", function () {
+        var example = this.getAttribute("data-example");
+        input.value = example;
+        run(example);
+      });
+    }
+  }
+
+  return {
+    lookupOffline: lookupOffline,
+    searchPubChem: searchPubChem,
+    renderSvg: renderSvg,
+    mount: mount,
+    parseFormula: parseFormula,
+    ELEMENTS: ELEMENTS
+  };
+});
