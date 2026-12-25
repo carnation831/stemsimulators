@@ -18,7 +18,7 @@
   <title>Periodic Quest | STEM Simulators</title>
   <meta name="description" content="Play Periodic Quest Region 1, an original chemistry RPG. Catch wild elements, solve the spectrometer gate, and earn the Orbital Badge.">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/periodic-quest.css?v=3">
+  <link rel="stylesheet" href="../assets/periodic-quest.css?v=4">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
      data-tag-for-age-treatment="1"></script>
@@ -76,7 +76,10 @@
 
         <div class="pq-overlay" id="pq-dialogue" hidden>
           <div class="pq-panel">
-            <p id="pq-dialogue-text"></p>
+            <div class="pq-dialogue-row">
+              <img id="pq-dialogue-portrait" alt="" hidden>
+              <p id="pq-dialogue-text"></p>
+            </div>
             <div class="pq-actions">
               <button type="button" id="pq-dialogue-next">Next</button>
             </div>
@@ -87,9 +90,9 @@
           <div class="pq-panel">
             <h2>Choose your starter element</h2>
             <div class="pq-starter-grid">
-              <button type="button" class="pq-choice" id="pq-pick-na"><strong>Sodium · Na · #11</strong><span>Reactive Metal · fast, high attack</span></button>
-              <button type="button" class="pq-choice" id="pq-pick-o"><strong>Oxygen · O · #8</strong><span>Nonmetal · balanced and versatile</span></button>
-              <button type="button" class="pq-choice" id="pq-pick-cl"><strong>Chlorine · Cl · #17</strong><span>Halogen · aggressive electron-grabber</span></button>
+              <button type="button" class="pq-choice" id="pq-pick-na"><img data-sprite="11" alt="Sodium creature"><span class="pq-choice-copy"><strong>Sodium · Na · #11</strong><span>Reactive Metal · fast, high attack</span></span></button>
+              <button type="button" class="pq-choice" id="pq-pick-o"><img data-sprite="8" alt="Oxygen creature"><span class="pq-choice-copy"><strong>Oxygen · O · #8</strong><span>Nonmetal · balanced and versatile</span></span></button>
+              <button type="button" class="pq-choice" id="pq-pick-cl"><img data-sprite="17" alt="Chlorine creature"><span class="pq-choice-copy"><strong>Chlorine · Cl · #17</strong><span>Halogen · aggressive electron-grabber</span></span></button>
             </div>
           </div>
         </div>
@@ -109,24 +112,11 @@
           <div class="pq-panel">
             <h2>Menu</h2>
             <div class="pq-menu-grid">
-              <button type="button" id="pq-menu-index">Periodic Index</button>
+              <button type="button" id="pq-menu-index">Periodic Table</button>
               <button type="button" id="pq-menu-chart">Type Chart</button>
               <button type="button" id="pq-menu-save">Save</button>
               <button type="button" id="pq-menu-code">Save Code</button>
               <button type="button" id="pq-menu-resume">Resume</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="pq-overlay pq-center" id="pq-index" hidden>
-          <div class="pq-index-wrap">
-            <h2>Periodic Index</h2>
-            <p>Caught, seen, or still unknown. Dim slots are later-region goals.</p>
-            <div class="pq-portrait-row" id="pq-portrait-row"></div>
-            <div class="pq-index-grid" id="pq-index-grid"></div>
-            <p class="pq-legend"><span>Teal = Caught</span><span>Gold = Seen</span><span>Gray = Unknown</span></p>
-            <div class="pq-actions">
-              <button type="button" id="pq-index-close">Close</button>
             </div>
           </div>
         </div>
@@ -166,6 +156,25 @@
         </div>
       </div>
 
+      <div class="pq-index-panel" id="pq-index" hidden>
+        <div class="pq-index-wrap">
+          <h2>Periodic Table</h2>
+          <p>Caught and seen elements light up by family. Tap one to inspect its creature.</p>
+          <div class="pq-detail" id="pq-detail" hidden></div>
+          <div class="pq-ptable-scroll">
+            <div class="pq-ptable" id="pq-index-grid"></div>
+            <p class="pq-fblock-label">Lanthanides</p>
+            <div class="pq-fblock" id="pq-lanthanides"></div>
+            <p class="pq-fblock-label">Actinides</p>
+            <div class="pq-fblock" id="pq-actinides"></div>
+          </div>
+          <p class="pq-legend"><span>Caught / seen use family colors</span><span>Dim = unknown or later region</span></p>
+          <div class="pq-actions">
+            <button type="button" id="pq-index-close">Close</button>
+          </div>
+        </div>
+      </div>
+
       <div class="pq-touch" id="pq-touch" aria-label="Touch controls">
         <div class="pq-dpad">
           <button type="button" class="up" id="pq-up" aria-label="Up">▲</button>
@@ -189,8 +198,8 @@
       <ul>
         <li><strong>Move:</strong> WASD or arrow keys. On a phone, use the D-pad under the canvas.</li>
         <li><strong>Talk / interact:</strong> Space, Enter, or the A button. Face Mr. Carneal, a capsule, a Recharger, a sign, or the crystal gate.</li>
-        <li><strong>Menu:</strong> M, Esc, or the Menu button. Open the Periodic Index, type chart, Save, or Save Code.</li>
-        <li><strong>Start:</strong> In the lab, pick Sodium, Oxygen, or Chlorine. You receive Chem Capsules and the 118-slot Periodic Index.</li>
+        <li><strong>Menu:</strong> M, Esc, or the Menu button. Open the Periodic Table, type chart, Save, or Save Code.</li>
+        <li><strong>Start:</strong> In the lab, pick Sodium, Oxygen, or Chlorine. You receive Chem Capsules and the Periodic Table.</li>
         <li><strong>Catch:</strong> Walk in Route 1 grass. Weaken a wild element, then toss a Chem Capsule. Party holds 6; extras go to Lab Storage.</li>
         <li><strong>Heal:</strong> Use the Recharger in the lab or Element Town.</li>
         <li><strong>Gate:</strong> Answer three questions about atoms and periodic trends to open the Spectrometer Barrier.</li>
@@ -198,7 +207,8 @@
       </ul>
 
       <h3>Region 1 elements</h3>
-      <p>Catchable now: H, He, Li, Be, B, C, N, O, F, Ne, Na, Mg, Al, Si, P, S, Cl, Ar, K, Ca, Fe, Cu. Later-region slots stay visible on the Index as future goals. Region 2: Periodic Plains is coming soon.</p>
+      <p>Catchable now: H, He, Li, Be, B, C, N, O, F, Ne, Na, Mg, Al, Si, P, S, Cl, Ar, K, Ca, Fe, Cu. Later-region slots stay visible on the Periodic Table as future goals. Region 2: Periodic Plains is coming soon.</p>
+      <p><a class="pq-about-link" href="periodic-quest-about.html">About Periodic Quest &amp; Ohio Chemistry Standards</a></p>
     </section>
   </main>
 
@@ -229,7 +239,8 @@
     </div>
   </footer>
   <script src="../assets/site.js" defer></script>
-  <script src="../assets/periodic-quest-art.js?v=3" defer></script>
-  <script src="../assets/periodic-quest.js?v=3" defer></script>
+  <script src="../assets/periodic-quest-sprites.js?v=1" defer></script>
+  <script src="../assets/periodic-quest-art.js?v=4" defer></script>
+  <script src="../assets/periodic-quest.js?v=4" defer></script>
 </body>
 </html>

@@ -124,6 +124,31 @@
 
   const REGION1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 26, 29];
 
+  const FACTS = {
+    1: "Hydrogen is the lightest element and the most abundant atom in the universe.",
+    2: "Helium is a noble gas with a full outer shell, so it rarely forms compounds.",
+    3: "Lithium is the lightest metal and reacts with water to make hydrogen gas.",
+    4: "Beryllium is a hard, lightweight alkaline-earth metal used in aerospace alloys.",
+    5: "Boron is a metalloid; borax and borosilicate glass both depend on it.",
+    6: "Carbon forms more compounds than any other element because it bonds in chains and rings.",
+    7: "Nitrogen makes up about 78% of Earth's atmosphere and is locked in a strong triple bond.",
+    8: "Oxygen is highly electronegative and supports combustion and respiration.",
+    9: "Fluorine is the most electronegative element and the most reactive nonmetal.",
+    10: "Neon is a noble gas whose excited atoms glow red-orange in discharge tubes.",
+    11: "Sodium is a soft alkali metal that reacts vigorously with water.",
+    12: "Magnesium burns with a bright white flame and is essential in chlorophyll.",
+    13: "Aluminum is a lightweight metal protected by a thin oxide coating.",
+    14: "Silicon is a metalloid and the backbone of rocks, glass, and computer chips.",
+    15: "Phosphorus is essential in DNA, ATP, and fertilizers.",
+    16: "Sulfur is a yellow nonmetal found in proteins, volcanoes, and sulfuric acid.",
+    17: "Chlorine is a halogen used to disinfect water and form table salt with sodium.",
+    18: "Argon is the most abundant noble gas in air and is used in welding shields.",
+    19: "Potassium is an alkali metal that is vital for nerve signals in living cells.",
+    20: "Calcium is an alkaline-earth metal found in bones, shells, and limestone.",
+    26: "Iron is a transition metal that rusts in moist air and carries oxygen in hemoglobin.",
+    29: "Copper is a reddish transition metal prized for electrical wiring and pipes."
+  };
+
   /* Approximate classroom values used only to shape battle stats. */
   const PROPS = {
     1: { rad: 53, en: 2.2, ie: 1312, mass: 1 },
@@ -197,6 +222,7 @@
     title: document.getElementById("pq-title"),
     dialogue: document.getElementById("pq-dialogue"),
     dialogueText: document.getElementById("pq-dialogue-text"),
+    dialoguePortrait: document.getElementById("pq-dialogue-portrait"),
     starter: document.getElementById("pq-starter"),
     battle: document.getElementById("pq-battle"),
     battleLog: document.getElementById("pq-battle-log"),
@@ -206,7 +232,9 @@
     menu: document.getElementById("pq-menu"),
     index: document.getElementById("pq-index"),
     indexGrid: document.getElementById("pq-index-grid"),
-    portraitRow: document.getElementById("pq-portrait-row"),
+    lanthanides: document.getElementById("pq-lanthanides"),
+    actinides: document.getElementById("pq-actinides"),
+    detail: document.getElementById("pq-detail"),
     chart: document.getElementById("pq-chart"),
     puzzle: document.getElementById("pq-puzzle"),
     puzzleText: document.getElementById("pq-puzzle-text"),
@@ -233,6 +261,7 @@
   let pendingA = false;
   let pendingB = false;
   let pendingMenu = false;
+  let dialoguePortrait = null;
 
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
@@ -545,7 +574,8 @@
       }
     }
     map.npcs.forEach(function (npc) {
-      window.PQArt.drawPerson(ctx, npc.pal === "teacher" ? "teacher" : npc.pal, "down", 0, npc.x * TILE - cam.x, npc.y * TILE - cam.y);
+      const idle = Math.floor(animT / 420 + npc.x) % 2;
+      window.PQArt.drawPerson(ctx, npc.pal === "teacher" ? "teacher" : npc.pal, "down", idle, npc.x * TILE - cam.x, npc.y * TILE - cam.y);
     });
     let pxp = game.player.x * TILE;
     let pyp = game.player.y * TILE;
@@ -578,7 +608,7 @@
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     for (let i = 0; i < 18; i++) {
       const z = REGION1[i % REGION1.length];
-      window.PQArt.drawCreature(ctx, z, 70 + (i % 6) * 100, 70 + Math.floor(i / 6) * 90, 78, animT, false);
+      drawMon(z, 70 + (i % 6) * 100, 70 + Math.floor(i / 6) * 90, 78, false, 0);
     }
     ctx.fillStyle = "#fde68a";
     ctx.font = "28px Nunito, sans-serif";
@@ -595,28 +625,38 @@
     sky.addColorStop(1, "#0f766e");
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.fillStyle = "#0f3d3a";
+    ctx.beginPath();
+    ctx.ellipse(CANVAS_W * 0.72, 214, 118, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = "#134e4a";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.72, 210, 110, 28, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.72, 208, 104, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#0f3d3a";
+    ctx.beginPath();
+    ctx.ellipse(CANVAS_W * 0.28, 348, 128, 32, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#115e59";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.28, 340, 120, 30, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.28, 340, 112, 24, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillStyle = "rgba(255,255,255,0.10)";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.72, 204, 90, 16, 0, 0, Math.PI * 2);
+    ctx.ellipse(CANVAS_W * 0.72, 202, 86, 14, 0, 0, Math.PI * 2);
     ctx.fill();
     if (battle) {
       const foe = battle.foe;
       const ally = game.party[battle.allyIndex];
       const bob = Math.sin(animT / 260) * 5;
-      const lunge = battle.busy ? Math.sin(animT / 80) * 6 : 0;
-      if (foe) {
-        window.PQArt.drawCreature(ctx, foe.z, CANVAS_W * 0.72, 168 + bob, 132, animT, true);
+      const allyLunge = battle.lunge === "ally" ? 18 : 0;
+      const foeLunge = battle.lunge === "foe" ? -18 : 0;
+      const flashOn = battle.hit && Math.floor(animT / 70) % 2 === 0;
+      if (foe && !(flashOn && battle.hit === "foe")) {
+        drawMon(foe.z, CANVAS_W * 0.72 + foeLunge, 162 + bob, 140, window.PQArt.foeFlip(foe.z), animT);
       }
-      if (ally) {
-        window.PQArt.drawCreature(ctx, ally.z, CANVAS_W * 0.28 + lunge, 268 - bob, 148, animT, false);
+      if (ally && !(flashOn && battle.hit === "ally")) {
+        drawMon(ally.z, CANVAS_W * 0.28 + allyLunge, 268 - bob, 148, window.PQArt.allyFlip(ally.z), animT);
       }
     }
     if (flash > 0) {
@@ -641,12 +681,43 @@
     ui.status.textContent = MAPS[game.player.map].name + " · Capsules " + game.inventory.capsules + " · Caught " + caught + "/22 · Badge " + (game.badges[0] ? "Orbital" : "none");
   }
 
-  function showDialogue(lines, after) {
+  function spriteSrc(key) {
+    return window.PQ_SPRITES && window.PQ_SPRITES[key] ? window.PQ_SPRITES[key] : "";
+  }
+
+  function applyDomSprites() {
+    document.querySelectorAll("[data-sprite]").forEach(function (img) {
+      const src = spriteSrc(img.getAttribute("data-sprite"));
+      if (src) img.src = src;
+    });
+  }
+
+  function drawMon(z, x, y, size, flip, t) {
+    if (window.PQArt.drawSpriteImage(ctx, String(z), x, y, size, flip)) return;
+    window.PQArt.drawCreature(ctx, z, x, y, size, t || 0, flip);
+  }
+
+  function setDialoguePortrait(key) {
+    dialoguePortrait = key || null;
+    if (!ui.dialoguePortrait) return;
+    const src = key ? spriteSrc(key) : "";
+    if (src) {
+      ui.dialoguePortrait.src = src;
+      ui.dialoguePortrait.alt = key === "carneal" ? "Mr. Carneal" : key === "bohr" ? "Leader Bohr" : "";
+      ui.dialoguePortrait.hidden = false;
+    } else {
+      ui.dialoguePortrait.removeAttribute("src");
+      ui.dialoguePortrait.hidden = true;
+    }
+  }
+
+  function showDialogue(lines, after, portrait) {
     dialogueQueue = lines.slice();
     dialogueAfter = after || null;
     mode = "dialogue";
     hideAll();
     ui.dialogue.hidden = false;
+    setDialoguePortrait(portrait || null);
     ui.dialogueText.textContent = dialogueQueue.shift() || "";
   }
 
@@ -656,6 +727,7 @@
       return;
     }
     ui.dialogue.hidden = true;
+    setDialoguePortrait(null);
     const cb = dialogueAfter;
     dialogueAfter = null;
     mode = "overworld";
@@ -711,7 +783,7 @@
     ], function () {
       game.flags.introDone = true;
       saveGame(false);
-    });
+    }, "carneal");
     setStatus();
   }
 
@@ -757,10 +829,10 @@
     setStatus();
     showDialogue([
       ELEMENTS[z].name + " joined your team!",
-      "Take these Chem Capsules and your Periodic Index.",
-      "The Index tracks all 118 elements. Region 1 has 22 you can meet now.",
+      "Take these Chem Capsules and your Periodic Table.",
+      "The table tracks all 118 elements. Region 1 has 22 you can meet now.",
       "Heal at a Recharger, then explore Element Town and Route 1."
-    ], function () { saveGame(false); });
+    ], function () { saveGame(false); }, "carneal");
   }
 
   function facingTile() {
@@ -803,25 +875,25 @@
       if (game.player.map === "route1") {
         showDialogue(["Spectrometer Barrier ahead.", "Solve the atomic structure lock to reach Lab Gym 1."]);
       } else if (game.player.map === "gym") {
-        showDialogue([game.flags.gymWon ? "Region 2: Periodic Plains is still being charted. Come back soon!" : "Lab Leader Bohr waits with a team of three elements."]);
+        showDialogue([game.flags.gymWon ? "Region 2: Periodic Plains is still being charted. Come back soon!" : "Lab Leader Bohr waits with a team of three elements."], null, game.flags.gymWon ? null : "bohr");
       } else {
         showDialogue(["Element Town notice: Route 1 grass is lively today."]);
       }
       return;
     }
     if (!game.flags.starter && game.player.map === "lab") {
-      showDialogue(["Choose a starter from the table first."]);
+      showDialogue(["Choose a starter from the table first."], null, "carneal");
     }
   }
 
   function talk(npc) {
     if (npc.id === "carneal") {
       if (!game.flags.starter) {
-        showDialogue(["Pick a starter capsule: Sodium, Oxygen, or Chlorine."], openStarter);
+        showDialogue(["Pick a starter capsule: Sodium, Oxygen, or Chlorine."], openStarter, "carneal");
       } else if (!game.flags.gymWon) {
-        showDialogue(["Your Periodic Index is in the Menu.", "Route 1 is east of town. Hydrogen is a friendly first catch."]);
+        showDialogue(["Your Periodic Table is in the Menu.", "Route 1 is east of town. Hydrogen is a friendly first catch."], null, "carneal");
       } else {
-        showDialogue(["You earned the Orbital Badge! Region 2 will open later."]);
+        showDialogue(["You earned the Orbital Badge! Region 2 will open later."], null, "carneal");
       }
       return;
     }
@@ -834,11 +906,11 @@
     }
     if (npc.leader) {
       if (game.flags.gymWon) {
-        showDialogue(["Leader Bohr: The Orbital Badge suits you. Study Region 2 when it arrives."]);
+        showDialogue(["Leader Bohr: The Orbital Badge suits you. Study Region 2 when it arrives."], null, "bohr");
       } else {
         showDialogue(["Leader Bohr: Show me how well you know atomic structure in battle!"], function () {
           startBattle({ kind: "leader", team: [makeCreature(4, 8), makeCreature(10, 9), makeCreature(18, 10)] });
-        });
+        }, "bohr");
       }
       return;
     }
@@ -977,7 +1049,9 @@
       menu: "main",
       busy: false,
       defBuff: 0,
-      atkBuff: 0
+      atkBuff: 0,
+      lunge: null,
+      hit: null
     };
     battle.foe = battle.foes[0];
     markSeen(battle.foe.z);
@@ -1072,6 +1146,8 @@
         return;
       }
       const who = sequence[i++];
+      battle.lunge = who;
+      battle.hit = null;
       if (who === "ally") {
         if (move.buff === "atk") {
           battle.atkBuff = Math.min(2, battle.atkBuff + 1);
@@ -1082,6 +1158,7 @@
         } else {
           const hit = damage(ally, foe, move, battle.atkBuff, 0);
           foe.hp = Math.max(0, foe.hp - hit.dmg);
+          battle.hit = "foe";
           battle.log = ELEMENTS[ally.z].name + " used " + move.name + "! " + (hit.mult > 1 ? "Strong matchup! " : hit.mult < 1 ? "Weak matchup. " : "") + hit.dmg + " damage.";
         }
       } else if (foe.hp > 0) {
@@ -1091,11 +1168,15 @@
         } else {
           const hit = damage(foe, ally, fm, 0, battle.defBuff);
           ally.hp = Math.max(0, ally.hp - hit.dmg);
+          battle.hit = "ally";
           battle.log = ELEMENTS[foe.z].name + " used " + fm.name + "! " + hit.dmg + " damage.";
         }
       }
       renderBattle();
-      setTimeout(next, 520);
+      setTimeout(function () {
+        if (battle) { battle.lunge = null; battle.hit = null; }
+        next();
+      }, 520);
     }
     next();
   }
@@ -1198,7 +1279,7 @@
     if (result === "win" && game.player.map === "gym") {
       game.flags.gymWon = true;
       game.badges[0] = true;
-      showDialogue(["Leader Bohr: Excellent!", "You earned the Orbital Badge.", "A sign now hints at Region 2: Periodic Plains."], function () { saveGame(false); });
+      showDialogue(["Leader Bohr: Excellent!", "You earned the Orbital Badge.", "A sign now hints at Region 2: Periodic Plains."], function () { saveGame(false); }, "bohr");
     } else if (result === "win") {
       showDialogue(["You won the battle!"], function () { saveGame(false); });
     } else if (result === "catch") {
@@ -1223,45 +1304,123 @@
     ui.menu.hidden = false;
   }
 
+  function tablePos(z) {
+    if (z === 1) return { row: 1, col: 1 };
+    if (z === 2) return { row: 1, col: 18 };
+    if (z >= 3 && z <= 4) return { row: 2, col: z - 2 };
+    if (z >= 5 && z <= 10) return { row: 2, col: z + 8 };
+    if (z >= 11 && z <= 12) return { row: 3, col: z - 10 };
+    if (z >= 13 && z <= 18) return { row: 3, col: z };
+    if (z >= 19 && z <= 36) return { row: 4, col: z - 18 };
+    if (z >= 37 && z <= 54) return { row: 5, col: z - 36 };
+    if (z === 55) return { row: 6, col: 1 };
+    if (z === 56) return { row: 6, col: 2 };
+    if (z >= 72 && z <= 86) return { row: 6, col: z - 68 };
+    if (z === 87) return { row: 7, col: 1 };
+    if (z === 88) return { row: 7, col: 2 };
+    if (z >= 104 && z <= 118) return { row: 7, col: z - 100 };
+    return null;
+  }
+
+  function ownedCreature(z) {
+    if (!game) return null;
+    for (let i = 0; i < game.party.length; i++) if (game.party[i].z === z) return game.party[i];
+    for (let i = 0; i < game.box.length; i++) if (game.box[i].z === z) return game.box[i];
+    return null;
+  }
+
+  function showDetail(z) {
+    const el = ELEMENTS[z];
+    if (!el || !ui.detail) return;
+    const caught = game.index.caught.indexOf(z) !== -1;
+    const seen = game.index.seen.indexOf(z) !== -1;
+    if (!caught && !seen) return;
+    const mon = ownedCreature(z);
+    const st = mon ? statsAt(z, mon.level) : baseStats(z);
+    const moves = (mon ? mon.moves : LEARN[el.type].slice(0, 3)).map(function (id) {
+      return MOVES[id] ? MOVES[id].name : id;
+    }).join(", ");
+    const src = spriteSrc(String(z));
+    ui.detail.hidden = false;
+    ui.detail.innerHTML = (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "<div></div>") +
+      "<div><h3>" + el.name + " · " + el.symbol + " · #" + z + "</h3>" +
+      "<p>" + TYPE[el.type] + " · Period " + el.period + (caught ? " · Caught" : " · Seen") + "</p>" +
+      "<p>HP " + (st.maxHp || st.hp) + " · Atk " + st.atk + " · Def " + st.def + " · Spd " + st.spd + (mon ? " · Lv " + mon.level : "") + "</p>" +
+      "<p>Moves: " + moves + "</p>" +
+      "<p>" + (FACTS[z] || (el.name + " is element " + z + " on the periodic table.")) + "</p></div>";
+  }
+
+  function makeSlot(z) {
+    const el = ELEMENTS[z];
+    const slot = document.createElement("button");
+    slot.type = "button";
+    slot.className = "pq-slot";
+    const caught = game.index.caught.indexOf(z) !== -1;
+    const seen = game.index.seen.indexOf(z) !== -1;
+    if (caught) slot.classList.add("caught", "type-" + el.type);
+    else if (seen) slot.classList.add("seen", "type-" + el.type);
+    else slot.classList.add(el.region1 ? "unknown" : "later");
+    slot.innerHTML = "<small>" + z + "</small>" + (caught || seen ? el.symbol : (el.region1 ? "?" : z));
+    slot.title = caught ? el.name + " · Caught" : seen ? el.name + " · Seen" : (el.region1 ? "Unknown Region 1 element" : "Later region");
+    slot.setAttribute("data-z", String(z));
+    if (caught || seen) slot.addEventListener("click", function () { showDetail(z); });
+    return slot;
+  }
+
+  function fillMainTable() {
+    ui.indexGrid.innerHTML = "";
+    const cells = [];
+    for (let i = 0; i < 7 * 18; i++) cells[i] = null;
+    for (let z = 1; z <= 118; z++) {
+      const pos = tablePos(z);
+      if (pos) cells[(pos.row - 1) * 18 + (pos.col - 1)] = z;
+    }
+    for (let row = 1; row <= 7; row++) {
+      for (let col = 1; col <= 18; col++) {
+        const z = cells[(row - 1) * 18 + (col - 1)];
+        if ((row === 6 && col === 3) || (row === 7 && col === 3)) {
+          const marker = document.createElement("div");
+          marker.className = "pq-slot marker";
+          marker.textContent = row === 6 ? "57-71" : "89-103";
+          marker.style.gridColumn = String(col);
+          marker.style.gridRow = String(row);
+          ui.indexGrid.appendChild(marker);
+          continue;
+        }
+        if (!z) {
+          const empty = document.createElement("div");
+          empty.className = "pq-slot empty";
+          empty.style.gridColumn = String(col);
+          empty.style.gridRow = String(row);
+          ui.indexGrid.appendChild(empty);
+          continue;
+        }
+        const slot = makeSlot(z);
+        slot.style.gridColumn = String(col);
+        slot.style.gridRow = String(row);
+        ui.indexGrid.appendChild(slot);
+      }
+    }
+  }
+
+  function fillFBlock(host, start) {
+    host.innerHTML = "";
+    for (let z = start; z < start + 15; z++) host.appendChild(makeSlot(z));
+  }
+
   function openIndex() {
     hideAll();
     mode = "index";
     ui.index.hidden = false;
-    ui.indexGrid.innerHTML = "";
-    if (ui.portraitRow) {
-      ui.portraitRow.innerHTML = "";
-      const portraitIds = game.index.caught.concat(game.index.seen.filter(function (z) {
-        return game.index.caught.indexOf(z) === -1;
-      }));
-      portraitIds.forEach(function (z) {
-        if (!ELEMENTS[z] || !ELEMENTS[z].region1) return;
-        const card = document.createElement("div");
-        card.className = "pq-portrait";
-        const mini = document.createElement("canvas");
-        mini.width = 64;
-        mini.height = 64;
-        window.PQArt.drawPortrait(mini, z, animT);
-        const label = document.createElement("span");
-        label.textContent = ELEMENTS[z].symbol;
-        card.appendChild(mini);
-        card.appendChild(label);
-        ui.portraitRow.appendChild(card);
-      });
+    if (ui.detail) {
+      ui.detail.hidden = true;
+      ui.detail.innerHTML = "";
     }
-    for (let z = 1; z <= 118; z++) {
-      const el = ELEMENTS[z];
-      const slot = document.createElement("button");
-      slot.type = "button";
-      slot.className = "pq-slot";
-      const caught = game.index.caught.indexOf(z) !== -1;
-      const seen = game.index.seen.indexOf(z) !== -1;
-      if (caught) slot.classList.add("caught");
-      else if (seen) slot.classList.add("seen");
-      if (!el.region1) slot.classList.add("later");
-      slot.textContent = caught || seen ? el.symbol : String(z);
-      slot.title = caught ? el.name + " · Caught" : seen ? el.name + " · Seen" : (el.region1 ? "Unknown Region 1 element" : "Later region");
-      ui.indexGrid.appendChild(slot);
-    }
+    fillMainTable();
+    fillFBlock(ui.lanthanides, 57);
+    fillFBlock(ui.actinides, 89);
+    const first = game.index.caught[0] || game.index.seen[0];
+    if (first) showDetail(first);
   }
 
   function openChart() {
@@ -1509,9 +1668,20 @@
       setStatus();
     },
     heal: healParty,
-    giveCapsules: function (n) { if (game) game.inventory.capsules = n; }
+    giveCapsules: function (n) { if (game) game.inventory.capsules = n; },
+    openIndex: openIndex,
+    talkCarneal: function () { talk({ id: "carneal" }); },
+    talkBohr: function () { talk({ id: "bohr", leader: true }); },
+    spritesReady: function () {
+      if (!window.PQ_SPRITES || !window.PQArt) return false;
+      return ["1", "8", "11", "17", "carneal", "bohr"].every(function (k) {
+        return window.PQArt.spriteReady(k);
+      });
+    }
   };
 
+  if (window.PQArt && window.PQArt.preloadSprites) window.PQArt.preloadSprites();
+  applyDomSprites();
   showTitle();
   requestAnimationFrame(loop);
 })();

@@ -320,12 +320,47 @@
     ctx.restore();
   }
 
+  const FACE_LEFT = { 1: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 13: 1, 15: 1, 16: 1, 17: 1, 20: 1 };
+  const FACE_RIGHT = { 11: 1, 12: 1 };
+  const images = {};
+
+  function preloadSprites() {
+    const bundle = window.PQ_SPRITES || {};
+    Object.keys(bundle).forEach(function (key) {
+      if (images[key]) return;
+      const img = new Image();
+      img.src = bundle[key];
+      images[key] = img;
+    });
+  }
+
+  function spriteReady(key) {
+    const img = images[key];
+    return !!(img && img.complete && img.naturalWidth);
+  }
+
+  function drawSpriteImage(ctx, key, x, y, size, flip) {
+    if (!spriteReady(key)) return false;
+    ctx.save();
+    ctx.translate(x, y);
+    if (flip) ctx.scale(-1, 1);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(images[key], -size / 2, -size / 2, size, size);
+    ctx.restore();
+    return true;
+  }
+
   function drawPortrait(canvas, z, t) {
     const c = canvas.getContext("2d");
     c.clearRect(0, 0, canvas.width, canvas.height);
-    c.imageSmoothingEnabled = true;
-    drawCreature(c, z, canvas.width / 2, canvas.height / 2 + 4, 58, t || 0, false);
+    if (!drawSpriteImage(c, String(z), canvas.width / 2, canvas.height / 2, canvas.width - 4, false)) {
+      c.imageSmoothingEnabled = true;
+      drawCreature(c, z, canvas.width / 2, canvas.height / 2 + 4, 58, t || 0, false);
+    }
   }
+
+  function allyFlip(z) { return !!FACE_LEFT[z]; }
+  function foeFlip(z) { return !!FACE_RIGHT[z]; }
 
   function tileFloor(ctx, x, y, indoor, checker) {
     if (indoor) {
@@ -473,84 +508,128 @@
   }
 
   function drawPerson(ctx, kind, dir, frame, x, y) {
-    const bob = frame ? 1 : 0;
+    const step = frame ? 1 : 0;
     ctx.save();
-    ctx.translate(x, y + bob);
-    ctx.scale(1.15, 1.15);
-    ctx.translate(-2, -4);
+    ctx.translate(Math.round(x) - 4, Math.round(y) - 8);
+    ctx.scale(1.28, 1.28);
+    ctx.imageSmoothingEnabled = false;
     const pal = {
-      player: { hair: "#1e3a8a", skin: "#fde68a", shirt: "#2563eb", pants: "#1e293b", coat: null },
-      teacher: { hair: "#44403c", skin: "#f5d0a9", shirt: "#0f766e", pants: "#1e293b", coat: "#f8fafc" },
-      studentA: { hair: "#9a3412", skin: "#fdba74", shirt: "#ea580c", pants: "#1e293b", coat: null },
-      studentB: { hair: "#5b21b6", skin: "#fde68a", shirt: "#7c3aed", pants: "#1e293b", coat: null },
-      aide: { hair: "#9f1239", skin: "#fecdd3", shirt: "#e11d48", pants: "#1e293b", coat: "#fff1f2" },
-      leader: { hair: "#0f172a", skin: "#e2e8f0", shirt: "#1e3a8a", pants: "#0f172a", coat: "#dbeafe" }
-    }[kind] || { hair: "#1e293b", skin: "#fde68a", shirt: "#2563eb", pants: "#1e293b", coat: null };
+      player: { hair: "#1d4ed8", hairDark: "#1e3a8a", skin: "#f6d7a8", shirt: "#2563eb", shirtDark: "#1e40af", pants: "#1e293b", coat: null, accent: "#f59e0b", pack: "#0f766e", shoe: "#0f172a" },
+      teacher: { hair: "#52525b", hairDark: "#3f3f46", skin: "#f0c7a0", shirt: "#0f766e", shirtDark: "#115e59", pants: "#1e293b", coat: "#f8fafc", accent: "#38bdf8", pack: null, shoe: "#0f172a" },
+      studentA: { hair: "#9a3412", hairDark: "#7c2d12", skin: "#fdba74", shirt: "#ea580c", shirtDark: "#c2410c", pants: "#1e3a8a", coat: null, accent: "#fde68a", pack: "#7c2d12", shoe: "#0f172a" },
+      studentB: { hair: "#6d28d9", hairDark: "#5b21b6", skin: "#fde68a", shirt: "#7c3aed", shirtDark: "#6d28d9", pants: "#1e293b", coat: null, accent: "#c4b5fd", pack: "#4c1d95", shoe: "#0f172a" },
+      aide: { hair: "#9f1239", hairDark: "#881337", skin: "#fecdd3", shirt: "#e11d48", shirtDark: "#be123c", pants: "#1e293b", coat: "#fff1f2", accent: "#fb7185", pack: null, shoe: "#0f172a" },
+      leader: { hair: "#1e3a8a", hairDark: "#0f172a", skin: "#e8d5c4", shirt: "#1e3a8a", shirtDark: "#172554", pants: "#0f172a", coat: "#1e293b", accent: "#38bdf8", pack: null, shoe: "#020617" }
+    }[kind] || { hair: "#1e293b", hairDark: "#0f172a", skin: "#f6d7a8", shirt: "#2563eb", shirtDark: "#1e40af", pants: "#1e293b", coat: null, accent: "#f59e0b", pack: null, shoe: "#0f172a" };
 
-    ctx.fillStyle = "rgba(15,23,42,0.25)";
-    ctx.beginPath();
-    ctx.ellipse(16, 30, 10, 3, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = pal.pants;
-    ctx.fillRect(10, 22, 5, 8);
-    ctx.fillRect(17, 22, 5, 8);
-
-    if (pal.coat) {
-      ctx.fillStyle = pal.coat;
-      ctx.fillRect(7, 13, 18, 12);
-      ctx.fillStyle = pal.shirt;
-      ctx.fillRect(14, 14, 4, 10);
-    } else {
-      ctx.fillStyle = pal.shirt;
-      ctx.fillRect(8, 14, 16, 10);
+    function r(px, py, w, h, c) {
+      ctx.fillStyle = c;
+      ctx.fillRect(px, py, w, h);
     }
 
-    ctx.fillStyle = pal.skin;
-    ctx.beginPath();
-    ctx.arc(16, 10, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
+    r(9, 2, 14, 14, "#0f172a");
+    r(7, 13, 18, 16, "#0f172a");
 
-    ctx.fillStyle = pal.hair;
+    ctx.fillStyle = "rgba(15,23,42,0.28)";
     ctx.beginPath();
-    ctx.ellipse(16, 6, 7.2, 4.5, 0, Math.PI, Math.PI * 2);
+    ctx.ellipse(16, 30, 9, 3, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "#0f172a";
-    if (dir === "up") {
-      ctx.fillStyle = pal.hair;
-      ctx.beginPath();
-      ctx.arc(16, 9, 7, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (dir === "left") {
-      ctx.fillRect(11, 9, 2, 2);
-    } else if (dir === "right") {
-      ctx.fillRect(19, 9, 2, 2);
+    const leftLift = step && dir !== "up" ? 1 : 0;
+    const rightLift = !step && dir !== "up" ? 1 : 0;
+    r(10, 22 + leftLift, 5, 7 - leftLift, pal.pants);
+    r(17, 22 + rightLift, 5, 7 - rightLift, pal.pants);
+    r(10, 28, 5, 2, pal.shoe);
+    r(17, 28, 5, 2, pal.shoe);
+
+    if (pal.pack) {
+      if (dir === "up") r(10, 14, 12, 9, pal.pack);
+      else if (dir === "left") r(20, 15, 6, 9, pal.pack);
+      else r(6, 15, 6, 9, pal.pack);
+      r(dir === "left" ? 21 : 7, 16, 4, 2, pal.accent);
+    }
+
+    if (pal.coat) {
+      r(6, 13, 20, kind === "leader" ? 13 : 12, pal.coat);
+      r(14, 14, 4, 10, pal.shirt);
+      r(4, 15 + step, 4, 8, pal.coat);
+      r(24, 15 + (step ? 0 : 1), 4, 8, pal.coat);
+      r(4, 22 + step, 4, 2, pal.skin);
+      r(24, 22 + (step ? 0 : 1), 4, 2, pal.skin);
+      if (kind === "teacher") {
+        r(8, 16, 3, 5, "#e2e8f0");
+        r(21, 16, 3, 5, "#e2e8f0");
+      }
+      if (kind === "leader") {
+        r(7, 13, 18, 2, pal.shirtDark);
+        r(15, 16, 3, 3, pal.accent);
+      }
     } else {
-      ctx.fillRect(13, 9, 2, 2);
-      ctx.fillRect(18, 9, 2, 2);
+      r(8, 14, 16, 9, pal.shirt);
+      r(8, 14, 16, 2, pal.shirtDark);
+      r(5, 16 + step, 4, 6, pal.shirt);
+      r(23, 16 + (step ? 0 : 1), 4, 6, pal.shirt);
+      r(5, 21 + step, 4, 2, pal.skin);
+      r(23, 21 + (step ? 0 : 1), 4, 2, pal.skin);
+      if (kind === "player") r(14, 16, 4, 3, pal.accent);
+    }
+
+    r(12, 12, 8, 3, pal.skin);
+    r(11, 6, 10, 8, pal.skin);
+    if (dir === "up") {
+      r(10, 4, 12, 10, pal.hair);
+      r(11, 3, 10, 3, pal.hairDark);
+    } else {
+      r(10, 3, 12, 5, pal.hair);
+      r(11, 2, 10, 2, pal.hairDark);
+      if (dir === "left") r(9, 5, 4, 6, pal.hair);
+      if (dir === "right") r(19, 5, 4, 6, pal.hair);
+      if (dir === "down") {
+        r(10, 5, 3, 4, pal.hair);
+        r(19, 5, 3, 4, pal.hair);
+      }
+    }
+
+    if (dir !== "up") {
+      ctx.fillStyle = "#0f172a";
+      if (dir === "down") {
+        ctx.fillRect(13, 9, 2, 2);
+        ctx.fillRect(18, 9, 2, 2);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(13, 9, 1, 1);
+        ctx.fillRect(18, 9, 1, 1);
+      } else if (dir === "left") {
+        ctx.fillRect(12, 9, 2, 2);
+      } else {
+        ctx.fillRect(19, 9, 2, 2);
+      }
     }
 
     if (kind === "teacher" && dir !== "up") {
       ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1.2;
-      ctx.strokeRect(11, 8, 5, 4);
-      ctx.strokeRect(17, 8, 5, 4);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(12.5, 8.5, 4, 3);
+      ctx.strokeRect(17.5, 8.5, 4, 3);
       ctx.beginPath();
-      ctx.moveTo(16, 10);
-      ctx.lineTo(17, 10);
+      ctx.moveTo(16.5, 10);
+      ctx.lineTo(17.5, 10);
       ctx.stroke();
     }
     ctx.restore();
   }
 
+  preloadSprites();
+
   window.PQArt = {
     drawCreature: drawCreature,
     drawPortrait: drawPortrait,
     drawTile: drawTile,
-    drawPerson: drawPerson
+    drawPerson: drawPerson,
+    preloadSprites: preloadSprites,
+    drawSpriteImage: drawSpriteImage,
+    spriteReady: spriteReady,
+    allyFlip: allyFlip,
+    foeFlip: foeFlip,
+    images: images
   };
 })();
