@@ -461,6 +461,7 @@
 .pq-type-badge.prop-CY { background: #bfdbfe; }
 .pq-type-badge.prop-ST { background: #d6d3d1; }
 .pq-type-badge.prop-MG { background: #d8b4fe; }
+.pq-type-badge.prop-RD { background: #a3e635; }
 
 .pq-move-list {
   margin: 0.2rem 0 0.55rem;
@@ -636,12 +637,19 @@
   overflow: auto;
 }
 
+.pq-chart-scroll {
+  overflow-x: auto;
+  margin-bottom: 0.45rem;
+}
+
 .pq-chart {
   width: 100%;
+  min-width: 22rem;
+  table-layout: fixed;
   border-collapse: collapse;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0;
 }
 
 .pq-chart th,
@@ -736,6 +744,17 @@
   .pq-touch { display: grid; }
   .pq-hp.ally { right: 0.45rem; left: auto; bottom: 11.5rem; }
   #pq-battle.pq-glass-open .pq-hp.ally { bottom: 13.8rem; }
+  #pq-chart {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(7, 16, 24, 0.72);
+    padding: 0.7rem;
+  }
+  #pq-chart .pq-panel {
+    width: min(100%, 34rem);
+    max-height: 88vh;
+  }
 }
 
 @media (max-width: 520px) {
@@ -750,4 +769,8 @@
   .pq-move-list li { margin: 0.1rem 0; }
   .pq-move-btn { min-height: 38px; }
   .pq-move-btn small { font-size: 0.64rem; }
+  #pq-chart .pq-panel { padding: 0.55rem 0.45rem 0.65rem; }
+  .pq-chart { font-size: 0.52rem; min-width: 0; }
+  .pq-chart th,
+  .pq-chart td { padding: 0.1rem 0.04rem; }
 }

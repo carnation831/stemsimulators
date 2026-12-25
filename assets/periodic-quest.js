@@ -29,17 +29,19 @@
     CR: "Crystal",
     CY: "Cryo",
     ST: "Structural",
-    MG: "Magnetic"
+    MG: "Magnetic",
+    RD: "Radioactive"
   };
-  const PROP_KEYS = ["TH", "OX", "EL", "CR", "CY", "ST", "MG"];
+  const PROP_KEYS = ["TH", "OX", "EL", "CR", "CY", "ST", "MG", "RD"];
   const PROP_CHART = {
-    TH: { TH: 0.5, OX: 1, EL: 1, CR: 2, CY: 2, ST: 0.5, MG: 1 },
-    OX: { TH: 1, OX: 0.5, EL: 1, CR: 0.5, CY: 1, ST: 2, MG: 2 },
-    EL: { TH: 1, OX: 1, EL: 1, CR: 0.5, CY: 0.5, ST: 2, MG: 2 },
-    CR: { TH: 0.5, OX: 2, EL: 2, CR: 1, CY: 1, ST: 0.5, MG: 1 },
-    CY: { TH: 2, OX: 0.5, EL: 2, CR: 1, CY: 0.5, ST: 1, MG: 1 },
-    ST: { TH: 2, OX: 0.5, EL: 0.5, CR: 2, CY: 1, ST: 1, MG: 1 },
-    MG: { TH: 0.5, OX: 0.5, EL: 2, CR: 1, CY: 2, ST: 1, MG: 1 }
+    TH: { TH: 0.5, OX: 1, EL: 1, CR: 2, CY: 2, ST: 0.5, MG: 1, RD: 1 },
+    OX: { TH: 2, OX: 1, EL: 1, CR: 0.5, CY: 1, ST: 2, MG: 1, RD: 0.5 },
+    EL: { TH: 1, OX: 1, EL: 0.5, CR: 0.5, CY: 2, ST: 1, MG: 2, RD: 1 },
+    CR: { TH: 1, OX: 2, EL: 2, CR: 1, CY: 1, ST: 0.5, MG: 1, RD: 0.5 },
+    CY: { TH: 2, OX: 1, EL: 2, CR: 1, CY: 0.5, ST: 1, MG: 0.5, RD: 1 },
+    ST: { TH: 1, OX: 0.5, EL: 1, CR: 2, CY: 1, ST: 1, MG: 0.5, RD: 2 },
+    MG: { TH: 0.5, OX: 0.5, EL: 1, CR: 1, CY: 1, ST: 2, MG: 1, RD: 2 },
+    RD: { TH: 1, OX: 2, EL: 0.5, CR: 1, CY: 0.5, ST: 1, MG: 2, RD: 1 }
   };
   const REGION1_PROP = {
     1: ["TH", 2.20], 2: ["CY", null], 3: ["EL", 0.98], 4: ["ST", 1.57],
@@ -50,6 +52,14 @@
     26: ["MG", 1.83], 29: ["EL", 1.90]
   };
   const PROP_DEFAULT = { TM: "ST", RM: "TH", HA: "OX", NG: "CY", NM: "CR", ML: "EL", RA: "MG" };
+  const TABLE_PROP = {
+    22: "ST", 24: "ST", 25: "MG", 27: "MG", 28: "MG", 30: "EL",
+    32: "CR", 33: "CR", 34: "CR", 35: "OX", 36: "CY",
+    37: "TH", 38: "ST", 43: "RD", 47: "EL",
+    51: "CR", 52: "CR", 53: "OX", 54: "EL",
+    55: "TH", 56: "ST", 61: "RD", 64: "MG",
+    74: "ST", 78: "ST", 79: "EL", 80: "EL", 82: "ST"
+  };
   const EN_DEFAULT = {
     21: 1.36, 22: 1.54, 23: 1.63, 24: 1.66, 25: 1.55, 27: 1.88, 28: 1.91, 30: 1.65,
     31: 1.81, 32: 2.01, 33: 2.18, 34: 2.55, 35: 2.96, 36: null, 37: 0.82, 38: 0.95,
@@ -65,17 +75,17 @@
     110: 1.30, 111: 1.30, 112: 1.30, 113: 1.30, 114: 1.30, 115: 1.30, 116: 1.30,
     117: 1.30, 118: null
   };
-  const PROP_MOVE = { TH: "heat", OX: "pull", EL: "volt", CR: "shard", CY: "frost", ST: "crush", MG: "flux" };
+  const PROP_MOVE = { TH: "heat", OX: "pull", EL: "volt", CR: "shard", CY: "frost", ST: "crush", MG: "flux", RD: "decay" };
 
   /* Attacker -> defender multipliers. Noble gases resist most hits. */
   const CHART = {
     RM: { RM: 1, HA: 0.5, NG: 0.5, TM: 1, NM: 2, ML: 2, RA: 1 },
-    HA: { RM: 2, HA: 1, NG: 0.5, TM: 2, NM: 1, ML: 1, RA: 1 },
+    HA: { RM: 2, HA: 1, NG: 0.5, TM: 2, NM: 1, ML: 0.5, RA: 1 },
     NG: { RM: 0.5, HA: 0.5, NG: 0.5, TM: 0.5, NM: 0.5, ML: 0.5, RA: 0.5 },
-    TM: { RM: 1, HA: 0.5, NG: 0.5, TM: 1, NM: 2, ML: 2, RA: 1 },
-    NM: { RM: 2, HA: 0.5, NG: 0.5, TM: 0.5, NM: 1, ML: 1, RA: 2 },
-    ML: { RM: 0.5, HA: 1, NG: 2, TM: 0.5, NM: 1, ML: 1, RA: 1 },
-    RA: { RM: 1, HA: 1, NG: 2, TM: 2, NM: 0.5, ML: 1, RA: 1 }
+    TM: { RM: 1, HA: 1, NG: 0.5, TM: 1, NM: 2, ML: 1, RA: 2 },
+    NM: { RM: 2, HA: 2, NG: 0.5, TM: 0.5, NM: 1, ML: 1, RA: 1 },
+    ML: { RM: 0.5, HA: 2, NG: 2, TM: 0.5, NM: 1, ML: 1, RA: 1 },
+    RA: { RM: 1, HA: 1, NG: 2, TM: 2, NM: 0.5, ML: 0.5, RA: 1 }
   };
 
   const MOVES = {
@@ -104,7 +114,8 @@
     shard: { name: "Lattice Shard", type: "CR", kind: "prop", power: 45, acc: 100 },
     frost: { name: "Absolute Frost", type: "CY", kind: "prop", power: 45, acc: 100 },
     crush: { name: "Alloy Crush", type: "ST", kind: "prop", power: 45, acc: 100 },
-    flux: { name: "Flux Slam", type: "MG", kind: "prop", power: 45, acc: 95 }
+    flux: { name: "Flux Slam", type: "MG", kind: "prop", power: 45, acc: 95 },
+    decay: { name: "Gamma Decay", type: "RD", kind: "prop", power: 45, acc: 95 }
   };
 
   const LEARN = {
@@ -241,7 +252,7 @@
   /* Approximate classroom values used only to shape battle stats. */
   const PROPS = {
     1: { rad: 53, en: 2.2, ie: 1312, mass: 1 },
-    2: { rad: 31, en: 0, ie: 2372, mass: 4 },
+    2: { rad: 31, en: 2.0, ie: 2372, mass: 4 },
     3: { rad: 167, en: 0.98, ie: 520, mass: 7 },
     4: { rad: 112, en: 1.57, ie: 900, mass: 9 },
     5: { rad: 87, en: 2.04, ie: 801, mass: 11 },
@@ -249,7 +260,7 @@
     7: { rad: 56, en: 3.04, ie: 1402, mass: 14 },
     8: { rad: 48, en: 3.44, ie: 1314, mass: 16 },
     9: { rad: 42, en: 3.98, ie: 1681, mass: 19 },
-    10: { rad: 38, en: 0, ie: 2081, mass: 20 },
+    10: { rad: 38, en: 2.0, ie: 2081, mass: 20 },
     11: { rad: 190, en: 0.93, ie: 496, mass: 23 },
     12: { rad: 145, en: 1.31, ie: 738, mass: 24 },
     13: { rad: 118, en: 1.61, ie: 578, mass: 27 },
@@ -257,11 +268,107 @@
     15: { rad: 98, en: 2.19, ie: 1012, mass: 31 },
     16: { rad: 88, en: 2.58, ie: 1000, mass: 32 },
     17: { rad: 79, en: 3.16, ie: 1251, mass: 35 },
-    18: { rad: 71, en: 0, ie: 1521, mass: 40 },
+    18: { rad: 71, en: 2.0, ie: 1521, mass: 40 },
     19: { rad: 243, en: 0.82, ie: 419, mass: 39 },
     20: { rad: 194, en: 1.0, ie: 590, mass: 40 },
     26: { rad: 156, en: 1.83, ie: 762, mass: 56 },
-    29: { rad: 145, en: 1.9, ie: 745, mass: 64 }
+    29: { rad: 145, en: 1.9, ie: 745, mass: 64 },
+    21: { rad: 170, en: 1.36, ie: 633, mass: 45 },
+    22: { rad: 160, en: 1.54, ie: 659, mass: 48 },
+    23: { rad: 153, en: 1.63, ie: 651, mass: 51 },
+    24: { rad: 139, en: 1.66, ie: 653, mass: 52 },
+    25: { rad: 139, en: 1.55, ie: 717, mass: 55 },
+    27: { rad: 126, en: 1.88, ie: 760, mass: 59 },
+    28: { rad: 124, en: 1.91, ie: 737, mass: 59 },
+    30: { rad: 134, en: 1.65, ie: 906, mass: 65 },
+    31: { rad: 135, en: 1.81, ie: 579, mass: 70 },
+    32: { rad: 122, en: 2.01, ie: 762, mass: 73 },
+    33: { rad: 119, en: 2.18, ie: 947, mass: 75 },
+    34: { rad: 120, en: 2.55, ie: 941, mass: 79 },
+    35: { rad: 120, en: 2.96, ie: 1140, mass: 80 },
+    36: { rad: 116, en: 2.0, ie: 1351, mass: 84 },
+    37: { rad: 265, en: 0.82, ie: 403, mass: 85 },
+    38: { rad: 219, en: 0.95, ie: 549, mass: 88 },
+    39: { rad: 190, en: 1.22, ie: 600, mass: 89 },
+    40: { rad: 175, en: 1.33, ie: 640, mass: 91 },
+    41: { rad: 164, en: 1.60, ie: 652, mass: 93 },
+    42: { rad: 154, en: 2.16, ie: 684, mass: 96 },
+    43: { rad: 147, en: 1.90, ie: 702, mass: 98 },
+    44: { rad: 146, en: 2.20, ie: 710, mass: 101 },
+    45: { rad: 142, en: 2.28, ie: 720, mass: 103 },
+    46: { rad: 139, en: 2.20, ie: 804, mass: 106 },
+    47: { rad: 145, en: 1.93, ie: 731, mass: 108 },
+    48: { rad: 144, en: 1.69, ie: 868, mass: 112 },
+    49: { rad: 142, en: 1.78, ie: 558, mass: 115 },
+    50: { rad: 139, en: 1.96, ie: 709, mass: 119 },
+    51: { rad: 139, en: 2.05, ie: 834, mass: 122 },
+    52: { rad: 138, en: 2.10, ie: 869, mass: 128 },
+    53: { rad: 139, en: 2.66, ie: 1008, mass: 127 },
+    54: { rad: 140, en: 2.0, ie: 1170, mass: 131 },
+    55: { rad: 298, en: 0.79, ie: 376, mass: 133 },
+    56: { rad: 253, en: 0.89, ie: 503, mass: 137 },
+    57: { rad: 195, en: 1.10, ie: 538, mass: 139 },
+    58: { rad: 185, en: 1.12, ie: 534, mass: 140 },
+    59: { rad: 247, en: 1.13, ie: 527, mass: 141 },
+    60: { rad: 206, en: 1.14, ie: 533, mass: 144 },
+    61: { rad: 205, en: 1.13, ie: 540, mass: 145 },
+    62: { rad: 238, en: 1.17, ie: 545, mass: 150 },
+    63: { rad: 231, en: 1.20, ie: 547, mass: 152 },
+    64: { rad: 233, en: 1.20, ie: 593, mass: 157 },
+    65: { rad: 225, en: 1.10, ie: 566, mass: 159 },
+    66: { rad: 228, en: 1.22, ie: 573, mass: 163 },
+    67: { rad: 226, en: 1.23, ie: 581, mass: 165 },
+    68: { rad: 226, en: 1.24, ie: 589, mass: 167 },
+    69: { rad: 222, en: 1.25, ie: 597, mass: 169 },
+    70: { rad: 222, en: 1.10, ie: 603, mass: 173 },
+    71: { rad: 217, en: 1.27, ie: 524, mass: 175 },
+    72: { rad: 175, en: 1.30, ie: 659, mass: 178 },
+    73: { rad: 170, en: 1.50, ie: 761, mass: 181 },
+    74: { rad: 162, en: 2.36, ie: 770, mass: 184 },
+    75: { rad: 151, en: 1.90, ie: 760, mass: 186 },
+    76: { rad: 144, en: 2.20, ie: 840, mass: 190 },
+    77: { rad: 141, en: 2.20, ie: 880, mass: 192 },
+    78: { rad: 136, en: 2.28, ie: 870, mass: 195 },
+    79: { rad: 136, en: 2.54, ie: 890, mass: 197 },
+    80: { rad: 132, en: 2.00, ie: 1007, mass: 201 },
+    81: { rad: 145, en: 1.62, ie: 589, mass: 204 },
+    82: { rad: 146, en: 2.33, ie: 716, mass: 207 },
+    83: { rad: 148, en: 2.02, ie: 703, mass: 209 },
+    84: { rad: 140, en: 2.00, ie: 812, mass: 209 },
+    85: { rad: 150, en: 2.20, ie: 920, mass: 210 },
+    86: { rad: 150, en: 2.0, ie: 1037, mass: 222 },
+    87: { rad: 348, en: 0.70, ie: 380, mass: 223 },
+    88: { rad: 283, en: 0.90, ie: 509, mass: 226 },
+    89: { rad: 260, en: 1.10, ie: 499, mass: 227 },
+    90: { rad: 237, en: 1.30, ie: 587, mass: 232 },
+    91: { rad: 243, en: 1.50, ie: 568, mass: 231 },
+    92: { rad: 240, en: 1.38, ie: 598, mass: 238 },
+    93: { rad: 221, en: 1.36, ie: 605, mass: 237 },
+    94: { rad: 243, en: 1.28, ie: 585, mass: 244 },
+    95: { rad: 244, en: 1.13, ie: 578, mass: 243 },
+    96: { rad: 245, en: 1.28, ie: 581, mass: 247 },
+    97: { rad: 244, en: 1.30, ie: 601, mass: 247 },
+    98: { rad: 245, en: 1.30, ie: 608, mass: 251 },
+    99: { rad: 245, en: 1.30, ie: 619, mass: 252 },
+    100: { rad: 245, en: 1.30, ie: 627, mass: 257 },
+    101: { rad: 246, en: 1.30, ie: 635, mass: 258 },
+    102: { rad: 246, en: 1.30, ie: 642, mass: 259 },
+    103: { rad: 246, en: 1.30, ie: 470, mass: 266 },
+    104: { rad: 157, en: 1.30, ie: 580, mass: 267 },
+    105: { rad: 149, en: 1.30, ie: 665, mass: 268 },
+    106: { rad: 143, en: 1.30, ie: 757, mass: 269 },
+    107: { rad: 141, en: 1.30, ie: 740, mass: 270 },
+    108: { rad: 134, en: 1.30, ie: 730, mass: 277 },
+    109: { rad: 129, en: 1.30, ie: 800, mass: 278 },
+    110: { rad: 128, en: 1.30, ie: 960, mass: 281 },
+    111: { rad: 121, en: 1.30, ie: 1020, mass: 282 },
+    112: { rad: 122, en: 1.30, ie: 1155, mass: 285 },
+    113: { rad: 136, en: 1.30, ie: 707, mass: 286 },
+    114: { rad: 143, en: 1.30, ie: 832, mass: 289 },
+    115: { rad: 162, en: 1.30, ie: 538, mass: 290 },
+    116: { rad: 175, en: 1.30, ie: 663, mass: 293 },
+    117: { rad: 165, en: 1.30, ie: 743, mass: 294 },
+    118: { rad: 157, en: 2.0, ie: 860, mass: 294 }
   };
 
   const PALETTES = {
@@ -293,8 +400,9 @@
   PT_RAW.forEach(function (row) {
     const mapped = REGION1_PROP[row[0]];
     const family = row[3];
-    let prop = mapped ? mapped[0] : (PROP_DEFAULT[family] || "CR");
-    if (!mapped && family === "TM" && (row[0] === 27 || row[0] === 28)) prop = "MG";
+    const z = row[0];
+    let prop = mapped ? mapped[0] : (TABLE_PROP[z] || (PROP_DEFAULT[family] || "CR"));
+    if (!mapped && (z === 43 || z === 61 || z >= 84)) prop = "RD";
     ELEMENTS[row[0]] = {
       z: row[0],
       symbol: row[1],
@@ -482,14 +590,15 @@
   }
 
   function baseStats(z) {
-    const p = PROPS[z] || { rad: 100, en: 1.5, ie: 800, mass: 20 };
+    const p = PROPS[z] || { rad: 100, en: 2.0, ie: 800, mass: 20 };
     const el = ELEMENTS[z];
-    let hp = 28 + Math.round(p.mass / 3) + (el.type === "NG" ? 14 : 0) + (el.type === "TM" ? 8 : 0);
-    let atk = 10 + Math.round((4 - Math.min(p.en || 1, 4)) * 4) + Math.round((900 - Math.min(p.ie, 900)) / 80);
+    let hp = 28 + Math.round(Math.sqrt(p.mass) * 3.0) + (el.type === "NG" ? 14 : 0) + (el.type === "TM" ? 8 : 0);
+    const en = (el.en != null ? el.en : (p.en != null ? p.en : 2.0));
+    const reactivity = Math.abs(en - 2.0);
+    let atk = 12 + Math.round(reactivity * 8) + (el.type === "RM" ? 2 : 0) + (el.type === "HA" ? 2 : 0);
     let def = 8 + Math.round(p.ie / 180) + (el.type === "NG" ? 8 : 0) + (el.type === "TM" ? 4 : 0);
     let spd = 8 + Math.round((220 - Math.min(p.rad, 220)) / 18) + (el.type === "RM" ? 3 : 0);
-    if (el.type === "NG") atk = Math.max(6, atk - 6);
-    if (el.type === "HA") atk += 3;
+    if (el.type === "NG") atk = Math.max(8, atk - 5);
     if (z === 11) { atk += 4; spd += 4; }
     if (z === 8) { hp += 2; atk += 1; def += 1; spd += 1; }
     if (z === 17) { atk += 5; }
@@ -2386,6 +2495,14 @@
     },
     openIndex: openIndex,
     openParty: openParty,
+    openChart: openChart,
+    markSeen: markSeen,
+    baseStats: baseStats,
+    elementInfo: function (z) {
+      const el = ELEMENTS[z];
+      if (!el) return null;
+      return { z: el.z, symbol: el.symbol, name: el.name, type: el.type, prop: el.prop, en: el.en, period: el.period };
+    },
     movesFor: movesFor,
     talkCarneal: function () { talk({ id: "carneal" }); },
     talkBohr: function () { talk({ id: "bohr", leader: true }); },
