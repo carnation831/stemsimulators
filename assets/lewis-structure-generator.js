@@ -2087,10 +2087,15 @@
   function cloneModel(model) {
     return {
       atoms: (model.atoms || []).map(function (a) {
-        return { el: a.el, x: a.x, y: a.y, z: a.z, charge: a.charge || 0, r: a.r || atomRadius(a.el) };
+        return {
+          el: a.el, x: a.x, y: a.y, z: a.z, charge: a.charge || 0,
+          r: a.r || atomRadius(a.el), ionLabel: !!a.ionLabel
+        };
       }),
       bonds: (model.bonds || []).map(function (b) { return { a: b.a, b: b.b, order: b.order || 1 }; }),
+      links: (model.links || []).map(function (b) { return { a: b.a, b: b.b }; }),
       electrons: (model.electrons || []).map(function (e) { return { x: e.x, y: e.y, z: e.z }; }),
+      lattice: model.lattice || "",
       charges: (model.charges || []).map(function (c) { return { x: c.x, y: c.y, z: c.z, text: c.text }; }),
       source: model.source || "vsepr",
       note: model.note || ""
@@ -2352,62 +2357,176 @@
     var base = dest.atoms.length;
     src.atoms.forEach(function (a) { dest.atoms.push(a); });
     src.bonds.forEach(function (b) { dest.bonds.push({ a: b.a + base, b: b.b + base, order: b.order }); });
+    (src.links || []).forEach(function (b) { dest.links.push({ a: b.a + base, b: b.b + base }); });
     (src.electrons || []).forEach(function (e) { dest.electrons.push(e); });
     (src.charges || []).forEach(function (c) { dest.charges.push(c); });
   }
 
+  var ION_DISPLAY_R = {
+    Li: 0.24, Na: 0.28, K: 0.36, Rb: 0.40, Cs: 0.44,
+    Be: 0.20, Mg: 0.24, Ca: 0.30, Sr: 0.34, Ba: 0.38,
+    Al: 0.24, Fe: 0.26, Cu: 0.26, Zn: 0.26, Ag: 0.32,
+    F: 0.38, Cl: 0.44, Br: 0.48, I: 0.54,
+    O: 0.40, S: 0.46, N: 0.40, H: 0.34
+  };
+
+  function ionDisplayRadius(sym) {
+    return ION_DISPLAY_R[sym] || Math.max(0.32, atomRadius(sym));
+  }
+
   function monoIonModel(symbol, charge) {
-    var model = {
-      atoms: [{ el: symbol, x: 0, y: 0, z: 0, charge: charge, r: atomRadius(symbol) + 0.06 }],
+    return {
+      atoms: [{
+        el: symbol, x: 0, y: 0, z: 0, charge: charge,
+        r: Math.max(0.46, ionDisplayRadius(symbol) + 0.14), ionLabel: true
+      }],
       bonds: [],
+      links: [],
       electrons: [],
-      charges: [{ x: 0.72, y: 0.62, z: 0.2, text: chargeMark(charge) }],
+      charges: [],
       source: "ionic",
       note: ""
     };
-    return model;
+  }
+
+  function addLatticeIon(model, el, x, y, z, charge) {
+    model.atoms.push({
+      el: el, x: x, y: y, z: z, charge: charge,
+      r: ionDisplayRadius(el), ionLabel: true
+    });
+    return model.atoms.length - 1;
+  }
+
+  function connectNearestOpposite(model) {
+    var i, j;
+    model.links = [];
+    for (i = 0; i < model.atoms.length; i++) {
+      for (j = i + 1; j < model.atoms.length; j++) {
+        var a = model.atoms[i];
+        var b = model.atoms[j];
+        if ((a.charge > 0) === (b.charge > 0)) continue;
+        var dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+        var dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        var limit = a.r + b.r + 0.72;
+        if (dist <= limit) model.links.push({ a: i, b: j });
+      }
+    }
   }
 
   function rockSaltModel(cation, anion, catCharge, anCharge) {
-    var model = { atoms: [], bonds: [], electrons: [], charges: [], source: "ionic", note: "A small piece of the ionic crystal. Opposite charges sit next to each other." };
-    var spots = [
-      [0, 0, 0, cation, catCharge], [1, 1, 0, cation, catCharge], [1, 0, 1, cation, catCharge], [0, 1, 1, cation, catCharge],
-      [1, 0, 0, anion, anCharge], [0, 1, 0, anion, anCharge], [0, 0, 1, anion, anCharge], [1, 1, 1, anion, anCharge]
-    ];
-    spots.forEach(function (sp) {
-      model.atoms.push({
-        el: sp[3], x: (sp[0] - 0.5) * 2.05, y: (sp[1] - 0.5) * 2.05, z: (sp[2] - 0.5) * 2.05,
-        charge: sp[4], r: atomRadius(sp[3])
-      });
-    });
-    model.charges.push({ x: 1.85, y: 1.55, z: 0.3, text: chargeMark(catCharge) + " / " + chargeMark(anCharge) });
+    var model = {
+      atoms: [], bonds: [], links: [], electrons: [], charges: [], source: "ionic",
+      lattice: "rocksalt",
+      note: "A small piece of the ionic crystal. Dashed lines mark attractions between neighboring opposite ions, not covalent bonds."
+    };
+    var step = ionDisplayRadius(cation) + ionDisplayRadius(anion) + 0.46;
+    var i, j, k;
+    for (i = 0; i < 2; i++) {
+      for (j = 0; j < 2; j++) {
+        for (k = 0; k < 2; k++) {
+          var cationSite = (i + j + k) % 2 === 0;
+          addLatticeIon(
+            model,
+            cationSite ? cation : anion,
+            (i - 0.5) * step, (j - 0.5) * step, (k - 0.5) * step,
+            cationSite ? catCharge : anCharge
+          );
+        }
+      }
+    }
+    connectNearestOpposite(model);
+    return centerModel(model);
+  }
+
+  function compactUnevenSalt(cation, anion, catCharge, anCharge, cationCount, anionCount) {
+    var model = {
+      atoms: [], bonds: [], links: [], electrons: [], charges: [], source: "ionic",
+      lattice: "uneven",
+      note: "A small piece of the ionic crystal. Dashed lines mark attractions between neighboring opposite ions, not covalent bonds."
+    };
+    var nn = ionDisplayRadius(cation) + ionDisplayRadius(anion) + 0.34;
+    var moreAnions = anionCount > cationCount;
+    var pairEl = moreAnions ? cation : anion;
+    var pairCharge = moreAnions ? catCharge : anCharge;
+    var ringEl = moreAnions ? anion : cation;
+    var ringCharge = moreAnions ? anCharge : catCharge;
+    addLatticeIon(model, pairEl, 0, nn * 0.48, 0, pairCharge);
+    addLatticeIon(model, pairEl, 0, -nn * 0.48, 0, pairCharge);
+    addLatticeIon(model, ringEl, nn * 0.64, 0, nn * 0.64, ringCharge);
+    addLatticeIon(model, ringEl, nn * 0.64, 0, -nn * 0.64, ringCharge);
+    addLatticeIon(model, ringEl, -nn * 0.64, 0, nn * 0.64, ringCharge);
+    addLatticeIon(model, ringEl, -nn * 0.64, 0, -nn * 0.64, ringCharge);
+    connectNearestOpposite(model);
     return centerModel(model);
   }
 
   function buildIonic3D(ionic) {
     var parsed = ionic && ionic.parsed;
     var pieces = (ionic && ionic.pieces) || [];
-    if (parsed && !parsed.cation.poly && !parsed.anion.poly && parsed.catCount === 1 && parsed.anCount === 1) {
-      return rockSaltModel(parsed.cation.symbol, parsed.anion.symbol, parsed.cation.charge, parsed.anion.charge);
+    if (parsed && !parsed.cation.poly && !parsed.anion.poly) {
+      if (parsed.catCount === parsed.anCount) {
+        return rockSaltModel(parsed.cation.symbol, parsed.anion.symbol, parsed.cation.charge, parsed.anion.charge);
+      }
+      return compactUnevenSalt(
+        parsed.cation.symbol, parsed.anion.symbol,
+        parsed.cation.charge, parsed.anion.charge,
+        parsed.catCount, parsed.anCount
+      );
     }
-    var model = { atoms: [], bonds: [], electrons: [], charges: [], source: "ionic", note: "Ions are shown as separate pieces. Spin the model to see each ion in 3D." };
+    var model = {
+      atoms: [], bonds: [], links: [], electrons: [], charges: [], source: "ionic",
+      note: "Ions are shown as separate pieces. The dotted line marks the attraction between opposite ions."
+    };
     var x = 0;
+    var anchors = [];
     pieces.forEach(function (piece, idx) {
       var part;
-      if (piece.mol) part = buildMol3D(piece.mol);
-      else if (piece.cation) part = monoIonModel(piece.cation, piece.charge);
+      if (piece.mol) {
+        part = buildMol3D(piece.mol);
+        part.charges = [];
+        if (piece.charge) {
+          var maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          part.atoms.forEach(function (a) {
+            if (a.x > maxX) maxX = a.x;
+            if (a.y < minY) minY = a.y;
+            if (a.y > maxY) maxY = a.y;
+          });
+          part.charges = [{
+            x: maxX + 0.50,
+            y: (minY + maxY) / 2 + 0.58,
+            z: 0.22,
+            text: chargeText(piece.charge)
+          }];
+        }
+      } else if (piece.cation) part = monoIonModel(piece.cation, piece.charge);
       else part = monoIonModel(piece.anion, piece.charge);
-      var minX = Infinity, maxX = -Infinity;
+      var minX = Infinity, maxXb = -Infinity;
       part.atoms.forEach(function (a) {
         minX = Math.min(minX, a.x - a.r);
-        maxX = Math.max(maxX, a.x + a.r);
+        maxXb = Math.max(maxXb, a.x + a.r);
       });
-      if (!isFinite(minX)) { minX = -0.5; maxX = 0.5; }
-      var width = maxX - minX;
-      shiftModel(part, x - minX, (idx % 2) * 0.15, (idx % 2 ? 0.25 : -0.15));
+      if (!isFinite(minX)) { minX = -0.5; maxXb = 0.5; }
+      var width = maxXb - minX;
+      shiftModel(part, x - minX, 0, 0);
+      var base = model.atoms.length;
       appendModel(model, part);
-      x += width + 1.15;
+      var anchor = base;
+      var best = -Infinity;
+      part.atoms.forEach(function (a, ai) {
+        if (a.x > best) { best = a.x; anchor = base + ai; }
+      });
+      anchors.push({ index: anchor, charge: piece.charge || (piece.mol && piece.mol.charge) || 0, poly: !!piece.mol });
+      x += width + 0.88;
     });
+    var p, q;
+    for (p = 0; p < anchors.length; p++) {
+      for (q = p + 1; q < anchors.length; q++) {
+        if (!anchors[p].charge || !anchors[q].charge) continue;
+        if ((anchors[p].charge > 0) === (anchors[q].charge > 0)) continue;
+        if (!anchors[p].poly && !anchors[q].poly) continue;
+        model.links.push({ a: anchors[p].index, b: anchors[q].index });
+      }
+    }
     return centerModel(model);
   }
 
@@ -2493,8 +2612,57 @@
       }
       state.yaw = best.yaw;
       state.pitch = best.pitch;
-      state.homeYaw = best.yaw;
-      state.homePitch = best.pitch;
+      if (model.lattice === "rocksalt") {
+        var bestLattice = { yaw: 0.35, pitch: 0.50, score: -Infinity };
+        var ly, lp, ai, aj;
+        for (ly = 0; ly < 36; ly++) {
+          for (lp = 0; lp < 17; lp++) {
+            var lyaw = ly * Math.PI / 18;
+            var lpitch = -0.64 + lp * 0.08;
+            var lcy = Math.cos(lyaw), lsy = Math.sin(lyaw);
+            var lcp = Math.cos(lpitch), lsp = Math.sin(lpitch);
+            var lpts = model.atoms.map(function (atom) {
+              var x1 = atom.x * lcy + atom.z * lsy;
+              var z1 = -atom.x * lsy + atom.z * lcy;
+              return {
+                x: x1,
+                y: atom.y * lcp - z1 * lsp,
+                z: atom.y * lsp + z1 * lcp,
+                r: atom.r
+              };
+            });
+            var minCenter = Infinity, clearance = Infinity, minGap = Infinity;
+            for (ai = 0; ai < lpts.length; ai++) {
+              for (aj = 0; aj < lpts.length; aj++) {
+                if (ai === aj) continue;
+                var ldx = lpts[ai].x - lpts[aj].x;
+                var ldy = lpts[ai].y - lpts[aj].y;
+                var ldist = Math.sqrt(ldx * ldx + ldy * ldy);
+                if (aj > ai && ldist < minCenter) minCenter = ldist;
+                if (lpts[aj].z < lpts[ai].z - 0.01) {
+                  clearance = Math.min(clearance, ldist - lpts[aj].r);
+                }
+                if (aj > ai) {
+                  var edge = Math.sqrt(
+                    Math.pow(model.atoms[ai].x - model.atoms[aj].x, 2) +
+                    Math.pow(model.atoms[ai].y - model.atoms[aj].y, 2) +
+                    Math.pow(model.atoms[ai].z - model.atoms[aj].z, 2)
+                  );
+                  if (edge < (lpts[ai].r + lpts[aj].r + 0.58)) {
+                    minGap = Math.min(minGap, ldist - lpts[ai].r - lpts[aj].r);
+                  }
+                }
+              }
+            }
+            var lscore = clearance * 30 + Math.min(minGap, 0.16) * 12 + minCenter * 2 - Math.abs(Math.abs(lpitch) - 0.48) * 1.5;
+            if (lscore > bestLattice.score) bestLattice = { yaw: lyaw, pitch: lpitch, score: lscore };
+          }
+        }
+        state.yaw = bestLattice.yaw;
+        state.pitch = bestLattice.pitch;
+      }
+      state.homeYaw = state.yaw;
+      state.homePitch = state.pitch;
     })();
     var raf = 0;
     var alive = true;
@@ -2585,7 +2753,7 @@
       model.charges.forEach(function (ch) {
         span = Math.max(span, Math.abs(ch.x) + 0.4, Math.abs(ch.y) + 0.4, Math.abs(ch.z) + 0.4);
       });
-      view.scale = Math.min(view.w, view.h) * 0.46 / span * state.zoom;
+      view.scale = Math.min(view.w, view.h) * 0.40 / span * state.zoom;
 
       var projected = model.atoms.map(function (atom) {
         var p = project(atom, view);
@@ -2608,13 +2776,63 @@
         var p = project(e, view);
         items.push({ kind: "electron", z: p.z, p: p });
       });
-      items.sort(function (a, b) { return a.z - b.z; });
+      (model.links || []).forEach(function (link) {
+        var a = projected[link.a];
+        var b = projected[link.b];
+        if (!a || !b) return;
+        items.push({ kind: "link", z: (a.z + b.z) / 2, a: a, b: b, ia: link.a, ib: link.b });
+      });
+      items.sort(function (a, b) { return b.z - a.z; });
+
+      function trimToSpheres(atomA, atomB, projA, projB) {
+        var dx = atomB.x - atomA.x;
+        var dy = atomB.y - atomA.y;
+        var dz = atomB.z - atomA.z;
+        var len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+        var start = atomA.r / len;
+        var end = 1 - atomB.r / len;
+        if (end <= start + 0.03) {
+          start = 0.46;
+          end = 0.54;
+        }
+        var p1 = project({ x: atomA.x + dx * start, y: atomA.y + dy * start, z: atomA.z + dz * start }, view);
+        var p2 = project({ x: atomA.x + dx * end, y: atomA.y + dy * end, z: atomA.z + dz * end }, view);
+        return { a: p1, b: p2, pa: projA, pb: projB };
+      }
+
+      function drawAtomLabel(p) {
+        if (!state.labels) return;
+        var atom = p.atom;
+        var ink = labelInk(atomColor(atom.el));
+        var size = Math.max(atom.ionLabel ? 13 : 11, Math.round(p.r * (atom.ionLabel ? 0.84 : 0.95)));
+        ctx.font = "800 " + size + "px Nunito, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = atomColor(atom.el);
+        ctx.fillStyle = ink;
+        if (atom.ionLabel && atom.charge) {
+          var mark = chargeText(atom.charge);
+          var markSize = Math.max(12, Math.round(size * 0.74));
+          ctx.strokeText(atom.el, p.x - size * 0.22, p.y + 1);
+          ctx.fillText(atom.el, p.x - size * 0.22, p.y + 1);
+          ctx.font = "800 " + markSize + "px Nunito, sans-serif";
+          ctx.textAlign = "left";
+          ctx.lineWidth = 3.5;
+          ctx.strokeText(mark, p.x + size * 0.16, p.y - size * 0.38);
+          ctx.fillText(mark, p.x + size * 0.16, p.y - size * 0.38);
+        } else {
+          ctx.strokeText(atom.el, p.x, p.y + 0.5);
+          ctx.fillText(atom.el, p.x, p.y + 0.5);
+        }
+      }
 
       items.forEach(function (item) {
         if (item.kind === "bond") {
+          var trimmed = trimToSpheres(model.atoms[item.bond.a], model.atoms[item.bond.b], item.a, item.b);
           var order = item.bond.order || 1;
-          var dx = item.b.x - item.a.x;
-          var dy = item.b.y - item.a.y;
+          var dx = trimmed.b.x - trimmed.a.x;
+          var dy = trimmed.b.y - trimmed.a.y;
           var len = Math.sqrt(dx * dx + dy * dy) || 1;
           var px = -dy / len;
           var py = dx / len;
@@ -2622,20 +2840,25 @@
           var offsets = order === 1 ? [0] : order === 2 ? [-radius * 2.3, radius * 2.3] : [-radius * 3.1, 0, radius * 3.1];
           offsets.forEach(function (off) {
             drawTube(ctx,
-              { x: item.a.x + px * off, y: item.a.y + py * off },
-              { x: item.b.x + px * off, y: item.b.y + py * off },
+              { x: trimmed.a.x + px * off, y: trimmed.a.y + py * off },
+              { x: trimmed.b.x + px * off, y: trimmed.b.y + py * off },
               order === 1 ? radius : radius * 0.62,
               "#6b7280");
           });
+        } else if (item.kind === "link") {
+          var linkTrim = trimToSpheres(model.atoms[item.ia], model.atoms[item.ib], item.a, item.b);
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = "#64748b";
+          ctx.lineWidth = 1.55;
+          ctx.beginPath();
+          ctx.moveTo(linkTrim.a.x, linkTrim.a.y);
+          ctx.lineTo(linkTrim.b.x, linkTrim.b.y);
+          ctx.stroke();
+          ctx.restore();
         } else if (item.kind === "atom") {
           drawSphere(ctx, item.p.x, item.p.y, item.p.r, atomColor(item.p.atom.el));
-          if (state.labels) {
-            ctx.fillStyle = labelInk(atomColor(item.p.atom.el));
-            ctx.font = "800 " + Math.max(11, Math.round(item.p.r * 0.95)) + "px Nunito, sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(item.p.atom.el, item.p.x, item.p.y + 0.5);
-          }
+          drawAtomLabel(item.p);
         } else if (item.kind === "electron") {
           drawSphere(ctx, item.p.x, item.p.y, Math.max(3.2, 0.11 * view.scale * item.p.s), "#2563eb");
         }
@@ -2643,11 +2866,11 @@
 
       (model.charges || []).forEach(function (ch) {
         var p = project(ch, view);
-        ctx.font = "800 20px Nunito, sans-serif";
+        ctx.font = "800 28px Nunito, sans-serif";
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = "rgba(255,255,255,0.92)";
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "rgba(255,255,255,0.95)";
         ctx.strokeText(ch.text, p.x, p.y);
         ctx.fillStyle = "#9a3412";
         ctx.fillText(ch.text, p.x, p.y);
