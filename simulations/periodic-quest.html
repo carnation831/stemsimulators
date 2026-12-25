@@ -18,7 +18,7 @@
   <title>Periodic Quest | STEM Simulators</title>
   <meta name="description" content="Play Periodic Quest Region 1, an original chemistry RPG. Catch wild elements, solve the spectrometer gate, and earn the Orbital Badge.">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/periodic-quest.css?v=8">
+  <link rel="stylesheet" href="../assets/periodic-quest.css?v=9">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
      data-tag-for-age-treatment="1"></script>
@@ -90,9 +90,9 @@
           <div class="pq-panel">
             <h2>Choose your starter element</h2>
             <div class="pq-starter-grid">
-              <button type="button" class="pq-choice" id="pq-pick-na"><img data-sprite="11" alt="Sodium creature"><span class="pq-choice-copy"><strong>Sodium · Na · #11</strong><span>Reactive Metals · fast, high attack</span></span></button>
-              <button type="button" class="pq-choice" id="pq-pick-o"><img data-sprite="8" alt="Oxygen creature"><span class="pq-choice-copy"><strong>Oxygen · O · #8</strong><span>Nonmetals · balanced and versatile</span></span></button>
-              <button type="button" class="pq-choice" id="pq-pick-cl"><img data-sprite="17" alt="Chlorine creature"><span class="pq-choice-copy"><strong>Chlorine · Cl · #17</strong><span>Halogens · aggressive electron-grabber</span></span></button>
+              <button type="button" class="pq-choice" id="pq-pick-na"><img data-sprite="11" alt="Sodium creature"><span class="pq-choice-copy"><strong>Sodium · Na · #11</strong><span class="pq-badge-row"><span class="pq-type-badge type-RM">Reactive Metals</span><span class="pq-type-badge prop-TH">Thermal</span></span><span>EN 0.93 · fast, high attack</span></span></button>
+              <button type="button" class="pq-choice" id="pq-pick-o"><img data-sprite="8" alt="Oxygen creature"><span class="pq-choice-copy"><strong>Oxygen · O · #8</strong><span class="pq-badge-row"><span class="pq-type-badge type-NM">Nonmetals</span><span class="pq-type-badge prop-OX">Oxidizer</span></span><span>EN 3.44 · balanced and versatile</span></span></button>
+              <button type="button" class="pq-choice" id="pq-pick-cl"><img data-sprite="17" alt="Chlorine creature"><span class="pq-choice-copy"><strong>Chlorine · Cl · #17</strong><span class="pq-badge-row"><span class="pq-type-badge type-HA">Halogens</span><span class="pq-type-badge prop-OX">Oxidizer</span></span><span>EN 3.16 · aggressive electron-grabber</span></span></button>
             </div>
           </div>
         </div>
@@ -126,9 +126,14 @@
 
         <div class="pq-overlay pq-center" id="pq-chart" hidden>
           <div class="pq-panel">
-            <h2>Chemical Property Matchup Chart</h2>
-            <p>Rows attack columns. 2 is strong, 0.5 is weak. RM Reactive Metals, HA Halogens, NG Noble Gases, TM Transition Metals, NM Nonmetals, ML Metalloids, RA Rare Earth.</p>
+            <h2>Matchup Charts</h2>
+            <p>Rows attack columns. 2 is strong, 0.5 is weak. Family moves use the Periodic Family Chart. Property moves use the Secondary Property Chart.</p>
+            <h3>Periodic Family Chart</h3>
+            <p>RM Reactive Metals, HA Halogens, NG Noble Gases, TM Transition Metals, NM Nonmetals, ML Metalloids, RA Rare Earth.</p>
             <table class="pq-chart" id="pq-chart-table"></table>
+            <h3>Secondary Property Chart</h3>
+            <p>TH Thermal, OX Oxidizer, EL Electric, CR Crystal, CY Cryo, ST Structural, MG Magnetic.</p>
+            <table class="pq-chart" id="pq-prop-chart-table"></table>
             <div class="pq-actions" style="margin-top:0.55rem">
               <button type="button" id="pq-chart-close">Close</button>
             </div>
@@ -137,7 +142,7 @@
 
         <div class="pq-overlay pq-center" id="pq-puzzle" hidden>
           <div class="pq-panel">
-            <h2>Spectrometer Barrier</h2>
+            <h2>Chemistry Gate</h2>
             <p id="pq-puzzle-text"></p>
             <div class="pq-starter-grid" id="pq-puzzle-choices"></div>
           </div>
@@ -212,17 +217,18 @@
 
     <section class="pq-help" id="how-to-play">
       <h2>How to Play</h2>
-      <p>Periodic Quest is a classroom preview. Battles are strategy only. The Spectrometer Barrier asks a few chemistry questions before the gym road opens.</p>
+      <p>Periodic Quest is a classroom preview. Battles are strategy only. Chemistry gates ask a few questions before Route 2 and Bohr's Orbital Gym open.</p>
 
       <ul>
         <li><strong>Move:</strong> WASD or arrow keys. On a phone, use the D-pad under the canvas.</li>
         <li><strong>Talk / interact:</strong> Space, Enter, or the A button. Face Mr. Carneal, a starter element, a Recharger, a sign, a Lab Supply pickup, or the crystal gate.</li>
         <li><strong>Menu:</strong> M, Esc, or the Menu button. Open Party to inspect stats, moves, and Lab Storage, plus the Periodic Table, type chart, Save, or Save Code. The menu also lists your Lab Glassware.</li>
         <li><strong>Start:</strong> In the lab, pick Sodium, Oxygen, or Chlorine. You receive 8 Beakers and the Periodic Table.</li>
-        <li><strong>Catch:</strong> Walk in Route 1 grass. Weaken a wild element, then open Glassware and throw a Beaker, Graduated Cylinder, Erlenmeyer Flask, or Volumetric Flask. Better glassware has a higher catch rate. Party holds 6; extras go to Lab Storage.</li>
-        <li><strong>Heal:</strong> Use the Recharger in the lab or Element Town.</li>
-        <li><strong>Gate:</strong> Answer three questions about atoms and periodic trends to open the Spectrometer Barrier.</li>
-        <li><strong>Gym:</strong> Beat Leader Bohr's team of three to earn the Orbital Badge.</li>
+        <li><strong>Catch:</strong> Walk in Route 1 or Route 2 grass. Weaken a wild element, then open Glassware and throw a Beaker, Graduated Cylinder, Erlenmeyer Flask, or Volumetric Flask. Better glassware has a higher catch rate. Party holds 6; extras go to Lab Storage.</li>
+        <li><strong>Trainers:</strong> Talk to student trainers or step into their line of sight. Each route and gym trainer has a school-club team.</li>
+        <li><strong>Heal:</strong> Use the Recharger in the lab, Element Town, or the Route 2 Field Healing Station.</li>
+        <li><strong>Gates:</strong> Clear the Atomic Structure Checkpoint, Spectrometer Barrier, and Periodic Trends Gate. Each asks chemistry questions.</li>
+        <li><strong>Gym:</strong> Answer each Gym Trainer's question, win those battles, then beat Leader Bohr's team of three to earn the Orbital Badge.</li>
       </ul>
 
       <h3>Region 1 elements</h3>
@@ -259,7 +265,7 @@
   </footer>
   <script src="../assets/site.js" defer></script>
   <script src="../assets/periodic-quest-sprites.js?v=3" defer></script>
-  <script src="../assets/periodic-quest-art.js?v=8" defer></script>
-  <script src="../assets/periodic-quest.js?v=8" defer></script>
+  <script src="../assets/periodic-quest-art.js?v=9" defer></script>
+  <script src="../assets/periodic-quest.js?v=9" defer></script>
 </body>
 </html>

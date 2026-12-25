@@ -22,6 +22,51 @@
   };
   const TYPE_KEYS = ["RM", "HA", "NG", "TM", "NM", "ML", "RA"];
 
+  const PROP = {
+    TH: "Thermal",
+    OX: "Oxidizer",
+    EL: "Electric",
+    CR: "Crystal",
+    CY: "Cryo",
+    ST: "Structural",
+    MG: "Magnetic"
+  };
+  const PROP_KEYS = ["TH", "OX", "EL", "CR", "CY", "ST", "MG"];
+  const PROP_CHART = {
+    TH: { TH: 0.5, OX: 1, EL: 1, CR: 2, CY: 2, ST: 0.5, MG: 1 },
+    OX: { TH: 1, OX: 0.5, EL: 1, CR: 0.5, CY: 1, ST: 2, MG: 2 },
+    EL: { TH: 1, OX: 1, EL: 1, CR: 0.5, CY: 0.5, ST: 2, MG: 2 },
+    CR: { TH: 0.5, OX: 2, EL: 2, CR: 1, CY: 1, ST: 0.5, MG: 1 },
+    CY: { TH: 2, OX: 0.5, EL: 2, CR: 1, CY: 0.5, ST: 1, MG: 1 },
+    ST: { TH: 2, OX: 0.5, EL: 0.5, CR: 2, CY: 1, ST: 1, MG: 1 },
+    MG: { TH: 0.5, OX: 0.5, EL: 2, CR: 1, CY: 2, ST: 1, MG: 1 }
+  };
+  const REGION1_PROP = {
+    1: ["TH", 2.20], 2: ["CY", null], 3: ["EL", 0.98], 4: ["ST", 1.57],
+    5: ["CR", 2.04], 6: ["CR", 2.55], 7: ["CY", 3.04], 8: ["OX", 3.44],
+    9: ["OX", 3.98], 10: ["EL", null], 11: ["TH", 0.93], 12: ["TH", 1.31],
+    13: ["ST", 1.61], 14: ["EL", 1.90], 15: ["TH", 2.19], 16: ["CR", 2.58],
+    17: ["OX", 3.16], 18: ["CY", null], 19: ["TH", 0.82], 20: ["ST", 1.00],
+    26: ["MG", 1.83], 29: ["EL", 1.90]
+  };
+  const PROP_DEFAULT = { TM: "ST", RM: "TH", HA: "OX", NG: "CY", NM: "CR", ML: "EL", RA: "MG" };
+  const EN_DEFAULT = {
+    21: 1.36, 22: 1.54, 23: 1.63, 24: 1.66, 25: 1.55, 27: 1.88, 28: 1.91, 30: 1.65,
+    31: 1.81, 32: 2.01, 33: 2.18, 34: 2.55, 35: 2.96, 36: null, 37: 0.82, 38: 0.95,
+    39: 1.22, 40: 1.33, 41: 1.60, 42: 2.16, 43: 1.90, 44: 2.20, 45: 2.28, 46: 2.20,
+    47: 1.93, 48: 1.69, 49: 1.78, 50: 1.96, 51: 2.05, 52: 2.10, 53: 2.66, 54: null,
+    55: 0.79, 56: 0.89, 57: 1.10, 58: 1.12, 59: 1.13, 60: 1.14, 61: 1.13, 62: 1.17,
+    63: 1.20, 64: 1.20, 65: 1.10, 66: 1.22, 67: 1.23, 68: 1.24, 69: 1.25, 70: 1.10,
+    71: 1.27, 72: 1.30, 73: 1.50, 74: 2.36, 75: 1.90, 76: 2.20, 77: 2.20, 78: 2.28,
+    79: 2.54, 80: 2.00, 81: 1.62, 82: 2.33, 83: 2.02, 84: 2.00, 85: 2.20, 86: null,
+    87: 0.70, 88: 0.90, 89: 1.10, 90: 1.30, 91: 1.50, 92: 1.38, 93: 1.36, 94: 1.28,
+    95: 1.13, 96: 1.28, 97: 1.30, 98: 1.30, 99: 1.30, 100: 1.30, 101: 1.30, 102: 1.30,
+    103: 1.30, 104: 1.30, 105: 1.30, 106: 1.30, 107: 1.30, 108: 1.30, 109: 1.30,
+    110: 1.30, 111: 1.30, 112: 1.30, 113: 1.30, 114: 1.30, 115: 1.30, 116: 1.30,
+    117: 1.30, 118: null
+  };
+  const PROP_MOVE = { TH: "heat", OX: "pull", EL: "volt", CR: "shard", CY: "frost", ST: "crush", MG: "flux" };
+
   /* Attacker -> defender multipliers. Noble gases resist most hits. */
   const CHART = {
     RM: { RM: 1, HA: 0.5, NG: 0.5, TM: 1, NM: 2, ML: 2, RA: 1 },
@@ -52,17 +97,24 @@
     veil: { name: "Halide Veil", type: "HA", power: 0, acc: 100, buff: "def" },
     lattice: { name: "Lattice Guard", type: "ML", power: 0, acc: 100, buff: "def" },
     surge: { name: "Orbital Surge", type: "RA", power: 0, acc: 100, buff: "atk" },
-    aurora: { name: "Aurora Pulse", type: "NG", power: 40, acc: 100 }
+    aurora: { name: "Aurora Pulse", type: "NG", power: 40, acc: 100 },
+    heat: { name: "Heat Surge", type: "TH", kind: "prop", power: 45, acc: 95 },
+    pull: { name: "Electron Pull", type: "OX", kind: "prop", power: 45, acc: 95 },
+    volt: { name: "Volt Arc", type: "EL", kind: "prop", power: 45, acc: 95 },
+    shard: { name: "Lattice Shard", type: "CR", kind: "prop", power: 45, acc: 100 },
+    frost: { name: "Absolute Frost", type: "CY", kind: "prop", power: 45, acc: 100 },
+    crush: { name: "Alloy Crush", type: "ST", kind: "prop", power: 45, acc: 100 },
+    flux: { name: "Flux Slam", type: "MG", kind: "prop", power: 45, acc: 95 }
   };
 
   const LEARN = {
-    RM: ["spark", "kindle", "burst", "oxide"],
-    HA: ["snatch", "veil", "rust", "oxide"],
-    NG: ["flash", "barrier", "chill", "aurora"],
-    TM: ["alloy", "catalyst", "oxide", "burst"],
-    NM: ["valence", "oxide", "bond", "burst"],
-    ML: ["circuit", "lattice", "oxide", "catalyst"],
-    RA: ["ionize", "surge", "oxide", "catalyst"]
+    RM: ["spark", "kindle", "burst"],
+    HA: ["snatch", "veil", "rust"],
+    NG: ["flash", "barrier", "chill"],
+    TM: ["alloy", "catalyst", "oxide"],
+    NM: ["valence", "oxide", "bond"],
+    ML: ["circuit", "lattice", "catalyst"],
+    RA: ["ionize", "surge", "oxide"]
   };
 
   const PT_RAW = [
@@ -239,11 +291,17 @@
 
   const ELEMENTS = [null];
   PT_RAW.forEach(function (row) {
+    const mapped = REGION1_PROP[row[0]];
+    const family = row[3];
+    let prop = mapped ? mapped[0] : (PROP_DEFAULT[family] || "CR");
+    if (!mapped && family === "TM" && (row[0] === 27 || row[0] === 28)) prop = "MG";
     ELEMENTS[row[0]] = {
       z: row[0],
       symbol: row[1],
       name: row[2],
-      type: row[3],
+      type: family,
+      prop: prop,
+      en: mapped ? mapped[1] : (family === "NG" ? null : (EN_DEFAULT[row[0]] != null ? EN_DEFAULT[row[0]] : 1.5)),
       period: row[4],
       region1: REGION1.indexOf(row[0]) !== -1
     };
@@ -340,6 +398,18 @@
     }
     data.inventory.glassware = next;
     delete data.inventory.capsules;
+    if (!data.flags.trainersDefeated || typeof data.flags.trainersDefeated !== "object") data.flags.trainersDefeated = {};
+    if (!data.flags.gymTrainers || typeof data.flags.gymTrainers !== "object") data.flags.gymTrainers = {};
+    if (!data.flags.gymQuiz || typeof data.flags.gymQuiz !== "object") data.flags.gymQuiz = {};
+    ["atomGateCleared", "trendsGateCleared", "atomGradGiven", "route2SupplyTaken"].forEach(function (key) {
+      if (typeof data.flags[key] !== "boolean") data.flags[key] = false;
+    });
+    if (data.flags.gymWon) {
+      data.flags.trendsGateCleared = true;
+      data.flags.gymTrainers.kai = true;
+      data.flags.gymTrainers.maya = true;
+      data.flags.gymTrainers.devon = true;
+    }
     migratePartyMoves(data);
     return data;
   }
@@ -347,7 +417,10 @@
   function movesFor(z, level) {
     const el = ELEMENTS[z];
     if (!el) return [];
-    return (LEARN[el.type] || LEARN.NM).slice(0, level >= 8 ? 4 : 3);
+    const family = LEARN[el.type] || LEARN.NM;
+    const moves = [family[0], family[1], PROP_MOVE[el.prop] || "heat"];
+    if (level >= 8) moves.push(family[2] || family[0]);
+    return moves;
   }
 
   function migrateCreature(mon) {
@@ -363,6 +436,7 @@
   function restoreWorldFlags() {
     if (!game) return;
     setTile(MAPS.route1.tiles, 18, 10, game.flags.routeFlaskTaken ? "=" : "L");
+    if (MAPS.route2) setTile(MAPS.route2.tiles, 4, 4, game.flags.route2SupplyTaken ? "," : "L");
   }
 
   function defaultSave() {
@@ -378,7 +452,14 @@
         flasksGiven: false,
         gymFlaskGiven: false,
         routeFlaskTaken: false,
+        route2SupplyTaken: false,
         gateCleared: false,
+        atomGateCleared: false,
+        trendsGateCleared: false,
+        atomGradGiven: false,
+        trainersDefeated: {},
+        gymTrainers: {},
+        gymQuiz: {},
         gymWon: false,
         firstWild: false,
         healedOnce: false
@@ -549,12 +630,16 @@
     rect(rows, 14, 3, 3, 3, "~");
     setTile(rows, 1, 10, "E");
     setTile(rows, 1, 11, "E");
+    setTile(rows, 16, 9, "G");
+    setTile(rows, 16, 10, "G");
+    setTile(rows, 16, 11, "G");
     setTile(rows, 24, 10, "G");
     setTile(rows, 24, 11, "G");
     rect(rows, 26, 7, 4, 5, "H");
     setTile(rows, 27, 11, "D");
     setTile(rows, 28, 11, "D");
     setTile(rows, 22, 8, "S");
+    setTile(rows, 15, 8, "S");
     setTile(rows, 18, 10, "L");
     return {
       id: "route1",
@@ -563,70 +648,137 @@
       warps: [
         { x: 1, y: 10, to: "town", tx: 21, ty: 12, dir: "left" },
         { x: 1, y: 11, to: "town", tx: 21, ty: 13, dir: "left" },
-        { x: 27, y: 11, to: "gym", tx: 9, ty: 12, dir: "up", needGate: true },
-        { x: 28, y: 11, to: "gym", tx: 10, ty: 12, dir: "up", needGate: true }
+        { x: 27, y: 11, to: "route2", tx: 2, ty: 8, dir: "right", needGate: "gateCleared" },
+        { x: 28, y: 11, to: "route2", tx: 2, ty: 9, dir: "right", needGate: "gateCleared" }
       ],
       npcs: [
-        { id: "guide", name: "Trail Guide", x: 6, y: 12, pal: "studentA", lines: ["Hydrogen likes the grass just outside town.", "Weaken a wild element, then open Glassware and throw a Beaker or better flask."] }
+        { id: "guide", name: "Trail Guide", x: 6, y: 12, pal: "studentA", lines: ["Hydrogen likes the grass just outside town.", "Weaken a wild element, then open Glassware and throw a Beaker or better flask."] },
+        { id: "mia", name: "Marching Band Mia", x: 9, y: 10, pal: "studentA", trainer: true, dir: "left", sight: 3, team: [[1, 4]], lines: ["Marching Band Mia: Keep the tempo! Hydrogen hits on the downbeat."], tip: "Hydrogen is light and speedy, like a piccolo run. Weaken it, then throw glassware." },
+        { id: "scoutleo", name: "Varsity Track Leo", x: 13, y: 11, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[3, 4], [6, 5]], lines: ["Varsity Track Leo: On your mark! Lithium and carbon bring the speed and energy."], tip: "Lithium is a speedy reactive metal. Carbon stores energy in strong networks." },
+        { id: "zoe", name: "Theater Kid Zoe", x: 20, y: 10, pal: "studentA", trainer: true, dir: "left", sight: 3, team: [[4, 5], [9, 5]], lines: ["Theater Kid Zoe: Places, everyone! Beryllium and fluorine are ready for a dramatic reaction!"], tip: "Fluorine pulls electrons like a spotlight. Watch those oxidizer matchups." }
+      ],
+      encounters: true
+    };
+  }
+
+  function buildRoute2() {
+    const rows = fill(24, 18, ",");
+    rect(rows, 0, 0, 24, 1, "W");
+    rect(rows, 0, 17, 24, 1, "W");
+    rect(rows, 0, 0, 1, 18, "W");
+    rect(rows, 23, 0, 1, 18, "W");
+    rect(rows, 1, 8, 22, 3, "=");
+    rect(rows, 4, 3, 5, 4, "\"");
+    rect(rows, 11, 12, 6, 4, "\"");
+    rect(rows, 17, 3, 5, 4, "\"");
+    setTile(rows, 1, 8, "E");
+    setTile(rows, 1, 9, "E");
+    setTile(rows, 20, 8, "G");
+    setTile(rows, 20, 9, "G");
+    setTile(rows, 22, 8, "E");
+    setTile(rows, 22, 9, "E");
+    setTile(rows, 4, 4, "L");
+    setTile(rows, 18, 10, "R");
+    setTile(rows, 19, 7, "S");
+    return {
+      id: "route2",
+      name: "Route 2: Periodic Ridge",
+      w: 24, h: 18, tiles: rows, indoor: false,
+      warps: [
+        { x: 1, y: 8, to: "route1", tx: 26, ty: 11, dir: "left" },
+        { x: 1, y: 9, to: "route1", tx: 26, ty: 12, dir: "left" },
+        { x: 22, y: 8, to: "gym", tx: 9, ty: 13, dir: "up", needGate: "trendsGateCleared" },
+        { x: 22, y: 9, to: "gym", tx: 10, ty: 13, dir: "up", needGate: "trendsGateCleared" }
+      ],
+      npcs: [
+        { id: "sam", name: "Robotics Club Sam", x: 7, y: 8, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[12, 6], [14, 6]], lines: ["Robotics Club Sam: Circuit check! Magnesium and silicon keep my bots moving."], tip: "Silicon is a semiconductor. Magnesium burns bright when it reacts." },
+        { id: "priya", name: "Art Club Priya", x: 12, y: 9, pal: "studentA", trainer: true, dir: "left", sight: 3, team: [[16, 6], [17, 7]], lines: ["Art Club Priya: Watch the palette! Sulfur and chlorine make the boldest colors."], tip: "Sulfur and chlorine both pull electrons. Check the property chart for matchups." },
+        { id: "owen", name: "Shop Class Owen", x: 16, y: 8, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[13, 7], [26, 7]], lines: ["Shop Class Owen: Safety goggles on. Aluminum and iron are heavy-duty metals."], tip: "Aluminum wears an oxide coat. Iron is magnetic and strong in alloys." },
+        { id: "ridgeaide", name: "Field Healer", x: 18, y: 11, pal: "aide", heal: true, lines: ["Field Healing Station ready. Your team is fully restored before the gym!"] }
       ],
       encounters: true
     };
   }
 
   function buildGym() {
-    const rows = fill(20, 15, ".");
+    const rows = fill(20, 16, ".");
     rect(rows, 0, 0, 20, 1, "#");
-    rect(rows, 0, 14, 20, 1, "#");
-    rect(rows, 0, 0, 1, 15, "#");
-    rect(rows, 19, 0, 1, 15, "#");
-    rect(rows, 4, 3, 12, 1, "T");
-    setTile(rows, 9, 13, "D");
-    setTile(rows, 10, 13, "D");
-    setTile(rows, 16, 4, "S");
+    rect(rows, 0, 15, 20, 1, "#");
+    rect(rows, 0, 0, 1, 16, "#");
+    rect(rows, 19, 0, 1, 16, "#");
+    rect(rows, 2, 11, 16, 1, "G");
+    rect(rows, 2, 8, 16, 1, "G");
+    rect(rows, 2, 5, 16, 1, "G");
+    setTile(rows, 9, 11, "G");
+    setTile(rows, 10, 11, "G");
+    setTile(rows, 9, 8, "G");
+    setTile(rows, 10, 8, "G");
+    setTile(rows, 9, 5, "G");
+    setTile(rows, 10, 5, "G");
+    setTile(rows, 9, 14, "D");
+    setTile(rows, 10, 14, "D");
+    setTile(rows, 16, 3, "S");
     return {
       id: "gym",
-      name: "Lab Gym 1: Atomic Lab",
-      w: 20, h: 15, tiles: rows, indoor: true,
+      name: "Bohr's Orbital Gym",
+      w: 20, h: 16, tiles: rows, indoor: true,
       warps: [
-        { x: 9, y: 13, to: "route1", tx: 27, ty: 12, dir: "down" },
-        { x: 10, y: 13, to: "route1", tx: 28, ty: 12, dir: "down" }
+        { x: 9, y: 14, to: "route2", tx: 21, ty: 8, dir: "down" },
+        { x: 10, y: 14, to: "route2", tx: 21, ty: 9, dir: "down" }
       ],
       npcs: [
-        { id: "bohr", name: "Leader Bohr", x: 10, y: 4, pal: "leader", leader: true },
-        { id: "tease", name: "Lab Aide", x: 15, y: 8, pal: "aide", tease: true }
+        { id: "kai", name: "Honor Roll Kai", x: 10, y: 12, pal: "studentA", trainer: true, gym: true, dir: "down", sight: 2, team: [[5, 7], [10, 7]], lines: ["Honor Roll Kai: Pop quiz first. Then boron and neon take the stage."], tip: "Electron shells fill from the inside out. Neon keeps a full outer shell." },
+        { id: "gymmaya", name: "Quiz Bowl Maya", x: 10, y: 9, pal: "studentB", trainer: true, gym: true, dir: "down", sight: 2, team: [[7, 7], [15, 8]], lines: ["Quiz Bowl Maya: Lightning round! Nitrogen and phosphorus, go!"], tip: "Electronegativity rises toward fluorine. Nitrogen holds a tight triple bond." },
+        { id: "devon", name: "Lab TA Devon", x: 10, y: 6, pal: "studentA", trainer: true, gym: true, dir: "down", sight: 2, team: [[20, 8], [26, 8]], lines: ["Lab TA Devon: Office hours are over. Calcium and iron, suit up."], tip: "Calcium is a Group 2 metal with two valence electrons. Iron is magnetic." },
+        { id: "bohr", name: "Leader Bohr", x: 10, y: 3, pal: "leader", leader: true },
+        { id: "tease", name: "Lab Aide", x: 15, y: 13, pal: "aide", tease: true }
       ]
     };
   }
 
-  const MAPS = { lab: buildLab(), town: buildTown(), route1: buildRoute(), gym: buildGym() };
+  const MAPS = { lab: buildLab(), town: buildTown(), route1: buildRoute(), route2: buildRoute2(), gym: buildGym() };
 
-  const PUZZLES = [
-    {
-      q: "Sodium has 11 electrons. Which ground-state configuration is correct?",
-      choices: ["1s2 2s2 2p6 3s1", "1s2 2s2 2p6 3s2", "1s2 2s2 2p5 3s2", "1s2 2s2 2p6 2s1"],
-      a: 0
-    },
-    {
-      q: "Which atom is larger: sodium or chlorine?",
-      choices: ["Sodium, because it has fewer protons pulling the same shell", "Chlorine, because it has more electrons", "They are the same size", "Chlorine, because it is a halogen"],
-      a: 0
-    },
-    {
-      q: "How many protons are in an oxygen atom?",
-      choices: ["6", "8", "16", "2"],
-      a: 1
-    }
-  ];
+  const PUZZLES = {
+    atom: [
+      { q: "How many protons are in a carbon atom?", choices: ["4", "6", "8", "12"], a: 1 },
+      { q: "A sodium atom has 11 protons and 12 neutrons. What is its mass number?", choices: ["11", "12", "23", "1"], a: 2 },
+      { q: "How many electrons does a neutral oxygen atom have?", choices: ["6", "8", "16", "2"], a: 1 }
+    ],
+    spectro: [
+      { q: "A sodium ion Na+ has how many electrons?", choices: ["11", "10", "12", "23"], a: 1 },
+      { q: "How many valence electrons does chlorine have?", choices: ["1", "5", "7", "8"], a: 2 },
+      { q: "The octet rule says many atoms are stable with how many valence electrons?", choices: ["2", "6", "8", "18"], a: 2 }
+    ],
+    trends: [
+      { q: "Which element is more electronegative: sodium or chlorine?", choices: ["Sodium", "Chlorine", "They are equal", "Neither has electronegativity"], a: 1 },
+      { q: "Sodium belongs to which periodic family?", choices: ["Halogens", "Noble Gases", "Reactive Metals", "Metalloids"], a: 2 },
+      { q: "Atomic radius generally does what across a period from left to right?", choices: ["Increases", "Decreases", "Stays the same", "Becomes zero"], a: 1 }
+    ],
+    kai: [{ q: "How many electrons can the first electron shell hold?", choices: ["2", "8", "18", "32"], a: 0 }],
+    maya: [{ q: "Electronegativity generally increases in which direction on the periodic table?", choices: ["Down a group", "Toward fluorine", "Toward francium", "Only in noble gases"], a: 1 }],
+    devon: [{ q: "How many valence electrons does a Group 2 metal such as calcium have?", choices: ["1", "2", "7", "8"], a: 1 }]
+  };
 
   function tileAt(map, x, y) {
     if (x < 0 || y < 0 || x >= map.w || y >= map.h) return "#";
     return map.tiles[y][x];
   }
 
+  function gateOpenAt(map, x, y) {
+    if (!game) return false;
+    if (map.id === "route1" && x === 16) return !!game.flags.atomGateCleared;
+    if (map.id === "route1" && x === 24) return !!game.flags.gateCleared;
+    if (map.id === "route2") return !!game.flags.trendsGateCleared;
+    if (map.id === "gym" && y === 11) return !!game.flags.gymTrainers.kai;
+    if (map.id === "gym" && y === 8) return !!game.flags.gymTrainers.maya;
+    if (map.id === "gym" && y === 5) return !!game.flags.gymTrainers.devon;
+    return !!game.flags.gateCleared;
+  }
+
   function blocked(map, x, y) {
     const t = tileAt(map, x, y);
     if ("#WHTBR123~G".indexOf(t) !== -1) {
-      if (t === "G" && game.flags.gateCleared) return false;
+      if (t === "G" && gateOpenAt(map, x, y)) return false;
       return true;
     }
     for (let i = 0; i < map.npcs.length; i++) {
@@ -649,7 +801,7 @@
   }
 
   function drawTile(map, x, y, sx, sy) {
-    window.PQArt.drawTile(ctx, map, tileAt(map, x, y), x, y, sx, sy, animT, !!(game && game.flags.starter), !!(game && game.flags.gateCleared));
+    window.PQArt.drawTile(ctx, map, tileAt(map, x, y), x, y, sx, sy, animT, !!(game && game.flags.starter), !!(game && gateOpenAt(map, x, y)));
   }
 
   function camera() {
@@ -983,19 +1135,23 @@
       saveGame(false);
       return;
     }
-    if (t === "G" && !game.flags.gateCleared) {
-      openPuzzle();
+    if (t === "G" && !gateOpenAt(map, f.x, f.y)) {
+      openGatePuzzle(map, f.x, f.y);
       return;
     }
     if (t === "L") {
-      collectRouteFlask();
+      collectSupply(map.id);
       return;
     }
     if (t === "S") {
-      if (game.player.map === "route1") {
-        showDialogue(["Spectrometer Barrier ahead.", "Solve the atomic structure lock to reach Lab Gym 1."]);
+      if (game.player.map === "route1" && f.x === 15) {
+        showDialogue(["Atomic Structure Checkpoint ahead.", "Answer three questions about protons, neutrons, electrons, and mass number."]);
+      } else if (game.player.map === "route1") {
+        showDialogue(["Spectrometer Barrier ahead.", "Solve the ion, valence, and octet lock to reach Route 2: Periodic Ridge."]);
+      } else if (game.player.map === "route2") {
+        showDialogue(["Periodic Trends Gate ahead.", "Answer questions about electronegativity, families, and atomic radius to reach Bohr's Orbital Gym."]);
       } else if (game.player.map === "gym") {
-        showDialogue([game.flags.gymWon ? "Region 2: Periodic Plains is still being charted. Come back soon!" : "Lab Leader Bohr waits with a team of three elements."], null, game.flags.gymWon ? null : "bohr");
+        showDialogue([game.flags.gymWon ? "Region 2: Periodic Plains is still being charted. Come back soon!" : "Clear the three Gym Trainers, then challenge Leader Bohr."], null, game.flags.gymWon ? null : "bohr");
       } else {
         showDialogue(["Element Town notice: Route 1 grass is lively today."]);
       }
@@ -1043,9 +1199,13 @@
       }
       return;
     }
+    if (npc.trainer) {
+      startTrainerEncounter(npc);
+      return;
+    }
     if (npc.heal) {
       healParty();
-      game.lastHeal = { map: "town", x: 6, y: 13 };
+      game.lastHeal = { map: game.player.map, x: game.player.x, y: game.player.y };
       showDialogue(npc.lines);
       saveGame(false);
       return;
@@ -1053,9 +1213,11 @@
     if (npc.leader) {
       if (game.flags.gymWon) {
         showDialogue(["Leader Bohr: The Orbital Badge suits you. Study Region 2 when it arrives."], null, "bohr");
+      } else if (!game.flags.gymTrainers.kai || !game.flags.gymTrainers.maya || !game.flags.gymTrainers.devon) {
+        showDialogue(["Leader Bohr: Defeat Kai, Maya, and Devon before you challenge me."], null, "bohr");
       } else {
         showDialogue(["Leader Bohr: Show me how well you know atomic structure in battle!"], function () {
-          startBattle({ kind: "leader", team: [makeCreature(4, 8), makeCreature(10, 9), makeCreature(18, 10)] });
+          startBattle({ kind: "leader", team: [makeCreature(18, 8), makeCreature(14, 9), makeCreature(29, 10)] });
         }, "bohr");
       }
       return;
@@ -1075,7 +1237,20 @@
     game.party.forEach(function (m) { m.hp = m.maxHp; });
   }
 
-  function collectRouteFlask() {
+  function collectSupply(mapId) {
+    if (mapId === "route2") {
+      if (game.flags.route2SupplyTaken) {
+        showDialogue(["The Lab Supply glow has already faded."]);
+        return;
+      }
+      game.flags.route2SupplyTaken = true;
+      game.inventory.glassware.erlenmeyer_flask += 1;
+      game.inventory.glassware.volumetric_flask += 1;
+      setTile(MAPS.route2.tiles, 4, 4, ",");
+      setStatus();
+      showDialogue(["You found a glowing Lab Supply!", "Inside: 1 Erlenmeyer Flask and 1 Volumetric Flask."], function () { saveGame(false); });
+      return;
+    }
     if (!game || game.flags.routeFlaskTaken) {
       showDialogue(["The Lab Supply glow has already faded."]);
       return;
@@ -1090,7 +1265,66 @@
     ], function () { saveGame(false); });
   }
 
-  function openPuzzle() {
+  function trainerDefeated(id) {
+    return !!(game.flags.trainersDefeated && game.flags.trainersDefeated[id]) || !!(game.flags.gymTrainers && game.flags.gymTrainers[id === "gymmaya" ? "maya" : id]);
+  }
+
+  function startTrainerEncounter(npc) {
+    if (trainerDefeated(npc.id)) {
+      showDialogue([npc.name + ": " + (npc.tip || "Good battle. Keep studying the elements.")]);
+      return;
+    }
+    if (npc.gym && !game.flags.gymQuiz[npc.id]) {
+      openPuzzle(npc.id === "gymmaya" ? "maya" : npc.id, npc);
+      return;
+    }
+    showDialogue(npc.lines && npc.lines.length ? npc.lines : [npc.name + ": Let's compare element teams!"], function () {
+      startBattle({
+        kind: "trainer",
+        trainerId: npc.id,
+        trainerName: npc.name,
+        tip: npc.tip,
+        team: npc.team.map(function (pair) { return makeCreature(pair[0], pair[1]); })
+      });
+    });
+  }
+
+  function checkTrainerSight() {
+    if (!game || mode !== "overworld") return;
+    const map = MAPS[game.player.map];
+    for (let i = 0; i < map.npcs.length; i++) {
+      const npc = map.npcs[i];
+      if (!npc.trainer || trainerDefeated(npc.id)) continue;
+      const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[npc.dir || "down"];
+      for (let step = 1; step <= (npc.sight || 3); step++) {
+        const x = npc.x + d[0] * step;
+        const y = npc.y + d[1] * step;
+        if (blocked(map, x, y) && !(game.player.x === x && game.player.y === y)) break;
+        if (game.player.x === x && game.player.y === y) {
+          startTrainerEncounter(npc);
+          return;
+        }
+      }
+    }
+  }
+
+  let puzzleKind = "spectro";
+  let puzzleNpc = null;
+
+  function currentPuzzles() {
+    return PUZZLES[puzzleKind] || PUZZLES.spectro;
+  }
+
+  function openGatePuzzle(map, x, y) {
+    if (map.id === "route1" && x === 16) openPuzzle("atom");
+    else if (map.id === "route1") openPuzzle("spectro");
+    else if (map.id === "route2") openPuzzle("trends");
+    else openPuzzle("spectro");
+  }
+
+  function openPuzzle(kind, npc) {
+    puzzleKind = kind || "spectro";
+    puzzleNpc = npc || null;
     mode = "puzzle";
     puzzleIndex = 0;
     puzzleCorrect = 0;
@@ -1100,8 +1334,10 @@
   }
 
   function renderPuzzle() {
-    const p = PUZZLES[puzzleIndex];
-    ui.puzzleText.textContent = "Spectrometer Barrier · " + (puzzleIndex + 1) + "/3  " + p.q;
+    const list = currentPuzzles();
+    const p = list[puzzleIndex];
+    const titles = { atom: "Atomic Structure Checkpoint", spectro: "Spectrometer Barrier", trends: "Periodic Trends Gate", kai: "Kai's Orbital Check", maya: "Maya's Electronegativity Check", devon: "Devon's Valence Check" };
+    ui.puzzleText.textContent = (titles[puzzleKind] || "Chemistry Gate") + " · " + (puzzleIndex + 1) + "/" + list.length + "  " + p.q;
     ui.puzzleChoices.innerHTML = "";
     p.choices.forEach(function (choice, i) {
       const btn = document.createElement("button");
@@ -1114,24 +1350,52 @@
   }
 
   function answerPuzzle(i) {
-    if (i === PUZZLES[puzzleIndex].a) puzzleCorrect += 1;
+    const list = currentPuzzles();
+    if (i === list[puzzleIndex].a) puzzleCorrect += 1;
     puzzleIndex += 1;
-    if (puzzleIndex < PUZZLES.length) {
+    if (puzzleIndex < list.length) {
       renderPuzzle();
       return;
     }
     ui.puzzle.hidden = true;
-    if (puzzleCorrect === 3) {
-      game.flags.gateCleared = true;
-      const lines = ["The crystal lock clicks open!", "The path to Lab Gym 1 is clear."];
-      if (!game.flags.flasksGiven) {
-        game.flags.flasksGiven = true;
-        game.inventory.glassware.erlenmeyer_flask += 2;
-        lines.push("A lab cache opens: you received 2 Erlenmeyer Flasks! Catch rate 1.8x.");
+    if (puzzleCorrect === list.length) {
+      if (puzzleKind === "atom") {
+        game.flags.atomGateCleared = true;
+        const lines = ["The Atomic Structure Checkpoint opens!", "The east half of Route 1 is clear."];
+        if (!game.flags.atomGradGiven) {
+          game.flags.atomGradGiven = true;
+          game.inventory.glassware.graduated_cylinder += 2;
+          lines.push("You received 2 Graduated Cylinders! Catch rate 1.4x.");
+        }
+        showDialogue(lines, function () { saveGame(false); setStatus(); });
+      } else if (puzzleKind === "spectro") {
+        game.flags.gateCleared = true;
+        const lines = ["The crystal lock clicks open!", "The path to Route 2: Periodic Ridge is clear."];
+        if (!game.flags.flasksGiven) {
+          game.flags.flasksGiven = true;
+          game.inventory.glassware.erlenmeyer_flask += 2;
+          lines.push("A lab cache opens: you received 2 Erlenmeyer Flasks! Catch rate 1.8x.");
+        }
+        showDialogue(lines, function () { saveGame(false); setStatus(); });
+      } else if (puzzleKind === "trends") {
+        game.flags.trendsGateCleared = true;
+        showDialogue(["The Periodic Trends Gate opens!", "Bohr's Orbital Gym is ahead."], function () { saveGame(false); });
+      } else if (puzzleNpc) {
+        game.flags.gymQuiz[puzzleNpc.id] = true;
+        const npc = puzzleNpc;
+        puzzleNpc = null;
+        showDialogue([npc.name + ": Correct. Now show me your element team!"], function () {
+          startBattle({
+            kind: "trainer",
+            trainerId: npc.id,
+            trainerName: npc.name,
+            tip: npc.tip,
+            team: npc.team.map(function (pair) { return makeCreature(pair[0], pair[1]); })
+          });
+        });
       }
-      showDialogue(lines, function () { saveGame(false); setStatus(); });
     } else {
-      showDialogue(["The barrier stays locked. Review electron configuration and periodic trends, then try again."]);
+      showDialogue(["The gate stays locked. Review the chemistry idea, then try again."]);
     }
   }
 
@@ -1165,8 +1429,8 @@
     const warp = warpAt(map, game.player.x, game.player.y);
     moving = null;
     if (warp) {
-      if (warp.needGate && !game.flags.gateCleared) {
-        showDialogue(["The gym door is sealed until the Spectrometer Barrier opens."]);
+      if (warp.needGate && !game.flags[warp.needGate]) {
+        showDialogue([warp.needGate === "trendsGateCleared" ? "The gym road stays sealed until the Periodic Trends Gate opens." : "The path east stays sealed until the Spectrometer Barrier opens."]);
         return;
       }
       flash = 1;
@@ -1179,18 +1443,23 @@
       return;
     }
     if (tileAt(map, game.player.x, game.player.y) === "L") {
-      collectRouteFlask();
+      collectSupply(map.id);
       return;
     }
     if (map.encounters && tileAt(map, game.player.x, game.player.y) === "\"") {
       if (!game.flags.starter) return;
       let chance = 0.16;
-      if (!game.flags.firstWild) chance = 1;
-      if (Math.random() < chance) startWild();
+      if (!game.flags.firstWild && map.id === "route1") chance = 1;
+      if (Math.random() < chance) {
+        startWild();
+        return;
+      }
     }
+    checkTrainerSight();
   }
 
   function wildPool() {
+    if (game.player.map === "route2") return [12, 13, 14, 15, 16, 17, 18, 19, 20, 26, 29];
     const x = game.player.x;
     if (!game.flags.firstWild || x < 10) return [1, 1, 1, 2, 6, 7, 8];
     if (x < 18) return [1, 3, 6, 7, 8, 9, 11, 12, 14];
@@ -1199,10 +1468,10 @@
 
   function startWild() {
     const pool = wildPool();
-    const z = !game.flags.firstWild ? 1 : pool[Math.floor(Math.random() * pool.length)];
-    game.flags.firstWild = true;
+    const z = !game.flags.firstWild && game.player.map === "route1" ? 1 : pool[Math.floor(Math.random() * pool.length)];
+    if (game.player.map === "route1") game.flags.firstWild = true;
     markSeen(z);
-    const level = z === 1 ? 3 : 3 + Math.floor(Math.random() * 4);
+    const level = game.player.map === "route2" ? 5 + Math.floor(Math.random() * 4) : (z === 1 ? 3 : 3 + Math.floor(Math.random() * 4));
     startBattle({ kind: "wild", team: [makeCreature(z, level)] });
   }
 
@@ -1216,7 +1485,10 @@
       foes: opts.team,
       foeIndex: 0,
       allyIndex: firstHealthy(),
-      log: opts.kind === "wild" ? "A wild element appeared!" : "Leader Bohr sent out an element!",
+      trainerId: opts.trainerId || null,
+      trainerName: opts.trainerName || null,
+      tip: opts.tip || null,
+      log: opts.kind === "wild" ? "A wild element appeared!" : (opts.kind === "trainer" ? (opts.trainerName + " sent out an element!") : "Leader Bohr sent out an element!"),
       menu: "main",
       busy: false,
       defBuff: 0,
@@ -1317,7 +1589,7 @@
     if (!move) {
       btn.textContent = id;
     } else {
-      btn.innerHTML = "<strong>" + move.name + "</strong><small>" + typeBadge(move.type) + " " + movePowerLabel(move) + " · Acc " + move.acc + "</small>";
+      btn.innerHTML = "<strong>" + move.name + "</strong><small>" + moveBadge(move) + " " + movePowerLabel(move) + " · Acc " + move.acc + "</small>";
     }
     btn.addEventListener("click", fn);
     ui.battleMenu.appendChild(btn);
@@ -1360,8 +1632,11 @@
     const atk = aSt.atk * (1 + 0.3 * (atkBuff || 0));
     const def = dSt.def * (1 + 0.3 * (defBuff || 0));
     let dmg = Math.floor((((2 * attacker.level) / 5 + 2) * move.power * atk / Math.max(1, def)) / 50) + 2;
-    if (move.type === aEl.type) dmg = Math.floor(dmg * 1.25);
-    const mult = typeMult(move.type, dEl.type);
+    const propMove = move.kind === "prop";
+    if (propMove ? move.type === aEl.prop : move.type === aEl.type) dmg = Math.floor(dmg * 1.25);
+    const mult = propMove
+      ? ((PROP_CHART[move.type] && PROP_CHART[move.type][dEl.prop]) || 1)
+      : typeMult(move.type, dEl.type);
     dmg = Math.floor(dmg * mult);
     dmg = Math.floor(dmg * (0.85 + Math.random() * 0.15));
     return { dmg: Math.max(1, dmg), mult: mult };
@@ -1526,9 +1801,12 @@
   }
 
   function endBattle(result) {
+    const kind = battle && battle.kind;
+    const trainerId = battle && battle.trainerId;
+    const tip = battle && battle.tip;
     ui.battle.hidden = true;
     battle = null;
-    if (result === "win" && game.player.map === "gym") {
+    if (result === "win" && kind === "leader") {
       game.flags.gymWon = true;
       game.badges[0] = true;
       const gymLines = ["Leader Bohr: Excellent!", "You earned the Orbital Badge."];
@@ -1539,6 +1817,12 @@
       }
       gymLines.push("A sign now hints at Region 2: Periodic Plains.");
       showDialogue(gymLines, function () { saveGame(false); setStatus(); }, "bohr");
+    } else if (result === "win" && kind === "trainer" && trainerId) {
+      game.flags.trainersDefeated[trainerId] = true;
+      if (trainerId === "kai" || trainerId === "gymmaya" || trainerId === "devon") {
+        game.flags.gymTrainers[trainerId === "gymmaya" ? "maya" : trainerId] = true;
+      }
+      showDialogue(["You won the trainer battle!", tip || "Good battle. Keep studying the elements."], function () { saveGame(false); });
     } else if (result === "win") {
       showDialogue(["You won the battle!"], function () { saveGame(false); });
     } else if (result === "catch") {
@@ -1602,7 +1886,9 @@
     ui.detail.hidden = false;
     ui.detail.innerHTML = (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "<div></div>") +
       "<div><h3>" + el.name + " · " + el.symbol + " · #" + z + "</h3>" +
-      "<p>" + TYPE[el.type] + " · Period " + el.period + (caught ? " · Caught" : " · Seen") + "</p>" +
+      "<p>" + TYPE[el.type] + " · " + PROP[el.prop] + " · Period " + el.period + (caught ? " · Caught" : " · Seen") + "</p>" +
+      "<div class=\"pq-badge-row\">" + typeBadge(el.type) + propBadge(el.prop) + "</div>" +
+      "<p>" + enLabel(el) + "</p>" +
       "<p>HP " + (st.maxHp || st.hp) + " · Atk " + st.atk + " · Def " + st.def + " · Spd " + st.spd + (mon ? " · Lv " + mon.level : "") + "</p>" +
       moveListHtml(moveIds) +
       "<p>" + (FACTS[z] || (el.name + " is element " + z + " on the periodic table.")) + "</p></div>";
@@ -1612,11 +1898,24 @@
     return "<span class=\"pq-type-badge type-" + code + "\">" + TYPE[code] + "</span>";
   }
 
+  function propBadge(code) {
+    return "<span class=\"pq-type-badge prop-" + code + "\">" + PROP[code] + "</span>";
+  }
+
+  function moveBadge(move) {
+    return move && move.kind === "prop" ? propBadge(move.type) : typeBadge(move.type);
+  }
+
+  function enLabel(el) {
+    if (!el || el.en == null) return "Electronegativity: Inert (Noble Gas)";
+    return "Electronegativity: " + Number(el.en).toFixed(2);
+  }
+
   function moveListHtml(ids) {
     return "<ul class=\"pq-move-list\">" + (ids || []).map(function (id) {
       const move = MOVES[id];
       if (!move) return "<li>" + id + "</li>";
-      return "<li><strong>" + move.name + "</strong> " + typeBadge(move.type) + " · " + movePowerLabel(move) + " · Acc " + move.acc + "</li>";
+      return "<li><strong>" + move.name + "</strong> " + moveBadge(move) + " · " + movePowerLabel(move) + " · Acc " + move.acc + "</li>";
     }).join("") + "</ul>";
   }
 
@@ -1633,7 +1932,7 @@
       "<span class=\"pq-party-copy\"><strong>" + el.name + " · " + el.symbol + " · #" + mon.z + "</strong>" +
       "<span>Lv " + mon.level + (source === "party" && index === 0 ? " · Lead" : "") + "</span>" +
       hpBarHtml(mon) +
-      "<span class=\"pq-badge-row\">" + typeBadge(el.type) + "</span></span></button>";
+      "<span class=\"pq-badge-row\">" + typeBadge(el.type) + propBadge(el.prop) + "</span></span></button>";
   }
 
   function renderPartyScreen() {
@@ -1686,8 +1985,9 @@
       (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "") +
       "<div><h3>" + el.name + " · " + el.symbol + " · #" + mon.z + "</h3>" +
       "<p>Lv " + mon.level + " · XP " + mon.xp + " / " + xpNeed(mon.level) + "</p>" +
-      "<p>Type: " + TYPE[el.type] + "</p>" +
-      "<div class=\"pq-badge-row\">" + typeBadge(el.type) + "</div></div></div>" +
+      "<p>Family: " + TYPE[el.type] + " · Property: " + PROP[el.prop] + "</p>" +
+      "<p>" + enLabel(el) + "</p>" +
+      "<div class=\"pq-badge-row\">" + typeBadge(el.type) + propBadge(el.prop) + "</div></div></div>" +
       "<p>HP " + mon.hp + " / " + mon.maxHp + "</p>" + hpBarHtml(mon) +
       "<p>Attack " + st.atk + " · Defense " + st.def + " · Speed " + st.spd + "</p>" +
       "<h3>Moves</h3>" + moveListHtml(mon.moves) +
@@ -1812,7 +2112,12 @@
     mode = "chart";
     ui.chart.hidden = false;
     ui.chart.dataset.prev = prev;
+    renderChartTables();
+  }
+
+  function renderChartTables() {
     const table = document.getElementById("pq-chart-table");
+    const propTable = document.getElementById("pq-prop-chart-table");
     let html = "<tr><th></th>" + TYPE_KEYS.map(function (k) { return "<th>" + k + "</th>"; }).join("") + "</tr>";
     TYPE_KEYS.forEach(function (a) {
       html += "<tr><th>" + a + "</th>" + TYPE_KEYS.map(function (d) {
@@ -1820,6 +2125,15 @@
       }).join("") + "</tr>";
     });
     table.innerHTML = html;
+    if (propTable) {
+      let phtml = "<tr><th></th>" + PROP_KEYS.map(function (k) { return "<th>" + k + "</th>"; }).join("") + "</tr>";
+      PROP_KEYS.forEach(function (a) {
+        phtml += "<tr><th>" + a + "</th>" + PROP_KEYS.map(function (d) {
+          return "<td>" + PROP_CHART[a][d] + "</td>";
+        }).join("") + "</tr>";
+      });
+      propTable.innerHTML = phtml;
+    }
   }
 
   function closeChart() {
@@ -2014,6 +2328,10 @@
         box: game && game.box.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level, xp: m.xp, moves: (m.moves || []).slice() }; }),
         caught: game && game.index.caught.slice(),
         gateCleared: game && game.flags.gateCleared,
+        atomGateCleared: game && game.flags.atomGateCleared,
+        trendsGateCleared: game && game.flags.trendsGateCleared,
+        trainersDefeated: game && game.flags.trainersDefeated,
+        gymTrainers: game && game.flags.gymTrainers,
         gymWon: game && game.flags.gymWon,
         badges: game && game.badges.slice(),
         battle: battle && { kind: battle.kind, foe: battle.foe.z, foeHp: battle.foe.hp, log: battle.log }
@@ -2071,6 +2389,19 @@
     movesFor: movesFor,
     talkCarneal: function () { talk({ id: "carneal" }); },
     talkBohr: function () { talk({ id: "bohr", leader: true }); },
+    talkNpc: function (id) {
+      if (!game) return;
+      const map = MAPS[game.player.map];
+      const npc = map.npcs.filter(function (n) { return n.id === id; })[0];
+      if (npc) talk(npc);
+    },
+    setFlag: function (key, value) { if (game) game.flags[key] = value; },
+    winBattle: function () {
+      if (!battle) return;
+      battle.foes.forEach(function (f) { f.hp = 0; });
+      battle.foe.hp = 0;
+      endBattle("win");
+    },
     spritesReady: function () {
       if (!window.PQ_SPRITES || !window.PQArt) return false;
       return ["1", "8", "11", "17", "carneal", "bohr"].every(function (k) {
