@@ -51,36 +51,19 @@
     kindle: { name: "Kindle Charge", type: "RM", power: 0, acc: 100, buff: "atk" },
     veil: { name: "Halide Veil", type: "HA", power: 0, acc: 100, buff: "def" },
     lattice: { name: "Lattice Guard", type: "ML", power: 0, acc: 100, buff: "def" },
-    surge: { name: "Orbital Surge", type: "RA", power: 0, acc: 100, buff: "atk" }
+    surge: { name: "Orbital Surge", type: "RA", power: 0, acc: 100, buff: "atk" },
+    aurora: { name: "Aurora Pulse", type: "NG", power: 40, acc: 100 }
   };
 
   const LEARN = {
-    RM: ["spark", "kindle", "burst"],
-    HA: ["snatch", "veil", "rust"],
-    NG: ["flash", "barrier", "chill"],
-    TM: ["alloy", "catalyst"],
-    NM: ["valence", "oxide", "bond"],
-    ML: ["circuit", "lattice"],
-    RA: ["ionize", "surge"]
+    RM: ["spark", "kindle", "burst", "oxide"],
+    HA: ["snatch", "veil", "rust", "oxide"],
+    NG: ["flash", "barrier", "chill", "aurora"],
+    TM: ["alloy", "catalyst", "oxide", "burst"],
+    NM: ["valence", "oxide", "bond", "burst"],
+    ML: ["circuit", "lattice", "oxide", "catalyst"],
+    RA: ["ionize", "surge", "oxide", "catalyst"]
   };
-
-  const SECONDARY_ATTACK = {
-    RM: ["burst", "spark"],
-    HA: ["rust", "snatch"],
-    NG: ["chill", "flash"],
-    TM: ["alloy"],
-    NM: ["valence", "bond"],
-    ML: ["circuit"],
-    RA: ["ionize"]
-  };
-
-  const SECONDARY_REGION1 = {
-    1: "RM", 2: "RA", 3: "ML", 4: "TM", 5: "NM", 6: "ML", 7: "NG", 8: "RM",
-    9: "RM", 10: "ML", 11: "HA", 12: "TM", 13: "RM", 14: "NM", 15: "RM", 16: "HA",
-    17: "NM", 18: "TM", 19: "NM", 20: "TM", 26: "HA", 29: "ML"
-  };
-
-  const SECONDARY_DEFAULT = { TM: "ML", RM: "TM", HA: "NM", NG: "ML", NM: "HA", ML: "NM", RA: "TM" };
 
   const PT_RAW = [
     [1, "H", "Hydrogen", "NM", 1], [2, "He", "Helium", "NG", 1],
@@ -261,7 +244,6 @@
       symbol: row[1],
       name: row[2],
       type: row[3],
-      secondaryType: SECONDARY_REGION1[row[0]] || SECONDARY_DEFAULT[row[3]] || "NM",
       period: row[4],
       region1: REGION1.indexOf(row[0]) !== -1
     };
@@ -362,29 +344,10 @@
     return data;
   }
 
-  function firstUnused(ids, used) {
-    for (let i = 0; i < ids.length; i++) {
-      if (used.indexOf(ids[i]) === -1) return ids[i];
-    }
-    return null;
-  }
-
   function movesFor(z, level) {
     const el = ELEMENTS[z];
     if (!el) return [];
-    const primary = LEARN[el.type] || LEARN.NM;
-    const moves = [];
-    if (primary[0]) moves.push(primary[0]);
-    if (primary[1] && moves.indexOf(primary[1]) === -1) moves.push(primary[1]);
-    const secondary = firstUnused(SECONDARY_ATTACK[el.secondaryType] || SECONDARY_ATTACK.NM, moves);
-    if (secondary) moves.push(secondary);
-    if (level >= 8) {
-      const fourth = firstUnused(primary, moves) ||
-        firstUnused(SECONDARY_ATTACK[el.secondaryType] || [], moves) ||
-        firstUnused(["oxide", "catalyst", "barrier", "bond"], moves);
-      if (fourth) moves.push(fourth);
-    }
-    return moves;
+    return (LEARN[el.type] || LEARN.NM).slice(0, level >= 8 ? 4 : 3);
   }
 
   function migrateCreature(mon) {
@@ -1354,7 +1317,7 @@
     if (!move) {
       btn.textContent = id;
     } else {
-      btn.innerHTML = "<strong>" + move.name + "</strong><small>" + move.type + " · " + movePowerLabel(move) + " · Acc " + move.acc + "</small>";
+      btn.innerHTML = "<strong>" + move.name + "</strong><small>" + typeBadge(move.type) + " " + movePowerLabel(move) + " · Acc " + move.acc + "</small>";
     }
     btn.addEventListener("click", fn);
     ui.battleMenu.appendChild(btn);
@@ -1397,7 +1360,7 @@
     const atk = aSt.atk * (1 + 0.3 * (atkBuff || 0));
     const def = dSt.def * (1 + 0.3 * (defBuff || 0));
     let dmg = Math.floor((((2 * attacker.level) / 5 + 2) * move.power * atk / Math.max(1, def)) / 50) + 2;
-    if (move.type === aEl.type || move.type === aEl.secondaryType) dmg = Math.floor(dmg * 1.25);
+    if (move.type === aEl.type) dmg = Math.floor(dmg * 1.25);
     const mult = typeMult(move.type, dEl.type);
     dmg = Math.floor(dmg * mult);
     dmg = Math.floor(dmg * (0.85 + Math.random() * 0.15));
@@ -1639,21 +1602,21 @@
     ui.detail.hidden = false;
     ui.detail.innerHTML = (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "<div></div>") +
       "<div><h3>" + el.name + " · " + el.symbol + " · #" + z + "</h3>" +
-      "<p>Primary Type: " + TYPE[el.type] + " · Secondary Attack Type: " + TYPE[el.secondaryType] + " · Period " + el.period + (caught ? " · Caught" : " · Seen") + "</p>" +
+      "<p>" + TYPE[el.type] + " · Period " + el.period + (caught ? " · Caught" : " · Seen") + "</p>" +
       "<p>HP " + (st.maxHp || st.hp) + " · Atk " + st.atk + " · Def " + st.def + " · Spd " + st.spd + (mon ? " · Lv " + mon.level : "") + "</p>" +
       moveListHtml(moveIds) +
       "<p>" + (FACTS[z] || (el.name + " is element " + z + " on the periodic table.")) + "</p></div>";
   }
 
   function typeBadge(code) {
-    return "<span class=\"pq-type-badge type-" + code + "\">" + code + " · " + TYPE[code] + "</span>";
+    return "<span class=\"pq-type-badge type-" + code + "\">" + TYPE[code] + "</span>";
   }
 
   function moveListHtml(ids) {
     return "<ul class=\"pq-move-list\">" + (ids || []).map(function (id) {
       const move = MOVES[id];
       if (!move) return "<li>" + id + "</li>";
-      return "<li><strong>" + move.name + "</strong> <span class=\"pq-type-badge type-" + move.type + "\">" + move.type + "</span> · " + movePowerLabel(move) + " · Acc " + move.acc + "</li>";
+      return "<li><strong>" + move.name + "</strong> " + typeBadge(move.type) + " · " + movePowerLabel(move) + " · Acc " + move.acc + "</li>";
     }).join("") + "</ul>";
   }
 
@@ -1670,7 +1633,7 @@
       "<span class=\"pq-party-copy\"><strong>" + el.name + " · " + el.symbol + " · #" + mon.z + "</strong>" +
       "<span>Lv " + mon.level + (source === "party" && index === 0 ? " · Lead" : "") + "</span>" +
       hpBarHtml(mon) +
-      "<span class=\"pq-badge-row\">" + typeBadge(el.type) + typeBadge(el.secondaryType) + "</span></span></button>";
+      "<span class=\"pq-badge-row\">" + typeBadge(el.type) + "</span></span></button>";
   }
 
   function renderPartyScreen() {
@@ -1723,9 +1686,8 @@
       (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "") +
       "<div><h3>" + el.name + " · " + el.symbol + " · #" + mon.z + "</h3>" +
       "<p>Lv " + mon.level + " · XP " + mon.xp + " / " + xpNeed(mon.level) + "</p>" +
-      "<p>Primary Type: " + TYPE[el.type] + "</p>" +
-      "<p>Secondary Attack Type: " + TYPE[el.secondaryType] + "</p>" +
-      "<div class=\"pq-badge-row\">" + typeBadge(el.type) + typeBadge(el.secondaryType) + "</div></div></div>" +
+      "<p>Type: " + TYPE[el.type] + "</p>" +
+      "<div class=\"pq-badge-row\">" + typeBadge(el.type) + "</div></div></div>" +
       "<p>HP " + mon.hp + " / " + mon.maxHp + "</p>" + hpBarHtml(mon) +
       "<p>Attack " + st.atk + " · Defense " + st.def + " · Speed " + st.spd + "</p>" +
       "<h3>Moves</h3>" + moveListHtml(mon.moves) +

@@ -481,9 +481,17 @@
 }
 
 .pq-move-btn small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
   font-weight: 700;
   color: #3d5168;
   font-size: 0.7rem;
+}
+
+.pq-move-btn .pq-type-badge {
+  font-size: 0.64rem;
 }
 
 .pq-index-panel[hidden] { display: none !important; }
