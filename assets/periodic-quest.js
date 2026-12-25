@@ -89,36 +89,37 @@
   };
 
   const MOVES = {
-    spark: { name: "Spark Kick", type: "RM", power: 40, acc: 100 },
-    valence: { name: "Valence Strike", type: "NM", power: 40, acc: 100 },
-    snatch: { name: "Electron Snatch", type: "HA", power: 45, acc: 95 },
-    bond: { name: "Covalent Lash", type: "NM", power: 50, acc: 95 },
-    burst: { name: "Exothermic Burst", type: "RM", power: 55, acc: 90 },
-    oxide: { name: "Covalent Guard", type: "NM", power: 0, acc: 100, buff: "def" },
-    catalyst: { name: "Catalyst Boost", type: "TM", power: 0, acc: 100, buff: "atk" },
-    barrier: { name: "Inert Barrier", type: "NG", power: 0, acc: 100, buff: "def" },
-    flash: { name: "Plasma Flash", type: "NG", power: 30, acc: 100 },
-    chill: { name: "Cryo Chill", type: "NG", power: 35, acc: 100 },
-    alloy: { name: "Alloy Bash", type: "TM", power: 45, acc: 100 },
-    circuit: { name: "Circuit Pulse", type: "ML", power: 40, acc: 100 },
-    ionize: { name: "Ion Trail", type: "RA", power: 50, acc: 90 },
-    rust: { name: "Halide Fang", type: "HA", power: 50, acc: 95 },
-    kindle: { name: "Kindle Charge", type: "RM", power: 0, acc: 100, buff: "atk" },
-    veil: { name: "Halide Shell", type: "HA", power: 0, acc: 100, buff: "def" },
-    lattice: { name: "Lattice Guard", type: "ML", power: 0, acc: 100, buff: "def" },
-    surge: { name: "Orbital Surge", type: "RA", power: 0, acc: 100, buff: "atk" },
-    aurora: { name: "Aurora Pulse", type: "NG", power: 40, acc: 100 },
-    heat: { name: "Heat Surge", type: "TH", kind: "prop", power: 45, acc: 95 },
-    pull: { name: "Electron Pull", type: "OX", kind: "prop", power: 45, acc: 95 },
-    volt: { name: "Volt Arc", type: "EL", kind: "prop", power: 45, acc: 95 },
-    shard: { name: "Lattice Shard", type: "CR", kind: "prop", power: 45, acc: 100 },
-    frost: { name: "Absolute Frost", type: "CY", kind: "prop", power: 45, acc: 100 },
-    crush: { name: "Tensile Slam", type: "ST", kind: "prop", power: 45, acc: 100 },
-    flux: { name: "Flux Slam", type: "MG", kind: "prop", power: 45, acc: 95 },
-    decay: { name: "Gamma Decay", type: "RD", kind: "prop", power: 45, acc: 95 },
-    cleave: { name: "Metallic Cleave", type: "TM", power: 52, acc: 95 },
-    bandgap: { name: "Bandgap Pulse", type: "ML", power: 52, acc: 95 },
-    flare: { name: "F-Orbital Flare", type: "RA", power: 55, acc: 90 }
+    spark: { name: "Spark Kick", type: "RM", power: 40, acc: 100, maxUses: 15 },
+    valence: { name: "Valence Strike", type: "NM", power: 40, acc: 100, maxUses: 15 },
+    snatch: { name: "Electron Snatch", type: "HA", power: 45, acc: 95, maxUses: 15 },
+    bond: { name: "Covalent Lash", type: "NM", power: 50, acc: 95, maxUses: 10 },
+    burst: { name: "Exothermic Burst", type: "RM", power: 55, acc: 90, maxUses: 10 },
+    oxide: { name: "Covalent Guard", type: "NM", power: 0, acc: 100, buff: "def", maxUses: 15 },
+    catalyst: { name: "Catalyst Boost", type: "TM", power: 0, acc: 100, buff: "atk", maxUses: 15 },
+    barrier: { name: "Inert Barrier", type: "NG", power: 0, acc: 100, buff: "def", maxUses: 15 },
+    flash: { name: "Plasma Flash", type: "NG", power: 30, acc: 100, maxUses: 15 },
+    chill: { name: "Cryo Chill", type: "NG", power: 35, acc: 100, maxUses: 15 },
+    alloy: { name: "Alloy Bash", type: "TM", power: 45, acc: 100, maxUses: 15 },
+    circuit: { name: "Circuit Pulse", type: "ML", power: 40, acc: 100, maxUses: 15 },
+    ionize: { name: "Ion Trail", type: "RA", power: 50, acc: 90, maxUses: 10 },
+    rust: { name: "Halide Fang", type: "HA", power: 50, acc: 95, maxUses: 10 },
+    kindle: { name: "Kindle Charge", type: "RM", power: 0, acc: 100, buff: "atk", maxUses: 15 },
+    veil: { name: "Halide Shell", type: "HA", power: 0, acc: 100, buff: "def", maxUses: 15 },
+    lattice: { name: "Lattice Guard", type: "ML", power: 0, acc: 100, buff: "def", maxUses: 15 },
+    surge: { name: "Orbital Surge", type: "RA", power: 0, acc: 100, buff: "atk", maxUses: 15 },
+    aurora: { name: "Aurora Pulse", type: "NG", power: 40, acc: 100, maxUses: 15 },
+    heat: { name: "Heat Surge", type: "TH", kind: "prop", power: 45, acc: 95, maxUses: 15 },
+    pull: { name: "Electron Pull", type: "OX", kind: "prop", power: 45, acc: 95, maxUses: 15 },
+    volt: { name: "Volt Arc", type: "EL", kind: "prop", power: 45, acc: 95, maxUses: 15 },
+    shard: { name: "Lattice Shard", type: "CR", kind: "prop", power: 45, acc: 100, maxUses: 15 },
+    frost: { name: "Absolute Frost", type: "CY", kind: "prop", power: 45, acc: 100, maxUses: 15 },
+    crush: { name: "Tensile Slam", type: "ST", kind: "prop", power: 45, acc: 100, maxUses: 15 },
+    flux: { name: "Flux Slam", type: "MG", kind: "prop", power: 45, acc: 95, maxUses: 15 },
+    decay: { name: "Gamma Decay", type: "RD", kind: "prop", power: 45, acc: 95, maxUses: 15 },
+    cleave: { name: "Metallic Cleave", type: "TM", power: 52, acc: 95, maxUses: 10 },
+    bandgap: { name: "Bandgap Pulse", type: "ML", power: 52, acc: 95, maxUses: 10 },
+    flare: { name: "F-Orbital Flare", type: "RA", power: 55, acc: 90, maxUses: 10 },
+    collision: { name: "Collision", type: "NM", power: 25, acc: 100, maxUses: Infinity, neutral: true }
   };
 
   const LEARN = {
@@ -467,6 +468,7 @@
   let dialogueQueue = [];
   let dialogueAfter = null;
   let battle = null;
+  let trainerAlert = null;
   let puzzleIndex = 0;
   let puzzleCorrect = 0;
   let flash = 0;
@@ -534,9 +536,49 @@
     return moves;
   }
 
+  function maxUsesFor(id) {
+    const move = MOVES[id];
+    if (!move || move.maxUses == null || move.maxUses === Infinity) return Infinity;
+    return move.maxUses;
+  }
+
+  function ensureUses(mon) {
+    if (!mon) return;
+    if (!mon.uses || typeof mon.uses !== "object") mon.uses = {};
+    (mon.moves || []).forEach(function (id) {
+      if (typeof mon.uses[id] !== "number") mon.uses[id] = maxUsesFor(id);
+    });
+  }
+
+  function restoreUses(mon) {
+    if (!mon) return;
+    mon.uses = {};
+    (mon.moves || []).forEach(function (id) {
+      mon.uses[id] = maxUsesFor(id);
+    });
+  }
+
+  function remainingUses(mon, id) {
+    ensureUses(mon);
+    if (id === "collision") return Infinity;
+    return typeof mon.uses[id] === "number" ? mon.uses[id] : maxUsesFor(id);
+  }
+
+  function usesLabel(mon, id) {
+    const max = maxUsesFor(id);
+    if (max === Infinity) return "∞";
+    return remainingUses(mon, id) + "/" + max;
+  }
+
+  function allMovesEmpty(mon) {
+    ensureUses(mon);
+    return (mon.moves || []).every(function (id) { return remainingUses(mon, id) <= 0; });
+  }
+
   function migrateCreature(mon) {
     if (!mon || !ELEMENTS[mon.z]) return;
     mon.moves = movesFor(mon.z, mon.level || 1).filter(function (id) { return !!MOVES[id]; });
+    ensureUses(mon);
   }
 
   function migratePartyMoves(data) {
@@ -621,15 +663,18 @@
 
   function makeCreature(z, level) {
     const st = statsAt(z, level);
-    return {
+    const mon = {
       id: "c" + z + "-" + Math.random().toString(36).slice(2, 8),
       z: z,
       level: level,
       xp: 0,
       hp: st.maxHp,
       maxHp: st.maxHp,
-      moves: movesFor(z, level)
+      moves: movesFor(z, level),
+      uses: {}
     };
+    restoreUses(mon);
+    return mon;
   }
 
   function refreshStats(mon) {
@@ -638,6 +683,7 @@
     mon.maxHp = st.maxHp;
     mon.hp = Math.max(1, Math.round(st.maxHp * ratio));
     mon.moves = movesFor(mon.z, mon.level);
+    ensureUses(mon);
   }
 
   function xpNeed(level) { return 12 + level * 8; }
@@ -952,7 +998,23 @@
     }
     map.npcs.forEach(function (npc) {
       const idle = Math.floor(animT / 420 + npc.x) % 2;
-      window.PQArt.drawPerson(ctx, npc.pal === "teacher" ? "teacher" : npc.pal, "down", idle, npc.x * TILE - cam.x, npc.y * TILE - cam.y);
+      window.PQArt.drawPerson(ctx, npc.pal === "teacher" ? "teacher" : npc.pal, npc.dir || "down", idle, npc.x * TILE - cam.x, npc.y * TILE - cam.y);
+      if (trainerAlert && trainerAlert.npc === npc) {
+        const ax = npc.x * TILE - cam.x + 10;
+        const ay = npc.y * TILE - cam.y - 18;
+        ctx.fillStyle = "#facc15";
+        ctx.strokeStyle = "#854d0e";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(ax + 6, ay + 8, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#7c2d12";
+        ctx.font = "bold 16px Nunito, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("!", ax + 6, ay + 13);
+        ctx.textAlign = "left";
+      }
     });
     let pxp = game.player.x * TILE;
     let pyp = game.player.y * TILE;
@@ -1354,7 +1416,10 @@
   }
 
   function healParty() {
-    game.party.forEach(function (m) { m.hp = m.maxHp; });
+    game.party.forEach(function (m) {
+      m.hp = m.maxHp;
+      restoreUses(m);
+    });
   }
 
   function collectSupply(mapId) {
@@ -1409,6 +1474,29 @@
     });
   }
 
+  function faceToward(tx, ty) {
+    const dx = tx - game.player.x;
+    const dy = ty - game.player.y;
+    if (Math.abs(dx) > Math.abs(dy)) game.player.dir = dx > 0 ? "right" : "left";
+    else if (dy !== 0) game.player.dir = dy > 0 ? "down" : "up";
+  }
+
+  function beginTrainerSpot(npc) {
+    moving = null;
+    mode = "alert";
+    trainerAlert = { npc: npc, until: animT + 450 };
+    faceToward(npc.x, npc.y);
+  }
+
+  function losBlocked(map, x, y) {
+    const t = tileAt(map, x, y);
+    if ("#WHTBR123~G".indexOf(t) !== -1) {
+      if (t === "G" && gateOpenAt(map, x, y)) return false;
+      return true;
+    }
+    return false;
+  }
+
   function checkTrainerSight() {
     if (!game || mode !== "overworld") return;
     const map = MAPS[game.player.map];
@@ -1419,9 +1507,9 @@
       for (let step = 1; step <= (npc.sight || 3); step++) {
         const x = npc.x + d[0] * step;
         const y = npc.y + d[1] * step;
-        if (blocked(map, x, y) && !(game.player.x === x && game.player.y === y)) break;
+        if (losBlocked(map, x, y)) break;
         if (game.player.x === x && game.player.y === y) {
-          startTrainerEncounter(npc);
+          beginTrainerSpot(npc);
           return;
         }
       }
@@ -1663,9 +1751,13 @@
         else openChart();
       });
     } else if (battle.menu === "fight") {
+      ensureUses(ally);
       (ally.moves && ally.moves.length ? ally.moves : movesFor(ally.z, ally.level)).forEach(function (id) {
-        addMoveBtn(id, function () { useMove(id); });
+        addMoveBtn(id, function () { useMove(id); }, ally);
       });
+      if (allMovesEmpty(ally)) {
+        addMoveBtn("collision", function () { useMove("collision"); }, ally);
+      }
       addBattleBtn("Back", function () { battle.menu = "main"; renderBattle(); });
     } else if (battle.menu === "party") {
       game.party.forEach(function (m, i) {
@@ -1700,16 +1792,18 @@
     return "Power " + move.power;
   }
 
-  function addMoveBtn(id, fn) {
+  function addMoveBtn(id, fn, mon) {
     const move = MOVES[id];
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "pq-move-btn";
     btn.setAttribute("data-move", id);
+    const left = mon ? remainingUses(mon, id) : maxUsesFor(id);
+    if (id !== "collision" && left <= 0) btn.disabled = true;
     if (!move) {
       btn.textContent = id;
     } else {
-      btn.innerHTML = "<strong>" + move.name + "</strong><small>" + moveBadge(move) + " " + movePowerLabel(move) + " · Acc " + move.acc + "</small>";
+      btn.innerHTML = "<strong>" + move.name + "</strong><small>" + moveBadge(move) + " " + movePowerLabel(move) + " · Acc " + move.acc + " · " + (mon ? usesLabel(mon, id) : (maxUsesFor(id) === Infinity ? "∞" : maxUsesFor(id) + "/" + maxUsesFor(id))) + "</small>";
     }
     btn.addEventListener("click", fn);
     ui.battleMenu.appendChild(btn);
@@ -1753,10 +1847,10 @@
     const def = dSt.def * (1 + 0.3 * (defBuff || 0));
     let dmg = Math.floor((((2 * attacker.level) / 5 + 2) * move.power * atk / Math.max(1, def)) / 50) + 2;
     const propMove = move.kind === "prop";
-    if (propMove ? move.type === aEl.prop : move.type === aEl.type) dmg = Math.floor(dmg * 1.25);
-    const mult = propMove
+    if (!move.neutral && (propMove ? move.type === aEl.prop : move.type === aEl.type)) dmg = Math.floor(dmg * 1.25);
+    const mult = move.neutral ? 1 : (propMove
       ? ((PROP_CHART[move.type] && PROP_CHART[move.type][dEl.prop]) || 1)
-      : typeMult(move.type, dEl.type);
+      : typeMult(move.type, dEl.type));
     dmg = Math.floor(dmg * mult);
     dmg = Math.floor(dmg * (0.85 + Math.random() * 0.15));
     return { dmg: Math.max(1, dmg), mult: mult };
@@ -1764,10 +1858,14 @@
 
   function useMove(id) {
     if (battle.busy) return;
-    battle.busy = true;
     const ally = game.party[battle.allyIndex];
+    ensureUses(ally);
+    if (id !== "collision" && remainingUses(ally, id) <= 0) return;
+    if (id === "collision" && !allMovesEmpty(ally)) return;
+    battle.busy = true;
     const foe = battle.foe;
     const move = MOVES[id];
+    if (id !== "collision") ally.uses[id] = Math.max(0, remainingUses(ally, id) - 1);
     const aSt = statsAt(ally.z, ally.level);
     const fSt = statsAt(foe.z, foe.level);
     const playerFirst = aSt.spd >= fSt.spd;
@@ -2010,7 +2108,7 @@
       "<div class=\"pq-badge-row\">" + typeBadge(el.type) + propBadge(el.prop) + "</div>" +
       "<p>" + enLabel(el) + "</p>" +
       "<p>HP " + (st.maxHp || st.hp) + " · Atk " + st.atk + " · Def " + st.def + " · Spd " + st.spd + (mon ? " · Lv " + mon.level : "") + "</p>" +
-      moveListHtml(moveIds) +
+      moveListHtml(moveIds, mon) +
       "<p>" + (FACTS[z] || (el.name + " is element " + z + " on the periodic table.")) + "</p></div>";
   }
 
@@ -2031,11 +2129,12 @@
     return "Electronegativity: " + Number(el.en).toFixed(2);
   }
 
-  function moveListHtml(ids) {
+  function moveListHtml(ids, mon) {
     return "<ul class=\"pq-move-list\">" + (ids || []).map(function (id) {
       const move = MOVES[id];
       if (!move) return "<li>" + id + "</li>";
-      return "<li><strong>" + move.name + "</strong> " + moveBadge(move) + " · " + movePowerLabel(move) + " · Acc " + move.acc + "</li>";
+      const uses = mon ? usesLabel(mon, id) : (maxUsesFor(id) === Infinity ? "∞" : maxUsesFor(id) + "/" + maxUsesFor(id));
+      return "<li><strong>" + move.name + "</strong> " + moveBadge(move) + " · " + movePowerLabel(move) + " · Acc " + move.acc + " · Uses " + uses + "</li>";
     }).join("") + "</ul>";
   }
 
@@ -2110,7 +2209,7 @@
       "<div class=\"pq-badge-row\">" + typeBadge(el.type) + propBadge(el.prop) + "</div></div></div>" +
       "<p>HP " + mon.hp + " / " + mon.maxHp + "</p>" + hpBarHtml(mon) +
       "<p>Attack " + st.atk + " · Defense " + st.def + " · Speed " + st.spd + "</p>" +
-      "<h3>Moves</h3>" + moveListHtml(mon.moves) +
+      "<h3>Moves</h3>" + moveListHtml(mon.moves, mon) +
       "<div class=\"pq-actions\">" + actions + "</div>";
     document.getElementById("pq-party-back").addEventListener("click", renderPartyScreen);
     const leadBtn = document.getElementById("pq-set-lead");
@@ -2414,6 +2513,10 @@
         moving.py = moving.sy + (moving.ty - moving.sy) * k;
         if (k >= 1) finishMove();
       }
+    } else if (mode === "alert" && trainerAlert && animT >= trainerAlert.until) {
+      const npc = trainerAlert.npc;
+      trainerAlert = null;
+      startTrainerEncounter(npc);
     }
   }
 
@@ -2444,7 +2547,7 @@
         starter: game && game.flags.starter,
         capsules: game && game.inventory.glassware ? game.inventory.glassware.beaker : 0,
         glassware: game && game.inventory.glassware ? clone(game.inventory.glassware) : emptyGlassware(),
-        party: game && game.party.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level, xp: m.xp, moves: (m.moves || []).slice() }; }),
+        party: game && game.party.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level, xp: m.xp, moves: (m.moves || []).slice(), uses: m.uses ? clone(m.uses) : {} }; }),
         box: game && game.box.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level, xp: m.xp, moves: (m.moves || []).slice() }; }),
         caught: game && game.index.caught.slice(),
         gateCleared: game && game.flags.gateCleared,
@@ -2454,11 +2557,14 @@
         gymTrainers: game && game.flags.gymTrainers,
         gymWon: game && game.flags.gymWon,
         badges: game && game.badges.slice(),
-        battle: battle && { kind: battle.kind, foe: battle.foe.z, foeHp: battle.foe.hp, log: battle.log }
+        battle: battle && { kind: battle.kind, foe: battle.foe.z, foeHp: battle.foe.hp, log: battle.log },
+        alert: trainerAlert && trainerAlert.npc ? trainerAlert.npc.id : null,
+        dir: game && game.player.dir
       };
     },
     newGame: startNewGame,
     pickStarter: pickStarter,
+    step: function (dir) { tryMove(dir); },
     warp: function (map, x, y, dir) {
       if (!game) return;
       game.player.map = map;
@@ -2530,6 +2636,16 @@
       setStatus();
     },
     heal: healParty,
+    setMoveUses: function (moveId, remaining) {
+      if (!game || !game.party[0]) return;
+      ensureUses(game.party[0]);
+      game.party[0].uses[moveId] = remaining;
+    },
+    drainAllUses: function () {
+      if (!game || !game.party[0]) return;
+      ensureUses(game.party[0]);
+      game.party[0].moves.forEach(function (id) { game.party[0].uses[id] = 0; });
+    },
     giveCapsules: function (n) { if (game) game.inventory.glassware.beaker = n; },
     giveGlassware: function (counts) {
       if (!game) return;

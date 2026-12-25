@@ -504,6 +504,11 @@
   min-height: 42px;
 }
 
+.pq-move-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .pq-move-btn small {
   display: flex;
   flex-wrap: wrap;
