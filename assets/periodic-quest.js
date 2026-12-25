@@ -829,7 +829,7 @@
     setTile(rows, 16, 3, "S");
     return {
       id: "gym",
-      name: "Bohr's Orbital Gym",
+      name: "Tsarnix's Orbital Gym",
       w: 20, h: 16, tiles: rows, indoor: true,
       warps: [
         { x: 9, y: 14, to: "route2", tx: 21, ty: 8, dir: "down" },
@@ -839,7 +839,7 @@
         { id: "kai", name: "Honor Roll Kai", x: 10, y: 12, pal: "studentA", trainer: true, gym: true, dir: "down", sight: 2, team: [[5, 7], [10, 7]], lines: ["Honor Roll Kai: Pop quiz first. Then boron and neon take the stage."], tip: "Electron shells fill from the inside out. Neon keeps a full outer shell." },
         { id: "gymmaya", name: "Quiz Bowl Maya", x: 10, y: 9, pal: "studentB", trainer: true, gym: true, dir: "down", sight: 2, team: [[7, 7], [15, 8]], lines: ["Quiz Bowl Maya: Lightning round! Nitrogen and phosphorus, go!"], tip: "Electronegativity rises toward fluorine. Nitrogen holds a tight triple bond." },
         { id: "devon", name: "Lab TA Devon", x: 10, y: 6, pal: "studentA", trainer: true, gym: true, dir: "down", sight: 2, team: [[20, 8], [26, 8]], lines: ["Lab TA Devon: Office hours are over. Calcium and iron, suit up."], tip: "Calcium is a Group 2 metal with two valence electrons. Iron is magnetic." },
-        { id: "bohr", name: "Leader Bohr", x: 10, y: 3, pal: "leader", leader: true },
+        { id: "bohr", name: "Leader Tsarnix", x: 10, y: 3, pal: "leader", leader: true },
         { id: "tease", name: "Lab Aide", x: 15, y: 13, pal: "aide", tease: true }
       ]
     };
@@ -1054,7 +1054,8 @@
   }
 
   function spriteSrc(key) {
-    return window.PQ_SPRITES && window.PQ_SPRITES[key] ? window.PQ_SPRITES[key] : "";
+    const spriteKey = key === "tsarnix" ? "bohr" : key;
+    return window.PQ_SPRITES && window.PQ_SPRITES[spriteKey] ? window.PQ_SPRITES[spriteKey] : "";
   }
 
   function applyDomSprites() {
@@ -1075,7 +1076,7 @@
     const src = key ? spriteSrc(key) : "";
     if (src) {
       ui.dialoguePortrait.src = src;
-      ui.dialoguePortrait.alt = key === "carneal" ? "Mr. Carneal" : key === "bohr" ? "Leader Bohr" : "";
+      ui.dialoguePortrait.alt = key === "carneal" ? "Mr. Carneal" : (key === "bohr" || key === "tsarnix") ? "Leader Tsarnix" : "";
       ui.dialoguePortrait.hidden = false;
     } else {
       ui.dialoguePortrait.removeAttribute("src");
@@ -1258,9 +1259,9 @@
       } else if (game.player.map === "route1") {
         showDialogue(["Spectrometer Barrier ahead.", "Solve the ion, valence, and octet lock to reach Route 2: Periodic Ridge."]);
       } else if (game.player.map === "route2") {
-        showDialogue(["Periodic Trends Gate ahead.", "Answer questions about electronegativity, families, and atomic radius to reach Bohr's Orbital Gym."]);
+        showDialogue(["Periodic Trends Gate ahead.", "Answer questions about electronegativity, families, and atomic radius to reach Tsarnix's Orbital Gym."]);
       } else if (game.player.map === "gym") {
-        showDialogue([game.flags.gymWon ? "Region 2: Periodic Plains is still being charted. Come back soon!" : "Clear the three Gym Trainers, then challenge Leader Bohr."], null, game.flags.gymWon ? null : "bohr");
+        showDialogue([game.flags.gymWon ? "Region 2: Periodic Plains is still being charted. Come back soon!" : "Clear the three Gym Trainers, then challenge Leader Tsarnix."], null, game.flags.gymWon ? null : "bohr");
       } else {
         showDialogue(["Element Town notice: Route 1 grass is lively today."]);
       }
@@ -1321,11 +1322,11 @@
     }
     if (npc.leader) {
       if (game.flags.gymWon) {
-        showDialogue(["Leader Bohr: The Orbital Badge suits you. Study Region 2 when it arrives."], null, "bohr");
+        showDialogue(["Leader Tsarnix: The Orbital Badge suits you. Study Region 2 when it arrives."], null, "bohr");
       } else if (!game.flags.gymTrainers.kai || !game.flags.gymTrainers.maya || !game.flags.gymTrainers.devon) {
-        showDialogue(["Leader Bohr: Defeat Kai, Maya, and Devon before you challenge me."], null, "bohr");
+        showDialogue(["Leader Tsarnix: Defeat Kai, Maya, and Devon before you challenge me."], null, "bohr");
       } else {
-        showDialogue(["Leader Bohr: Show me how well you know atomic structure in battle!"], function () {
+        showDialogue(["Leader Tsarnix: Show me how well you know atomic structure in battle!"], function () {
           startBattle({ kind: "leader", team: [makeCreature(18, 8), makeCreature(14, 9), makeCreature(29, 10)] });
         }, "bohr");
       }
@@ -1335,7 +1336,7 @@
       showDialogue([
         game.flags.gymWon
           ? "A trail marker points east: Region 2, Periodic Plains — coming soon."
-          : "Beat Leader Bohr to earn the Orbital Badge."
+          : "Beat Leader Tsarnix to earn the Orbital Badge."
       ]);
       return;
     }
@@ -1488,7 +1489,7 @@
         showDialogue(lines, function () { saveGame(false); setStatus(); });
       } else if (puzzleKind === "trends") {
         game.flags.trendsGateCleared = true;
-        showDialogue(["The Periodic Trends Gate opens!", "Bohr's Orbital Gym is ahead."], function () { saveGame(false); });
+        showDialogue(["The Periodic Trends Gate opens!", "Tsarnix's Orbital Gym is ahead."], function () { saveGame(false); });
       } else if (puzzleNpc) {
         game.flags.gymQuiz[puzzleNpc.id] = true;
         const npc = puzzleNpc;
@@ -1597,7 +1598,7 @@
       trainerId: opts.trainerId || null,
       trainerName: opts.trainerName || null,
       tip: opts.tip || null,
-      log: opts.kind === "wild" ? "A wild element appeared!" : (opts.kind === "trainer" ? (opts.trainerName + " sent out an element!") : "Leader Bohr sent out an element!"),
+      log: opts.kind === "wild" ? "A wild element appeared!" : (opts.kind === "trainer" ? (opts.trainerName + " sent out an element!") : "Leader Tsarnix sent out an element!"),
       menu: "main",
       busy: false,
       defBuff: 0,
@@ -1918,7 +1919,7 @@
     if (result === "win" && kind === "leader") {
       game.flags.gymWon = true;
       game.badges[0] = true;
-      const gymLines = ["Leader Bohr: Excellent!", "You earned the Orbital Badge."];
+      const gymLines = ["Leader Tsarnix: Excellent!", "You earned the Orbital Badge."];
       if (!game.flags.gymFlaskGiven) {
         game.flags.gymFlaskGiven = true;
         game.inventory.glassware.volumetric_flask += 1;
@@ -2506,6 +2507,7 @@
     movesFor: movesFor,
     talkCarneal: function () { talk({ id: "carneal" }); },
     talkBohr: function () { talk({ id: "bohr", leader: true }); },
+    talkTsarnix: function () { talk({ id: "bohr", leader: true }); },
     talkNpc: function (id) {
       if (!game) return;
       const map = MAPS[game.player.map];
