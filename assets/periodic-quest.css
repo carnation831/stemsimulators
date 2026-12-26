@@ -831,30 +831,25 @@
 .pq-ab .b-btn { background: #9f1239; }
 
 .pq-hud-bar {
-  position: absolute;
-  left: 0.35rem;
-  right: 0.35rem;
-  bottom: 0.35rem;
-  z-index: 6;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.28rem;
-  pointer-events: none;
+  max-width: 768px;
+  margin: 0.4rem auto 0;
 }
 
 .pq-hud-bar[hidden] { display: none !important; }
 
 .pq-hud-bar button {
-  pointer-events: auto;
-  min-height: 30px;
-  padding: 0.12rem 0.2rem;
+  min-height: 32px;
+  padding: 0.16rem 0.2rem;
   border-radius: 8px;
   border: 2px solid #1e3a8a;
-  background: rgba(255, 255, 255, 0.94);
+  background: #fff;
   color: #1e3a8a;
   font-family: inherit;
   font-weight: 800;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   cursor: pointer;
 }
 
@@ -1004,10 +999,8 @@
     font-size: 0.72rem;
   }
   .pq-hud-bar {
-    left: 0.25rem;
-    right: 0.25rem;
-    bottom: 0.25rem;
     gap: 0.2rem;
+    margin: 0.22rem auto 0;
   }
   .pq-hud-bar button {
     min-height: 28px;
@@ -1068,4 +1061,83 @@
   .pq-chart { font-size: 0.52rem; min-width: 0; }
   .pq-chart th,
   .pq-chart td { padding: 0.1rem 0.04rem; }
+}
+
+@media (max-width: 640px) {
+  .site-header .header-inner { padding: 0.38rem 0.7rem; }
+  .pq-page {
+    width: calc(100% - 0.35rem);
+    margin: 0.28rem auto 0.7rem;
+  }
+  .pq-intro { margin-bottom: 0.28rem; }
+  .pq-kicker {
+    padding: 0.08rem 0.45rem;
+    font-size: 0.62rem;
+  }
+  .pq-intro h1 {
+    margin: 0.08rem 0 0.1rem;
+    font-size: 1.12rem;
+    line-height: 1.1;
+  }
+  .pq-intro p {
+    font-size: 0.74rem;
+    line-height: 1.25;
+  }
+  .pq-shell {
+    padding: 0.18rem;
+    border-width: 2px;
+    border-radius: 12px;
+  }
+  .pq-stage {
+    max-width: none;
+    min-height: 292px;
+    border-radius: 8px;
+  }
+  .pq-hud-bar {
+    max-width: none;
+    margin: 0.18rem 0 0;
+  }
+  .pq-touch {
+    margin: 0.22rem auto 0.08rem;
+    gap: 0.4rem;
+  }
+  .pq-dpad {
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(3, 42px);
+    gap: 3px;
+  }
+  .pq-dpad button,
+  .pq-ab button {
+    min-width: 42px;
+    min-height: 42px;
+    border-radius: 10px;
+  }
+  .pq-ab {
+    grid-template-columns: 52px 52px;
+    gap: 0.28rem;
+  }
+  .pq-ab .menu-btn { min-height: 34px; }
+  .pq-status {
+    margin: 0.18rem auto 0;
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+  .pq-battle-box {
+    left: 0.28rem;
+    right: 0.28rem;
+    bottom: 0.28rem;
+    padding: 0.28rem;
+  }
+  .pq-battle-log {
+    min-height: 2.55rem;
+    margin-bottom: 0.22rem;
+    font-size: 0.74rem;
+  }
+  .pq-hp {
+    font-size: 0.7rem;
+    padding: 0.18rem 0.32rem;
+  }
+  .pq-hp.ally { bottom: 10.6rem; }
+  .pq-battle-grid button { min-height: 34px; }
+  .pq-overlay { padding: 0.28rem; }
 }
