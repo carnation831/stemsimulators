@@ -197,6 +197,29 @@
   const REGION1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 26, 29];
 
   const GLASSWARE_KEYS = ["beaker", "graduated_cylinder", "erlenmeyer_flask", "volumetric_flask"];
+  const ITEM_KEYS = ["buffer", "catalyst", "inhibitor", "recharge"];
+  const ITEMS = {
+    buffer: { name: "Buffer Solution", article: "a", cost: 25, effect: "Heal 30 HP", badge: "+30 HP", cls: "hp" },
+    catalyst: { name: "Catalyst Vial", article: "a", cost: 35, effect: "+35% Attack", badge: "ATK UP", cls: "atk" },
+    inhibitor: { name: "Inhibitor Gel", article: "an", cost: 35, effect: "+35% Defense", badge: "DEF UP", cls: "def" },
+    recharge: { name: "Ion Recharge", article: "an", cost: 40, effect: "+6 uses", badge: "+6 USES", cls: "uses" }
+  };
+  const SHOP_GLASS = {
+    beaker: 8,
+    graduated_cylinder: 15,
+    erlenmeyer_flask: 22,
+    volumetric_flask: 40
+  };
+  const PICKUPS = [
+    { id: "town_buffer", map: "town", x: 4, y: 13, item: "buffer", ground: "=" },
+    { id: "r1_catalyst", map: "route1", x: 5, y: 8, item: "catalyst", ground: "\"" },
+    { id: "r1_buffer", map: "route1", x: 21, y: 12, item: "buffer", ground: "," },
+    { id: "r2_inhibitor", map: "route2", x: 6, y: 12, item: "inhibitor", ground: "\"" },
+    { id: "r2_recharge", map: "route2", x: 14, y: 6, item: "recharge", ground: "," },
+    { id: "r2_catalyst", map: "route2", x: 10, y: 12, item: "catalyst", ground: "\"" }
+  ];
+  const BATTLE_BEAT_MS = 620;
+  const BATTLE_END_MS = 1600;
   const GLASSWARE = {
     beaker: {
       name: "Beaker",
@@ -435,6 +458,9 @@
     battleLog: document.getElementById("pq-battle-log"),
     battleTap: document.getElementById("pq-battle-tap"),
     battleMenu: document.getElementById("pq-battle-menu"),
+    shop: document.getElementById("pq-shop"),
+    shopCredits: document.getElementById("pq-shop-credits"),
+    shopList: document.getElementById("pq-shop-list"),
     throwPreview: document.getElementById("pq-throw-preview"),
     menuInv: document.getElementById("pq-menu-inv"),
     foeHp: document.getElementById("pq-foe-hp"),
@@ -475,7 +501,6 @@
   let flash = 0;
   let particles = [];
   let pendingA = false;
-  let battleAdvanceLock = 0;
   let pendingB = false;
   let pendingMenu = false;
   let dialoguePortrait = null;
@@ -484,6 +509,28 @@
 
   function emptyGlassware() {
     return { beaker: 0, graduated_cylinder: 0, erlenmeyer_flask: 0, volumetric_flask: 0 };
+  }
+
+  function emptyItems() {
+    return { buffer: 0, catalyst: 0, inhibitor: 0, recharge: 0 };
+  }
+
+  function starterItems() {
+    return { buffer: 1, catalyst: 1, inhibitor: 0, recharge: 0 };
+  }
+
+  function totalItems() {
+    if (!game || !game.inventory || !game.inventory.items) return 0;
+    return ITEM_KEYS.reduce(function (sum, key) {
+      return sum + (game.inventory.items[key] || 0);
+    }, 0);
+  }
+
+  function itemSummary() {
+    if (!game || !game.inventory || !game.inventory.items) return "Battle Items: none yet";
+    return "Battle Items · " + ITEM_KEYS.map(function (key) {
+      return ITEMS[key].name + " " + (game.inventory.items[key] || 0);
+    }).join(" · ");
   }
 
   function totalGlassware() {
@@ -513,6 +560,16 @@
     }
     data.inventory.glassware = next;
     delete data.inventory.capsules;
+    const items = emptyItems();
+    if (data.inventory.items && typeof data.inventory.items === "object") {
+      ITEM_KEYS.forEach(function (key) {
+        items[key] = Math.max(0, parseInt(data.inventory.items[key], 10) || 0);
+      });
+    }
+    data.inventory.items = items;
+    if (typeof data.credits !== "number" || !isFinite(data.credits)) data.credits = 50;
+    data.credits = Math.max(0, Math.floor(data.credits));
+    if (!data.flags.pickupsCollected || typeof data.flags.pickupsCollected !== "object") data.flags.pickupsCollected = {};
     if (!data.flags.trainersDefeated || typeof data.flags.trainersDefeated !== "object") data.flags.trainersDefeated = {};
     if (!data.flags.gymTrainers || typeof data.flags.gymTrainers !== "object") data.flags.gymTrainers = {};
     if (!data.flags.gymQuiz || typeof data.flags.gymQuiz !== "object") data.flags.gymQuiz = {};
@@ -592,6 +649,12 @@
     if (!game) return;
     setTile(MAPS.route1.tiles, 18, 10, game.flags.routeFlaskTaken ? "=" : "L");
     if (MAPS.route2) setTile(MAPS.route2.tiles, 4, 4, game.flags.route2SupplyTaken ? "," : "L");
+    if (!game.flags.pickupsCollected) game.flags.pickupsCollected = {};
+    PICKUPS.forEach(function (spot) {
+      const map = MAPS[spot.map];
+      if (!map) return;
+      setTile(map.tiles, spot.x, spot.y, game.flags.pickupsCollected[spot.id] ? spot.ground : "I");
+    });
   }
 
   function defaultSave() {
@@ -617,11 +680,13 @@
         gymQuiz: {},
         gymWon: false,
         firstWild: false,
-        healedOnce: false
+        healedOnce: false,
+        pickupsCollected: {}
       },
       party: [],
       box: [],
-      inventory: { glassware: emptyGlassware() },
+      inventory: { glassware: emptyGlassware(), items: starterItems() },
+      credits: 80,
       index: { seen: [], caught: [] },
       badges: [false, false, false, false, false, false, false, false, false],
       lastHeal: { map: "lab", x: 10, y: 10 }
@@ -760,6 +825,7 @@
     rect(rows, 10, 6, 4, 10, "=");
     rect(rows, 4, 12, 16, 2, "=");
     setTile(rows, 6, 13, "R");
+    setTile(rows, 4, 13, "I");
     setTile(rows, 18, 13, "S");
     rect(rows, 20, 12, 3, 2, "=");
     setTile(rows, 22, 12, "E");
@@ -811,6 +877,8 @@
     setTile(rows, 22, 8, "S");
     setTile(rows, 15, 8, "S");
     setTile(rows, 18, 10, "L");
+    setTile(rows, 5, 8, "I");
+    setTile(rows, 21, 12, "I");
     return {
       id: "route1",
       name: "Route 1: Atomic Trail",
@@ -851,6 +919,9 @@
     setTile(rows, 22, 8, "E");
     setTile(rows, 22, 9, "E");
     setTile(rows, 4, 4, "L");
+    setTile(rows, 6, 12, "I");
+    setTile(rows, 14, 6, "I");
+    setTile(rows, 10, 12, "I");
     setTile(rows, 18, 10, "R");
     setTile(rows, 19, 7, "S");
     return {
@@ -867,7 +938,8 @@
         { id: "sam", name: "Robotics Club Sam", x: 7, y: 8, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[12, 6], [14, 6]], lines: ["Robotics Club Sam: Circuit check! Magnesium and silicon keep my bots moving."], tip: "Silicon is a semiconductor. Magnesium burns bright when it reacts." },
         { id: "priya", name: "Art Club Priya", x: 12, y: 9, pal: "studentA", trainer: true, dir: "left", sight: 3, team: [[16, 6], [17, 7]], lines: ["Art Club Priya: Watch the palette! Sulfur and chlorine make the boldest colors."], tip: "Sulfur and chlorine both pull electrons. Check the property chart for matchups." },
         { id: "owen", name: "Shop Class Owen", x: 16, y: 8, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[13, 7], [26, 7]], lines: ["Shop Class Owen: Safety goggles on. Aluminum and iron are heavy-duty metals."], tip: "Aluminum wears an oxide coat. Iron is magnetic and strong in alloys." },
-        { id: "ridgeaide", name: "Field Healer", x: 18, y: 11, pal: "aide", heal: true, lines: ["Field Healing Station ready. Your team is fully restored before the gym!"] }
+        { id: "ridgeaide", name: "Field Healer", x: 18, y: 11, pal: "aide", heal: true, lines: ["Field Healing Station ready. Your team is fully restored before the gym!"] },
+        { id: "ridgeshop", name: "Lab Supply Clerk", x: 3, y: 10, pal: "aide", shop: true }
       ],
       encounters: true
     };
@@ -1072,7 +1144,7 @@
     sky.addColorStop(1, "#0f766e");
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-    const pickerOpen = !!(battle && (battle.menu === "glassware" || battle.menu === "fight"));
+    const pickerOpen = !!(battle && (battle.menu === "glassware" || battle.menu === "bag" || battle.menu === "fight"));
     const foePlatY = pickerOpen ? 142 : 214;
     const allyPlatY = pickerOpen ? 228 : 348;
     const foeY = pickerOpen ? 98 : 162;
@@ -1119,7 +1191,7 @@
 
   /* ---------- UI helpers ---------- */
   function hideAll() {
-    ["title", "dialogue", "starter", "battle", "menu", "party", "index", "chart", "puzzle", "save"].forEach(function (k) {
+    ["title", "dialogue", "starter", "battle", "menu", "party", "index", "chart", "puzzle", "save", "shop"].forEach(function (k) {
       if (ui[k]) ui[k].hidden = true;
     });
   }
@@ -1130,7 +1202,7 @@
       return;
     }
     const caught = game.index.caught.length;
-    ui.status.textContent = MAPS[game.player.map].name + " · Glassware " + totalGlassware() + " · Caught " + caught + "/22 · Badge " + (game.badges[0] ? "Orbital" : "none");
+    ui.status.textContent = MAPS[game.player.map].name + " · Glassware " + totalGlassware() + " · Items " + totalItems() + " · Credits " + (game.credits || 0) + " · Caught " + caught + "/22 · Badge " + (game.badges[0] ? "Orbital" : "none");
   }
 
   function spriteSrc(key) {
@@ -1280,14 +1352,16 @@
     markCaught(z);
     game.inventory.glassware = emptyGlassware();
     game.inventory.glassware.beaker = 8;
+    game.inventory.items = starterItems();
+    if (typeof game.credits !== "number") game.credits = 80;
     game.flags.capsulesGiven = true;
     game.flags.glasswareGiven = true;
     ui.starter.hidden = true;
     setStatus();
     showDialogue([
       ELEMENTS[z].name + " joined your team!",
-      "Take these 8 Beakers and your Periodic Table.",
-      "Beakers are starter Lab Glassware. Better glassware catches more reliably.",
+      "Take these 8 Beakers, 1 Buffer Solution, 1 Catalyst Vial, and your Periodic Table.",
+      "Beakers are starter Lab Glassware. Battle Items go in your Bag.",
       "The table tracks all 118 elements. Region 1 has 22 you can meet now.",
       "Heal at a Recharger, then explore Element Town and Route 1."
     ], function () { saveGame(false); }, "carneal");
@@ -1333,6 +1407,16 @@
       collectSupply(map.id);
       return;
     }
+    const pickup = pickupAt(map.id, f.x, f.y);
+    if (pickup) {
+      collectPickup(pickup);
+      return;
+    }
+    const herePickup = pickupAt(map.id, game.player.x, game.player.y);
+    if (herePickup) {
+      collectPickup(herePickup);
+      return;
+    }
     if (t === "S") {
       if (game.player.map === "route1" && f.x === 15) {
         showDialogue(["Atomic Structure Checkpoint ahead.", "Answer three questions about protons, neutrons, electrons, and mass number."]);
@@ -1370,6 +1454,10 @@
         }
         showDialogue(lines, null, "carneal");
       }
+      return;
+    }
+    if (npc.shop) {
+      openShop();
       return;
     }
     if (npc.labtech) {
@@ -1456,6 +1544,100 @@
       "You found a glowing Lab Supply!",
       "Inside is 1 Volumetric Flask. Catch rate 2.6x."
     ], function () { saveGame(false); });
+  }
+
+  function pickupAt(mapId, x, y) {
+    if (!game) return null;
+    if (!game.flags.pickupsCollected) game.flags.pickupsCollected = {};
+    for (let i = 0; i < PICKUPS.length; i++) {
+      const spot = PICKUPS[i];
+      if (spot.map === mapId && spot.x === x && spot.y === y && !game.flags.pickupsCollected[spot.id]) return spot;
+    }
+    return null;
+  }
+
+  function collectPickup(spot) {
+    if (!spot || !game) return;
+    if (!game.flags.pickupsCollected) game.flags.pickupsCollected = {};
+    if (game.flags.pickupsCollected[spot.id]) {
+      showDialogue(["The item crate is empty."]);
+      return;
+    }
+    if (!game.inventory.items) game.inventory.items = emptyItems();
+    game.flags.pickupsCollected[spot.id] = true;
+    game.inventory.items[spot.item] = (game.inventory.items[spot.item] || 0) + 1;
+    const map = MAPS[spot.map];
+    if (map) setTile(map.tiles, spot.x, spot.y, spot.ground);
+    setStatus();
+    const spec = ITEMS[spot.item];
+    showDialogue(["Found " + spec.article + " " + spec.name + "! Added to Bag."], function () { saveGame(false); });
+  }
+
+  function openShop() {
+    if (!game) return;
+    mode = "shop";
+    hideAll();
+    renderShop();
+    if (ui.shop) ui.shop.hidden = false;
+  }
+
+  function closeShop() {
+    if (ui.shop) ui.shop.hidden = true;
+    mode = "overworld";
+    setStatus();
+  }
+
+  function renderShop() {
+    if (!ui.shopList) return;
+    if (ui.shopCredits) ui.shopCredits.textContent = "Lab Credits: " + (game.credits || 0);
+    ui.shopList.innerHTML = "";
+    function addRow(label, detail, cost, fn) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pq-shop-btn";
+      btn.disabled = (game.credits || 0) < cost;
+      btn.innerHTML = "<strong>" + label + "</strong><small>" + detail + " · " + cost + " credits</small>";
+      btn.addEventListener("click", fn);
+      ui.shopList.appendChild(btn);
+    }
+    ITEM_KEYS.forEach(function (key) {
+      const spec = ITEMS[key];
+      addRow(spec.name, spec.effect, spec.cost, function () { buyShopItem(key); });
+    });
+    GLASSWARE_KEYS.forEach(function (key) {
+      const spec = GLASSWARE[key];
+      addRow(spec.name, spec.rateLabel + " catch", SHOP_GLASS[key], function () { buyShopGlass(key); });
+    });
+  }
+
+  function buyShopItem(key) {
+    const spec = ITEMS[key];
+    if (!spec) return;
+    if ((game.credits || 0) < spec.cost) {
+      showDialogue(["Not enough Lab Credits."], openShop);
+      return;
+    }
+    game.credits -= spec.cost;
+    if (!game.inventory.items) game.inventory.items = emptyItems();
+    game.inventory.items[key] = (game.inventory.items[key] || 0) + 1;
+    saveGame(false);
+    setStatus();
+    renderShop();
+  }
+
+  function buyShopGlass(key) {
+    const spec = GLASSWARE[key];
+    const cost = SHOP_GLASS[key];
+    if (!spec || !cost) return;
+    if ((game.credits || 0) < cost) {
+      showDialogue(["Not enough Lab Credits."], openShop);
+      return;
+    }
+    game.credits -= cost;
+    game.inventory.glassware[key] = (game.inventory.glassware[key] || 0) + 1;
+    saveGame(false);
+    setStatus();
+    renderShop();
   }
 
   function trainerDefeated(id) {
@@ -1662,6 +1844,11 @@
       collectSupply(map.id);
       return;
     }
+    const steppedPickup = pickupAt(map.id, game.player.x, game.player.y);
+    if (steppedPickup) {
+      collectPickup(steppedPickup);
+      return;
+    }
     if (map.encounters && tileAt(map, game.player.x, game.player.y) === "\"") {
       if (!game.flags.starter) return;
       let chance = 0.16;
@@ -1705,13 +1892,19 @@
       trainerName: opts.trainerName || null,
       tip: opts.tip || null,
       log: "",
-      menu: "text",
-      busy: true,
+      menu: "main",
+      busy: false,
       waiting: false,
       queue: [],
       afterQueue: null,
+      timer: null,
       defBuff: 0,
       atkBuff: 0,
+      itemAtk: 0,
+      itemDef: 0,
+      recapPlayer: null,
+      recapFoe: null,
+      recapNote: "",
       lunge: null,
       hit: null,
       throwId: null,
@@ -1719,61 +1912,32 @@
     };
     battle.foe = battle.foes[0];
     markSeen(battle.foe.z);
-    const intro = opts.kind === "wild" ? "A wild element appeared!" : (opts.kind === "trainer" ? (opts.trainerName + " sent out an element!") : "Leader Tsarnix sent out an element!");
-    queueBattle([intro], function () {
-      battle.menu = "main";
-      battle.busy = false;
-      renderBattle();
-    });
-  }
-
-  function queueBattle(messages, after) {
-    if (!battle) return;
-    battle.queue = (messages || []).slice();
-    battle.afterQueue = after || null;
-    battle.busy = true;
-    battle.waiting = false;
-    battle.menu = "text";
-    showNextBattleMessage();
-  }
-
-  function showNextBattleMessage() {
-    if (!battle) return;
-    if (!battle.queue.length) {
-      battle.waiting = false;
-      const after = battle.afterQueue;
-      battle.afterQueue = null;
-      if (after) after();
-      else {
-        battle.busy = false;
-        battle.menu = "main";
-        renderBattle();
-      }
-      return;
-    }
-    const msg = battle.queue.shift();
-    if (typeof msg === "string") battle.log = msg;
-    else {
-      if (msg.apply) msg.apply();
-      battle.log = msg.text;
-    }
-    battle.waiting = true;
-    battle.busy = true;
-    battle.menu = "text";
-    battleAdvanceLock = Date.now();
+    battle.recapNote = opts.kind === "wild" ? "A wild element appeared!" : (opts.kind === "trainer" ? (opts.trainerName + " sent out an element!") : "Leader Tsarnix sent out an element!");
+    battle.log = battle.recapNote;
     renderBattle();
   }
 
-  function advanceBattleText() {
-    if (!battle || !battle.waiting) return;
-    const now = Date.now();
-    if (now - battleAdvanceLock < 280) return;
-    battleAdvanceLock = now;
-    battle.waiting = false;
-    battle.lunge = null;
-    battle.hit = null;
-    showNextBattleMessage();
+  function battleLater(ms, fn) {
+    if (!battle) return;
+    if (battle.timer) clearTimeout(battle.timer);
+    battle.busy = true;
+    battle.menu = battle.menu === "main" || battle.menu === "fight" || battle.menu === "bag" || battle.menu === "party" || battle.menu === "glassware" ? "text" : battle.menu;
+    renderBattle();
+    battle.timer = setTimeout(function () {
+      if (!battle) return;
+      battle.timer = null;
+      fn();
+    }, ms);
   }
+
+  function clearBattleTimer() {
+    if (battle && battle.timer) {
+      clearTimeout(battle.timer);
+      battle.timer = null;
+    }
+  }
+
+  function advanceBattleText() {}
 
   function firstHealthy() {
     for (let i = 0; i < game.party.length; i++) if (game.party[i].hp > 0) return i;
@@ -1785,6 +1949,45 @@
     return r < 0.25 ? "crit" : r < 0.5 ? "low" : "";
   }
 
+  function escHtml(text) {
+    return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function formatMult(mult) {
+    if (Math.abs(mult - 2) < 0.01) return "2×";
+    if (Math.abs(mult - 0.5) < 0.01) return "0.5×";
+    if (Math.abs(mult - 1.5) < 0.01) return "1.5×";
+    if (Math.abs(mult - 0.7) < 0.01) return "0.7×";
+    if (Math.abs(mult - 1) < 0.01) return "1×";
+    return (Math.round(mult * 10) / 10) + "×";
+  }
+
+  function effBadge(mult) {
+    if (mult > 1) return { cls: "super", label: "SUPER EFFECTIVE " + formatMult(mult) };
+    if (mult < 1) return { cls: "resist", label: "RESISTED " + formatMult(mult) };
+    return { cls: "neutral", label: "NEUTRAL 1×" };
+  }
+
+  function recapLineHtml(line) {
+    if (!line) return "";
+    const badge = line.badge ? " <span class=\"pq-eff-badge " + line.cls + "\">[" + escHtml(line.badge) + "]</span>" : "";
+    return "<div class=\"pq-recap-line\">" + escHtml(line.text) + badge + "</div>";
+  }
+
+  function recapPlain(line) {
+    if (!line) return "";
+    return line.text + (line.badge ? " [" + line.badge + "]" : "");
+  }
+
+  function syncBattleLog() {
+    if (!battle) return;
+    const parts = [];
+    if (battle.recapPlayer) parts.push(recapPlain(battle.recapPlayer));
+    if (battle.recapFoe) parts.push(recapPlain(battle.recapFoe));
+    if (battle.recapNote) parts.push(battle.recapNote);
+    battle.log = parts.join(" · ");
+  }
+
   function renderBattle() {
     const foe = battle.foe;
     const ally = game.party[battle.allyIndex];
@@ -1792,13 +1995,18 @@
     const ae = ELEMENTS[ally.z];
     ui.foeHp.innerHTML = fe.name + " Lv" + foe.level + "<div class=\"bar " + hpClass(foe) + "\"><span style=\"width:" + Math.max(0, (foe.hp / foe.maxHp) * 100) + "%\"></span></div>";
     ui.allyHp.innerHTML = ae.name + " Lv" + ally.level + "  " + ally.hp + "/" + ally.maxHp + "<div class=\"bar " + hpClass(ally) + "\"><span style=\"width:" + Math.max(0, (ally.hp / ally.maxHp) * 100) + "%\"></span></div>";
-    ui.battleLog.textContent = battle.log;
-    if (ui.battleTap) ui.battleTap.hidden = !battle.waiting;
+    syncBattleLog();
+    const recapHtml = recapLineHtml(battle.recapPlayer) + recapLineHtml(battle.recapFoe) + (battle.recapNote ? "<div class=\"pq-recap-note\">" + escHtml(battle.recapNote) + "</div>" : "");
+    ui.battleLog.innerHTML = recapHtml || escHtml(battle.log);
+    if (ui.battleTap) ui.battleTap.hidden = true;
     ui.battleMenu.innerHTML = "";
-    ui.battleMenu.hidden = !!battle.waiting;
-    ui.battleMenu.classList.toggle("pq-glass-grid", battle.menu === "glassware");
-    ui.battle.classList.toggle("pq-glass-open", battle.menu === "glassware" || battle.menu === "fight");
-    ui.battle.classList.toggle("pq-battle-waiting", !!battle.waiting);
+    ui.battleMenu.hidden = !!battle.busy;
+    const bagOpen = battle.menu === "bag" || battle.menu === "glassware";
+    ui.battleMenu.classList.toggle("pq-glass-grid", bagOpen);
+    ui.battleMenu.classList.toggle("pq-bag-grid", bagOpen);
+    ui.battle.classList.toggle("pq-glass-open", bagOpen || battle.menu === "fight");
+    ui.battle.classList.toggle("pq-bag-open", bagOpen);
+    ui.battle.classList.remove("pq-battle-waiting");
     if (ui.throwPreview) {
       if (battle.throwId && GLASSWARE[battle.throwId]) {
         ui.throwPreview.hidden = false;
@@ -1808,14 +2016,17 @@
         ui.throwPreview.innerHTML = "";
       }
     }
-    if (battle.busy || battle.waiting) return;
+    if (battle.busy) return;
     if (battle.menu === "main") {
       addBattleBtn("Fight", function () { battle.menu = "fight"; renderBattle(); });
-      addBattleBtn("Glassware", function () { openGlassware(); });
+      addBattleBtn("Bag", function () { openBag(); });
       addBattleBtn("Party", function () { battle.menu = "party"; renderBattle(); });
       addBattleBtn(battle.kind === "wild" ? "Run" : "Chart", function () {
         if (battle.kind === "wild") {
-          queueBattle(["Got away safely!"], function () { endBattle("run"); });
+          battle.recapPlayer = { text: "Got away safely!", badge: "ITEM", cls: "item" };
+          battle.recapFoe = null;
+          battle.recapNote = "";
+          battleLater(BATTLE_END_MS, function () { endBattle("run"); });
         }
         else openChart();
       });
@@ -1833,9 +2044,14 @@
         addBattleBtn(ELEMENTS[m.z].symbol + " " + m.hp + "/" + m.maxHp, function () { switchTo(i); });
       });
       addBattleBtn("Back", function () { battle.menu = "main"; renderBattle(); });
-    } else if (battle.menu === "glassware") {
+    } else if (bagOpen) {
+      addBagLabel("Lab Glassware");
       GLASSWARE_KEYS.forEach(function (key) {
         addGlassBtn(key, function () { tryCatch(key); });
+      });
+      addBagLabel("Battle Items");
+      ITEM_KEYS.forEach(function (key) {
+        addItemBtn(key, function () { useBattleItem(key); });
       });
       const back = document.createElement("button");
       back.type = "button";
@@ -1852,6 +2068,13 @@
     btn.textContent = label;
     btn.addEventListener("click", fn);
     ui.battleMenu.appendChild(btn);
+  }
+
+  function addBagLabel(text) {
+    const label = document.createElement("div");
+    label.className = "pq-bag-label";
+    label.textContent = text;
+    ui.battleMenu.appendChild(label);
   }
 
   function movePowerLabel(move) {
@@ -1884,22 +2107,33 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "pq-glass-btn";
-    btn.disabled = qty <= 0;
+    btn.disabled = qty <= 0 || battle.kind !== "wild";
     btn.setAttribute("data-glassware", key);
-    btn.innerHTML = spec.svg + "<span><strong>" + spec.name + "</strong><small>" + spec.rateLabel + " catch · " + qty + " left</small></span>";
+    btn.innerHTML = spec.svg + "<span><strong>" + spec.name + "</strong><small>" + (battle.kind === "wild" ? spec.rateLabel + " catch · " + qty + " left" : "Wild catches only") + "</small></span>";
     btn.addEventListener("click", fn);
     ui.battleMenu.appendChild(btn);
   }
 
-  function openGlassware() {
-    if (battle.kind !== "wild") {
-      battle.log = "You can only catch wild elements with Lab Glassware.";
-      renderBattle();
-      return;
-    }
-    battle.menu = "glassware";
-    battle.log = "Choose Lab Glassware.";
+  function addItemBtn(key, fn) {
+    const spec = ITEMS[key];
+    const qty = (game.inventory.items && game.inventory.items[key]) || 0;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pq-item-btn";
+    btn.disabled = qty <= 0;
+    btn.setAttribute("data-item", key);
+    btn.innerHTML = "<strong>" + spec.name + "</strong><small>" + spec.effect + " · " + qty + " left</small>";
+    btn.addEventListener("click", fn);
+    ui.battleMenu.appendChild(btn);
+  }
+
+  function openBag() {
+    battle.menu = "bag";
     renderBattle();
+  }
+
+  function openGlassware() {
+    openBag();
   }
 
   function typeMult(atkType, defType) {
@@ -1912,8 +2146,11 @@
     const dEl = ELEMENTS[defender.z];
     const aSt = statsAt(attacker.z, attacker.level);
     const dSt = statsAt(defender.z, defender.level);
-    const atk = aSt.atk * (1 + 0.3 * (atkBuff || 0));
-    const def = dSt.def * (1 + 0.3 * (defBuff || 0));
+    const ally = battle ? game.party[battle.allyIndex] : null;
+    const itemAtk = battle && attacker === ally ? (battle.itemAtk || 0) : 0;
+    const itemDef = battle && defender === ally ? (battle.itemDef || 0) : 0;
+    const atk = aSt.atk * (1 + 0.3 * (atkBuff || 0) + 0.35 * itemAtk);
+    const def = dSt.def * (1 + 0.3 * (defBuff || 0) + 0.35 * itemDef);
     let dmg = Math.floor((((2 * attacker.level) / 5 + 2) * move.power * atk / Math.max(1, def)) / 50) + 2;
     const propMove = move.kind === "prop";
     if (!move.neutral && (propMove ? move.type === aEl.prop : move.type === aEl.type)) dmg = Math.floor(dmg * 1.25);
@@ -1925,122 +2162,146 @@
     return { dmg: Math.max(1, dmg), mult: mult };
   }
 
-  function actorMessages(who, ally, foe, move, foeMove) {
-    const msgs = [];
-    if (who === "ally") {
-      msgs.push({
-        text: ELEMENTS[ally.z].name + " used " + move.name + "!",
-        apply: function () { battle.lunge = "ally"; battle.hit = null; }
-      });
-      if (move.buff === "atk") {
-        msgs.push({
-          text: "Attack rose.",
-          apply: function () { battle.atkBuff = Math.min(2, battle.atkBuff + 1); }
-        });
-      } else if (move.buff === "def") {
-        msgs.push({
-          text: "Defense rose.",
-          apply: function () { battle.defBuff = Math.min(2, battle.defBuff + 1); }
-        });
-      } else {
-        msgs.push({
-          text: "",
-          apply: function () {
-            const hit = damage(ally, foe, move, battle.atkBuff, 0);
-            foe.hp = Math.max(0, foe.hp - hit.dmg);
-            battle.hit = "foe";
-            this.text = (hit.mult > 1 ? "Strong matchup! " : hit.mult < 1 ? "Weak matchup. " : "") + hit.dmg + " damage.";
-          }
-        });
-      }
-    } else if (foe.hp > 0) {
-      const foeName = (battle.kind === "wild" ? "Wild " : "") + ELEMENTS[foe.z].name;
-      msgs.push({
-        text: foeName + " used " + foeMove.name + "!",
-        apply: function () { battle.lunge = "foe"; battle.hit = null; }
-      });
-      if (foeMove.buff) {
-        msgs.push({ text: ELEMENTS[foe.z].name + " boosted itself." });
-      } else {
-        msgs.push({
-          text: "",
-          apply: function () {
-            const hit = damage(foe, ally, foeMove, 0, battle.defBuff);
-            ally.hp = Math.max(0, ally.hp - hit.dmg);
-            battle.hit = "ally";
-            this.text = (hit.mult > 1 ? "Strong matchup! " : hit.mult < 1 ? "Weak matchup. " : "") + hit.dmg + " damage.";
-          }
-        });
-      }
+  function resolveAllyMove(ally, foe, move) {
+    battle.lunge = "ally";
+    battle.hit = null;
+    battle.recapFoe = battle.recapFoe;
+    const name = ELEMENTS[ally.z].name;
+    if (move.acc < 100 && Math.random() * 100 >= move.acc) {
+      battle.recapPlayer = { text: name + " used " + move.name + " → missed.", badge: "MISS", cls: "miss" };
+      return;
     }
-    return msgs;
+    if (move.buff === "atk") {
+      battle.atkBuff = Math.min(2, battle.atkBuff + 1);
+      battle.recapPlayer = { text: name + " used " + move.name + " → Attack rose.", badge: "BUFF", cls: "buff" };
+      return;
+    }
+    if (move.buff === "def") {
+      battle.defBuff = Math.min(2, battle.defBuff + 1);
+      battle.recapPlayer = { text: name + " used " + move.name + " → Defense rose.", badge: "BUFF", cls: "buff" };
+      return;
+    }
+    const hit = damage(ally, foe, move, battle.atkBuff, 0);
+    foe.hp = Math.max(0, foe.hp - hit.dmg);
+    battle.hit = "foe";
+    const badge = effBadge(hit.mult);
+    battle.recapPlayer = { text: name + " used " + move.name + " → " + hit.dmg + " dmg", badge: badge.label, cls: badge.cls };
+  }
+
+  function resolveFoeMove(ally, foe, foeMove) {
+    if (!foeMove || foe.hp <= 0) return;
+    battle.lunge = "foe";
+    battle.hit = null;
+    const foeName = "Foe " + ELEMENTS[foe.z].name;
+    if (foeMove.acc < 100 && Math.random() * 100 >= foeMove.acc) {
+      battle.recapFoe = { text: foeName + " used " + foeMove.name + " → missed.", badge: "MISS", cls: "miss" };
+      return;
+    }
+    if (foeMove.buff) {
+      battle.recapFoe = { text: foeName + " used " + foeMove.name + " → boosted itself.", badge: "BUFF", cls: "buff" };
+      return;
+    }
+    const hit = damage(foe, ally, foeMove, 0, battle.defBuff);
+    ally.hp = Math.max(0, ally.hp - hit.dmg);
+    battle.hit = "ally";
+    const badge = effBadge(hit.mult);
+    battle.recapFoe = { text: foeName + " used " + foeMove.name + " → " + hit.dmg + " dmg", badge: badge.label, cls: badge.cls };
+  }
+
+  function pickFoeMove(foe) {
+    const id = foe.moves[Math.floor(Math.random() * foe.moves.length)];
+    return MOVES[id];
   }
 
   function useMove(id) {
-    if (!battle || battle.busy || battle.waiting) return;
+    if (!battle || battle.busy) return;
     const ally = game.party[battle.allyIndex];
     ensureUses(ally);
     if (id !== "collision" && remainingUses(ally, id) <= 0) return;
     if (id === "collision" && !allMovesEmpty(ally)) return;
     battle.busy = true;
+    battle.menu = "text";
+    battle.recapNote = "";
+    battle.recapPlayer = null;
+    battle.recapFoe = null;
     const foe = battle.foe;
     const move = MOVES[id];
     if (id !== "collision") ally.uses[id] = Math.max(0, remainingUses(ally, id) - 1);
     const aSt = statsAt(ally.z, ally.level);
     const fSt = statsAt(foe.z, foe.level);
     const playerFirst = aSt.spd >= fSt.spd;
-    const foeMoveId = foe.moves[Math.floor(Math.random() * foe.moves.length)];
-    const foeMove = MOVES[foeMoveId];
-    const sequence = playerFirst ? ["ally", "foe"] : ["foe", "ally"];
-    let i = 0;
-    function nextActor() {
-      if (!battle) return;
-      if (ally.hp <= 0 || foe.hp <= 0 || i >= sequence.length) {
+    const foeMove = pickFoeMove(foe);
+    if (playerFirst) {
+      resolveAllyMove(ally, foe, move);
+      renderBattle();
+      if (foe.hp <= 0) {
         afterTurn();
         return;
       }
-      const who = sequence[i++];
-      if (who === "foe" && foe.hp <= 0) {
+      battleLater(BATTLE_BEAT_MS, function () {
+        if (ally.hp > 0 && foe.hp > 0) resolveFoeMove(ally, foe, foeMove);
         afterTurn();
-        return;
-      }
-      queueBattle(actorMessages(who, ally, foe, move, foeMove), nextActor);
+      });
+      return;
     }
-    nextActor();
+    resolveFoeMove(ally, foe, foeMove);
+    renderBattle();
+    if (ally.hp <= 0) {
+      afterTurn();
+      return;
+    }
+    battleLater(BATTLE_BEAT_MS, function () {
+      if (ally.hp > 0 && foe.hp > 0) resolveAllyMove(ally, foe, move);
+      afterTurn();
+    });
   }
 
   function afterTurn() {
+    if (!battle) return;
     const ally = game.party[battle.allyIndex];
     const foe = battle.foe;
+    battle.lunge = null;
+    battle.hit = null;
     if (foe.hp <= 0) {
       const notes = gainXp(ally, 8 + foe.level * 3);
-      const msgs = [ELEMENTS[foe.z].name + " fainted!", ELEMENTS[ally.z].name + " gained XP!"].concat(notes);
+      const creditGain = battle.kind === "leader" ? 40 : battle.kind === "trainer" ? 25 : 10;
+      game.credits = (game.credits || 0) + creditGain;
+      battle.recapNote = ELEMENTS[foe.z].name + " fainted! " + ELEMENTS[ally.z].name + " gained XP! +" + creditGain + " Lab Credits." + (notes.length ? " " + notes.join(" ") : "");
       battle.foeIndex += 1;
+      renderBattle();
       if (battle.foeIndex < battle.foes.length) {
-        battle.foe = battle.foes[battle.foeIndex];
-        markSeen(battle.foe.z);
-        msgs.push("Next foe: " + ELEMENTS[battle.foe.z].name + "!");
-        queueBattle(msgs, function () {
+        battleLater(BATTLE_END_MS, function () {
+          battle.foe = battle.foes[battle.foeIndex];
+          markSeen(battle.foe.z);
+          battle.recapPlayer = null;
+          battle.recapFoe = null;
+          battle.recapNote = "Next foe: " + ELEMENTS[battle.foe.z].name + "!";
           battle.busy = false;
           battle.menu = "main";
           renderBattle();
         });
         return;
       }
-      msgs.push("You won the battle!");
-      queueBattle(msgs, function () { endBattle("win"); });
+      battle.recapNote += " You won the battle!";
+      renderBattle();
+      battleLater(BATTLE_END_MS, function () { endBattle("win"); });
       return;
     }
     if (ally.hp <= 0) {
+      battle.recapNote = ELEMENTS[ally.z].name + " fainted!";
+      renderBattle();
       if (firstHealthyAlive()) {
-        queueBattle([ELEMENTS[ally.z].name + " fainted!", "Choose another partner."], function () {
+        battleLater(BATTLE_END_MS, function () {
+          battle.recapNote = "Choose another partner.";
           battle.busy = false;
           battle.menu = "party";
           renderBattle();
         });
         return;
       }
-      queueBattle([ELEMENTS[ally.z].name + " fainted!", "Your team needs a recharge."], function () { endBattle("lose"); });
+      battle.recapNote += " Your team needs a recharge.";
+      renderBattle();
+      battleLater(BATTLE_END_MS, function () { endBattle("lose"); });
       return;
     }
     battle.busy = false;
@@ -2053,26 +2314,96 @@
   }
 
   function switchTo(i) {
+    if (!battle || battle.busy) return;
     if (game.party[i].hp <= 0) return;
     battle.allyIndex = i;
-    queueBattle(["Go, " + ELEMENTS[game.party[i].z].name + "!"], function () {
-      battle.busy = false;
-      battle.menu = "main";
+    battle.recapPlayer = { text: "Go, " + ELEMENTS[game.party[i].z].name + "!", badge: "ITEM", cls: "item" };
+    battle.recapFoe = null;
+    battle.recapNote = "";
+    battle.busy = false;
+    battle.menu = "main";
+    renderBattle();
+  }
+
+  function useBattleItem(key) {
+    if (!battle || battle.busy) return;
+    const spec = ITEMS[key];
+    if (!spec) return;
+    if (!game.inventory.items) game.inventory.items = emptyItems();
+    const qty = game.inventory.items[key] || 0;
+    if (qty <= 0) return;
+    const ally = game.party[battle.allyIndex];
+    ensureUses(ally);
+    if (key === "buffer" && ally.hp >= ally.maxHp) {
+      battle.recapNote = ELEMENTS[ally.z].name + " is already at full HP.";
       renderBattle();
+      return;
+    }
+    if (key === "catalyst" && battle.itemAtk >= 2) {
+      battle.recapNote = "Attack cannot rise any further.";
+      renderBattle();
+      return;
+    }
+    if (key === "inhibitor" && battle.itemDef >= 2) {
+      battle.recapNote = "Defense cannot rise any further.";
+      renderBattle();
+      return;
+    }
+    if (key === "recharge") {
+      const needs = (ally.moves || []).some(function (id) {
+        return maxUsesFor(id) !== Infinity && remainingUses(ally, id) < maxUsesFor(id);
+      });
+      if (!needs) {
+        battle.recapNote = "Every move already has full uses.";
+        renderBattle();
+        return;
+      }
+    }
+    game.inventory.items[key] = qty - 1;
+    setStatus();
+    battle.busy = true;
+    battle.menu = "text";
+    battle.recapNote = "";
+    battle.recapFoe = null;
+    if (key === "buffer") {
+      const healed = Math.min(30, ally.maxHp - ally.hp);
+      ally.hp += healed;
+      battle.recapPlayer = { text: "Used Buffer Solution → " + ELEMENTS[ally.z].name + " restored " + healed + " HP.", badge: "+30 HP", cls: "hp" };
+    } else if (key === "catalyst") {
+      battle.itemAtk = Math.min(2, battle.itemAtk + 1);
+      battle.recapPlayer = { text: "Used Catalyst Vial → " + ELEMENTS[ally.z].name + " Attack rose.", badge: "ATK UP", cls: "atk" };
+    } else if (key === "inhibitor") {
+      battle.itemDef = Math.min(2, battle.itemDef + 1);
+      battle.recapPlayer = { text: "Used Inhibitor Gel → " + ELEMENTS[ally.z].name + " Defense rose.", badge: "DEF UP", cls: "def" };
+    } else {
+      (ally.moves || []).forEach(function (id) {
+        const max = maxUsesFor(id);
+        if (max === Infinity) return;
+        ally.uses[id] = Math.min(max, remainingUses(ally, id) + 6);
+      });
+      battle.recapPlayer = { text: "Used Ion Recharge → " + ELEMENTS[ally.z].name + " restored move uses.", badge: "+6 USES", cls: "uses" };
+    }
+    renderBattle();
+    const foe = battle.foe;
+    const foeMove = pickFoeMove(foe);
+    battleLater(BATTLE_BEAT_MS, function () {
+      if (ally.hp > 0 && foe.hp > 0) resolveFoeMove(ally, foe, foeMove);
+      afterTurn();
     });
   }
 
   function tryCatch(tierKey) {
     const key = GLASSWARE[tierKey] ? tierKey : "beaker";
     const spec = GLASSWARE[key];
+    if (!battle || battle.busy) return;
     if (battle.kind !== "wild") {
-      battle.log = "You can only catch wild elements with Lab Glassware.";
+      battle.recapNote = "You can only catch wild elements with Lab Glassware.";
       renderBattle();
       return;
     }
     if (!game.inventory.glassware || (game.inventory.glassware[key] || 0) <= 0) {
-      battle.log = "No " + spec.name + "s left.";
-      battle.menu = "glassware";
+      battle.recapNote = "No " + spec.name + "s left.";
+      battle.menu = "bag";
       renderBattle();
       return;
     }
@@ -2085,8 +2416,12 @@
     const chance = Math.min(0.98, base * spec.rate);
     battle.throwId = key;
     battle.throwLabel = "Threw " + spec.article + " " + spec.name + "!";
+    battle.recapPlayer = { text: battle.throwLabel, badge: "CATCH", cls: "catch" };
+    battle.recapFoe = null;
+    battle.recapNote = "";
     setStatus();
-    queueBattle([battle.throwLabel], function () {
+    renderBattle();
+    battleLater(BATTLE_BEAT_MS, function () {
       if (!battle) return;
       if (Math.random() < chance) {
         markCaught(foe.z);
@@ -2094,43 +2429,21 @@
         caught.hp = Math.max(1, caught.hp);
         if (game.party.length < 6) game.party.push(caught);
         else game.box.push(caught);
+        game.credits = (game.credits || 0) + 8;
         battle.throwLabel = "Caught " + ELEMENTS[foe.z].name + " in " + spec.article + " " + spec.name + "!";
-        queueBattle([battle.throwLabel], function () { endBattle("catch"); });
-      } else {
-        const ally = game.party[battle.allyIndex];
-        const fm = MOVES[foe.moves[0]];
-        const msgs = ["The " + spec.name + " could not hold it. " + ELEMENTS[foe.z].name + " broke free!"];
-        if (fm && fm.power) {
-          msgs.push({
-            text: "",
-            apply: function () {
-              const hit = damage(foe, ally, fm, 0, battle.defBuff);
-              ally.hp = Math.max(0, ally.hp - hit.dmg);
-              battle.hit = "ally";
-              this.text = ELEMENTS[foe.z].name + " used " + fm.name + "! " + hit.dmg + " damage.";
-            }
-          });
-        }
-        queueBattle(msgs, function () {
-          battle.throwId = null;
-          battle.throwLabel = "";
-          if (ally.hp <= 0 && !firstHealthyAlive()) {
-            queueBattle(["Your team needs a recharge."], function () { endBattle("lose"); });
-            return;
-          }
-          if (ally.hp <= 0 && firstHealthyAlive()) {
-            queueBattle([ELEMENTS[ally.z].name + " fainted!", "Choose another partner."], function () {
-              battle.busy = false;
-              battle.menu = "party";
-              renderBattle();
-            });
-            return;
-          }
-          battle.busy = false;
-          battle.menu = "main";
-          renderBattle();
-        });
+        battle.recapPlayer = { text: battle.throwLabel, badge: "CATCH", cls: "catch" };
+        battle.recapNote = "+8 Lab Credits.";
+        renderBattle();
+        battleLater(BATTLE_END_MS, function () { endBattle("catch"); });
+        return;
       }
+      const ally = game.party[battle.allyIndex];
+      const fm = MOVES[foe.moves[0]];
+      battle.recapPlayer = { text: "The " + spec.name + " could not hold it. " + ELEMENTS[foe.z].name + " broke free!", badge: "CATCH", cls: "catch" };
+      battle.throwId = null;
+      battle.throwLabel = "";
+      if (fm && fm.power) resolveFoeMove(ally, foe, fm);
+      afterTurn();
     });
   }
 
@@ -2138,6 +2451,7 @@
     const kind = battle && battle.kind;
     const trainerId = battle && battle.trainerId;
     const tip = battle && battle.tip;
+    clearBattleTimer();
     ui.battle.hidden = true;
     battle = null;
     if (result === "win" && kind === "leader") {
@@ -2178,7 +2492,7 @@
     if (!game) return;
     mode = "menu";
     hideAll();
-    if (ui.menuInv) ui.menuInv.textContent = glasswareSummary();
+    if (ui.menuInv) ui.menuInv.textContent = glasswareSummary() + " · " + itemSummary() + " · Lab Credits " + (game.credits || 0);
     ui.menu.hidden = false;
   }
 
@@ -2537,22 +2851,6 @@
   bindHold(document.getElementById("pq-left"), "left");
   bindHold(document.getElementById("pq-right"), "right");
   document.getElementById("pq-btn-a").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingA = true; });
-  function bindBattleAdvance(el) {
-    if (!el) return;
-    el.addEventListener("pointerdown", function (e) {
-      if (!battle || !battle.waiting) return;
-      if (e.target && e.target.closest && e.target.closest("#pq-battle-menu")) return;
-      e.preventDefault();
-      advanceBattleText();
-    });
-    el.addEventListener("click", function (e) {
-      if (!battle || !battle.waiting) return;
-      if (e.target && e.target.closest && e.target.closest("#pq-battle-menu")) return;
-      e.preventDefault();
-      advanceBattleText();
-    });
-  }
-  bindBattleAdvance(document.getElementById("pq-battle"));
   document.getElementById("pq-btn-b").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingB = true; });
   document.getElementById("pq-btn-menu").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingMenu = true; });
 
@@ -2573,6 +2871,8 @@
   document.getElementById("pq-index-close").addEventListener("click", openMenu);
   document.getElementById("pq-chart-close").addEventListener("click", closeChart);
   document.getElementById("pq-save-close").addEventListener("click", closeSavePanel);
+  const shopClose = document.getElementById("pq-shop-close");
+  if (shopClose) shopClose.addEventListener("click", closeShop);
   document.getElementById("pq-save-copy").addEventListener("click", function () {
     ui.saveCode.select();
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ui.saveCode.value);
@@ -2620,12 +2920,12 @@
       else if (mode === "menu" || mode === "index" || mode === "party") { hideAll(); mode = "overworld"; }
       else if (mode === "chart") closeChart();
       else if (mode === "save") closeSavePanel();
+      else if (mode === "shop") closeShop();
       else if (mode === "starter" || mode === "puzzle") { hideAll(); mode = "overworld"; }
     }
     if (consumeA()) {
       if (mode === "title") startNewGame();
       else if (mode === "dialogue") advanceDialogue();
-      else if (mode === "battle") advanceBattleText();
       else if (mode === "overworld") interact();
     }
   }
@@ -2680,6 +2980,9 @@
         starter: game && game.flags.starter,
         capsules: game && game.inventory.glassware ? game.inventory.glassware.beaker : 0,
         glassware: game && game.inventory.glassware ? clone(game.inventory.glassware) : emptyGlassware(),
+        items: game && game.inventory.items ? clone(game.inventory.items) : emptyItems(),
+        credits: game ? (game.credits || 0) : 0,
+        pickupsCollected: game && game.flags.pickupsCollected ? clone(game.flags.pickupsCollected) : {},
         party: game && game.party.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level, xp: m.xp, moves: (m.moves || []).slice(), uses: m.uses ? clone(m.uses) : {} }; }),
         box: game && game.box.map(function (m) { return { z: m.z, hp: m.hp, maxHp: m.maxHp, level: m.level, xp: m.xp, moves: (m.moves || []).slice() }; }),
         caught: game && game.index.caught.slice(),
@@ -2690,7 +2993,7 @@
         gymTrainers: game && game.flags.gymTrainers,
         gymWon: game && game.flags.gymWon,
         badges: game && game.badges.slice(),
-        battle: battle && { kind: battle.kind, foe: battle.foe.z, foeHp: battle.foe.hp, log: battle.log, waiting: !!battle.waiting, menu: battle.menu },
+        battle: battle && { kind: battle.kind, foe: battle.foe.z, foeHp: battle.foe.hp, log: battle.log, waiting: false, busy: !!battle.busy, menu: battle.menu, recapPlayer: battle.recapPlayer, recapFoe: battle.recapFoe, recapNote: battle.recapNote, itemAtk: battle.itemAtk || 0, itemDef: battle.itemDef || 0 },
         alert: trainerAlert && trainerAlert.npc ? trainerAlert.npc.id : null,
         dir: game && game.player.dir
       };
@@ -2819,6 +3122,20 @@
       endBattle("win");
     },
     advanceBattle: advanceBattleText,
+    openBag: function () { if (battle) openBag(); },
+    useItem: function (key) { useBattleItem(key); },
+    giveItem: function (key, n) {
+      if (!game || !ITEMS[key]) return;
+      if (!game.inventory.items) game.inventory.items = emptyItems();
+      game.inventory.items[key] = Math.max(0, n | 0);
+      setStatus();
+    },
+    collectPickup: function (id) {
+      const spot = PICKUPS.filter(function (p) { return p.id === id; })[0];
+      if (spot) collectPickup(spot);
+    },
+    openShop: openShop,
+    buyItem: buyShopItem,
     spritesReady: function () {
       if (!window.PQ_SPRITES || !window.PQArt) return false;
       return ["1", "8", "11", "17", "carneal", "bohr"].every(function (k) {

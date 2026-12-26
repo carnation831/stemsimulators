@@ -518,6 +518,18 @@
       ctx.strokeStyle = "#0f172a";
       ctx.lineWidth = 1.4;
       ctx.stroke();
+    } else if (tile === "I") {
+      tileFloor(ctx, sx, sy, indoor, checker);
+      glow(ctx, sx + 16, sy + 16, 15, "rgba(250,204,21,0.72)");
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(sx + 8, sy + 12, 16, 13);
+      ctx.fillStyle = "#fde68a";
+      ctx.fillRect(sx + 8, sy + 10, 16, 5);
+      ctx.strokeStyle = "#78350f";
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(sx + 8, sy + 10, 16, 15);
+      ctx.fillStyle = "#fff7ed";
+      ctx.fillRect(sx + 14, sy + 15, 4, 6);
     } else {
       tileFloor(ctx, sx, sy, indoor, checker);
     }

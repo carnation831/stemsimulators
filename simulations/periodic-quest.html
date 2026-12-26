@@ -18,7 +18,7 @@
   <title>Periodic Quest | STEM Simulators</title>
   <meta name="description" content="Play Periodic Quest Region 1, an original chemistry RPG. Catch wild elements, solve the spectrometer gate, and earn the Orbital Badge.">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/periodic-quest.css?v=16">
+  <link rel="stylesheet" href="../assets/periodic-quest.css?v=17">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
      data-tag-for-age-treatment="1"></script>
@@ -102,8 +102,7 @@
             <div class="pq-hp foe" id="pq-foe-hp"></div>
             <div class="pq-hp ally" id="pq-ally-hp"></div>
             <div class="pq-battle-box">
-              <p class="pq-battle-log" id="pq-battle-log"></p>
-              <p class="pq-battle-tap" id="pq-battle-tap" hidden>▼ Tap to continue</p>
+              <div class="pq-battle-log" id="pq-battle-log"></div>
               <div class="pq-throw-preview" id="pq-throw-preview" hidden></div>
               <div class="pq-battle-grid" id="pq-battle-menu"></div>
             </div>
@@ -150,6 +149,18 @@
             <h2>Chemistry Gate</h2>
             <p id="pq-puzzle-text"></p>
             <div class="pq-quiz-options" id="pq-puzzle-choices"></div>
+          </div>
+        </div>
+
+        <div class="pq-overlay pq-center" id="pq-shop" hidden>
+          <div class="pq-panel pq-shop-panel">
+            <h2>Lab Supply Shop</h2>
+            <p id="pq-shop-credits">Lab Credits: 0</p>
+            <p>Battle Items are used from Bag. Lab Glassware is for wild catches.</p>
+            <div class="pq-shop-list" id="pq-shop-list"></div>
+            <div class="pq-actions" style="margin-top:0.55rem">
+              <button type="button" id="pq-shop-close">Close</button>
+            </div>
           </div>
         </div>
 
@@ -226,10 +237,11 @@
 
       <ul>
         <li><strong>Move:</strong> WASD or arrow keys. On a phone, use the D-pad under the canvas.</li>
-        <li><strong>Talk / interact:</strong> Space, Enter, or the A button. Face Mr. Carneal, a starter element, a Recharger, a sign, a Lab Supply pickup, or the crystal gate.</li>
-        <li><strong>Menu:</strong> M, Esc, or the Menu button. Open Party to inspect stats, moves, and Lab Storage, plus the Periodic Table, type chart, Save, or Save Code. The menu also lists your Lab Glassware.</li>
-        <li><strong>Start:</strong> In the lab, pick Sodium, Oxygen, or Chlorine. You receive 8 Beakers and the Periodic Table.</li>
-        <li><strong>Catch:</strong> Walk in Route 1 or Route 2 grass. Weaken a wild element, then open Glassware and throw a Beaker, Graduated Cylinder, Erlenmeyer Flask, or Volumetric Flask. Better glassware has a higher catch rate. Party holds 6; extras go to Lab Storage.</li>
+        <li><strong>Talk / interact:</strong> Space, Enter, or the A button. Face Mr. Carneal, a starter element, a Recharger, a sign, a Lab Supply pickup, an item crate, the Route 2 Lab Supply shop, or the crystal gate.</li>
+        <li><strong>Menu:</strong> M, Esc, or the Menu button. Open Party to inspect stats, moves, and Lab Storage, plus the Periodic Table, type chart, Save, or Save Code. The menu also lists Lab Glassware, Battle Items, and Lab Credits.</li>
+        <li><strong>Start:</strong> In the lab, pick Sodium, Oxygen, or Chlorine. You receive 8 Beakers, 1 Buffer Solution, 1 Catalyst Vial, and the Periodic Table.</li>
+        <li><strong>Catch:</strong> Walk in Route 1 or Route 2 grass. Weaken a wild element, then open Bag and throw a Beaker, Graduated Cylinder, Erlenmeyer Flask, or Volumetric Flask. Better glassware has a higher catch rate. Party holds 6; extras go to Lab Storage.</li>
+        <li><strong>Bag:</strong> In battle, Bag holds Lab Glassware and Battle Items. Buffer Solution heals 30 HP. Catalyst Vial and Inhibitor Gel raise Attack or Defense. Ion Recharge restores 6 uses. Item crates and the Route 2 shop restock the Bag.</li>
         <li><strong>Trainers:</strong> Talk to student trainers or step into their line of sight. Each route and gym trainer has a school-club team.</li>
         <li><strong>Heal:</strong> Use the Recharger in the lab, Element Town, or the Route 2 Field Healing Station.</li>
         <li><strong>Gates:</strong> Clear the Atomic Structure Checkpoint, Spectrometer Barrier, and Periodic Trends Gate. Each asks chemistry questions.</li>
@@ -270,7 +282,7 @@
   </footer>
   <script src="../assets/site.js" defer></script>
   <script src="../assets/periodic-quest-sprites.js?v=3" defer></script>
-  <script src="../assets/periodic-quest-art.js?v=9" defer></script>
-  <script src="../assets/periodic-quest.js?v=16" defer></script>
+  <script src="../assets/periodic-quest-art.js?v=10" defer></script>
+  <script src="../assets/periodic-quest.js?v=17" defer></script>
 </body>
 </html>
