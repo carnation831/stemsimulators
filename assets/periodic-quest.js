@@ -1509,7 +1509,7 @@
       } else {
         const lines = game.flags.gymWon
           ? ["You earned the Orbital Badge! Region 2 will open later."]
-          : ["Your Periodic Table is in the Menu.", "Route 1 is east of town. Hydrogen is a friendly first catch.", "Throw Lab Glassware to catch wild elements. Beakers are a good start."];
+          : ["Your Periodic Table is in the buttons below the screen.", "Route 1 is east of town. Hydrogen is a friendly first catch.", "Throw Lab Glassware to catch wild elements. Beakers are a good start."];
         if ((game.inventory.glassware.beaker || 0) < 8) {
           game.inventory.glassware.beaker = 8;
           lines.push("I topped up your Beakers. You have 8 again.");
@@ -2550,7 +2550,7 @@
     } else if (result === "win") {
       showDialogue(["You won the battle!"], function () { saveGame(false); });
     } else if (result === "catch") {
-      showDialogue(["Caught! Check your party or Lab Storage in the Menu."], function () { saveGame(false); });
+      showDialogue(["Caught! Check Party below the screen, or Lab Storage from Party."], function () { saveGame(false); });
     } else if (result === "lose") {
       healParty();
       game.player.map = game.lastHeal.map;
@@ -2564,20 +2564,22 @@
     setStatus();
   }
 
-  function openMenu() {
+  function returnToOverworld() {
     if (!game) return;
-    mode = "menu";
     hideAll();
-    if (ui.menuInv) ui.menuInv.textContent = glasswareSummary() + " · " + itemSummary() + " · Lab Credits " + (game.credits || 0);
-    ui.menu.hidden = false;
-    syncHudBar();
+    mode = "overworld";
+    setStatus();
+  }
+
+  function openMenu() {
+    returnToOverworld();
   }
 
   let bagReturn = "overworld";
 
   function openOverworldBag(from) {
     if (!game) return;
-    bagReturn = from || (mode === "menu" ? "menu" : "overworld");
+    bagReturn = "overworld";
     mode = "bag";
     hideAll();
     renderOverworldBag();
@@ -2587,11 +2589,8 @@
 
   function closeOverworldBag() {
     if (ui.bag) ui.bag.hidden = true;
-    if (bagReturn === "menu") openMenu();
-    else {
-      mode = "overworld";
-      setStatus();
-    }
+    mode = "overworld";
+    setStatus();
     syncHudBar();
   }
 
@@ -2912,7 +2911,7 @@
       if (ui.battleBox) ui.battleBox.hidden = false;
       renderBattle();
     } else {
-      openMenu();
+      returnToOverworld();
     }
   }
 
@@ -2927,7 +2926,7 @@
   function closeSavePanel() {
     ui.save.hidden = true;
     if (ui.save.dataset.from === "title") showTitle();
-    else openMenu();
+    else returnToOverworld();
   }
 
   /* ---------- input ---------- */
@@ -2972,41 +2971,42 @@
   bindHold(document.getElementById("pq-right"), "right");
   document.getElementById("pq-btn-a").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingA = true; });
   document.getElementById("pq-btn-b").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingB = true; });
-  document.getElementById("pq-btn-menu").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingMenu = true; });
-
   document.getElementById("pq-new").addEventListener("click", startNewGame);
   document.getElementById("pq-continue").addEventListener("click", continueGame);
   document.getElementById("pq-title-import").addEventListener("click", function () { openSavePanel(true); });
-  document.getElementById("pq-dialogue-next").addEventListener("click", advanceDialogue);
+  document.getElementById("pq-dialogue").addEventListener("click", function () {
+    if (mode === "dialogue") advanceDialogue();
+  });
   document.getElementById("pq-pick-na").addEventListener("click", function () { pickStarter(11); });
   document.getElementById("pq-pick-o").addEventListener("click", function () { pickStarter(8); });
   document.getElementById("pq-pick-cl").addEventListener("click", function () { pickStarter(17); });
-  document.getElementById("pq-menu-resume").addEventListener("click", function () { ui.menu.hidden = true; mode = "overworld"; });
-  document.getElementById("pq-menu-party").addEventListener("click", openParty);
-  document.getElementById("pq-menu-bag").addEventListener("click", function () { openOverworldBag("menu"); });
   document.getElementById("pq-bag-close").addEventListener("click", closeOverworldBag);
   document.getElementById("pq-hud-bag").addEventListener("click", function () {
-    if (!game || mode === "title" || mode === "battle") return;
+    if (!game || mode !== "overworld") return;
     openOverworldBag("overworld");
   });
   document.getElementById("pq-hud-party").addEventListener("click", function () {
-    if (!game || mode === "title" || mode === "battle") return;
+    if (!game || mode !== "overworld") return;
     openParty();
   });
   document.getElementById("pq-hud-index").addEventListener("click", function () {
-    if (!game || mode === "title" || mode === "battle") return;
+    if (!game || mode !== "overworld") return;
     openIndex();
   });
+  document.getElementById("pq-hud-chart").addEventListener("click", function () {
+    if (!game || mode !== "overworld") return;
+    openChart();
+  });
   document.getElementById("pq-hud-save").addEventListener("click", function () {
-    if (!game || mode === "title" || mode === "battle") return;
+    if (!game || mode !== "overworld") return;
     saveGame(true);
   });
-  document.getElementById("pq-party-close").addEventListener("click", openMenu);
-  document.getElementById("pq-menu-index").addEventListener("click", openIndex);
-  document.getElementById("pq-menu-chart").addEventListener("click", openChart);
-  document.getElementById("pq-menu-save").addEventListener("click", function () { saveGame(true); ui.menu.hidden = true; });
-  document.getElementById("pq-menu-code").addEventListener("click", function () { openSavePanel(false); });
-  document.getElementById("pq-index-close").addEventListener("click", openMenu);
+  document.getElementById("pq-hud-code").addEventListener("click", function () {
+    if (!game || mode !== "overworld") return;
+    openSavePanel(false);
+  });
+  document.getElementById("pq-party-close").addEventListener("click", returnToOverworld);
+  document.getElementById("pq-index-close").addEventListener("click", returnToOverworld);
   document.getElementById("pq-chart-close").addEventListener("click", closeChart);
   document.getElementById("pq-save-close").addEventListener("click", closeSavePanel);
   const shopClose = document.getElementById("pq-shop-close");
@@ -3049,13 +3049,12 @@
   function handleUiButtons() {
     if (pendingMenu) {
       pendingMenu = false;
-      if (mode === "overworld") openMenu();
-      else if (mode === "menu") { ui.menu.hidden = true; mode = "overworld"; }
+      if (mode === "party" || mode === "index" || mode === "bag" || mode === "chart" || mode === "save" || mode === "shop") returnToOverworld();
     }
     if (pendingB) {
       pendingB = false;
       if (mode === "dialogue") advanceDialogue();
-      else if (mode === "menu" || mode === "index" || mode === "party") { hideAll(); mode = "overworld"; }
+      else if (mode === "index" || mode === "party") { hideAll(); mode = "overworld"; setStatus(); }
       else if (mode === "bag") closeOverworldBag();
       else if (mode === "chart") closeChart();
       else if (mode === "save") closeSavePanel();
