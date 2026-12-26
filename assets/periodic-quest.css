@@ -296,6 +296,23 @@
   font-size: 0.92rem;
 }
 
+.pq-battle-tap {
+  margin: -0.15rem 0 0.15rem;
+  text-align: right;
+  color: #1e3a8a;
+  font-size: 0.74rem;
+  font-weight: 800;
+  animation: pq-tap-blink 0.9s steps(2, start) infinite;
+}
+
+.pq-battle-tap[hidden] { display: none !important; }
+
+#pq-battle.pq-battle-waiting .pq-battle-box { cursor: pointer; }
+
+@keyframes pq-tap-blink {
+  to { opacity: 0.25; }
+}
+
 .pq-battle-grid { grid-template-columns: 1fr 1fr; }
 
 .pq-throw-preview {

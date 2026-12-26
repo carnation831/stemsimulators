@@ -433,6 +433,7 @@
     starter: document.getElementById("pq-starter"),
     battle: document.getElementById("pq-battle"),
     battleLog: document.getElementById("pq-battle-log"),
+    battleTap: document.getElementById("pq-battle-tap"),
     battleMenu: document.getElementById("pq-battle-menu"),
     throwPreview: document.getElementById("pq-throw-preview"),
     menuInv: document.getElementById("pq-menu-inv"),
@@ -474,6 +475,7 @@
   let flash = 0;
   let particles = [];
   let pendingA = false;
+  let battleAdvanceLock = 0;
   let pendingB = false;
   let pendingMenu = false;
   let dialoguePortrait = null;
@@ -693,10 +695,16 @@
     mon.xp += amount;
     while (mon.xp >= xpNeed(mon.level) && mon.level < 30) {
       mon.xp -= xpNeed(mon.level);
+      const beforeMoves = (mon.moves || []).slice();
       mon.level += 1;
       refreshStats(mon);
       mon.hp = mon.maxHp;
       notes.push(ELEMENTS[mon.z].name + " grew to Lv " + mon.level + "!");
+      (mon.moves || []).forEach(function (id) {
+        if (beforeMoves.indexOf(id) === -1 && MOVES[id]) {
+          notes.push(ELEMENTS[mon.z].name + " learned " + MOVES[id].name + "!");
+        }
+      });
     }
     return notes;
   }
@@ -1696,9 +1704,12 @@
       trainerId: opts.trainerId || null,
       trainerName: opts.trainerName || null,
       tip: opts.tip || null,
-      log: opts.kind === "wild" ? "A wild element appeared!" : (opts.kind === "trainer" ? (opts.trainerName + " sent out an element!") : "Leader Tsarnix sent out an element!"),
-      menu: "main",
-      busy: false,
+      log: "",
+      menu: "text",
+      busy: true,
+      waiting: false,
+      queue: [],
+      afterQueue: null,
       defBuff: 0,
       atkBuff: 0,
       lunge: null,
@@ -1708,7 +1719,60 @@
     };
     battle.foe = battle.foes[0];
     markSeen(battle.foe.z);
+    const intro = opts.kind === "wild" ? "A wild element appeared!" : (opts.kind === "trainer" ? (opts.trainerName + " sent out an element!") : "Leader Tsarnix sent out an element!");
+    queueBattle([intro], function () {
+      battle.menu = "main";
+      battle.busy = false;
+      renderBattle();
+    });
+  }
+
+  function queueBattle(messages, after) {
+    if (!battle) return;
+    battle.queue = (messages || []).slice();
+    battle.afterQueue = after || null;
+    battle.busy = true;
+    battle.waiting = false;
+    battle.menu = "text";
+    showNextBattleMessage();
+  }
+
+  function showNextBattleMessage() {
+    if (!battle) return;
+    if (!battle.queue.length) {
+      battle.waiting = false;
+      const after = battle.afterQueue;
+      battle.afterQueue = null;
+      if (after) after();
+      else {
+        battle.busy = false;
+        battle.menu = "main";
+        renderBattle();
+      }
+      return;
+    }
+    const msg = battle.queue.shift();
+    if (typeof msg === "string") battle.log = msg;
+    else {
+      if (msg.apply) msg.apply();
+      battle.log = msg.text;
+    }
+    battle.waiting = true;
+    battle.busy = true;
+    battle.menu = "text";
+    battleAdvanceLock = Date.now();
     renderBattle();
+  }
+
+  function advanceBattleText() {
+    if (!battle || !battle.waiting) return;
+    const now = Date.now();
+    if (now - battleAdvanceLock < 280) return;
+    battleAdvanceLock = now;
+    battle.waiting = false;
+    battle.lunge = null;
+    battle.hit = null;
+    showNextBattleMessage();
   }
 
   function firstHealthy() {
@@ -1729,9 +1793,12 @@
     ui.foeHp.innerHTML = fe.name + " Lv" + foe.level + "<div class=\"bar " + hpClass(foe) + "\"><span style=\"width:" + Math.max(0, (foe.hp / foe.maxHp) * 100) + "%\"></span></div>";
     ui.allyHp.innerHTML = ae.name + " Lv" + ally.level + "  " + ally.hp + "/" + ally.maxHp + "<div class=\"bar " + hpClass(ally) + "\"><span style=\"width:" + Math.max(0, (ally.hp / ally.maxHp) * 100) + "%\"></span></div>";
     ui.battleLog.textContent = battle.log;
+    if (ui.battleTap) ui.battleTap.hidden = !battle.waiting;
     ui.battleMenu.innerHTML = "";
+    ui.battleMenu.hidden = !!battle.waiting;
     ui.battleMenu.classList.toggle("pq-glass-grid", battle.menu === "glassware");
     ui.battle.classList.toggle("pq-glass-open", battle.menu === "glassware" || battle.menu === "fight");
+    ui.battle.classList.toggle("pq-battle-waiting", !!battle.waiting);
     if (ui.throwPreview) {
       if (battle.throwId && GLASSWARE[battle.throwId]) {
         ui.throwPreview.hidden = false;
@@ -1741,13 +1808,15 @@
         ui.throwPreview.innerHTML = "";
       }
     }
-    if (battle.busy) return;
+    if (battle.busy || battle.waiting) return;
     if (battle.menu === "main") {
       addBattleBtn("Fight", function () { battle.menu = "fight"; renderBattle(); });
       addBattleBtn("Glassware", function () { openGlassware(); });
       addBattleBtn("Party", function () { battle.menu = "party"; renderBattle(); });
       addBattleBtn(battle.kind === "wild" ? "Run" : "Chart", function () {
-        if (battle.kind === "wild") endBattle("run");
+        if (battle.kind === "wild") {
+          queueBattle(["Got away safely!"], function () { endBattle("run"); });
+        }
         else openChart();
       });
     } else if (battle.menu === "fight") {
@@ -1856,8 +1925,59 @@
     return { dmg: Math.max(1, dmg), mult: mult };
   }
 
+  function actorMessages(who, ally, foe, move, foeMove) {
+    const msgs = [];
+    if (who === "ally") {
+      msgs.push({
+        text: ELEMENTS[ally.z].name + " used " + move.name + "!",
+        apply: function () { battle.lunge = "ally"; battle.hit = null; }
+      });
+      if (move.buff === "atk") {
+        msgs.push({
+          text: "Attack rose.",
+          apply: function () { battle.atkBuff = Math.min(2, battle.atkBuff + 1); }
+        });
+      } else if (move.buff === "def") {
+        msgs.push({
+          text: "Defense rose.",
+          apply: function () { battle.defBuff = Math.min(2, battle.defBuff + 1); }
+        });
+      } else {
+        msgs.push({
+          text: "",
+          apply: function () {
+            const hit = damage(ally, foe, move, battle.atkBuff, 0);
+            foe.hp = Math.max(0, foe.hp - hit.dmg);
+            battle.hit = "foe";
+            this.text = (hit.mult > 1 ? "Strong matchup! " : hit.mult < 1 ? "Weak matchup. " : "") + hit.dmg + " damage.";
+          }
+        });
+      }
+    } else if (foe.hp > 0) {
+      const foeName = (battle.kind === "wild" ? "Wild " : "") + ELEMENTS[foe.z].name;
+      msgs.push({
+        text: foeName + " used " + foeMove.name + "!",
+        apply: function () { battle.lunge = "foe"; battle.hit = null; }
+      });
+      if (foeMove.buff) {
+        msgs.push({ text: ELEMENTS[foe.z].name + " boosted itself." });
+      } else {
+        msgs.push({
+          text: "",
+          apply: function () {
+            const hit = damage(foe, ally, foeMove, 0, battle.defBuff);
+            ally.hp = Math.max(0, ally.hp - hit.dmg);
+            battle.hit = "ally";
+            this.text = (hit.mult > 1 ? "Strong matchup! " : hit.mult < 1 ? "Weak matchup. " : "") + hit.dmg + " damage.";
+          }
+        });
+      }
+    }
+    return msgs;
+  }
+
   function useMove(id) {
-    if (battle.busy) return;
+    if (!battle || battle.busy || battle.waiting) return;
     const ally = game.party[battle.allyIndex];
     ensureUses(ally);
     if (id !== "collision" && remainingUses(ally, id) <= 0) return;
@@ -1870,48 +1990,23 @@
     const fSt = statsAt(foe.z, foe.level);
     const playerFirst = aSt.spd >= fSt.spd;
     const foeMoveId = foe.moves[Math.floor(Math.random() * foe.moves.length)];
+    const foeMove = MOVES[foeMoveId];
     const sequence = playerFirst ? ["ally", "foe"] : ["foe", "ally"];
     let i = 0;
-    function next() {
+    function nextActor() {
       if (!battle) return;
       if (ally.hp <= 0 || foe.hp <= 0 || i >= sequence.length) {
         afterTurn();
         return;
       }
       const who = sequence[i++];
-      battle.lunge = who;
-      battle.hit = null;
-      if (who === "ally") {
-        if (move.buff === "atk") {
-          battle.atkBuff = Math.min(2, battle.atkBuff + 1);
-          battle.log = ELEMENTS[ally.z].name + " used " + move.name + "! Attack rose.";
-        } else if (move.buff === "def") {
-          battle.defBuff = Math.min(2, battle.defBuff + 1);
-          battle.log = ELEMENTS[ally.z].name + " used " + move.name + "! Defense rose.";
-        } else {
-          const hit = damage(ally, foe, move, battle.atkBuff, 0);
-          foe.hp = Math.max(0, foe.hp - hit.dmg);
-          battle.hit = "foe";
-          battle.log = ELEMENTS[ally.z].name + " used " + move.name + "! " + (hit.mult > 1 ? "Strong matchup! " : hit.mult < 1 ? "Weak matchup. " : "") + hit.dmg + " damage.";
-        }
-      } else if (foe.hp > 0) {
-        const fm = MOVES[foeMoveId];
-        if (fm.buff) {
-          battle.log = "Wild " + ELEMENTS[foe.z].name + " used " + fm.name + ".";
-        } else {
-          const hit = damage(foe, ally, fm, 0, battle.defBuff);
-          ally.hp = Math.max(0, ally.hp - hit.dmg);
-          battle.hit = "ally";
-          battle.log = ELEMENTS[foe.z].name + " used " + fm.name + "! " + hit.dmg + " damage.";
-        }
+      if (who === "foe" && foe.hp <= 0) {
+        afterTurn();
+        return;
       }
-      renderBattle();
-      setTimeout(function () {
-        if (battle) { battle.lunge = null; battle.hit = null; }
-        next();
-      }, 520);
+      queueBattle(actorMessages(who, ally, foe, move, foeMove), nextActor);
     }
-    next();
+    nextActor();
   }
 
   function afterTurn() {
@@ -1919,31 +2014,33 @@
     const foe = battle.foe;
     if (foe.hp <= 0) {
       const notes = gainXp(ally, 8 + foe.level * 3);
-      battle.log = ELEMENTS[foe.z].name + " fainted! " + notes.join(" ");
+      const msgs = [ELEMENTS[foe.z].name + " fainted!", ELEMENTS[ally.z].name + " gained XP!"].concat(notes);
       battle.foeIndex += 1;
       if (battle.foeIndex < battle.foes.length) {
         battle.foe = battle.foes[battle.foeIndex];
         markSeen(battle.foe.z);
-        battle.log += " Next foe: " + ELEMENTS[battle.foe.z].name + "!";
-        battle.busy = false;
-        battle.menu = "main";
-        renderBattle();
+        msgs.push("Next foe: " + ELEMENTS[battle.foe.z].name + "!");
+        queueBattle(msgs, function () {
+          battle.busy = false;
+          battle.menu = "main";
+          renderBattle();
+        });
         return;
       }
-      renderBattle();
-      setTimeout(function () { endBattle("win"); }, 700);
+      msgs.push("You won the battle!");
+      queueBattle(msgs, function () { endBattle("win"); });
       return;
     }
     if (ally.hp <= 0) {
       if (firstHealthyAlive()) {
-        battle.log = ELEMENTS[ally.z].name + " fainted! Choose another partner.";
-        battle.busy = false;
-        battle.menu = "party";
-        renderBattle();
+        queueBattle([ELEMENTS[ally.z].name + " fainted!", "Choose another partner."], function () {
+          battle.busy = false;
+          battle.menu = "party";
+          renderBattle();
+        });
         return;
       }
-      renderBattle();
-      setTimeout(function () { endBattle("lose"); }, 700);
+      queueBattle([ELEMENTS[ally.z].name + " fainted!", "Your team needs a recharge."], function () { endBattle("lose"); });
       return;
     }
     battle.busy = false;
@@ -1958,9 +2055,11 @@
   function switchTo(i) {
     if (game.party[i].hp <= 0) return;
     battle.allyIndex = i;
-    battle.menu = "main";
-    battle.log = "Go, " + ELEMENTS[game.party[i].z].name + "!";
-    renderBattle();
+    queueBattle(["Go, " + ELEMENTS[game.party[i].z].name + "!"], function () {
+      battle.busy = false;
+      battle.menu = "main";
+      renderBattle();
+    });
   }
 
   function tryCatch(tierKey) {
@@ -1978,7 +2077,7 @@
       return;
     }
     battle.busy = true;
-    battle.menu = "main";
+    battle.menu = "text";
     game.inventory.glassware[key] -= 1;
     const foe = battle.foe;
     const hpFactor = 1 - foe.hp / foe.maxHp;
@@ -1986,10 +2085,8 @@
     const chance = Math.min(0.98, base * spec.rate);
     battle.throwId = key;
     battle.throwLabel = "Threw " + spec.article + " " + spec.name + "!";
-    battle.log = battle.throwLabel;
     setStatus();
-    renderBattle();
-    setTimeout(function () {
+    queueBattle([battle.throwLabel], function () {
       if (!battle) return;
       if (Math.random() < chance) {
         markCaught(foe.z);
@@ -1998,24 +2095,43 @@
         if (game.party.length < 6) game.party.push(caught);
         else game.box.push(caught);
         battle.throwLabel = "Caught " + ELEMENTS[foe.z].name + " in " + spec.article + " " + spec.name + "!";
-        battle.log = battle.throwLabel;
-        renderBattle();
-        setTimeout(function () { endBattle("catch"); }, 700);
+        queueBattle([battle.throwLabel], function () { endBattle("catch"); });
       } else {
-        battle.throwLabel = "The " + spec.name + " could not hold it. " + ELEMENTS[foe.z].name + " broke free!";
-        battle.log = battle.throwLabel;
-        const fm = MOVES[foe.moves[0]];
         const ally = game.party[battle.allyIndex];
-        if (fm.power) {
-          const hit = damage(foe, ally, fm, 0, battle.defBuff);
-          ally.hp = Math.max(0, ally.hp - hit.dmg);
+        const fm = MOVES[foe.moves[0]];
+        const msgs = ["The " + spec.name + " could not hold it. " + ELEMENTS[foe.z].name + " broke free!"];
+        if (fm && fm.power) {
+          msgs.push({
+            text: "",
+            apply: function () {
+              const hit = damage(foe, ally, fm, 0, battle.defBuff);
+              ally.hp = Math.max(0, ally.hp - hit.dmg);
+              battle.hit = "ally";
+              this.text = ELEMENTS[foe.z].name + " used " + fm.name + "! " + hit.dmg + " damage.";
+            }
+          });
         }
-        battle.busy = false;
-        battle.throwId = null;
-        renderBattle();
-        if (ally.hp <= 0 && !firstHealthyAlive()) setTimeout(function () { endBattle("lose"); }, 600);
+        queueBattle(msgs, function () {
+          battle.throwId = null;
+          battle.throwLabel = "";
+          if (ally.hp <= 0 && !firstHealthyAlive()) {
+            queueBattle(["Your team needs a recharge."], function () { endBattle("lose"); });
+            return;
+          }
+          if (ally.hp <= 0 && firstHealthyAlive()) {
+            queueBattle([ELEMENTS[ally.z].name + " fainted!", "Choose another partner."], function () {
+              battle.busy = false;
+              battle.menu = "party";
+              renderBattle();
+            });
+            return;
+          }
+          battle.busy = false;
+          battle.menu = "main";
+          renderBattle();
+        });
       }
-    }, 700);
+    });
   }
 
   function endBattle(result) {
@@ -2401,7 +2517,7 @@
     if (tag === "TEXTAREA" || tag === "INPUT") return;
     keys[e.key] = true;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "Enter"].indexOf(e.key) !== -1) e.preventDefault();
-    if (e.key === " " || e.key === "Enter") pendingA = true;
+    if (e.key === " " || e.key === "Enter" || e.key === "z" || e.key === "Z") pendingA = true;
     if (e.key === "b" || e.key === "B" || e.key === "Escape") pendingB = true;
     if (e.key === "m" || e.key === "M") pendingMenu = true;
   });
@@ -2421,6 +2537,22 @@
   bindHold(document.getElementById("pq-left"), "left");
   bindHold(document.getElementById("pq-right"), "right");
   document.getElementById("pq-btn-a").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingA = true; });
+  function bindBattleAdvance(el) {
+    if (!el) return;
+    el.addEventListener("pointerdown", function (e) {
+      if (!battle || !battle.waiting) return;
+      if (e.target && e.target.closest && e.target.closest("#pq-battle-menu")) return;
+      e.preventDefault();
+      advanceBattleText();
+    });
+    el.addEventListener("click", function (e) {
+      if (!battle || !battle.waiting) return;
+      if (e.target && e.target.closest && e.target.closest("#pq-battle-menu")) return;
+      e.preventDefault();
+      advanceBattleText();
+    });
+  }
+  bindBattleAdvance(document.getElementById("pq-battle"));
   document.getElementById("pq-btn-b").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingB = true; });
   document.getElementById("pq-btn-menu").addEventListener("pointerdown", function (e) { e.preventDefault(); pendingMenu = true; });
 
@@ -2493,6 +2625,7 @@
     if (consumeA()) {
       if (mode === "title") startNewGame();
       else if (mode === "dialogue") advanceDialogue();
+      else if (mode === "battle") advanceBattleText();
       else if (mode === "overworld") interact();
     }
   }
@@ -2557,7 +2690,7 @@
         gymTrainers: game && game.flags.gymTrainers,
         gymWon: game && game.flags.gymWon,
         badges: game && game.badges.slice(),
-        battle: battle && { kind: battle.kind, foe: battle.foe.z, foeHp: battle.foe.hp, log: battle.log },
+        battle: battle && { kind: battle.kind, foe: battle.foe.z, foeHp: battle.foe.hp, log: battle.log, waiting: !!battle.waiting, menu: battle.menu },
         alert: trainerAlert && trainerAlert.npc ? trainerAlert.npc.id : null,
         dir: game && game.player.dir
       };
@@ -2680,8 +2813,12 @@
       if (!battle) return;
       battle.foes.forEach(function (f) { f.hp = 0; });
       battle.foe.hp = 0;
+      battle.queue = [];
+      battle.waiting = false;
+      battle.afterQueue = null;
       endBattle("win");
     },
+    advanceBattle: advanceBattleText,
     spritesReady: function () {
       if (!window.PQ_SPRITES || !window.PQArt) return false;
       return ["1", "8", "11", "17", "carneal", "bohr"].every(function (k) {
