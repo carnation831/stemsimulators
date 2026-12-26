@@ -460,6 +460,7 @@
     battleLog: document.getElementById("pq-battle-log"),
     battleTap: document.getElementById("pq-battle-tap"),
     battleMenu: document.getElementById("pq-battle-menu"),
+    battleBox: document.getElementById("pq-battle-box"),
     shop: document.getElementById("pq-shop"),
     shopCredits: document.getElementById("pq-shop-credits"),
     shopList: document.getElementById("pq-shop-list"),
@@ -1150,35 +1151,15 @@
     if (shell) shell.classList.toggle("pq-in-battle", !!on);
   }
 
-  function battleArenaMetrics() {
-    const stage = document.getElementById("pq-stage");
-    const arena = document.getElementById("pq-battle-arena");
-    const stageRect = stage.getBoundingClientRect();
-    const arenaRect = arena ? arena.getBoundingClientRect() : stageRect;
-    const sx = CANVAS_W / Math.max(1, stageRect.width);
-    const sy = CANVAS_H / Math.max(1, stageRect.height);
-    const top = Math.max(0, (arenaRect.top - stageRect.top) * sy);
-    const height = Math.max(120, arenaRect.height * sy);
-    return { top: top, height: height, width: CANVAS_W, stageRect: stageRect, arenaRect: arenaRect };
-  }
-
   function battleSpriteLayout() {
-    const arena = battleArenaMetrics();
-    const foeSize = Math.max(78, Math.min(128, arena.height * 0.40));
-    const allySize = Math.max(84, Math.min(136, arena.height * 0.44));
-    const foeX = CANVAS_W * 0.70;
-    const allyX = CANVAS_W * 0.28;
-    const foeY = arena.top + Math.max(foeSize * 0.52, arena.height * 0.36);
-    const allyY = arena.top + arena.height - Math.max(allySize * 0.52, arena.height * 0.30);
     return {
-      arena: arena,
-      foe: { x: foeX, y: foeY, size: foeSize },
-      ally: { x: allyX, y: allyY, size: allySize }
+      foe: { x: CANVAS_W * 0.70, y: 168, size: 128 },
+      ally: { x: CANVAS_W * 0.28, y: 322, size: 136 }
     };
   }
 
   function canvasSpritePageBox(sprite) {
-    const stage = document.getElementById("pq-stage").getBoundingClientRect();
+    const stage = canvas.getBoundingClientRect();
     const sx = stage.width / CANVAS_W;
     const sy = stage.height / CANVAS_H;
     return {
@@ -1227,12 +1208,36 @@
       const bob = Math.sin(animT / 260) * 5;
       const allyLunge = battle.lunge === "ally" ? 18 : 0;
       const foeLunge = battle.lunge === "foe" ? -18 : 0;
-      const flashOn = battle.hit && Math.floor(animT / 70) % 2 === 0;
-      if (foe && !(flashOn && battle.hit === "foe")) {
-        drawMon(foe.z, layout.foe.x + foeLunge, layout.foe.y + bob, layout.foe.size, window.PQArt.foeFlip(foe.z), animT);
+      const hitting = battle.hit && animT < (battle.hitUntil || 0);
+      const pulse = hitting && Math.floor(animT / 50) % 2 === 0;
+      const shake = hitting ? Math.sin(animT / 28) * 3 : 0;
+      if (foe) {
+        const foeHit = hitting && battle.hit === "foe";
+        ctx.save();
+        ctx.globalAlpha = foeHit && pulse ? 0.4 : 1;
+        drawMon(foe.z, layout.foe.x + foeLunge + (foeHit ? shake : 0), layout.foe.y + bob, layout.foe.size, window.PQArt.foeFlip(foe.z), animT);
+        if (foeHit) {
+          ctx.globalAlpha = 0.28;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.ellipse(layout.foe.x + foeLunge + shake, layout.foe.y + bob, layout.foe.size * 0.28, layout.foe.size * 0.32, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       }
-      if (ally && !(flashOn && battle.hit === "ally")) {
-        drawMon(ally.z, layout.ally.x + allyLunge, layout.ally.y - bob, layout.ally.size, window.PQArt.allyFlip(ally.z), animT);
+      if (ally) {
+        const allyHit = hitting && battle.hit === "ally";
+        ctx.save();
+        ctx.globalAlpha = allyHit && pulse ? 0.4 : 1;
+        drawMon(ally.z, layout.ally.x + allyLunge + (allyHit ? shake : 0), layout.ally.y - bob, layout.ally.size, window.PQArt.allyFlip(ally.z), animT);
+        if (allyHit) {
+          ctx.globalAlpha = 0.28;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.ellipse(layout.ally.x + allyLunge + shake, layout.ally.y - bob, layout.ally.size * 0.28, layout.ally.size * 0.32, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       }
     }
     if (flash > 0) {
@@ -1246,6 +1251,7 @@
     ["title", "dialogue", "starter", "battle", "menu", "party", "index", "chart", "puzzle", "save", "shop", "bag"].forEach(function (k) {
       if (ui[k]) ui[k].hidden = true;
     });
+    if (ui.battleBox) ui.battleBox.hidden = true;
     syncHudBar();
   }
 
@@ -1944,6 +1950,7 @@
     hideAll();
     setBattleLayout(true);
     ui.battle.hidden = false;
+    if (ui.battleBox) ui.battleBox.hidden = false;
     battle = {
       kind: opts.kind,
       foes: opts.team,
@@ -2067,6 +2074,10 @@
     ui.battleMenu.classList.toggle("pq-bag-grid", bagOpen);
     ui.battle.classList.toggle("pq-glass-open", bagOpen || battle.menu === "fight");
     ui.battle.classList.toggle("pq-bag-open", bagOpen);
+    if (ui.battleBox) {
+      ui.battleBox.classList.toggle("pq-glass-open", bagOpen || battle.menu === "fight");
+      ui.battleBox.classList.toggle("pq-bag-open", bagOpen);
+    }
     ui.battle.classList.remove("pq-battle-waiting");
     if (ui.throwPreview) {
       if (battle.throwId && GLASSWARE[battle.throwId]) {
@@ -2245,6 +2256,7 @@
     const hit = damage(ally, foe, move, battle.atkBuff, 0);
     foe.hp = Math.max(0, foe.hp - hit.dmg);
     battle.hit = "foe";
+    battle.hitUntil = animT + 320;
     const badge = effBadge(hit.mult);
     battle.recapPlayer = { text: name + " used " + move.name + " → " + hit.dmg + " dmg", badge: badge.label, cls: badge.cls };
   }
@@ -2265,6 +2277,7 @@
     const hit = damage(foe, ally, foeMove, 0, battle.defBuff);
     ally.hp = Math.max(0, ally.hp - hit.dmg);
     battle.hit = "ally";
+    battle.hitUntil = animT + 320;
     const badge = effBadge(hit.mult);
     battle.recapFoe = { text: foeName + " used " + foeMove.name + " → " + hit.dmg + " dmg", badge: badge.label, cls: badge.cls };
   }
@@ -2514,6 +2527,7 @@
     const tip = battle && battle.tip;
     clearBattleTimer();
     ui.battle.hidden = true;
+    if (ui.battleBox) ui.battleBox.hidden = true;
     battle = null;
     setBattleLayout(false);
     if (result === "win" && kind === "leader") {
@@ -2895,6 +2909,7 @@
       mode = "battle";
       setBattleLayout(true);
       ui.battle.hidden = false;
+      if (ui.battleBox) ui.battleBox.hidden = false;
       renderBattle();
     } else {
       openMenu();

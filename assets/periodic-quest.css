@@ -51,16 +51,47 @@
   background: #071018;
   border-radius: 10px;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 640 / 480;
+  height: auto;
 }
 
 #pq-canvas {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 640 / 480;
+  flex: 0 0 auto;
   image-rendering: auto;
   touch-action: none;
   background: #071018;
+}
+
+.pq-bottom-tray {
+  position: relative;
+  width: 100%;
+  max-width: 768px;
+  height: 210px;
+  margin: 0.35rem auto 0;
+  overflow: hidden;
+}
+
+.pq-tray-dialogue {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pq-tray-dialogue[hidden],
+.pq-battle-box[hidden] { display: none !important; }
+
+.pq-tray-dialogue .pq-panel {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  border-radius: 10px;
 }
 
 .pq-overlay {
@@ -263,9 +294,9 @@
 
 .pq-hp.foe { top: 0.4rem; left: 0.4rem; max-width: 46%; }
 .pq-hp.ally { right: 0.4rem; left: auto; bottom: 0.4rem; top: auto; max-width: 46%; }
-#pq-battle.pq-glass-open .pq-battle-box { padding: 0.28rem 0.35rem; }
-#pq-battle.pq-glass-open .pq-battle-log { min-height: 2.2rem; margin-bottom: 0.25rem; font-size: 0.84rem; }
-#pq-battle.pq-bag-open .pq-battle-box { max-height: 68%; overflow-y: auto; }
+#pq-battle-box.pq-glass-open { padding: 0.28rem 0.35rem; }
+#pq-battle-box.pq-glass-open .pq-battle-log { min-height: 2.2rem; margin-bottom: 0.25rem; font-size: 0.84rem; }
+#pq-battle-box.pq-bag-open { overflow-y: auto; }
 
 .pq-hp .bar {
   height: 8px;
@@ -287,9 +318,10 @@
 
 .pq-battle-box {
   pointer-events: auto;
-  position: relative;
-  flex: 0 0 auto;
-  margin: 0.35rem 0.4rem 0.4rem;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow-y: auto;
   background: #f8fafc;
   border: 3px solid #1e3a8a;
   border-radius: 10px;
@@ -427,38 +459,38 @@
   .pq-glass-btn svg { width: 18px; height: 18px; }
   .pq-glass-btn strong { font-size: 0.66rem; }
   .pq-glass-btn small { font-size: 0.58rem; }
-  #pq-battle.pq-glass-open .pq-battle-box { padding: 0.2rem; }
-  #pq-battle.pq-glass-open .pq-battle-log { min-height: 2.3rem; font-size: 0.72rem; }
-  #pq-battle.pq-glass-open .pq-battle-grid button { min-height: 32px; }
+  #pq-battle-box.pq-glass-open { padding: 0.2rem; }
+  #pq-battle-box.pq-glass-open .pq-battle-log { min-height: 2.3rem; font-size: 0.72rem; }
+  #pq-battle-box.pq-glass-open .pq-battle-grid button { min-height: 32px; }
   .pq-eff-badge { font-size: 0.58rem; padding: 0.02rem 0.24rem; }
   .pq-item-btn { min-height: 32px; padding: 0.1rem 0.22rem; }
   .pq-item-btn strong { font-size: 0.66rem; }
   .pq-item-btn small { font-size: 0.56rem; }
   .pq-shop-list { grid-template-columns: 1fr; }
-  #pq-battle.pq-bag-open .pq-battle-box {
+  #pq-battle-box.pq-bag-open {
     max-height: calc(100% - 6px);
     overflow-y: auto;
     padding: 0.16rem 0.18rem 0.2rem;
   }
-  #pq-battle.pq-bag-open .pq-battle-log {
+  #pq-battle-box.pq-bag-open .pq-battle-log {
     min-height: 0;
     margin-bottom: 0.1rem;
     font-size: 0.64rem;
     gap: 0.04rem;
   }
-  #pq-battle.pq-bag-open .pq-bag-label { font-size: 0.58rem; margin: 0; }
-  #pq-battle.pq-bag-open .pq-glass-btn,
-  #pq-battle.pq-bag-open .pq-item-btn,
-  #pq-battle.pq-bag-open .pq-battle-grid button {
+  #pq-battle-box.pq-bag-open .pq-bag-label { font-size: 0.58rem; margin: 0; }
+  #pq-battle-box.pq-bag-open .pq-glass-btn,
+  #pq-battle-box.pq-bag-open .pq-item-btn,
+  #pq-battle-box.pq-bag-open .pq-battle-grid button {
     min-height: 26px;
     padding: 0.04rem 0.16rem;
   }
-  #pq-battle.pq-bag-open .pq-glass-btn svg { width: 14px; height: 14px; }
-  #pq-battle.pq-bag-open .pq-glass-btn strong,
-  #pq-battle.pq-bag-open .pq-item-btn strong { font-size: 0.6rem; }
-  #pq-battle.pq-bag-open .pq-glass-btn small,
-  #pq-battle.pq-bag-open .pq-item-btn small { font-size: 0.5rem; }
-  #pq-battle.pq-bag-open .pq-battle-grid { gap: 4px; }
+  #pq-battle-box.pq-bag-open .pq-glass-btn svg { width: 14px; height: 14px; }
+  #pq-battle-box.pq-bag-open .pq-glass-btn strong,
+  #pq-battle-box.pq-bag-open .pq-item-btn strong { font-size: 0.6rem; }
+  #pq-battle-box.pq-bag-open .pq-glass-btn small,
+  #pq-battle-box.pq-bag-open .pq-item-btn small { font-size: 0.5rem; }
+  #pq-battle-box.pq-bag-open .pq-battle-grid { gap: 4px; }
 }
 
 .pq-menu-inv {
@@ -1093,9 +1125,17 @@
   }
   .pq-stage {
     max-width: none;
-    min-height: 292px;
+    min-height: 0;
     border-radius: 8px;
   }
+  .pq-bottom-tray {
+    max-width: none;
+    height: 168px;
+    margin: 0.18rem 0 0;
+  }
+  .pq-tray-dialogue .pq-panel { padding: 0.32rem 0.4rem; }
+  .pq-dialogue-row img { width: 48px; height: 48px; }
+  .pq-tray-dialogue .pq-actions button { min-height: 32px; padding: 0.16rem 0.5rem; }
   .pq-hud-bar {
     max-width: none;
     margin: 0.18rem 0 0;
@@ -1125,13 +1165,7 @@
     font-size: 0.68rem;
     line-height: 1.25;
   }
-  #pq-shell.pq-in-battle .pq-stage {
-    aspect-ratio: auto;
-    height: min(58vh, 500px);
-    min-height: 430px;
-  }
   .pq-battle-box {
-    margin: 0.22rem 0.24rem 0.24rem;
     padding: 0.28rem;
   }
   .pq-battle-log {
