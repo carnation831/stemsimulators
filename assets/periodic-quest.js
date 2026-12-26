@@ -211,12 +211,14 @@
     volumetric_flask: 40
   };
   const PICKUPS = [
-    { id: "town_buffer", map: "town", x: 4, y: 13, item: "buffer", ground: "=" },
     { id: "r1_catalyst", map: "route1", x: 5, y: 8, item: "catalyst", ground: "\"" },
-    { id: "r1_buffer", map: "route1", x: 21, y: 12, item: "buffer", ground: "," },
     { id: "r2_inhibitor", map: "route2", x: 6, y: 12, item: "inhibitor", ground: "\"" },
-    { id: "r2_recharge", map: "route2", x: 14, y: 6, item: "recharge", ground: "," },
-    { id: "r2_catalyst", map: "route2", x: 10, y: 12, item: "catalyst", ground: "\"" }
+    { id: "r2_recharge", map: "route2", x: 14, y: 6, item: "recharge", ground: "," }
+  ];
+  const RETIRED_PICKUPS = [
+    { id: "town_buffer", map: "town", x: 4, y: 13, ground: "=" },
+    { id: "r1_buffer", map: "route1", x: 21, y: 12, ground: "," },
+    { id: "r2_catalyst", map: "route2", x: 10, y: 12, ground: "\"" }
   ];
   const BATTLE_BEAT_MS = 620;
   const BATTLE_END_MS = 1600;
@@ -461,6 +463,10 @@
     shop: document.getElementById("pq-shop"),
     shopCredits: document.getElementById("pq-shop-credits"),
     shopList: document.getElementById("pq-shop-list"),
+    bag: document.getElementById("pq-bag"),
+    bagCredits: document.getElementById("pq-bag-credits"),
+    bagItems: document.getElementById("pq-bag-items"),
+    bagGlass: document.getElementById("pq-bag-glass"),
     throwPreview: document.getElementById("pq-throw-preview"),
     menuInv: document.getElementById("pq-menu-inv"),
     foeHp: document.getElementById("pq-foe-hp"),
@@ -655,6 +661,11 @@
       if (!map) return;
       setTile(map.tiles, spot.x, spot.y, game.flags.pickupsCollected[spot.id] ? spot.ground : "I");
     });
+    RETIRED_PICKUPS.forEach(function (spot) {
+      const map = MAPS[spot.map];
+      if (!map) return;
+      if (tileAt(map, spot.x, spot.y) === "I") setTile(map.tiles, spot.x, spot.y, spot.ground);
+    });
   }
 
   function defaultSave() {
@@ -825,7 +836,6 @@
     rect(rows, 10, 6, 4, 10, "=");
     rect(rows, 4, 12, 16, 2, "=");
     setTile(rows, 6, 13, "R");
-    setTile(rows, 4, 13, "I");
     setTile(rows, 18, 13, "S");
     rect(rows, 20, 12, 3, 2, "=");
     setTile(rows, 22, 12, "E");
@@ -878,7 +888,6 @@
     setTile(rows, 15, 8, "S");
     setTile(rows, 18, 10, "L");
     setTile(rows, 5, 8, "I");
-    setTile(rows, 21, 12, "I");
     return {
       id: "route1",
       name: "Route 1: Atomic Trail",
@@ -921,7 +930,6 @@
     setTile(rows, 4, 4, "L");
     setTile(rows, 6, 12, "I");
     setTile(rows, 14, 6, "I");
-    setTile(rows, 10, 12, "I");
     setTile(rows, 18, 10, "R");
     setTile(rows, 19, 7, "S");
     return {
@@ -1191,12 +1199,20 @@
 
   /* ---------- UI helpers ---------- */
   function hideAll() {
-    ["title", "dialogue", "starter", "battle", "menu", "party", "index", "chart", "puzzle", "save", "shop"].forEach(function (k) {
+    ["title", "dialogue", "starter", "battle", "menu", "party", "index", "chart", "puzzle", "save", "shop", "bag"].forEach(function (k) {
       if (ui[k]) ui[k].hidden = true;
     });
+    syncHudBar();
+  }
+
+  function syncHudBar() {
+    const bar = document.getElementById("pq-hud-bar");
+    if (!bar) return;
+    bar.hidden = !game || mode !== "overworld";
   }
 
   function setStatus() {
+    syncHudBar();
     if (!game) {
       ui.status.textContent = "Region 1 preview · original classroom RPG";
       return;
@@ -2494,6 +2510,48 @@
     hideAll();
     if (ui.menuInv) ui.menuInv.textContent = glasswareSummary() + " · " + itemSummary() + " · Lab Credits " + (game.credits || 0);
     ui.menu.hidden = false;
+    syncHudBar();
+  }
+
+  let bagReturn = "overworld";
+
+  function openOverworldBag(from) {
+    if (!game) return;
+    bagReturn = from || (mode === "menu" ? "menu" : "overworld");
+    mode = "bag";
+    hideAll();
+    renderOverworldBag();
+    if (ui.bag) ui.bag.hidden = false;
+    syncHudBar();
+  }
+
+  function closeOverworldBag() {
+    if (ui.bag) ui.bag.hidden = true;
+    if (bagReturn === "menu") openMenu();
+    else {
+      mode = "overworld";
+      setStatus();
+    }
+    syncHudBar();
+  }
+
+  function renderOverworldBag() {
+    if (!game) return;
+    if (ui.bagCredits) ui.bagCredits.textContent = "Lab Credits: " + (game.credits || 0);
+    if (ui.bagItems) {
+      ui.bagItems.innerHTML = ITEM_KEYS.map(function (key) {
+        const spec = ITEMS[key];
+        const qty = (game.inventory.items && game.inventory.items[key]) || 0;
+        return "<div class=\"pq-bag-row\" data-bag-item=\"" + key + "\"><strong>" + spec.name + "</strong><span>×" + qty + "</span><small>" + spec.effect + "</small></div>";
+      }).join("");
+    }
+    if (ui.bagGlass) {
+      ui.bagGlass.innerHTML = GLASSWARE_KEYS.map(function (key) {
+        const spec = GLASSWARE[key];
+        const qty = (game.inventory.glassware && game.inventory.glassware[key]) || 0;
+        return "<div class=\"pq-bag-row\" data-bag-glass=\"" + key + "\"><strong>" + spec.name + "</strong><span>×" + qty + "</span><small>" + spec.rateLabel + " catch</small></div>";
+      }).join("");
+    }
   }
 
   function tablePos(z) {
@@ -2863,6 +2921,24 @@
   document.getElementById("pq-pick-cl").addEventListener("click", function () { pickStarter(17); });
   document.getElementById("pq-menu-resume").addEventListener("click", function () { ui.menu.hidden = true; mode = "overworld"; });
   document.getElementById("pq-menu-party").addEventListener("click", openParty);
+  document.getElementById("pq-menu-bag").addEventListener("click", function () { openOverworldBag("menu"); });
+  document.getElementById("pq-bag-close").addEventListener("click", closeOverworldBag);
+  document.getElementById("pq-hud-bag").addEventListener("click", function () {
+    if (!game || mode === "title" || mode === "battle") return;
+    openOverworldBag("overworld");
+  });
+  document.getElementById("pq-hud-party").addEventListener("click", function () {
+    if (!game || mode === "title" || mode === "battle") return;
+    openParty();
+  });
+  document.getElementById("pq-hud-index").addEventListener("click", function () {
+    if (!game || mode === "title" || mode === "battle") return;
+    openIndex();
+  });
+  document.getElementById("pq-hud-save").addEventListener("click", function () {
+    if (!game || mode === "title" || mode === "battle") return;
+    saveGame(true);
+  });
   document.getElementById("pq-party-close").addEventListener("click", openMenu);
   document.getElementById("pq-menu-index").addEventListener("click", openIndex);
   document.getElementById("pq-menu-chart").addEventListener("click", openChart);
@@ -2918,6 +2994,7 @@
       pendingB = false;
       if (mode === "dialogue") advanceDialogue();
       else if (mode === "menu" || mode === "index" || mode === "party") { hideAll(); mode = "overworld"; }
+      else if (mode === "bag") closeOverworldBag();
       else if (mode === "chart") closeChart();
       else if (mode === "save") closeSavePanel();
       else if (mode === "shop") closeShop();
@@ -3122,7 +3199,12 @@
       endBattle("win");
     },
     advanceBattle: advanceBattleText,
-    openBag: function () { if (battle) openBag(); },
+    openBag: function () { if (battle) openBag(); else openOverworldBag("overworld"); },
+    listPickups: function () {
+      return PICKUPS.map(function (spot) {
+        return { id: spot.id, map: spot.map, x: spot.x, y: spot.y, item: spot.item, tile: MAPS[spot.map] ? tileAt(MAPS[spot.map], spot.x, spot.y) : null };
+      });
+    },
     useItem: function (key) { useBattleItem(key); },
     giveItem: function (key, n) {
       if (!game || !ITEMS[key]) return;

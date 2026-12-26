@@ -18,7 +18,7 @@
   <title>Periodic Quest | STEM Simulators</title>
   <meta name="description" content="Play Periodic Quest Region 1, an original chemistry RPG. Catch wild elements, solve the spectrometer gate, and earn the Orbital Badge.">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/periodic-quest.css?v=17">
+  <link rel="stylesheet" href="../assets/periodic-quest.css?v=18">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
      data-tag-for-age-treatment="1"></script>
@@ -61,6 +61,12 @@
     <div class="pq-shell" id="pq-shell">
       <div class="pq-stage" id="pq-stage">
         <canvas id="pq-canvas" width="640" height="480" aria-label="Periodic Quest game canvas"></canvas>
+        <div class="pq-hud-bar" id="pq-hud-bar">
+          <button type="button" id="pq-hud-bag">Bag</button>
+          <button type="button" id="pq-hud-party">Party</button>
+          <button type="button" id="pq-hud-index">Index</button>
+          <button type="button" id="pq-hud-save">Save</button>
+        </div>
 
         <div class="pq-overlay pq-center" id="pq-title">
           <div class="pq-panel pq-title-card">
@@ -115,6 +121,7 @@
             <p class="pq-menu-inv" id="pq-menu-inv"></p>
             <div class="pq-menu-grid">
               <button type="button" id="pq-menu-party">Party</button>
+              <button type="button" id="pq-menu-bag">Bag</button>
               <button type="button" id="pq-menu-index">Periodic Table</button>
               <button type="button" id="pq-menu-chart">Type Chart</button>
               <button type="button" id="pq-menu-save">Save</button>
@@ -149,6 +156,20 @@
             <h2>Chemistry Gate</h2>
             <p id="pq-puzzle-text"></p>
             <div class="pq-quiz-options" id="pq-puzzle-choices"></div>
+          </div>
+        </div>
+
+        <div class="pq-overlay pq-center" id="pq-bag" hidden>
+          <div class="pq-panel pq-bag-panel">
+            <h2>Bag</h2>
+            <p class="pq-bag-credits" id="pq-bag-credits">Lab Credits: 0</p>
+            <h3>Battle Items</h3>
+            <div class="pq-bag-list" id="pq-bag-items"></div>
+            <h3>Lab Glassware</h3>
+            <div class="pq-bag-list" id="pq-bag-glass"></div>
+            <div class="pq-actions" style="margin-top:0.55rem">
+              <button type="button" id="pq-bag-close">Close</button>
+            </div>
           </div>
         </div>
 
@@ -238,7 +259,7 @@
       <ul>
         <li><strong>Move:</strong> WASD or arrow keys. On a phone, use the D-pad under the canvas.</li>
         <li><strong>Talk / interact:</strong> Space, Enter, or the A button. Face Mr. Carneal, a starter element, a Recharger, a sign, a Lab Supply pickup, an item crate, the Route 2 Lab Supply shop, or the crystal gate.</li>
-        <li><strong>Menu:</strong> M, Esc, or the Menu button. Open Party to inspect stats, moves, and Lab Storage, plus the Periodic Table, type chart, Save, or Save Code. The menu also lists Lab Glassware, Battle Items, and Lab Credits.</li>
+        <li><strong>Menu:</strong> M, Esc, or the Menu button. Open Party, Bag, Periodic Table, type chart, Save, or Save Code. Bag shows Lab Credits, Battle Items, and Lab Glassware.</li>
         <li><strong>Start:</strong> In the lab, pick Sodium, Oxygen, or Chlorine. You receive 8 Beakers, 1 Buffer Solution, 1 Catalyst Vial, and the Periodic Table.</li>
         <li><strong>Catch:</strong> Walk in Route 1 or Route 2 grass. Weaken a wild element, then open Bag and throw a Beaker, Graduated Cylinder, Erlenmeyer Flask, or Volumetric Flask. Better glassware has a higher catch rate. Party holds 6; extras go to Lab Storage.</li>
         <li><strong>Bag:</strong> In battle, Bag holds Lab Glassware and Battle Items. Buffer Solution heals 30 HP. Catalyst Vial and Inhibitor Gel raise Attack or Defense. Ion Recharge restores 6 uses. Item crates and the Route 2 shop restock the Bag.</li>
@@ -283,6 +304,6 @@
   <script src="../assets/site.js" defer></script>
   <script src="../assets/periodic-quest-sprites.js?v=3" defer></script>
   <script src="../assets/periodic-quest-art.js?v=10" defer></script>
-  <script src="../assets/periodic-quest.js?v=17" defer></script>
+  <script src="../assets/periodic-quest.js?v=18" defer></script>
 </body>
 </html>
