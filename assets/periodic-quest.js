@@ -1145,6 +1145,52 @@
     ctx.fillText("Region 1 Preview", 248, 424);
   }
 
+  function setBattleLayout(on) {
+    const shell = document.getElementById("pq-shell");
+    if (shell) shell.classList.toggle("pq-in-battle", !!on);
+  }
+
+  function battleArenaMetrics() {
+    const stage = document.getElementById("pq-stage");
+    const arena = document.getElementById("pq-battle-arena");
+    const stageRect = stage.getBoundingClientRect();
+    const arenaRect = arena ? arena.getBoundingClientRect() : stageRect;
+    const sx = CANVAS_W / Math.max(1, stageRect.width);
+    const sy = CANVAS_H / Math.max(1, stageRect.height);
+    const top = Math.max(0, (arenaRect.top - stageRect.top) * sy);
+    const height = Math.max(120, arenaRect.height * sy);
+    return { top: top, height: height, width: CANVAS_W, stageRect: stageRect, arenaRect: arenaRect };
+  }
+
+  function battleSpriteLayout() {
+    const arena = battleArenaMetrics();
+    const foeSize = Math.max(78, Math.min(128, arena.height * 0.40));
+    const allySize = Math.max(84, Math.min(136, arena.height * 0.44));
+    const foeX = CANVAS_W * 0.70;
+    const allyX = CANVAS_W * 0.28;
+    const foeY = arena.top + Math.max(foeSize * 0.52, arena.height * 0.36);
+    const allyY = arena.top + arena.height - Math.max(allySize * 0.52, arena.height * 0.30);
+    return {
+      arena: arena,
+      foe: { x: foeX, y: foeY, size: foeSize },
+      ally: { x: allyX, y: allyY, size: allySize }
+    };
+  }
+
+  function canvasSpritePageBox(sprite) {
+    const stage = document.getElementById("pq-stage").getBoundingClientRect();
+    const sx = stage.width / CANVAS_W;
+    const sy = stage.height / CANVAS_H;
+    return {
+      left: stage.left + (sprite.x - sprite.size / 2) * sx,
+      top: stage.top + (sprite.y - sprite.size / 2) * sy,
+      right: stage.left + (sprite.x + sprite.size / 2) * sx,
+      bottom: stage.top + (sprite.y + sprite.size / 2) * sy,
+      width: sprite.size * sx,
+      height: sprite.size * sy
+    };
+  }
+
   function drawBattleScene() {
     const sky = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
     sky.addColorStop(0, "#1e3a5f");
@@ -1152,30 +1198,28 @@
     sky.addColorStop(1, "#0f766e");
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-    const pickerOpen = !!(battle && (battle.menu === "glassware" || battle.menu === "bag" || battle.menu === "fight"));
-    const foePlatY = pickerOpen ? 142 : 214;
-    const allyPlatY = pickerOpen ? 228 : 348;
-    const foeY = pickerOpen ? 98 : 162;
-    const allyY = pickerOpen ? 176 : 268;
+    const layout = battleSpriteLayout();
+    const foePlatY = layout.foe.y + layout.foe.size * 0.28;
+    const allyPlatY = layout.ally.y + layout.ally.size * 0.28;
     ctx.fillStyle = "#0f3d3a";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.72, foePlatY, 118, 30, 0, 0, Math.PI * 2);
+    ctx.ellipse(layout.foe.x, foePlatY, 108, 26, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#134e4a";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.72, foePlatY - 6, 104, 22, 0, 0, Math.PI * 2);
+    ctx.ellipse(layout.foe.x, foePlatY - 6, 94, 18, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#0f3d3a";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.28, allyPlatY, 128, 32, 0, 0, Math.PI * 2);
+    ctx.ellipse(layout.ally.x, allyPlatY, 116, 28, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#115e59";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.28, allyPlatY - 8, 112, 24, 0, 0, Math.PI * 2);
+    ctx.ellipse(layout.ally.x, allyPlatY - 8, 102, 20, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,0.10)";
     ctx.beginPath();
-    ctx.ellipse(CANVAS_W * 0.72, foePlatY - 12, 86, 14, 0, 0, Math.PI * 2);
+    ctx.ellipse(layout.foe.x, foePlatY - 12, 78, 12, 0, 0, Math.PI * 2);
     ctx.fill();
     if (battle) {
       const foe = battle.foe;
@@ -1185,10 +1229,10 @@
       const foeLunge = battle.lunge === "foe" ? -18 : 0;
       const flashOn = battle.hit && Math.floor(animT / 70) % 2 === 0;
       if (foe && !(flashOn && battle.hit === "foe")) {
-        drawMon(foe.z, CANVAS_W * 0.72 + foeLunge, foeY + bob, pickerOpen ? 108 : 140, window.PQArt.foeFlip(foe.z), animT);
+        drawMon(foe.z, layout.foe.x + foeLunge, layout.foe.y + bob, layout.foe.size, window.PQArt.foeFlip(foe.z), animT);
       }
       if (ally && !(flashOn && battle.hit === "ally")) {
-        drawMon(ally.z, CANVAS_W * 0.28 + allyLunge, allyY - bob, pickerOpen ? 112 : 148, window.PQArt.allyFlip(ally.z), animT);
+        drawMon(ally.z, layout.ally.x + allyLunge, layout.ally.y - bob, layout.ally.size, window.PQArt.allyFlip(ally.z), animT);
       }
     }
     if (flash > 0) {
@@ -1898,6 +1942,7 @@
     flash = 1;
     mode = "battle";
     hideAll();
+    setBattleLayout(true);
     ui.battle.hidden = false;
     battle = {
       kind: opts.kind,
@@ -2470,6 +2515,7 @@
     clearBattleTimer();
     ui.battle.hidden = true;
     battle = null;
+    setBattleLayout(false);
     if (result === "win" && kind === "leader") {
       game.flags.gymWon = true;
       game.badges[0] = true;
@@ -2847,6 +2893,7 @@
     ui.chart.hidden = true;
     if (battle) {
       mode = "battle";
+      setBattleLayout(true);
       ui.battle.hidden = false;
       renderBattle();
     } else {
@@ -3218,6 +3265,14 @@
     },
     openShop: openShop,
     buyItem: buyShopItem,
+    battleLayout: function () {
+      if (!battle) return null;
+      const layout = battleSpriteLayout();
+      return {
+        foe: canvasSpritePageBox(layout.foe),
+        ally: canvasSpritePageBox(layout.ally)
+      };
+    },
     spritesReady: function () {
       if (!window.PQ_SPRITES || !window.PQArt) return false;
       return ["1", "8", "11", "17", "carneal", "bohr"].every(function (k) {
