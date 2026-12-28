@@ -6,7 +6,7 @@
   <title>Interactive Periodic Table | STEM Simulators</title>
   <meta name="description" content="Explore all 118 elements on a customizable periodic table. Show or hide tile details, search for an element, and open a Bohr diagram with classroom properties.">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/periodic-table.css?v=1">
+  <link rel="stylesheet" href="../assets/periodic-table.css?v=2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
      data-tag-for-age-treatment="1"></script>
@@ -42,7 +42,7 @@
   <main id="main" class="pt-page">
     <p class="eyebrow">Resources &amp; Calculators</p>
     <h1>Interactive Periodic Table</h1>
-    <p class="pt-lede">All 118 elements, colored like a classroom Physical Science table. Click a tile for a Bohr diagram and properties, or use Customize to show only the details you need.</p>
+    <p class="pt-lede">All 118 elements, colored like a classroom periodic table. Click a tile for a Bohr diagram and properties, or use Customize to show only the details you need.</p>
     <p class="pt-related">
       <a href="index.html">All resources</a>
       <a href="lewis-structure-generator.html">Lewis Structure Generator</a>
@@ -55,9 +55,8 @@
         <input id="pt-search" type="search" placeholder="Search name, symbol, or atomic number" autocomplete="off">
       </div>
       <div class="pt-presets" role="group" aria-label="Table presets">
-        <button type="button" data-preset="physical" aria-pressed="true">Physical Science</button>
-        <button type="button" data-preset="simple" aria-pressed="false">Simple</button>
-        <button type="button" data-preset="chemistry" aria-pressed="false">Chemistry (Detailed)</button>
+        <button type="button" data-preset="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-preset="detailed" aria-pressed="false">Detailed</button>
       </div>
       <button type="button" class="pt-tool-btn" id="pt-customize-btn" aria-expanded="false" aria-controls="pt-customize">
         Customize
@@ -143,7 +142,7 @@
 
     <article class="pt-guide">
       <h2>How to read an element tile</h2>
-      <p>Each square is one element. The number in the top bar is the <strong>atomic number</strong>, which tells how many protons are in the nucleus. The large letter or letters are the <strong>chemical symbol</strong>. The name sits above the symbol. On the Physical Science view, the bottom-left number is the count of <strong>valence electrons</strong>, and the bottom-right number is a common <strong>charge as an ion</strong>.</p>
+      <p>Each square is one element. The number in the top bar is the <strong>atomic number</strong>, which tells how many protons are in the nucleus. The large letter or letters are the <strong>chemical symbol</strong>. The name sits above the symbol. On the Simple view, the bottom-left number is the count of <strong>valence electrons</strong>, and the bottom-right number is a common <strong>charge as an ion</strong>.</p>
       <p>The symbol color shows the element’s <strong>standard state</strong> at room temperature, 25°C. Blue means gas, red means liquid, black means solid, and gray means the state has not been measured. Bromine and mercury are the two liquids you will see most often.</p>
 
       <h2>Metals, metalloids, and nonmetals</h2>
@@ -161,7 +160,7 @@
         <li><strong>Electronegativity</strong> generally increases toward fluorine, the most electronegative element.</li>
         <li>Elements in the same group have similar valence electrons, so they often form similar ions and compounds.</li>
       </ul>
-      <p>Use Chemistry (Detailed) or the Color-By bar to paint the table by one of these properties and look for the pattern.</p>
+      <p>Use Detailed or the Color-By bar to paint the table by one of these properties and look for the pattern.</p>
     </article>
   </main>
 
@@ -192,7 +191,7 @@
     </div>
   </footer>
   <script src="../assets/site.js" defer></script>
-  <script src="../assets/periodic-table-data.js?v=1" defer></script>
-  <script src="../assets/periodic-table.js?v=1" defer></script>
+  <script src="../assets/periodic-table-data.js?v=2" defer></script>
+  <script src="../assets/periodic-table.js?v=2" defer></script>
 </body>
 </html>

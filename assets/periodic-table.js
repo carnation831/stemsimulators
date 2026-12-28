@@ -17,24 +17,26 @@
   ];
 
   var PRESETS = {
-    physical: {
+    simple: {
       atomicNumber: true, name: true, mass: false, valence: true, ions: true,
       en: false, config: false, stateColors: true, headerBar: true,
       familyColors: true, groupPeriod: true, legend: true, search: true,
       colorBy: false, fblock: true
     },
-    simple: {
-      atomicNumber: true, name: true, mass: false, valence: false, ions: false,
-      en: false, config: false, stateColors: true, headerBar: true,
-      familyColors: true, groupPeriod: true, legend: true, search: true,
-      colorBy: false, fblock: true
-    },
-    chemistry: {
+    detailed: {
       atomicNumber: true, name: true, mass: true, valence: true, ions: true,
       en: true, config: false, stateColors: true, headerBar: true,
       familyColors: true, groupPeriod: true, legend: true, search: true,
       colorBy: true, fblock: true
     }
+  };
+
+  var PRESET_ALIASES = {
+    physical: "simple",
+    chemistry: "detailed",
+    simple: "simple",
+    detailed: "detailed",
+    custom: "custom"
   };
 
   var HEAT_PROPS = {
@@ -48,8 +50,9 @@
   };
 
   var state = {
-    preset: "physical",
-    toggles: clone(PRESETS.physical),
+    preset: "simple",
+    lastPreset: "simple",
+    toggles: clone(PRESETS.simple),
     heatProp: "en",
     selectedZ: null,
     hoverZ: 1,
@@ -70,15 +73,19 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       var saved = JSON.parse(raw);
-      if (saved.preset && (PRESETS[saved.preset] || saved.preset === "custom")) {
-        state.preset = saved.preset;
-      }
+      var mapped = PRESET_ALIASES[saved.preset] || "simple";
+      state.preset = mapped;
+      state.lastPreset = PRESET_ALIASES[saved.lastPreset] || (mapped === "custom" ? "simple" : mapped);
+      if (state.lastPreset === "custom") state.lastPreset = "simple";
       if (saved.toggles) {
         TOGGLE_KEYS.forEach(function (key) {
           if (typeof saved.toggles[key] === "boolean") state.toggles[key] = saved.toggles[key];
         });
       } else if (PRESETS[state.preset]) {
         state.toggles = clone(PRESETS[state.preset]);
+      } else {
+        state.preset = "simple";
+        state.toggles = clone(PRESETS.simple);
       }
       if (saved.heatProp && HEAT_PROPS[saved.heatProp]) state.heatProp = saved.heatProp;
     } catch (err) {}
@@ -88,6 +95,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         preset: state.preset,
+        lastPreset: state.lastPreset,
         toggles: state.toggles,
         heatProp: state.heatProp
       }));
@@ -298,7 +306,8 @@
     board.classList.toggle("show-config", t.config);
     board.classList.toggle("show-header", t.headerBar);
     board.classList.toggle("family-colors", t.familyColors && !t.colorBy);
-    board.classList.toggle("state-colors", t.stateColors);
+    board.classList.toggle("state-colors", t.stateColors && !t.colorBy);
+    board.classList.toggle("color-by", t.colorBy);
     document.querySelectorAll(".pt-legend-tile").forEach(function (tile) {
       tile.classList.toggle("show-z", t.atomicNumber);
       tile.classList.toggle("show-name", t.name);
@@ -356,6 +365,8 @@
       tiles.forEach(function (tile) {
         tile.style.background = "";
         tile.style.color = "";
+        var symbol = tile.querySelector(".pt-symbol");
+        if (symbol) symbol.style.color = "";
       });
       return;
     }
@@ -364,15 +375,18 @@
     tiles.forEach(function (tile) {
       var el = BY_Z[Number(tile.dataset.z)];
       var value = heatValue(el, prop.key);
+      var ink = "#111111";
       if (typeof value !== "number") {
         tile.style.background = "#cbd5e1";
-        tile.style.color = "#111111";
       } else {
         var t = range.max === range.min ? 0.5 : (value - range.min) / (range.max - range.min);
         var rgb = heatRgb(t);
         tile.style.background = "rgb(" + rgb.join(",") + ")";
-        tile.style.color = heatInk(rgb);
+        ink = heatInk(rgb);
       }
+      tile.style.color = ink;
+      var symbol = tile.querySelector(".pt-symbol");
+      if (symbol) symbol.style.color = ink;
     });
     if (els.scaleMin) els.scaleMin.textContent = range.min + prop.unit;
     if (els.scaleMax) els.scaleMax.textContent = range.max + prop.unit;
@@ -529,6 +543,7 @@
   function applyPreset(name) {
     if (!PRESETS[name]) return;
     state.preset = name;
+    state.lastPreset = name;
     state.toggles = clone(PRESETS[name]);
     saveState();
     renderBoard();
@@ -615,8 +630,8 @@
     });
 
     els.resetBtn.addEventListener("click", function () {
-      var name = PRESETS[state.preset] ? state.preset : "physical";
-      applyPreset(name === "custom" ? "physical" : name);
+      var name = PRESETS[state.lastPreset] ? state.lastPreset : "simple";
+      applyPreset(name);
     });
 
     els.search.addEventListener("input", function () {

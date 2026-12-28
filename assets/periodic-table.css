@@ -418,6 +418,17 @@
 .pt-board.state-colors .state-unknown .pt-symbol,
 .pt-legend-tile.state-unknown .pt-symbol { color: #64748b; }
 
+.pt-board.color-by .pt-tile .pt-symbol,
+.pt-board.color-by .pt-tile .pt-name,
+.pt-board.color-by .pt-tile .pt-mass,
+.pt-board.color-by .pt-tile .pt-en,
+.pt-board.color-by .pt-tile .pt-config,
+.pt-board.color-by .pt-tile .pt-ve,
+.pt-board.color-by .pt-tile .pt-ion,
+.pt-board.color-by .pt-tile .pt-foot {
+  color: inherit;
+}
+
 .pt-legend {
   grid-column: 4 / 14;
   grid-row: 2 / 5;
