@@ -878,6 +878,10 @@
   font-weight: 800;
 }
 
+.pq-hint-keys,
+.pq-keys-legend,
+.pq-dialogue-speaker { display: none; }
+
 .pq-hud-bar[hidden] { display: none !important; }
 
 .pq-hud-bar button {
@@ -1185,4 +1189,319 @@
   .pq-hp.ally { max-width: 48%; }
   .pq-battle-grid button { min-height: 34px; }
   .pq-overlay { padding: 0.28rem; }
+}
+
+/* Desktop / laptop: canvas left, menus and battle details right, all above the fold. */
+@media (min-width: 900px) {
+  :root {
+    --pq-header: 3.55rem;
+    --pq-sidebar: 332px;
+    --pq-canvas-h: min(calc(100dvh - 9.7rem), 620px);
+  }
+
+  body.pq-body {
+    min-height: 100dvh;
+  }
+
+  body.pq-body .site-header .header-inner {
+    padding: 0.32rem 1rem;
+  }
+
+  body.pq-body .logo {
+    min-height: 36px;
+    font-size: 1.02rem;
+  }
+
+  body.pq-body .logo-mark {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  body.pq-body .site-nav a {
+    min-height: 36px;
+    padding: 0.22rem 0.62rem;
+    font-size: 0.88rem;
+  }
+
+  .pq-page {
+    width: min(1280px, calc(100% - 1.1rem));
+    margin: 0.32rem auto 1.4rem;
+  }
+
+  .pq-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.7rem;
+    margin-bottom: 0.32rem;
+  }
+
+  .pq-intro h1 {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+
+  .pq-intro p:not(.pq-kicker) {
+    display: none;
+  }
+
+  .pq-kicker {
+    padding: 0.08rem 0.5rem;
+    font-size: 0.68rem;
+  }
+
+  .pq-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--pq-sidebar);
+    grid-template-rows: auto auto;
+    column-gap: 0.7rem;
+    row-gap: 0.28rem;
+    align-items: start;
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
+  .pq-stage {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, calc(var(--pq-canvas-h) * 4 / 3));
+    max-width: none;
+    height: auto;
+    margin: 0 auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  #pq-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .pq-status {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, calc(var(--pq-canvas-h) * 4 / 3));
+    max-width: none;
+    margin: 0 auto;
+    padding: 0.18rem 0.4rem;
+    border-radius: 8px;
+    background: #111827;
+    font-size: 0.74rem;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pq-bottom-tray {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    width: var(--pq-sidebar);
+    max-width: none;
+    height: auto;
+    min-height: calc(var(--pq-canvas-h) + 1.7rem);
+    margin: 0;
+    overflow: hidden;
+    align-self: stretch;
+  }
+
+  .pq-hud-bar {
+    flex: 1 1 auto;
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 0.38rem;
+    align-content: stretch;
+  }
+
+  .pq-hud-bar button {
+    min-height: 42px;
+    font-size: 0.92rem;
+    padding: 0.35rem 0.55rem;
+  }
+
+  .pq-keys-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.12rem 0.45rem;
+    flex: 0 0 auto;
+    margin: auto 0 0;
+    padding: 0.38rem 0.4rem;
+    border-radius: 8px;
+    background: #111827;
+    color: #cbd5e1;
+    font-size: 0.66rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .pq-dialogue-speaker:not([hidden]) {
+    display: block;
+    margin: 0 0 0.35rem;
+    color: #1e3a8a;
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+  }
+
+  .pq-hint-touch { display: none; }
+  .pq-hint-keys { display: inline; }
+
+  .pq-tray-dialogue .pq-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 0.7rem 0.75rem 0.8rem;
+  }
+
+  .pq-tray-dialogue .pq-dialogue-row {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .pq-dialogue-row img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .pq-dialogue-row p {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .pq-battle-box {
+    display: flex;
+    flex-direction: column;
+    padding: 0.55rem;
+  }
+
+  .pq-battle-log {
+    flex: 0 0 auto;
+    min-height: 4.4rem;
+    font-size: 0.9rem;
+  }
+
+  .pq-battle-grid {
+    flex: 1 1 auto;
+    align-content: start;
+    gap: 0.4rem;
+  }
+
+  .pq-battle-grid button,
+  .pq-move-btn {
+    min-height: 48px;
+  }
+
+  .pq-touch {
+    display: none !important;
+  }
+
+  .pq-party-panel:not([hidden]),
+  .pq-index-panel:not([hidden]) {
+    position: fixed;
+    inset: calc(var(--pq-header) + 0.35rem) 0.7rem 0.7rem;
+    z-index: 46;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    max-width: none;
+    margin: 0;
+    padding: 0.45rem;
+    background: rgba(7, 16, 24, 0.62);
+  }
+
+  .pq-party-wrap,
+  .pq-index-wrap {
+    width: min(100%, 1040px);
+    max-height: 100%;
+    overflow: auto;
+  }
+
+  .pq-index-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .pq-index-wrap .pq-detail {
+    flex: 0 1 auto;
+    max-height: 34%;
+    overflow: auto;
+    margin-bottom: 0.45rem;
+    padding: 0.4rem;
+    grid-template-columns: 72px 1fr;
+  }
+
+  .pq-index-wrap .pq-detail img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .pq-index-wrap .pq-detail p,
+  .pq-index-wrap .pq-move-list {
+    font-size: 0.74rem;
+  }
+
+  .pq-ptable-scroll {
+    flex: 1 1 auto;
+    min-height: 11.5rem;
+    overflow: auto;
+  }
+
+  #pq-chart,
+  #pq-bag,
+  #pq-save,
+  #pq-puzzle,
+  #pq-shop,
+  #pq-starter {
+    padding: 0.4rem;
+  }
+
+  #pq-chart .pq-panel,
+  #pq-bag .pq-panel,
+  #pq-save .pq-panel,
+  #pq-puzzle .pq-panel,
+  #pq-shop .pq-panel,
+  #pq-starter .pq-panel {
+    width: min(100%, 36rem);
+    max-height: calc(100% - 8px);
+    overflow: auto;
+  }
+
+  #pq-chart .pq-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 42rem);
+    padding: 0.5rem 0.6rem 0.45rem;
+  }
+
+  #pq-chart .pq-panel h2 { font-size: 0.98rem; }
+  #pq-chart .pq-panel h3 { font-size: 0.86rem; margin-bottom: 0.2rem; }
+  #pq-chart .pq-panel p { font-size: 0.74rem; margin-bottom: 0.3rem; }
+  #pq-chart .pq-chart { font-size: 0.62rem; }
+  #pq-chart .pq-chart-scroll { margin-bottom: 0.28rem; }
+
+  #pq-chart .pq-actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    padding-top: 0.3rem;
+    background: #f8fafc;
+  }
+
+  .pq-save textarea {
+    min-height: 4.4rem;
+    max-height: 8rem;
+  }
+
+  .pq-help {
+    margin-top: 0.9rem;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  :root { --pq-sidebar: 300px; }
 }

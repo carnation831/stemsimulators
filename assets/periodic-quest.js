@@ -454,6 +454,7 @@
     title: document.getElementById("pq-title"),
     dialogue: document.getElementById("pq-dialogue"),
     dialogueText: document.getElementById("pq-dialogue-text"),
+    dialogueSpeaker: document.getElementById("pq-dialogue-speaker"),
     dialoguePortrait: document.getElementById("pq-dialogue-portrait"),
     starter: document.getElementById("pq-starter"),
     battle: document.getElementById("pq-battle"),
@@ -1302,6 +1303,19 @@
     }
   }
 
+  function setDialogueSpeaker(portrait, line) {
+    if (!ui.dialogueSpeaker) return;
+    let name = "";
+    if (portrait === "carneal") name = "Mr. Carneal";
+    else if (portrait === "bohr" || portrait === "tsarnix") name = "Leader Tsarnix";
+    else {
+      const match = String(line || "").match(/^([^:]{1,36}):\s+/);
+      if (match) name = match[1];
+    }
+    ui.dialogueSpeaker.textContent = name;
+    ui.dialogueSpeaker.hidden = !name;
+  }
+
   function showDialogue(lines, after, portrait) {
     dialogueQueue = lines.slice();
     dialogueAfter = after || null;
@@ -1309,16 +1323,21 @@
     hideAll();
     ui.dialogue.hidden = false;
     setDialoguePortrait(portrait || null);
-    ui.dialogueText.textContent = dialogueQueue.shift() || "";
+    const line = dialogueQueue.shift() || "";
+    ui.dialogueText.textContent = line;
+    setDialogueSpeaker(portrait || null, line);
   }
 
   function advanceDialogue() {
     if (dialogueQueue.length) {
-      ui.dialogueText.textContent = dialogueQueue.shift();
+      const line = dialogueQueue.shift();
+      ui.dialogueText.textContent = line;
+      setDialogueSpeaker(dialoguePortrait, line);
       return;
     }
     ui.dialogue.hidden = true;
     setDialoguePortrait(null);
+    setDialogueSpeaker(null, "");
     const cb = dialogueAfter;
     dialogueAfter = null;
     mode = "overworld";
@@ -1509,7 +1528,7 @@
       } else {
         const lines = game.flags.gymWon
           ? ["You earned the Orbital Badge! Region 2 will open later."]
-          : ["Your Periodic Table is in the buttons below the screen.", "Route 1 is east of town. Hydrogen is a friendly first catch.", "Throw Lab Glassware to catch wild elements. Beakers are a good start."];
+          : ["Your Periodic Table is in the menu buttons.", "Route 1 is east of town. Hydrogen is a friendly first catch.", "Throw Lab Glassware to catch wild elements. Beakers are a good start."];
         if ((game.inventory.glassware.beaker || 0) < 8) {
           game.inventory.glassware.beaker = 8;
           lines.push("I topped up your Beakers. You have 8 again.");
