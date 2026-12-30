@@ -67,6 +67,7 @@
         }
     </style>
     <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/theme-dark.css">
     <style>
         @media print {
             body * {
@@ -1122,7 +1123,7 @@
             // 2. Major Grid Lines & Tick Numbers
             ctx.lineWidth = 1;
             ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
-            ctx.fillStyle = '#334155';
+            ctx.fillStyle = '#d7e3f0';
             ctx.font = `500 11px ${MONO_FONT}`;
 
             ctx.textAlign = 'center';
@@ -1155,7 +1156,7 @@
 
             // 3. Solid Axes Border
             ctx.lineWidth = 2;
-            ctx.strokeStyle = '#0F172A';
+            ctx.strokeStyle = '#e2e8f0';
             ctx.beginPath();
             ctx.moveTo(MARGIN.left, MARGIN.top);
             ctx.lineTo(MARGIN.left, MARGIN.top + plotH);
@@ -1167,20 +1168,20 @@
             const xLabelText = document.getElementById('xAxisLabelInput').value.trim() || 'X-Axis Label (units)';
             const yLabelText = document.getElementById('yAxisLabelInput').value.trim() || 'Y-Axis Label (units)';
 
-            ctx.fillStyle = titleText === 'Untitled Scientific Graph' ? '#94A3B8' : '#0F172A';
+            ctx.fillStyle = titleText === 'Untitled Scientific Graph' ? '#94A3B8' : '#f4f7fb';
             ctx.font = `700 13px ${UI_FONT}`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(titleText, MARGIN.left + plotW / 2, 24);
 
-            ctx.fillStyle = xLabelText.includes('(units)') ? '#94A3B8' : '#0F172A';
+            ctx.fillStyle = xLabelText.includes('(units)') ? '#94A3B8' : '#f4f7fb';
             ctx.font = `600 12px ${UI_FONT}`;
             ctx.fillText(xLabelText, MARGIN.left + plotW / 2, H - 16);
 
             ctx.save();
             ctx.translate(18, MARGIN.top + plotH / 2);
             ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = yLabelText.includes('(units)') ? '#94A3B8' : '#0F172A';
+            ctx.fillStyle = yLabelText.includes('(units)') ? '#94A3B8' : '#f4f7fb';
             ctx.font = `600 12px ${UI_FONT}`;
             ctx.fillText(yLabelText, 0, 0);
             ctx.restore();
@@ -1264,7 +1265,7 @@
                 ctx.fill();
                 ctx.stroke();
 
-                ctx.fillStyle = '#0F172A';
+                ctx.fillStyle = '#f4f7fb';
                 ctx.font = `600 10px ${MONO_FONT}`;
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'bottom';

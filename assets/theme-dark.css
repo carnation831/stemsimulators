@@ -1,0 +1,332 @@
+/* Dark-space overrides for tool, practice, and simulation pages.
+   Loaded after site.css. Does not change page content or behavior. */
+
+body {
+  background:
+    radial-gradient(900px 280px at 80% -40px, rgba(154, 212, 255, 0.08), transparent 60%),
+    #05070c !important;
+  color: #f4f7fb !important;
+  font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif !important;
+}
+
+h1, h2, h3, .font-extrabold {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+input,
+select,
+textarea {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8b98a8;
+}
+
+.bg-white,
+.bg-slate-50,
+.bg-slate-50\/80,
+.bg-slate-50\/40,
+.bg-slate-100,
+.bg-white\/90,
+.bg-slate-200,
+.bg-blue-50,
+.bg-blue-50\/60,
+.bg-indigo-50,
+.bg-indigo-100,
+.bg-emerald-50,
+.bg-amber-50,
+.bg-amber-50\/70,
+.bg-amber-50\/80,
+.bg-amber-50\/90,
+.bg-rose-50,
+.bg-cyan-100,
+.bg-teal-50,
+.bg-teal-50\/50 {
+  background-color: #101722 !important;
+}
+
+.text-blue-800,
+.text-blue-900,
+.text-indigo-700,
+.text-indigo-800,
+.text-indigo-900,
+.text-emerald-700,
+.text-emerald-800,
+.text-cyan-800,
+.text-teal-800,
+.text-amber-900,
+.text-amber-950 {
+  color: #d7e7f7 !important;
+}
+
+.hover\:bg-slate-50:hover,
+.hover\:bg-slate-100:hover,
+.hover\:bg-slate-200:hover,
+.hover\:bg-slate-300:hover,
+.hover\:bg-white:hover,
+.hover\:bg-rose-50:hover {
+  background-color: #182232 !important;
+}
+
+.text-slate-900,
+.text-slate-800,
+.text-slate-700,
+.text-indigo-950 {
+  color: #f4f7fb !important;
+}
+
+.text-slate-600,
+.text-slate-500,
+.text-slate-400 {
+  color: #b7c3d2 !important;
+}
+
+.border-slate-200,
+.border-slate-200\/90,
+.border-slate-200\/80,
+.border-slate-300,
+.border-indigo-200 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.from-slate-50 { --tw-gradient-from: #0c121b !important; }
+.via-white { --tw-gradient-to: rgb(14 21 32 / 0) !important; --tw-gradient-stops: #0c121b, #0e1520, #101722 !important; }
+.to-slate-100\/70 { --tw-gradient-to: #101722 !important; }
+
+.shadow-lg,
+.shadow-2xs,
+.shadow-sm,
+.shadow-inner {
+  box-shadow: none !important;
+}
+
+.rounded-2xl,
+.rounded-xl,
+.rounded-lg {
+  border-radius: 4px !important;
+}
+
+/* Shared tool chrome used across classroom pages */
+.panel,
+.lookup-box,
+.pq-about-page .pq-standard,
+.student-guide,
+.prose-card {
+  background: #101722 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #f4f7fb;
+}
+
+.lookup-box {
+  box-shadow: none !important;
+}
+
+.safety {
+  background: #2a1810 !important;
+  border-color: #fb923c !important;
+}
+
+.safety strong,
+.safety p {
+  color: #fed7aa !important;
+}
+
+.formula,
+.learn-more,
+.stage,
+.toggle {
+  background: #0c121b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.toggle button[aria-checked="true"] {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.companion,
+.soap-jumps a,
+.jumps a {
+  border-radius: 0 !important;
+}
+
+.companion {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.lewis-stage,
+.model-stage {
+  background: #0b1220 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.view-switch {
+  background: #0c121b !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.view-switch button[aria-pressed="true"] {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.result-aside {
+  background: #2a1810 !important;
+  color: #fed7aa !important;
+}
+
+.graph-paper-bg {
+  background-color: #0b1220 !important;
+  background-image:
+    linear-gradient(to right, rgba(154, 212, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 212, 255, 0.08) 1px, transparent 1px) !important;
+}
+
+#app-shell,
+.tool-page > div,
+.tool-page header {
+  background: #101722;
+  color: #f4f7fb;
+}
+
+.choice-pill {
+  background: #0c121b !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #f4f7fb !important;
+}
+
+.choice-input:checked + .choice-pill {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: #05070c !important;
+}
+
+.answer-select.is-wrong {
+  background: #3f1219 !important;
+}
+
+/* Periodic table chrome; family tile colors stay classroom-standard */
+.pt-search input,
+.pt-heatmap select,
+.pt-presets button,
+.pt-tool-btn,
+.pt-inspector-close {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.pt-presets button[aria-pressed="true"],
+.pt-tool-btn[aria-expanded="true"] {
+  background: #fff !important;
+  color: #05070c !important;
+  border-color: #fff !important;
+}
+
+.pt-legend-card,
+.pt-fact,
+.pt-chip {
+  background: #0c121b !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f4f7fb;
+}
+
+.pt-callouts,
+.pt-group-label,
+.pt-period-label,
+.pt-fblock-label {
+  color: #b7c3d2 !important;
+}
+
+.pt-marker {
+  background: #182232 !important;
+  color: #d7e3f0 !important;
+}
+
+.pt-inspector-symbol.state-solid { color: #f4f7fb !important; }
+.pt-inspector-symbol.state-gas { color: #9ad4ff !important; }
+.pt-inspector-symbol.state-liquid { color: #fda4af !important; }
+
+.pt-chip.state-solid { color: #f4f7fb !important; }
+.pt-board.state-colors .state-solid .pt-symbol,
+.pt-legend-tile.state-solid .pt-symbol { color: #111111; }
+
+/* Periodic Quest menus that were light cards */
+.pq-panel,
+.pq-choice.ghost,
+.pq-actions button.ghost {
+  background: #101722 !important;
+  color: #f4f7fb !important;
+  border-color: rgba(154, 212, 255, 0.45) !important;
+}
+
+.pq-choice span,
+.pq-shop-btn small {
+  color: #b7c3d2 !important;
+}
+
+.pq-kicker {
+  background: transparent !important;
+  color: #9ad4ff !important;
+  letter-spacing: 0.16em;
+}
+
+/* Electron configuration layer toggle */
+#btn-layer-all.bg-white,
+#btn-add-electron {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+#btn-remove-electron,
+#btn-reset-electrons,
+#element-select,
+#btn-reset-camera {
+  background: transparent !important;
+  color: #f4f7fb !important;
+}
+
+.active-orbital-box {
+  background-color: #18283a !important;
+  border-color: #9ad4ff !important;
+}
+
+.chip,
+.text-button,
+.part-btn,
+.substance,
+.action,
+.drag-ghost,
+.lookup-row input,
+.pill {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.action.is-primary,
+.action.primary,
+.steps button.is-now,
+.part-btn.is-on,
+.substance.is-on {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.pill-yes {
+  background: #12352c !important;
+  color: #b8f0d8 !important;
+  border-color: #8ee0c8 !important;
+}
+
+@media print {
+  body, .bg-white, .bg-slate-50 {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}

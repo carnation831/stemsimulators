@@ -6,6 +6,7 @@
   <title>STEM Simulators | Interactive Science Simulations &amp; Practice Problems</title>
   <meta name="description" content="Explore free interactive science simulations, self-checking chemistry practice problems, and simple classroom calculators in your browser.">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/theme-dark.css">
 
   <!-- GOOGLE ADSENSE SCRIPT -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
@@ -42,6 +43,42 @@
   </header>
 
   <section class="hero">
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="hero-glow" cx="72%" cy="38%" r="42%">
+            <stop offset="0%" stop-color="#9ad4ff" stop-opacity="0.22"/>
+            <stop offset="55%" stop-color="#9ad4ff" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#9ad4ff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="hero-core" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff6d8"/>
+            <stop offset="100%" stop-color="#f0c36a"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="820" fill="#05070c"/>
+        <rect width="1440" height="820" fill="url(#hero-glow)"/>
+        <g fill="#dbe7f5">
+          <circle cx="80" cy="70" r="1.1" opacity="0.7"/>
+          <circle cx="240" cy="60" r="1.3" opacity="0.8"/>
+          <circle cx="420" cy="90" r="1" opacity="0.55"/>
+          <circle cx="1280" cy="80" r="1.1" opacity="0.65"/>
+          <circle cx="1190" cy="120" r="1.4" opacity="0.75"/>
+          <circle cx="980" cy="40" r="1" opacity="0.5"/>
+          <circle cx="180" cy="360" r="1.2" opacity="0.5"/>
+          <circle cx="1380" cy="520" r="1" opacity="0.35"/>
+        </g>
+        <g fill="none" stroke="#9ad4ff" stroke-opacity="0.28" stroke-width="1.2">
+          <ellipse cx="1040" cy="310" rx="210" ry="78" transform="rotate(-18 1040 310)"/>
+          <ellipse cx="1040" cy="310" rx="210" ry="78" transform="rotate(42 1040 310)"/>
+          <ellipse cx="1040" cy="310" rx="210" ry="78" transform="rotate(102 1040 310)"/>
+        </g>
+        <circle cx="1040" cy="310" r="18" fill="url(#hero-core)"/>
+        <circle cx="1218" cy="248" r="5" fill="#9ad4ff"/>
+        <circle cx="868" cy="372" r="4.5" fill="#d7e7f7"/>
+        <circle cx="1118" cy="468" r="4" fill="#9ad4ff"/>
+      </svg>
+    </div>
     <div class="hero-inner">
       <p class="eyebrow">Free classroom tools</p>
       <h1>Interactive Science Simulations &amp; Practice</h1>
@@ -66,15 +103,22 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="Atom with electrons on orbital rings">
-              <circle cx="160" cy="85" r="12" fill="#facc15"/>
-              <circle cx="160" cy="85" r="34" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-              <circle cx="160" cy="51" r="5" fill="#38bdf8"/>
-              <circle cx="160" cy="119" r="5" fill="#38bdf8"/>
-              <circle cx="160" cy="85" r="62" fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.5"/>
-              <circle cx="98" cy="85" r="5" fill="#4ade80"/>
-              <circle cx="222" cy="85" r="5" fill="#4ade80"/>
-              <circle cx="116" cy="41" r="5" fill="#4ade80"/>
-              <circle cx="204" cy="129" r="5" fill="#4ade80"/>
+              <defs>
+                <radialGradient id="ec-core" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff6d8"/><stop offset="100%" stop-color="#f0c36a"/></radialGradient>
+                <radialGradient id="ec-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#9ad4ff" stop-opacity="0.35"/><stop offset="100%" stop-color="#9ad4ff" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="320" height="170" fill="#070b12"/>
+              <circle cx="160" cy="85" r="70" fill="url(#ec-glow)"/>
+              <g fill="none" stroke="#9ad4ff" stroke-opacity="0.45" stroke-width="1.3">
+                <ellipse cx="160" cy="85" rx="78" ry="28" transform="rotate(-18 160 85)"/>
+                <ellipse cx="160" cy="85" rx="78" ry="28" transform="rotate(42 160 85)"/>
+                <ellipse cx="160" cy="85" rx="78" ry="28" transform="rotate(102 160 85)"/>
+              </g>
+              <circle cx="160" cy="85" r="13" fill="url(#ec-core)"/>
+              <circle cx="226" cy="62" r="5" fill="#9ad4ff"/>
+              <circle cx="96" cy="108" r="4.5" fill="#d7e7f7"/>
+              <circle cx="188" cy="132" r="4" fill="#8ee0c8"/>
+              <circle cx="128" cy="42" r="4" fill="#9ad4ff"/>
             </svg>
           </div>
           <div class="card-body">
@@ -91,13 +135,21 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="Line graph with plotted points">
-              <line x1="40" y1="130" x2="280" y2="130" stroke="#94a3b8" stroke-width="2"/>
-              <line x1="40" y1="30" x2="40" y2="130" stroke="#94a3b8" stroke-width="2"/>
-              <polyline points="40,110 90,95 140,70 190,75 240,40 275,35" fill="none" stroke="#2dd4bf" stroke-width="3"/>
-              <circle cx="90" cy="95" r="4.5" fill="#facc15"/>
-              <circle cx="140" cy="70" r="4.5" fill="#facc15"/>
-              <circle cx="190" cy="75" r="4.5" fill="#facc15"/>
-              <circle cx="240" cy="40" r="4.5" fill="#facc15"/>
+              <defs>
+                <linearGradient id="sg-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8ee0c8"/><stop offset="100%" stop-color="#9ad4ff"/></linearGradient>
+                <linearGradient id="sg-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9ad4ff" stop-opacity="0.28"/><stop offset="100%" stop-color="#9ad4ff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect width="320" height="170" fill="#070b12"/>
+              <g stroke="rgba(154,212,255,0.12)" stroke-width="1">
+                <path d="M48 28 H292 M48 58 H292 M48 88 H292 M48 118 H292"/>
+                <path d="M88 28 V138 M128 28 V138 M168 28 V138 M208 28 V138 M248 28 V138"/>
+              </g>
+              <path d="M48 138 H292 M48 28 V138" stroke="#8aa0b8" stroke-width="1.6"/>
+              <path d="M48 118 L96 102 L144 74 L192 80 L240 46 L284 38 L284 138 L48 138 Z" fill="url(#sg-fill)"/>
+              <polyline points="48,118 96,102 144,74 192,80 240,46 284,38" fill="none" stroke="url(#sg-line)" stroke-width="2.6"/>
+              <g fill="#f0c36a" stroke="#070b12" stroke-width="1.4">
+                <circle cx="96" cy="102" r="4.5"/><circle cx="144" cy="74" r="4.5"/><circle cx="192" cy="80" r="4.5"/><circle cx="240" cy="46" r="4.5"/>
+              </g>
             </svg>
           </div>
           <div class="card-body">
@@ -114,31 +166,27 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="Soap molecules surrounding a drop of oil, next to a water molecule">
-              <g transform="translate(46 74)" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round">
-                <line x1="0" y1="0" x2="-16" y2="20"/>
-                <line x1="0" y1="0" x2="16" y2="20"/>
+              <defs>
+                <radialGradient id="sm-oil" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/></radialGradient>
+                <radialGradient id="sm-water" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></radialGradient>
+              </defs>
+              <rect width="320" height="170" fill="#070b12"/>
+              <circle cx="58" cy="78" r="16" fill="url(#sm-water)"/>
+              <path d="M58 78 L40 104 M58 78 L76 104" stroke="#9ad4ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="108" r="6" fill="#e0f2fe"/>
+              <circle cx="76" cy="108" r="6" fill="#e0f2fe"/>
+              <circle cx="198" cy="86" r="28" fill="url(#sm-oil)"/>
+              <text x="198" y="91" text-anchor="middle" fill="#78350f" font-family="Inter, sans-serif" font-size="13" font-weight="700">oil</text>
+              <g stroke="#fdba74" stroke-width="3" stroke-linecap="round" fill="#5eead4">
+                <line x1="198" y1="54" x2="198" y2="38"/><circle cx="198" cy="32" r="6"/>
+                <line x1="222" y1="64" x2="236" y2="50"/><circle cx="241" cy="45" r="6"/>
+                <line x1="230" y1="86" x2="248" y2="86"/><circle cx="254" cy="86" r="6"/>
+                <line x1="222" y1="108" x2="236" y2="122"/><circle cx="241" cy="127" r="6"/>
+                <line x1="198" y1="118" x2="198" y2="134"/><circle cx="198" cy="140" r="6"/>
+                <line x1="174" y1="108" x2="160" y2="122"/><circle cx="155" cy="127" r="6"/>
+                <line x1="166" y1="86" x2="148" y2="86"/><circle cx="142" cy="86" r="6"/>
+                <line x1="174" y1="64" x2="160" y2="50"/><circle cx="155" cy="45" r="6"/>
               </g>
-              <g transform="translate(46 74)" font-family="Nunito, sans-serif" font-weight="800">
-                <circle cx="0" cy="0" r="9" fill="#38bdf8"/>
-                <circle cx="-16" cy="20" r="5.5" fill="#e0f2fe"/>
-                <circle cx="16" cy="20" r="5.5" fill="#e0f2fe"/>
-                <text x="0" y="-16" text-anchor="middle" fill="#bae6fd" font-size="11">δ−</text>
-                <text x="-28" y="24" text-anchor="middle" fill="#e0f2fe" font-size="10">δ+</text>
-                <text x="28" y="24" text-anchor="middle" fill="#e0f2fe" font-size="10">δ+</text>
-              </g>
-              <circle cx="198" cy="84" r="24" fill="#fbbf24" stroke="#fde68a" stroke-width="2"/>
-              <text x="198" y="89" text-anchor="middle" fill="#78350f" font-family="Nunito, sans-serif" font-size="13" font-weight="800">oil</text>
-              <g stroke="#fdba74" stroke-width="3" stroke-linecap="round" fill="#5eead4" stroke-linejoin="round">
-                <line x1="198" y1="54" x2="198" y2="40"/><circle cx="198" cy="34" r="6" stroke="#99f6e4"/>
-                <line x1="220.6" y1="63.4" x2="231.9" y2="52.1"/><circle cx="236" cy="48" r="6" stroke="#99f6e4"/>
-                <line x1="230" y1="84" x2="246" y2="84"/><circle cx="252" cy="84" r="6" stroke="#99f6e4"/>
-                <line x1="220.6" y1="104.6" x2="231.9" y2="116"/><circle cx="236" cy="120" r="6" stroke="#99f6e4"/>
-                <line x1="198" y1="114" x2="198" y2="128"/><circle cx="198" cy="134" r="6" stroke="#99f6e4"/>
-                <line x1="175.4" y1="104.6" x2="164.1" y2="116"/><circle cx="160" cy="120" r="6" stroke="#99f6e4"/>
-                <line x1="166" y1="84" x2="150" y2="84"/><circle cx="144" cy="84" r="6" stroke="#99f6e4"/>
-                <line x1="175.4" y1="63.4" x2="164.1" y2="52.1"/><circle cx="160" cy="48" r="6" stroke="#99f6e4"/>
-              </g>
-              <path d="M78 154 H292" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="card-body">
@@ -155,19 +203,23 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="A fat molecule meeting lye and turning into soap">
-              <path d="M28 48 C70 28 78 68 118 50" fill="none" stroke="#fdba74" stroke-width="4" stroke-linecap="round"/>
-              <path d="M28 86 C72 70 80 108 118 86" fill="none" stroke="#fdba74" stroke-width="4" stroke-linecap="round"/>
-              <path d="M28 124 C70 108 80 142 118 122" fill="none" stroke="#fdba74" stroke-width="4" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="hs-tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fdba74"/><stop offset="100%" stop-color="#fb923c"/></linearGradient>
+              </defs>
+              <rect width="320" height="170" fill="#070b12"/>
+              <path d="M28 48 C70 28 78 68 118 50" fill="none" stroke="url(#hs-tail)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M28 86 C72 70 80 108 118 86" fill="none" stroke="url(#hs-tail)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M28 124 C70 108 80 142 118 122" fill="none" stroke="url(#hs-tail)" stroke-width="4" stroke-linecap="round"/>
               <circle cx="126" cy="50" r="5" fill="#f8fafc" stroke="#fdba74" stroke-width="2"/>
               <circle cx="126" cy="86" r="5" fill="#f8fafc" stroke="#fdba74" stroke-width="2"/>
               <circle cx="126" cy="122" r="5" fill="#f8fafc" stroke="#fdba74" stroke-width="2"/>
               <path d="M132 46 V126" stroke="#5eead4" stroke-width="6" stroke-linecap="round"/>
-              <text x="168" y="78" fill="#e2e8f0" font-family="Nunito, sans-serif" font-size="22" font-weight="800">+</text>
-              <circle cx="214" cy="70" r="16" fill="#38bdf8"/>
-              <text x="214" y="75" text-anchor="middle" fill="#0f172a" font-family="Nunito, sans-serif" font-size="11" font-weight="800">OH⁻</text>
-              <text x="248" y="78" fill="#e2e8f0" font-family="Nunito, sans-serif" font-size="22" font-weight="800">→</text>
-              <circle cx="286" cy="108" r="14" fill="#5eead4"/>
-              <path d="M272 108 H236" stroke="#fdba74" stroke-width="4" stroke-linecap="round"/>
+              <text x="168" y="78" fill="#e2e8f0" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="600">+</text>
+              <circle cx="214" cy="70" r="18" fill="#38bdf8"/>
+              <text x="214" y="75" text-anchor="middle" fill="#082f49" font-family="Inter, sans-serif" font-size="11" font-weight="700">OH⁻</text>
+              <text x="248" y="78" fill="#e2e8f0" font-family="Space Grotesk, sans-serif" font-size="22">→</text>
+              <circle cx="286" cy="112" r="15" fill="#5eead4"/>
+              <path d="M272 112 H232" stroke="#fdba74" stroke-width="4" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="card-body">
@@ -184,12 +236,19 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="Two stains on a floor with lines meeting at a star">
-              <rect x="34" y="24" width="252" height="124" rx="8" fill="#132033" stroke="#94a3b8" stroke-width="2"/>
-              <line x1="78" y1="52" x2="168" y2="108" stroke="#5eead4" stroke-width="2.5"/>
-              <line x1="246" y1="58" x2="168" y2="108" stroke="#5eead4" stroke-width="2.5"/>
+              <defs>
+                <linearGradient id="bp-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#132033"/><stop offset="100%" stop-color="#0b1220"/></linearGradient>
+              </defs>
+              <rect width="320" height="170" fill="#070b12"/>
+              <rect x="34" y="22" width="252" height="126" rx="4" fill="url(#bp-floor)" stroke="#8aa0b8" stroke-width="1.4"/>
+              <g stroke="rgba(154,212,255,0.12)">
+                <path d="M54 42 H266 M54 72 H266 M54 102 H266 M54 132 H266"/>
+              </g>
+              <line x1="78" y1="52" x2="168" y2="108" stroke="#8ee0c8" stroke-width="2.2"/>
+              <line x1="246" y1="58" x2="168" y2="108" stroke="#8ee0c8" stroke-width="2.2"/>
               <ellipse cx="86" cy="50" rx="26" ry="8" fill="#fb7185" transform="rotate(-18 86 50)"/>
               <ellipse cx="244" cy="56" rx="22" ry="8" fill="#fb7185" transform="rotate(16 244 56)"/>
-              <polygon points="168,92 173,104 186,106 176,115 179,128 168,121 157,128 160,115 150,106 163,104" fill="#facc15"/>
+              <polygon points="168,92 173,104 186,106 176,115 179,128 168,121 157,128 160,115 150,106 163,104" fill="#f0c36a"/>
             </svg>
           </div>
           <div class="card-body">
@@ -215,9 +274,10 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="Pixel-art chemistry lab with three starter capsules and a small explorer">
-              <rect x="18" y="18" width="284" height="134" rx="8" fill="#10203a"/>
-              <rect x="34" y="36" width="252" height="18" fill="#1e3a8a"/>
-              <rect x="48" y="78" width="150" height="18" fill="#94a3b8"/>
+              <rect width="320" height="170" fill="#070b12"/>
+              <rect x="18" y="16" width="284" height="138" fill="#0b1220" stroke="#9ad4ff" stroke-opacity="0.25"/>
+              <rect x="34" y="34" width="252" height="16" fill="#163154"/>
+              <rect x="48" y="78" width="150" height="16" fill="#64748b"/>
               <rect x="62" y="62" width="16" height="18" fill="#fb923c"/>
               <rect x="92" y="62" width="16" height="18" fill="#fb7185"/>
               <rect x="122" y="62" width="16" height="18" fill="#4ade80"/>
@@ -226,7 +286,7 @@
               <rect x="250" y="90" width="10" height="8" fill="#38bdf8"/>
               <rect x="246" y="114" width="6" height="10" fill="#1d4ed8"/>
               <rect x="256" y="114" width="6" height="10" fill="#1d4ed8"/>
-              <text x="160" y="142" text-anchor="middle" fill="#fde68a" font-family="Nunito, sans-serif" font-size="13" font-weight="800">Region 1 preview</text>
+              <text x="160" y="142" text-anchor="middle" fill="#f0c36a" font-family="Inter, sans-serif" font-size="12" font-weight="600">Region 1 preview</text>
             </svg>
           </div>
           <div class="card-body">
@@ -243,19 +303,20 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="Sodium chloride beside a water molecule">
-              <circle cx="78" cy="72" r="26" fill="#38bdf8"/>
-              <text x="78" y="78" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="16" font-family="Nunito, sans-serif">Na</text>
-              <circle cx="132" cy="72" r="26" fill="#c4b5fd"/>
-              <text x="132" y="78" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="16" font-family="Nunito, sans-serif">Cl</text>
-              <text x="105" y="122" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="800" font-family="Nunito, sans-serif">ionic</text>
-              <line x1="176" y1="36" x2="176" y2="140" stroke="#334155" stroke-width="2"/>
+              <rect width="320" height="170" fill="#070b12"/>
+              <circle cx="78" cy="72" r="28" fill="#38bdf8"/>
+              <text x="78" y="78" text-anchor="middle" fill="#082f49" font-weight="700" font-size="16" font-family="Inter, sans-serif">Na</text>
+              <circle cx="136" cy="72" r="28" fill="#c4b5fd"/>
+              <text x="136" y="78" text-anchor="middle" fill="#2e1065" font-weight="700" font-size="16" font-family="Inter, sans-serif">Cl</text>
+              <text x="107" y="128" text-anchor="middle" fill="#d7e7f7" font-size="13" font-weight="600" font-family="Inter, sans-serif">ionic</text>
+              <line x1="176" y1="32" x2="176" y2="142" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
               <circle cx="214" cy="72" r="16" fill="#4ade80"/>
-              <text x="214" y="77" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13" font-family="Nunito, sans-serif">H</text>
+              <text x="214" y="77" text-anchor="middle" fill="#052e16" font-weight="700" font-size="13" font-family="Inter, sans-serif">H</text>
               <circle cx="252" cy="72" r="22" fill="#4ade80"/>
-              <text x="252" y="77" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="14" font-family="Nunito, sans-serif">O</text>
+              <text x="252" y="77" text-anchor="middle" fill="#052e16" font-weight="700" font-size="14" font-family="Inter, sans-serif">O</text>
               <circle cx="290" cy="72" r="16" fill="#4ade80"/>
-              <text x="290" y="77" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="13" font-family="Nunito, sans-serif">H</text>
-              <text x="252" y="122" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="800" font-family="Nunito, sans-serif">covalent</text>
+              <text x="290" y="77" text-anchor="middle" fill="#052e16" font-weight="700" font-size="13" font-family="Inter, sans-serif">H</text>
+              <text x="252" y="128" text-anchor="middle" fill="#d7e7f7" font-size="13" font-weight="600" font-family="Inter, sans-serif">covalent</text>
             </svg>
           </div>
           <div class="card-body">
@@ -272,10 +333,11 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="Two reactants combining into one product">
-              <text x="24" y="78" fill="#5eead4" font-size="26" font-family="Nunito, sans-serif" font-weight="800">2H₂ + O₂</text>
-              <text x="168" y="78" fill="#e2e8f0" font-size="26" font-family="Nunito, sans-serif" font-weight="800">→</text>
-              <text x="206" y="78" fill="#fde68a" font-size="26" font-family="Nunito, sans-serif" font-weight="800">2H₂O</text>
-              <text x="160" y="118" text-anchor="middle" fill="#cbd5e1" font-size="15" font-family="Nunito, sans-serif" font-weight="800">2 reactants · 1 product</text>
+              <rect width="320" height="170" fill="#070b12"/>
+              <text x="24" y="78" fill="#8ee0c8" font-size="26" font-family="Space Grotesk, sans-serif" font-weight="600">2H₂ + O₂</text>
+              <text x="168" y="78" fill="#e2e8f0" font-size="26" font-family="Space Grotesk, sans-serif">→</text>
+              <text x="206" y="78" fill="#f0c36a" font-size="26" font-family="Space Grotesk, sans-serif" font-weight="600">2H₂O</text>
+              <text x="160" y="118" text-anchor="middle" fill="#b7c3d2" font-size="14" font-family="Inter, sans-serif">2 reactants · 1 product</text>
             </svg>
           </div>
           <div class="card-body">
@@ -292,12 +354,13 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="Zinc and copper sulfate reactants with a blank for the products">
-              <text x="24" y="72" fill="#5eead4" font-size="20" font-family="Nunito, sans-serif" font-weight="800">Zn(s)</text>
-              <text x="24" y="100" fill="#f9a8d4" font-size="20" font-family="Nunito, sans-serif" font-weight="800">+ CuSO₄(aq)</text>
-              <line x1="168" y1="86" x2="198" y2="86" stroke="#e2e8f0" stroke-width="2.5"/>
+              <rect width="320" height="170" fill="#070b12"/>
+              <text x="24" y="72" fill="#8ee0c8" font-size="20" font-family="Space Grotesk, sans-serif" font-weight="600">Zn(s)</text>
+              <text x="24" y="100" fill="#f9a8d4" font-size="20" font-family="Space Grotesk, sans-serif" font-weight="600">+ CuSO₄(aq)</text>
+              <line x1="168" y1="86" x2="198" y2="86" stroke="#e2e8f0" stroke-width="2.2"/>
               <polygon points="198,80 210,86 198,92" fill="#e2e8f0"/>
-              <rect x="218" y="58" width="80" height="56" rx="12" fill="none" stroke="#fde68a" stroke-width="2" stroke-dasharray="5 4"/>
-              <text x="258" y="92" text-anchor="middle" fill="#fde68a" font-size="18" font-family="Nunito, sans-serif" font-weight="800">?</text>
+              <rect x="218" y="56" width="80" height="58" fill="none" stroke="#f0c36a" stroke-width="1.6" stroke-dasharray="5 4"/>
+              <text x="258" y="92" text-anchor="middle" fill="#f0c36a" font-size="20" font-family="Space Grotesk, sans-serif">?</text>
             </svg>
           </div>
           <div class="card-body">
@@ -322,14 +385,15 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="NaCl shown beside the name sodium chloride">
-              <rect x="16" y="48" width="112" height="74" rx="14" fill="#12324d" stroke="#7dd3fc" stroke-width="3"/>
-              <text x="72" y="93" text-anchor="middle" fill="#e0f2fe" font-family="Nunito, sans-serif" font-size="26" font-weight="800">NaCl</text>
-              <path d="M140 85 H168" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
-              <path d="M160 76 L172 85 L160 94" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M150 76 L138 85 L150 94" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="184" y="42" width="120" height="86" rx="14" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
-              <text x="244" y="82" text-anchor="middle" fill="#78350f" font-family="Nunito, sans-serif" font-size="15" font-weight="800">sodium</text>
-              <text x="244" y="104" text-anchor="middle" fill="#78350f" font-family="Nunito, sans-serif" font-size="15" font-weight="800">chloride</text>
+              <rect width="320" height="170" fill="#070b12"/>
+              <rect x="18" y="46" width="112" height="78" fill="#102033" stroke="#9ad4ff" stroke-width="1.6"/>
+              <text x="74" y="94" text-anchor="middle" fill="#e0f2fe" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600">NaCl</text>
+              <path d="M142 85 H168" stroke="#f0c36a" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M160 76 L172 85 L160 94" fill="none" stroke="#f0c36a" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M150 76 L138 85 L150 94" fill="none" stroke="#f0c36a" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="184" y="40" width="118" height="90" fill="#f0c36a"/>
+              <text x="243" y="82" text-anchor="middle" fill="#78350f" font-family="Inter, sans-serif" font-size="15" font-weight="700">sodium</text>
+              <text x="243" y="104" text-anchor="middle" fill="#78350f" font-family="Inter, sans-serif" font-size="15" font-weight="700">chloride</text>
             </svg>
           </div>
           <div class="card-body">
@@ -346,15 +410,16 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="A water Lewis structure with oxygen, two hydrogen atoms, and lone pairs">
-              <text x="160" y="78" text-anchor="middle" fill="#e0f2fe" font-family="Nunito, sans-serif" font-size="28" font-weight="800">O</text>
-              <circle cx="142" cy="46" r="4" fill="#7dd3fc"/>
-              <circle cx="152" cy="40" r="4" fill="#7dd3fc"/>
-              <circle cx="168" cy="40" r="4" fill="#7dd3fc"/>
-              <circle cx="178" cy="46" r="4" fill="#7dd3fc"/>
-              <line x1="142" y1="82" x2="108" y2="108" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
-              <line x1="178" y1="82" x2="212" y2="108" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
-              <text x="92" y="122" text-anchor="middle" fill="#fde68a" font-family="Nunito, sans-serif" font-size="22" font-weight="800">H</text>
-              <text x="228" y="122" text-anchor="middle" fill="#fde68a" font-family="Nunito, sans-serif" font-size="22" font-weight="800">H</text>
+              <rect width="320" height="170" fill="#070b12"/>
+              <text x="160" y="78" text-anchor="middle" fill="#e0f2fe" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="600">O</text>
+              <circle cx="142" cy="44" r="4" fill="#9ad4ff"/>
+              <circle cx="152" cy="38" r="4" fill="#9ad4ff"/>
+              <circle cx="168" cy="38" r="4" fill="#9ad4ff"/>
+              <circle cx="178" cy="44" r="4" fill="#9ad4ff"/>
+              <line x1="142" y1="84" x2="108" y2="112" stroke="#f0c36a" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="178" y1="84" x2="212" y2="112" stroke="#f0c36a" stroke-width="2.6" stroke-linecap="round"/>
+              <text x="92" y="126" text-anchor="middle" fill="#f0c36a" font-family="Space Grotesk, sans-serif" font-size="22">H</text>
+              <text x="228" y="126" text-anchor="middle" fill="#f0c36a" font-family="Space Grotesk, sans-serif" font-size="22">H</text>
             </svg>
           </div>
           <div class="card-body">
@@ -371,30 +436,31 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="A small periodic table with colored element tiles">
-              <rect x="28" y="28" width="36" height="36" rx="4" fill="#c9e8c4" stroke="#2f6c28"/>
+              <rect width="320" height="170" fill="#070b12"/>
+              <rect x="28" y="28" width="36" height="36" fill="#c9e8c4" stroke="#2f6c28"/>
               <rect x="28" y="28" width="36" height="8" fill="#2f6c28"/>
-              <text x="46" y="54" text-anchor="middle" fill="#1d4ed8" font-family="Nunito, sans-serif" font-size="14" font-weight="800">H</text>
-              <rect x="70" y="70" width="36" height="36" rx="4" fill="#f6b7a8" stroke="#4a4a4a"/>
+              <text x="46" y="54" text-anchor="middle" fill="#1d4ed8" font-family="Inter, sans-serif" font-size="14" font-weight="700">H</text>
+              <rect x="70" y="70" width="36" height="36" fill="#f6b7a8" stroke="#4a4a4a"/>
               <rect x="70" y="70" width="36" height="8" fill="#4a4a4a"/>
-              <text x="88" y="96" text-anchor="middle" fill="#111" font-family="Nunito, sans-serif" font-size="14" font-weight="800">Li</text>
-              <rect x="112" y="70" width="36" height="36" rx="4" fill="#e4c6d8" stroke="#4a4a4a"/>
+              <text x="88" y="96" text-anchor="middle" fill="#111" font-family="Inter, sans-serif" font-size="14" font-weight="700">Li</text>
+              <rect x="112" y="70" width="36" height="36" fill="#e4c6d8" stroke="#4a4a4a"/>
               <rect x="112" y="70" width="36" height="8" fill="#4a4a4a"/>
-              <text x="130" y="96" text-anchor="middle" fill="#111" font-family="Nunito, sans-serif" font-size="14" font-weight="800">Be</text>
-              <rect x="196" y="70" width="36" height="36" rx="4" fill="#c9e8c4" stroke="#2f6c28"/>
+              <text x="130" y="96" text-anchor="middle" fill="#111" font-family="Inter, sans-serif" font-size="14" font-weight="700">Be</text>
+              <rect x="196" y="70" width="36" height="36" fill="#c9e8c4" stroke="#2f6c28"/>
               <rect x="196" y="70" width="36" height="8" fill="#2f6c28"/>
-              <text x="214" y="96" text-anchor="middle" fill="#111" font-family="Nunito, sans-serif" font-size="14" font-weight="800">C</text>
-              <rect x="238" y="70" width="36" height="36" rx="4" fill="#f6cda8" stroke="#2f6c28"/>
+              <text x="214" y="96" text-anchor="middle" fill="#111" font-family="Inter, sans-serif" font-size="14" font-weight="700">C</text>
+              <rect x="238" y="70" width="36" height="36" fill="#f6cda8" stroke="#2f6c28"/>
               <rect x="238" y="70" width="36" height="8" fill="#2f6c28"/>
-              <text x="256" y="96" text-anchor="middle" fill="#1d4ed8" font-family="Nunito, sans-serif" font-size="14" font-weight="800">Ne</text>
-              <rect x="70" y="112" width="36" height="36" rx="4" fill="#f6b7a8" stroke="#4a4a4a"/>
+              <text x="256" y="96" text-anchor="middle" fill="#1d4ed8" font-family="Inter, sans-serif" font-size="14" font-weight="700">Ne</text>
+              <rect x="70" y="112" width="36" height="36" fill="#f6b7a8" stroke="#4a4a4a"/>
               <rect x="70" y="112" width="36" height="8" fill="#4a4a4a"/>
-              <text x="88" y="138" text-anchor="middle" fill="#111" font-family="Nunito, sans-serif" font-size="14" font-weight="800">Na</text>
-              <rect x="154" y="112" width="36" height="36" rx="4" fill="#f6e7b2" stroke="#4a4a4a"/>
+              <text x="88" y="138" text-anchor="middle" fill="#111" font-family="Inter, sans-serif" font-size="14" font-weight="700">Na</text>
+              <rect x="154" y="112" width="36" height="36" fill="#f6e7b2" stroke="#4a4a4a"/>
               <rect x="154" y="112" width="36" height="8" fill="#4a4a4a"/>
-              <text x="172" y="138" text-anchor="middle" fill="#111" font-family="Nunito, sans-serif" font-size="14" font-weight="800">Fe</text>
-              <rect x="238" y="28" width="36" height="36" rx="4" fill="#f6cda8" stroke="#2f6c28"/>
+              <text x="172" y="138" text-anchor="middle" fill="#111" font-family="Inter, sans-serif" font-size="14" font-weight="700">Fe</text>
+              <rect x="238" y="28" width="36" height="36" fill="#f6cda8" stroke="#2f6c28"/>
               <rect x="238" y="28" width="36" height="8" fill="#2f6c28"/>
-              <text x="256" y="54" text-anchor="middle" fill="#1d4ed8" font-family="Nunito, sans-serif" font-size="14" font-weight="800">He</text>
+              <text x="256" y="54" text-anchor="middle" fill="#1d4ed8" font-family="Inter, sans-serif" font-size="14" font-weight="700">He</text>
             </svg>
           </div>
           <div class="card-body">
@@ -412,12 +478,16 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="A measuring cup of liquid beside a bar of soap">
-              <rect x="58" y="36" width="70" height="98" rx="18" fill="#12324d" stroke="#7dd3fc" stroke-width="3"/>
-              <rect x="70" y="78" width="46" height="40" rx="10" fill="#5eead4"/>
-              <text x="93" y="103" text-anchor="middle" fill="#134e4a" font-family="Nunito, sans-serif" font-size="14" font-weight="800">mL</text>
-              <rect x="78" y="28" width="30" height="12" rx="3" fill="#7dd3fc"/>
-              <rect x="176" y="52" width="100" height="70" rx="14" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
-              <text x="226" y="94" text-anchor="middle" fill="#78350f" font-family="Nunito, sans-serif" font-size="18" font-weight="800">soap</text>
+              <defs>
+                <linearGradient id="sc-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
+              </defs>
+              <rect width="320" height="170" fill="#070b12"/>
+              <rect x="58" y="36" width="70" height="98" fill="#102033" stroke="#9ad4ff" stroke-width="1.8"/>
+              <rect x="70" y="78" width="46" height="40" fill="url(#sc-liq)"/>
+              <text x="93" y="103" text-anchor="middle" fill="#ecfeff" font-family="Inter, sans-serif" font-size="14" font-weight="700">mL</text>
+              <rect x="78" y="28" width="30" height="12" fill="#9ad4ff"/>
+              <rect x="176" y="52" width="100" height="70" fill="#f0c36a"/>
+              <text x="226" y="94" text-anchor="middle" fill="#78350f" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600">soap</text>
             </svg>
           </div>
           <div class="card-body">

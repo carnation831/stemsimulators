@@ -1683,7 +1683,7 @@
       offsets.forEach(function (off) {
         svg.appendChild(svgEl("line", {
           x1: x1 + px * off, y1: y1 + py * off, x2: x2 + px * off, y2: y2 + py * off,
-          stroke: "#142033", "stroke-width": 2.4, "stroke-linecap": "round"
+          stroke: "#f4f7fb", "stroke-width": 2.4, "stroke-linecap": "round"
         }));
       });
     });
@@ -1695,7 +1695,7 @@
       if (!(mol.pubchem && atom.el === "C" && !showCH)) {
         var text = svgEl("text", {
           x: x, y: y + 6, "text-anchor": "middle",
-          fill: "#142033", "font-family": "Nunito, sans-serif", "font-size": 22, "font-weight": 800
+          fill: "#f4f7fb", "font-family": "Nunito, sans-serif", "font-size": 22, "font-weight": 800
         });
         text.textContent = label;
         svg.appendChild(text);
@@ -1743,15 +1743,15 @@
     var h = y2 - y1;
     svg.appendChild(svgEl("path", {
       d: "M" + (x1 + 10) + " " + y1 + " H" + x1 + " V" + y2 + " H" + (x1 + 10),
-      fill: "none", stroke: "#142033", "stroke-width": 2.4
+      fill: "none", stroke: "#f4f7fb", "stroke-width": 2.4
     }));
     svg.appendChild(svgEl("path", {
       d: "M" + (x2 - 10) + " " + y1 + " H" + x2 + " V" + y2 + " H" + (x2 - 10),
-      fill: "none", stroke: "#142033", "stroke-width": 2.4
+      fill: "none", stroke: "#f4f7fb", "stroke-width": 2.4
     }));
     if (charge) {
       var t = svgEl("text", {
-        x: x2 + 6, y: y1 + 8, fill: "#142033", "font-family": "Nunito, sans-serif", "font-size": 16, "font-weight": 800
+        x: x2 + 6, y: y1 + 8, fill: "#f4f7fb", "font-family": "Nunito, sans-serif", "font-size": 16, "font-weight": 800
       });
       t.textContent = chargeText(charge);
       svg.appendChild(t);
@@ -1762,7 +1762,7 @@
     var svg = svgEl("svg", { viewBox: "0 0 280 220", role: "img", "aria-label": "Lewis electron-dot symbol for " + rec.name });
     var cx = 140, cy = 110;
     var text = svgEl("text", {
-      x: cx, y: cy + 10, "text-anchor": "middle", fill: "#142033",
+      x: cx, y: cy + 10, "text-anchor": "middle", fill: "#f4f7fb",
       "font-family": "Nunito, sans-serif", "font-size": 42, "font-weight": 800
     });
     text.textContent = rec.symbol;
@@ -1827,7 +1827,7 @@
       drawBrackets(svg, x, y + 16, x + w, y + h - 16, piece.charge);
     } else if (piece.cation) {
       var t = svgEl("text", {
-        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#142033",
+        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#f4f7fb",
         "font-family": "Nunito, sans-serif", "font-size": 28, "font-weight": 800
       });
       t.textContent = piece.cation;
@@ -1835,7 +1835,7 @@
       drawBrackets(svg, x, y + 22, x + w, y + h - 22, piece.charge);
     } else if (piece.anion) {
       var t2 = svgEl("text", {
-        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#142033",
+        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#f4f7fb",
         "font-family": "Nunito, sans-serif", "font-size": 28, "font-weight": 800
       });
       t2.textContent = piece.anion;
@@ -2740,7 +2740,7 @@
       var view = resize();
       var ctx = view.ctx;
       ctx.clearRect(0, 0, view.w, view.h);
-      ctx.fillStyle = "#f4f7fb";
+      ctx.fillStyle = "#0b1220";
       ctx.fillRect(0, 0, view.w, view.h);
 
       var span = 1.6;

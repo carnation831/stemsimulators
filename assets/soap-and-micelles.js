@@ -536,7 +536,7 @@
     var lift = mixId === "water" ? 16 * u : 0;
     var fillTop = b.top + (b.bot - b.top) * 0.2 - lift;
 
-    ctx.fillStyle = "#e7f0f7";
+    ctx.fillStyle = "#0b1220";
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();
@@ -905,7 +905,7 @@
       return false;
     }
 
-    ctx.fillStyle = "#e7f0f7";
+    ctx.fillStyle = "#0b1220";
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();

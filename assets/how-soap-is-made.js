@@ -525,7 +525,7 @@ function drawFat(ctx, x, y, scale, parts, info, targets) {
   }
 
   function drawCured(ctx, w, h) {
-    ctx.fillStyle = "#e7f0f7";
+    ctx.fillStyle = "#0b1220";
     ctx.fillRect(0, 0, w, h);
     var px = w * 0.5;
     var py = h * 0.48;
@@ -560,7 +560,7 @@ function drawFat(ctx, x, y, scale, parts, info, targets) {
     var canvas = $("pot-canvas");
     if (!canvas) return;
     var fit = fitCanvas(canvas);
-    fit.ctx.fillStyle = "#e7f0f7";
+    fit.ctx.fillStyle = "#0b1220";
     fit.ctx.fillRect(0, 0, fit.w, fit.h);
     if (state.stage === "cured") drawCured(fit.ctx, fit.w, fit.h);
     else drawPot(fit.ctx, fit.w, fit.h, now);

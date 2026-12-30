@@ -358,13 +358,13 @@
     ctx.beginPath();
     ctx.rect(box.x, box.y, box.w, box.h);
     ctx.clip();
-    ctx.fillStyle = "#d7e6f4";
+    ctx.fillStyle = "#0b1220";
     ctx.fillRect(box.x, box.y, box.w, box.h);
     function sx(x) { return box.x + box.w / 2 + (x - cam.cx) * cam.ppm; }
     function sy(z) { return box.y + box.h / 2 + (z - cam.cz) * cam.ppm; }
     var room = world.room;
-    ctx.fillStyle = "#e7eef6";
-    ctx.strokeStyle = "#94a3b8";
+    ctx.fillStyle = "#132033";
+    ctx.strokeStyle = "#8aa0b8";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.rect(sx(room.x), sy(room.z), room.w * cam.ppm, room.d * cam.ppm);

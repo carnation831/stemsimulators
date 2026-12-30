@@ -1505,3 +1505,28 @@
 @media (min-width: 900px) and (max-width: 1099px) {
   :root { --pq-sidebar: 300px; }
 }
+
+/* Dark-space chrome around the existing Region 1 game art. */
+.pq-panel,
+.pq-help,
+.pq-save,
+.pq-menu,
+.pq-shop,
+.pq-bag {
+  background: #101722;
+  color: #f4f7fb;
+  border-color: rgba(154, 212, 255, 0.4);
+}
+
+.pq-choice span,
+.pq-shop-btn small,
+.pq-muted {
+  color: #b7c3d2;
+}
+
+.pq-actions button.ghost,
+.pq-choice.ghost,
+.pq-touch button {
+  background: #0c121b;
+  color: #f4f7fb;
+}
