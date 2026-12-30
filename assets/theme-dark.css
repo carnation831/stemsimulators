@@ -135,11 +135,25 @@ textarea::placeholder {
   color: #fed7aa !important;
 }
 
+/* Classroom-model note, not a chemical hazard warning */
+.water-page .safety {
+  background: #102033 !important;
+  border-color: #9ad4ff !important;
+}
+
+.water-page .safety strong {
+  color: #cfe9ff !important;
+}
+
+.water-page .safety p {
+  color: #b7c3d2 !important;
+}
+
 .formula,
 .learn-more,
 .stage,
 .toggle {
-  background: #0c121b !important;
+  background: #0b1220 !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -322,6 +336,101 @@ textarea::placeholder {
   background: #12352c !important;
   color: #b8f0d8 !important;
   border-color: #8ee0c8 !important;
+}
+
+fieldset,
+fieldset.is-primary,
+fieldset.is-secondary,
+.fat-card,
+.canvas-frame,
+.water-card,
+.diagram-card,
+.explain,
+.stats div,
+.mini-canvas,
+.vocab div,
+.feedback,
+.choice,
+.dir-pick label {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+fieldset.is-primary {
+  border-color: #9ad4ff !important;
+  box-shadow: none !important;
+}
+
+input.is-invalid {
+  background: #3f1219 !important;
+  border-color: #fb7185 !important;
+}
+
+.toggle button,
+.tool-btn,
+.text-btn,
+.stain-btn,
+.make-page .toggle button {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.toggle button[aria-checked="true"],
+.toggle button[aria-pressed="true"],
+.stain-btn[aria-pressed="true"],
+.choice[aria-pressed="true"] {
+  background: #fff !important;
+  color: #05070c !important;
+  border-color: #fff !important;
+}
+
+.choice.is-right {
+  background: #10241f !important;
+  border-color: #8ee0c8 !important;
+  color: #c8f5e6 !important;
+}
+
+.choice.is-wrong,
+.feedback.no {
+  background: #2a1810 !important;
+  border-color: #fb923c !important;
+  color: #fed7aa !important;
+}
+
+.feedback.ok {
+  background: #10241f !important;
+  color: #c8f5e6 !important;
+}
+
+.steps li,
+.steps button {
+  background: #132033 !important;
+  color: #b7c3d2 !important;
+}
+
+.steps li.is-now,
+.steps button.is-now {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.steps li.is-done,
+.steps button.is-done {
+  background: #10241f !important;
+  color: #c8f5e6 !important;
+  border-color: #8ee0c8 !important;
+}
+
+.steps button.is-locked {
+  background: #0c121b !important;
+  color: #8b98a8 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.meter {
+  background: #0c121b !important;
 }
 
 @media print {

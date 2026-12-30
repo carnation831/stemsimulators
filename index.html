@@ -265,24 +265,30 @@
         <article class="card">
           <div class="card-preview">
             <svg viewBox="0 0 320 170" role="img" aria-label="Three home water treatment tanks: a softener, a filter, and a reverse osmosis membrane">
-              <rect x="22" y="38" width="70" height="96" rx="12" fill="#12324d" stroke="#7dd3fc" stroke-width="2.5"/>
-              <circle cx="42" cy="68" r="7" fill="#7dd3fc"/>
-              <circle cx="62" cy="68" r="7" fill="#7dd3fc"/>
-              <circle cx="42" cy="90" r="7" fill="#fb7185"/>
-              <circle cx="62" cy="90" r="7" fill="#c4b5fd"/>
-              <circle cx="42" cy="112" r="7" fill="#7dd3fc"/>
-              <circle cx="62" cy="112" r="7" fill="#fb7185"/>
-              <text x="57" y="152" text-anchor="middle" fill="#e2e8f0" font-family="Nunito, sans-serif" font-size="12" font-weight="800">softener</text>
-              <rect x="124" y="38" width="70" height="96" rx="12" fill="#12324d" stroke="#5eead4" stroke-width="2.5"/>
-              <rect x="136" y="54" width="46" height="28" rx="6" fill="#d6b48a"/>
-              <rect x="136" y="90" width="46" height="28" rx="6" fill="#334155"/>
-              <text x="159" y="152" text-anchor="middle" fill="#e2e8f0" font-family="Nunito, sans-serif" font-size="12" font-weight="800">filter</text>
-              <rect x="226" y="38" width="70" height="96" rx="12" fill="#12324d" stroke="#93c5fd" stroke-width="2.5"/>
-              <rect x="256" y="52" width="10" height="68" rx="3" fill="#60a5fa"/>
-              <circle cx="242" cy="78" r="6" fill="#38bdf8"/>
-              <circle cx="242" cy="100" r="6" fill="#fda4af"/>
-              <circle cx="280" cy="88" r="6" fill="#38bdf8"/>
-              <text x="261" y="152" text-anchor="middle" fill="#e2e8f0" font-family="Nunito, sans-serif" font-size="12" font-weight="800">RO</text>
+              <defs>
+                <linearGradient id="wt-tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#163049"/><stop offset="100%" stop-color="#0b1220"/></linearGradient>
+                <radialGradient id="wt-glow" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#9ad4ff" stop-opacity="0.22"/><stop offset="100%" stop-color="#9ad4ff" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="320" height="170" fill="#070b12"/>
+              <ellipse cx="160" cy="88" rx="140" ry="62" fill="url(#wt-glow)"/>
+              <rect x="22" y="28" width="74" height="104" fill="url(#wt-tank)" stroke="#9ad4ff" stroke-width="1.6"/>
+              <circle cx="44" cy="58" r="7" fill="#7dd3fc"/>
+              <circle cx="70" cy="58" r="7" fill="#7dd3fc"/>
+              <circle cx="44" cy="82" r="7" fill="#fb7185"/>
+              <circle cx="70" cy="82" r="7" fill="#c4b5fd"/>
+              <circle cx="44" cy="106" r="7" fill="#7dd3fc"/>
+              <circle cx="70" cy="106" r="7" fill="#fb7185"/>
+              <text x="59" y="150" text-anchor="middle" fill="#d7e7f7" font-family="Inter, sans-serif" font-size="11" font-weight="600">softener</text>
+              <rect x="123" y="28" width="74" height="104" fill="url(#wt-tank)" stroke="#8ee0c8" stroke-width="1.6"/>
+              <rect x="136" y="46" width="48" height="28" fill="#d6b48a"/>
+              <rect x="136" y="84" width="48" height="28" fill="#334155"/>
+              <text x="160" y="150" text-anchor="middle" fill="#d7e7f7" font-family="Inter, sans-serif" font-size="11" font-weight="600">filter</text>
+              <rect x="224" y="28" width="74" height="104" fill="url(#wt-tank)" stroke="#93c5fd" stroke-width="1.6"/>
+              <rect x="256" y="44" width="10" height="72" fill="#60a5fa"/>
+              <circle cx="240" cy="72" r="6" fill="#38bdf8"/>
+              <circle cx="240" cy="96" r="6" fill="#fda4af"/>
+              <circle cx="282" cy="84" r="6" fill="#38bdf8"/>
+              <text x="261" y="150" text-anchor="middle" fill="#d7e7f7" font-family="Inter, sans-serif" font-size="11" font-weight="600">RO</text>
             </svg>
           </div>
           <div class="card-body">
