@@ -1683,7 +1683,7 @@
       offsets.forEach(function (off) {
         svg.appendChild(svgEl("line", {
           x1: x1 + px * off, y1: y1 + py * off, x2: x2 + px * off, y2: y2 + py * off,
-          stroke: "#f4f7fb", "stroke-width": 2.4, "stroke-linecap": "round"
+          stroke: "#9ad4ff", "stroke-width": 2.8, "stroke-linecap": "round"
         }));
       });
     });
@@ -1707,8 +1707,8 @@
           var cy = y + Math.sin(ang) * loneR;
           var px = -Math.sin(ang);
           var py = Math.cos(ang);
-          svg.appendChild(svgEl("circle", { cx: cx + px * 3.4, cy: cy + py * 3.4, r: 2.3, fill: "#1d4ed8" }));
-          svg.appendChild(svgEl("circle", { cx: cx - px * 3.4, cy: cy - py * 3.4, r: 2.3, fill: "#1d4ed8" }));
+          svg.appendChild(svgEl("circle", { cx: cx + px * 3.4, cy: cy + py * 3.4, r: 2.6, fill: "#7dd3fc" }));
+          svg.appendChild(svgEl("circle", { cx: cx - px * 3.4, cy: cy - py * 3.4, r: 2.6, fill: "#7dd3fc" }));
         });
       }
       if (showCharge && atom.charge) {
@@ -1789,12 +1789,12 @@
       var px = -dir.y;
       var py = dir.x;
       if (count === 1) {
-        svg.appendChild(svgEl("circle", { cx: bx, cy: by, r: 4, fill: "#1d4ed8" }));
+        svg.appendChild(svgEl("circle", { cx: bx, cy: by, r: 4.2, fill: "#7dd3fc" }));
       } else {
         var n;
         for (n = 0; n < count; n++) {
           var off = (n - (count - 1) / 2) * 10;
-          svg.appendChild(svgEl("circle", { cx: bx + px * off, cy: by + py * off, r: 4, fill: "#1d4ed8" }));
+          svg.appendChild(svgEl("circle", { cx: bx + px * off, cy: by + py * off, r: 4.2, fill: "#7dd3fc" }));
         }
       }
     });
@@ -1846,8 +1846,8 @@
         var pairs = piece.lone || 4;
         spots.forEach(function (sp, si) {
           if (si >= pairs) return;
-          svg.appendChild(svgEl("circle", { cx: cx + sp[0] - 3, cy: cy + sp[1], r: 2.4, fill: "#1d4ed8" }));
-          svg.appendChild(svgEl("circle", { cx: cx + sp[0] + 3, cy: cy + sp[1], r: 2.4, fill: "#1d4ed8" }));
+          svg.appendChild(svgEl("circle", { cx: cx + sp[0] - 3, cy: cy + sp[1], r: 2.6, fill: "#7dd3fc" }));
+          svg.appendChild(svgEl("circle", { cx: cx + sp[0] + 3, cy: cy + sp[1], r: 2.6, fill: "#7dd3fc" }));
         });
       }
       drawBrackets(svg, x, y + 22, x + w, y + h - 22, piece.charge);
@@ -2704,10 +2704,14 @@
       g.addColorStop(0.18, shade(color, 40));
       g.addColorStop(0.62, color);
       g.addColorStop(1, shade(color, -55));
+      ctx.save();
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fillStyle = g;
       ctx.fill();
+      ctx.restore();
       ctx.beginPath();
       ctx.arc(x - r * 0.28, y - r * 0.32, Math.max(1.4, r * 0.16), 0, Math.PI * 2);
       ctx.fillStyle = "rgba(255,255,255,0.72)";
@@ -2740,7 +2744,11 @@
       var view = resize();
       var ctx = view.ctx;
       ctx.clearRect(0, 0, view.w, view.h);
-      ctx.fillStyle = "#0b1220";
+      var stage = ctx.createRadialGradient(view.w * 0.5, view.h * 0.35, 12, view.w * 0.5, view.h * 0.5, Math.max(view.w, view.h) * 0.75);
+      stage.addColorStop(0, "#16345c");
+      stage.addColorStop(0.52, "#0b1730");
+      stage.addColorStop(1, "#05070c");
+      ctx.fillStyle = stage;
       ctx.fillRect(0, 0, view.w, view.h);
 
       var span = 1.6;

@@ -54,21 +54,59 @@
     ctx.fillText(text, x, y);
   }
 
+  function paintStage(ctx, w, h) {
+    var g = ctx.createRadialGradient(w * 0.5, h * 0.28, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    g.addColorStop(0, "#16345c");
+    g.addColorStop(0.5, "#0b1730");
+    g.addColorStop(1, "#05070c");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(232, 244, 255, 0.55)";
+    [[16, 18], [48, 42], [w - 24, 22], [w * 0.4, 14], [22, h - 20], [w - 30, h - 26]].forEach(function (star) {
+      ctx.beginPath();
+      ctx.arc(star[0], star[1], 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.strokeStyle = "rgba(154, 212, 255, 0.08)";
+    ctx.lineWidth = 1;
+    for (var x = 0; x < w; x += 22) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (var y = 0; y < h; y += 22) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+  }
+
   function ion(ctx, x, y, r, fill, stroke, text) {
+    ctx.save();
+    ctx.shadowColor = stroke;
+    ctx.shadowBlur = 12;
+    var g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+    g.addColorStop(0, "#ffffff");
+    g.addColorStop(0.38, fill);
+    g.addColorStop(1, stroke);
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fillStyle = fill;
+    ctx.fillStyle = g;
     ctx.fill();
+    ctx.shadowBlur = 0;
     ctx.lineWidth = 1.6;
     ctx.strokeStyle = stroke;
     ctx.stroke();
     if (text) {
-      ctx.fillStyle = "#142033";
+      ctx.fillStyle = "#071018";
       ctx.font = "800 " + Math.max(8, r * 0.85) + "px " + FONT;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(text, x, y + 0.5);
     }
+    ctx.restore();
   }
 
   /* -------------------- tabs -------------------- */
@@ -226,8 +264,7 @@
     var w = fit.w;
     var h = fit.h;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#0b1220";
-    ctx.fillRect(0, 0, w, h);
+    paintStage(ctx, w, h);
 
     var tankX = w * 0.24;
     var tankY = h * 0.08;
@@ -248,12 +285,16 @@
     ctx.fill();
     label(ctx, soft.regen ? "Softener offline" : "Soft water out", w * 0.45, h * 0.86, 12, "#8ee0c8");
 
-    ctx.fillStyle = "#101722";
+    ctx.save();
+    ctx.shadowColor = "rgba(154, 212, 255, 0.55)";
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = "rgba(16, 32, 52, 0.82)";
     ctx.strokeStyle = "#9ad4ff";
     ctx.lineWidth = 3;
     roundRect(ctx, tankX, tankY, tankW, tankH, 16);
     ctx.fill();
     ctx.stroke();
+    ctx.restore();
     label(ctx, "Resin tank", tankX + tankW / 2, tankY + 16, 13, "#9ad4ff");
 
     ctx.fillStyle = "#2a1810";
@@ -513,8 +554,7 @@
     var w = fit.w;
     var h = fit.h;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#0b1220";
-    ctx.fillRect(0, 0, w, h);
+    paintStage(ctx, w, h);
 
     var sedX = w * 0.26;
     var carX = w * 0.54;
@@ -735,8 +775,7 @@
     var w = fit.w;
     var h = fit.h;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#0b1220";
-    ctx.fillRect(0, 0, w, h);
+    paintStage(ctx, w, h);
 
     var stages = [
       { x: 0.03, label: "Sediment", fill: "#101722", stroke: "#8ee0c8" },
@@ -764,8 +803,16 @@
     label(ctx, ro.osmosis ? "Osmosis close-up" : "Membrane close-up", w * 0.5, h * 0.48, 13, "#9ad4ff");
 
     var memX = w * 0.5;
-    ctx.fillStyle = "#93c5fd";
+    ctx.save();
+    ctx.shadowColor = "rgba(125, 211, 252, 0.9)";
+    ctx.shadowBlur = 16;
+    var memGrad = ctx.createLinearGradient(memX - 6, 0, memX + 6, 0);
+    memGrad.addColorStop(0, "#0369a1");
+    memGrad.addColorStop(0.5, "#e0f2fe");
+    memGrad.addColorStop(1, "#0369a1");
+    ctx.fillStyle = memGrad;
     ctx.fillRect(memX - 6, h * 0.54, 12, h * 0.34);
+    ctx.restore();
     label(ctx, "salty feed", w * 0.28, h * 0.90, 11, "#fdba74");
     label(ctx, "permeate", w * 0.72, h * 0.90, 11, "#8ee0c8");
 

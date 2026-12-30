@@ -287,8 +287,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(angle);
-    ctx.strokeStyle = "#c2410c";
-    ctx.lineWidth = 4;
+    ctx.shadowColor = "rgba(251, 146, 60, 0.8)";
+    ctx.shadowBlur = 10;
+    ctx.strokeStyle = "#fb923c";
+    ctx.lineWidth = 4.4;
     ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(0, 0);
@@ -304,13 +306,17 @@
   }
 
   function drawHead(ctx, x, y) {
+    ctx.save();
+    ctx.shadowColor = "rgba(45, 212, 191, 0.9)";
+    ctx.shadowBlur = 12;
     ctx.beginPath();
     ctx.arc(x, y, 8, 0, Math.PI * 2);
-    ctx.fillStyle = "#0f766e";
+    ctx.fillStyle = "#2dd4bf";
     ctx.fill();
     ctx.lineWidth = 1.6;
     ctx.strokeStyle = "#134e4a";
     ctx.stroke();
+    ctx.restore();
   }
 
   function drawOH(ctx, x, y, r) {
@@ -525,7 +531,11 @@ function drawFat(ctx, x, y, scale, parts, info, targets) {
   }
 
   function drawCured(ctx, w, h) {
-    ctx.fillStyle = "#0b1220";
+    var curedStage = ctx.createRadialGradient(w * 0.5, h * 0.35, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    curedStage.addColorStop(0, "#2a1c14");
+    curedStage.addColorStop(0.5, "#0b1730");
+    curedStage.addColorStop(1, "#05070c");
+    ctx.fillStyle = curedStage;
     ctx.fillRect(0, 0, w, h);
     var px = w * 0.5;
     var py = h * 0.48;
@@ -560,7 +570,11 @@ function drawFat(ctx, x, y, scale, parts, info, targets) {
     var canvas = $("pot-canvas");
     if (!canvas) return;
     var fit = fitCanvas(canvas);
-    fit.ctx.fillStyle = "#0b1220";
+    var stage = fit.ctx.createRadialGradient(fit.w * 0.5, fit.h * 0.3, 10, fit.w * 0.5, fit.h * 0.5, Math.max(fit.w, fit.h) * 0.75);
+    stage.addColorStop(0, "#2a1c14");
+    stage.addColorStop(0.5, "#0b1730");
+    stage.addColorStop(1, "#05070c");
+    fit.ctx.fillStyle = stage;
     fit.ctx.fillRect(0, 0, fit.w, fit.h);
     if (state.stage === "cured") drawCured(fit.ctx, fit.w, fit.h);
     else drawPot(fit.ctx, fit.w, fit.h, now);

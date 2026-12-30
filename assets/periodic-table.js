@@ -466,16 +466,17 @@
     var parts = [
       '<svg class="pt-bohr" viewBox="0 0 ' + size + " " + size + '" role="img" aria-label="Bohr diagram for ' + el.name + '">'
     ];
-    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#facc15" stroke="#ca8a04"/>');
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="108" fill="#071018"/>');
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#f0c36a" stroke="#fde68a"/>');
     parts.push('<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#142033">' + el.symbol + "</text>");
     shells.forEach(function (count, index) {
       var r = 28 + (maxR - 28) * ((index + 1) / shells.length);
-      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#94a3b8" stroke-width="1.4"/>');
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#9ad4ff" stroke-width="1.6" opacity="0.7"/>');
       for (var i = 0; i < count; i++) {
         var angle = (Math.PI * 2 * i) / count - Math.PI / 2;
         var x = cx + r * Math.cos(angle);
         var y = cy + r * Math.sin(angle);
-        parts.push('<circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="3.1" fill="#1d4ed8"/>');
+        parts.push('<circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="3.4" fill="#7dd3fc"/>');
       }
     });
     parts.push("</svg>");

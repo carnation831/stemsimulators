@@ -295,10 +295,14 @@
       ctx.strokeStyle = "#0c4a6e";
       ctx.stroke();
     });
+    ctx.save();
+    ctx.shadowColor = "rgba(56, 189, 248, 0.85)";
+    ctx.shadowBlur = 10;
     ctx.beginPath();
     ctx.arc(x, y, or, 0, Math.PI * 2);
-    ctx.fillStyle = "#0284c7";
+    ctx.fillStyle = "#38bdf8";
     ctx.fill();
+    ctx.restore();
     ctx.lineWidth = Math.max(1, 1.5 * scale);
     ctx.strokeStyle = "#0c4a6e";
     ctx.stroke();
@@ -536,7 +540,11 @@
     var lift = mixId === "water" ? 16 * u : 0;
     var fillTop = b.top + (b.bot - b.top) * 0.2 - lift;
 
-    ctx.fillStyle = "#0b1220";
+    var stage = ctx.createRadialGradient(w * 0.5, h * 0.3, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    stage.addColorStop(0, "#16345c");
+    stage.addColorStop(0.52, "#0b1730");
+    stage.addColorStop(1, "#05070c");
+    ctx.fillStyle = stage;
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();
@@ -905,7 +913,11 @@
       return false;
     }
 
-    ctx.fillStyle = "#0b1220";
+    var washStage = ctx.createRadialGradient(w * 0.5, h * 0.3, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    washStage.addColorStop(0, "#16345c");
+    washStage.addColorStop(0.52, "#0b1730");
+    washStage.addColorStop(1, "#05070c");
+    ctx.fillStyle = washStage;
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();

@@ -36,11 +36,13 @@
 }
 
 .pq-shell {
-  background: #0b1220;
-  border: 3px solid #1e293b;
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(154, 212, 255, 0.16), transparent 60%),
+    #070b14;
+  border: 2px solid rgba(154, 212, 255, 0.55);
   border-radius: 18px;
   padding: 0.7rem;
-  box-shadow: var(--shadow);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.18), inset 0 0 24px rgba(154, 212, 255, 0.06);
 }
 
 .pq-stage {
@@ -109,12 +111,12 @@
 .pq-panel {
   pointer-events: auto;
   width: min(100%, 34rem);
-  background: #f8fafc;
-  color: #142033;
-  border: 3px solid #1e3a8a;
+  background: rgba(8, 16, 28, 0.92);
+  color: #f4f7fb;
+  border: 2px solid rgba(154, 212, 255, 0.55);
   border-radius: 12px;
   padding: 0.7rem 0.8rem 0.8rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.18), 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 .pq-panel h2,
@@ -172,8 +174,9 @@
 
 .pq-actions button.ghost,
 .pq-choice.ghost {
-  background: #fff;
-  color: #1e3a8a;
+  background: rgba(8, 16, 28, 0.9);
+  color: #d7e7f7;
+  border-color: rgba(154, 212, 255, 0.45);
 }
 
 .pq-actions button:disabled,
@@ -218,9 +221,9 @@
   align-items: center;
   gap: 0.65rem;
   text-align: left;
-  background: #fff;
-  color: #142033;
-  border-color: #94a3b8;
+  background: rgba(8, 16, 28, 0.92);
+  color: #f4f7fb;
+  border-color: rgba(154, 212, 255, 0.4);
 }
 
 .pq-choice img {
@@ -322,8 +325,9 @@
   inset: 0;
   margin: 0;
   overflow-y: auto;
-  background: #f8fafc;
-  border: 3px solid #1e3a8a;
+  background: rgba(8, 16, 28, 0.94);
+  color: #f4f7fb;
+  border: 2px solid rgba(154, 212, 255, 0.5);
   border-radius: 10px;
   padding: 0.4rem;
 }
@@ -505,8 +509,8 @@
   min-height: 42px;
   border-radius: 8px;
   border: 2px solid #1e3a8a;
-  background: #fff;
-  color: #142033;
+  background: rgba(8, 16, 28, 0.92);
+  color: #f4f7fb;
 }
 
 .pq-menu-grid { grid-template-columns: 1fr 1fr; }
@@ -521,9 +525,9 @@
 
 .pq-party-wrap {
   width: 100%;
-  background: #f8fafc;
-  color: #142033;
-  border: 3px solid #1e3a8a;
+  background: rgba(8, 16, 28, 0.94);
+  color: #f4f7fb;
+  border: 2px solid rgba(154, 212, 255, 0.5);
   border-radius: 12px;
   padding: 0.75rem 0.75rem 1.35rem;
   max-height: min(88vh, 46rem);
@@ -536,7 +540,7 @@
 .pq-party-wrap > p { margin: 0 0 0.55rem; }
 .pq-party-panel.pq-party-inspect .pq-party-wrap > p { display: none; }
 .pq-party-wrap .pq-actions {
-  background: #f8fafc;
+  background: rgba(8, 16, 28, 0.94);
   padding-top: 0.4rem;
   padding-bottom: 0.35rem;
 }
@@ -550,8 +554,8 @@
   padding: 0.45rem;
   border: 2px solid #94a3b8;
   border-radius: 10px;
-  background: #fff;
-  color: #142033;
+  background: rgba(12, 22, 36, 0.94);
+  color: #f4f7fb;
   cursor: pointer;
 }
 
@@ -839,13 +843,14 @@
 
 .pq-dpad button,
 .pq-ab button {
-  border: 0;
+  border: 1px solid rgba(154, 212, 255, 0.35);
   border-radius: 12px;
-  background: #1e293b;
+  background: rgba(8, 16, 28, 0.92);
   color: #f8fafc;
   font-size: 1rem;
   min-width: 52px;
   min-height: 52px;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
 }
 
 .pq-dpad .up { grid-column: 2; }
@@ -888,9 +893,10 @@
   min-height: 32px;
   padding: 0.16rem 0.2rem;
   border-radius: 8px;
-  border: 2px solid #1e3a8a;
-  background: #fff;
-  color: #1e3a8a;
+  border: 1px solid rgba(154, 212, 255, 0.45);
+  background: rgba(8, 16, 28, 0.88);
+  color: #d7e7f7;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.12);
   font-family: inherit;
   font-weight: 800;
   font-size: 0.78rem;
@@ -929,7 +935,7 @@
   padding: 0.28rem 0.4rem;
   border: 2px solid #cbd5e1;
   border-radius: 8px;
-  background: #fff;
+  background: rgba(8, 16, 28, 0.92);
 }
 
 .pq-bag-row strong { font-size: 0.86rem; }
@@ -1489,7 +1495,7 @@
     bottom: 0;
     margin-top: auto;
     padding-top: 0.3rem;
-    background: #f8fafc;
+    background: rgba(8, 16, 28, 0.94);
   }
 
   .pq-save textarea {

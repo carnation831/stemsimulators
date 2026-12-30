@@ -358,7 +358,11 @@
     ctx.beginPath();
     ctx.rect(box.x, box.y, box.w, box.h);
     ctx.clip();
-    ctx.fillStyle = "#0b1220";
+    var stage = ctx.createRadialGradient(box.x + box.w * 0.5, box.y + box.h * 0.35, 8, box.x + box.w * 0.5, box.y + box.h * 0.5, Math.max(box.w, box.h) * 0.75);
+    stage.addColorStop(0, "#16345c");
+    stage.addColorStop(0.55, "#0b1730");
+    stage.addColorStop(1, "#05070c");
+    ctx.fillStyle = stage;
     ctx.fillRect(box.x, box.y, box.w, box.h);
     function sx(x) { return box.x + box.w / 2 + (x - cam.cx) * cam.ppm; }
     function sy(z) { return box.y + box.h / 2 + (z - cam.cz) * cam.ppm; }
@@ -408,7 +412,9 @@
       ctx.save();
       ctx.translate(px, py);
       ctx.rotate(stain.travel);
-      ctx.fillStyle = "#9f1239";
+      ctx.shadowColor = "rgba(251, 113, 133, 0.85)";
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = "#fb7185";
       ctx.beginPath();
       var base = stain.lCm * 0.18 * cam.ppm;
       var tip = (stain.lCm * 0.5 + stain.lCm * 0.42) * cam.ppm;
