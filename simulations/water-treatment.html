@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      if (location.hostname !== "htmlpreview.github.io") return;
+      var q = location.search.slice(1);
+      try { q = decodeURIComponent(q); } catch (e) {}
+      var m = q.match(/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)\/[^/]+$/);
+      if (!m) return;
+      var base = document.createElement("base");
+      base.href = "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/" + m[3] + "/";
+      document.head.appendChild(base);
+    })();
+  </script>
+  <title>Home Water Treatment | STEM Simulators</title>
+  <meta name="description" content="Interactive classroom models of a water softener, a whole-home filter, and a reverse osmosis system. See ion exchange, micron filtration, adsorption, and osmotic pressure.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
+     crossorigin="anonymous"
+     data-tag-for-age-treatment="1"></script>
+  <style>
+    .water-page {
+      width: min(1120px, calc(100% - 1.5rem));
+      margin: 1.25rem auto 2rem;
+      flex: 1;
+    }
+
+    .water-page button,
+    .water-page input,
+    .water-page select {
+      font-family: inherit;
+    }
+
+    .water-page button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .water-intro { margin-bottom: 1.1rem; }
+
+    .water-intro h1 {
+      margin: 0.35rem 0 0.45rem;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .water-intro p {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .jumps a {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      font-weight: 800;
+      font-size: 0.92rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .jumps a:hover { border-color: var(--blue); color: var(--blue); }
+
+    .safety {
+      background: #eff6ff;
+      border: 2px solid #1d4ed8;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin: 0 0 1.15rem;
+      max-width: 78ch;
+    }
+
+    .safety strong {
+      display: block;
+      color: var(--blue-text);
+      margin-bottom: 0.2rem;
+    }
+
+    .safety p { margin: 0; color: var(--muted); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 2px rgba(20, 32, 51, 0.04);
+      padding: clamp(0.9rem, 2vw, 1.25rem);
+      margin: 0 0 1.15rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .panel h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    .lede { margin: 0 0 0.9rem; color: var(--muted); max-width: 78ch; }
+
+    .rule {
+      margin: 0 0 1rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      font-weight: 800;
+    }
+
+    .note-warn {
+      background: #fff7ed;
+      color: #7c2d12;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0 0 1rem;
+      padding: 0.3rem;
+      background: #e8eef5;
+      border-radius: 14px;
+    }
+
+    .tabs button {
+      flex: 1 1 9.5rem;
+      min-height: 46px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 0.45rem 0.7rem;
+    }
+
+    .tabs button[aria-selected="true"] {
+      background: #fff;
+      color: var(--blue-text);
+      box-shadow: 0 1px 3px rgba(20, 32, 51, 0.12);
+    }
+
+    .work {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.8fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .canvas-frame {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #e7f0f7;
+    }
+
+    .sim-canvas {
+      width: 100%;
+      height: 440px;
+      display: block;
+      touch-action: pan-y;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .action {
+      flex: 1 1 8.4rem;
+      min-height: 46px;
+      padding: 0.45rem 0.75rem;
+      border-radius: 12px;
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .action.is-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .action.is-primary:hover:not(:disabled) { background: var(--blue-dark); }
+    .action.is-reset { color: #9f1239; border-color: #fecdd3; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin: 0 0 0.75rem;
+      font-weight: 800;
+    }
+
+    .field span.readout,
+    .speed span {
+      font-weight: 800;
+      color: var(--blue-text);
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      min-height: 28px;
+    }
+
+    .field select {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.4rem 0.7rem;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .speed {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 46px;
+      font-weight: 800;
+    }
+
+    .speed input { flex: 1; min-width: 90px; accent-color: var(--blue); }
+
+    .readouts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin: 0.75rem 0 0;
+    }
+
+    .readout-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.55rem 0.65rem;
+    }
+
+    .readout-card span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .readout-card strong {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 1.02rem;
+    }
+
+    .readout-card.is-alert {
+      background: #fff7ed;
+      border-color: #fdba74;
+    }
+
+    .readout-card.is-ok {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .meter-wrap { margin: 0.75rem 0 0.2rem; }
+
+    .meter {
+      height: 16px;
+      background: #e8eef5;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e);
+    }
+
+    .meter.is-load span {
+      background: linear-gradient(90deg, #0f766e, #c2410c);
+    }
+
+    .meter-label { margin: 0.35rem 0 0; font-weight: 800; }
+
+    .legend {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      margin: 0.7rem 0 0;
+      padding: 0;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .legend li { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 28px; }
+
+    .swatch { width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 50%; }
+    .swatch-ca { background: #fb7185; border: 2px solid #9f1239; }
+    .swatch-mg { background: #c4b5fd; border: 2px solid #5b21b6; }
+    .swatch-na { background: #7dd3fc; border: 2px solid #0369a1; }
+    .swatch-k { background: #fde68a; border: 2px solid #a16207; }
+    .swatch-sand { background: #d6b48a; border: 2px solid #92400e; border-radius: 3px; }
+    .swatch-silt { background: #a8a29e; border: 2px solid #44403c; }
+    .swatch-cl { background: #86efac; border: 2px solid #166534; border-radius: 3px; }
+    .swatch-h2o { background: #38bdf8; border: 2px solid #075985; }
+    .swatch-ion { background: #fda4af; border: 2px solid #9f1239; }
+
+    .explain {
+      margin-top: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--blue);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      max-width: 78ch;
+    }
+
+    .explain h3 { margin: 0 0 0.25rem; font-size: 1.02rem; }
+    .explain p { margin: 0; color: var(--muted); }
+
+    .hint { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    .motion-note {
+      display: none;
+      margin: 0 0 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.95rem;
+    }
+
+    .compare th,
+    .compare td {
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare th { background: #f1f5f9; font-weight: 800; }
+    .compare td { color: var(--muted); }
+    .compare td strong { color: var(--ink); }
+
+    .qa { margin: 0 0 0.7rem; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; padding: 0.15rem 0.9rem 0.7rem; }
+    .qa summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
+    .qa p { margin: 0.35rem 0 0; }
+
+    .side-card h3 { margin: 0 0 0.45rem; font-size: 1.02rem; }
+
+    @media (max-width: 860px) {
+      .work { grid-template-columns: 1fr; }
+      .sim-canvas { height: 400px; }
+    }
+
+    @media (max-width: 520px) {
+      .readouts { grid-template-columns: 1fr; }
+      .sim-canvas { height: 390px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-note { display: block; }
+      .meter span { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="currentColor"/>
+          <circle cx="16" cy="16" r="3" fill="#fde68a"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" stroke-width="1.6"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(60 16 16)"/>
+          <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(120 16 16)"/>
+        </svg>
+        <span class="logo-word">STEM<span>Simulators</span>.org</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="../index.html#simulations">Simulations</a>
+        <a href="../index.html#practice">Practice Problems and Games</a>
+        <a href="../resources/index.html">Resources &amp; Calculators</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="water-page">
+    <div class="water-intro">
+      <p class="eyebrow">Earth science and chemistry simulation</p>
+      <h1>Home Water Treatment</h1>
+      <p>See how a water softener, a whole-home filter, and a reverse osmosis system treat different parts of the same water. Each tool removes some substances and leaves others behind.</p>
+      <nav class="jumps" aria-label="On this page">
+        <a href="#softener">Softener</a>
+        <a href="#filter">Whole-home filter</a>
+        <a href="#ro">Reverse osmosis</a>
+        <a href="#compare">Compare</a>
+        <a href="#guide">Guide</a>
+      </nav>
+    </div>
+
+    <aside class="safety" role="note">
+      <strong>Classroom model only</strong>
+      <p>These pictures are simplified. Real home systems vary, and drinking-water choices belong with a parent, teacher, or water professional. Do not open or rebuild household plumbing from this page.</p>
+    </aside>
+
+    <noscript>
+      <p class="rule">This simulation uses JavaScript for the animations. The comparison table and the student guide below still explain the science.</p>
+    </noscript>
+
+    <div class="tabs" role="tablist" aria-label="Water treatment systems">
+      <button type="button" role="tab" id="tab-softener" aria-controls="softener" aria-selected="true">1. Water softener</button>
+      <button type="button" role="tab" id="tab-filter" aria-controls="filter" aria-selected="false">2. Whole-home filter</button>
+      <button type="button" role="tab" id="tab-ro" aria-controls="ro" aria-selected="false">3. Reverse osmosis</button>
+    </div>
+
+    <section class="panel" id="softener" role="tabpanel" aria-labelledby="softener-heading">
+      <h2 id="softener-heading">1. Water softener: ion exchange</h2>
+      <p class="lede">Hard water carries calcium and magnesium ions. Resin beads trade those ions for sodium or potassium. When the beads fill up, a brine rinse regenerates them.</p>
+      <p class="rule">A softener swaps hardness ions. It does not filter dirt, and it does not take out every dissolved salt.</p>
+      <p class="motion-note">Motion is reduced on this device, so the tank shows a still picture of the same ion swap.</p>
+
+      <div class="controls">
+        <button type="button" class="action is-primary" id="soft-run">Run water</button>
+        <button type="button" class="action" id="soft-regen">Regenerate</button>
+        <button type="button" class="action is-reset" id="soft-reset">Reset</button>
+        <label class="speed" for="soft-speed">Speed
+          <input id="soft-speed" type="range" min="0.5" max="2" step="0.5" value="1">
+          <span id="soft-speed-readout">1×</span>
+        </label>
+      </div>
+
+      <div class="work">
+        <div>
+          <div class="canvas-frame">
+            <canvas id="soft-canvas" class="sim-canvas" aria-hidden="true"></canvas>
+          </div>
+          <ul class="legend">
+            <li><span class="swatch swatch-ca"></span> Ca²⁺ hardness</li>
+            <li><span class="swatch swatch-mg"></span> Mg²⁺ hardness</li>
+            <li><span class="swatch swatch-na"></span> Na⁺ from resin</li>
+            <li><span class="swatch swatch-k"></span> K⁺ from resin</li>
+          </ul>
+        </div>
+        <aside class="side-card">
+          <h3>Controls and readouts</h3>
+          <label class="field" for="soft-hardness">Water hardness
+            <input id="soft-hardness" type="range" min="1" max="30" step="1" value="12">
+            <span class="readout" id="soft-hardness-readout">12 gpg · hard</span>
+          </label>
+          <label class="field" for="soft-gallons">Gallons used
+            <input id="soft-gallons" type="range" min="0" max="3000" step="10" value="0">
+            <span class="readout" id="soft-gallons-readout">0 gal</span>
+          </label>
+          <label class="field" for="soft-salt">Salt type
+            <select id="soft-salt">
+              <option value="nacl" selected>Sodium chloride (NaCl)</option>
+              <option value="kcl">Potassium chloride (KCl)</option>
+            </select>
+          </label>
+          <div class="meter-wrap">
+            <div class="meter" id="soft-meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Resin capacity 100 percent remaining">
+              <span id="soft-meter-fill"></span>
+            </div>
+            <p class="meter-label" id="soft-meter-label">Resin capacity remaining: 100%</p>
+          </div>
+          <div class="readouts">
+            <div class="readout-card"><span>Hardness in</span><strong id="soft-in">12.0 gpg</strong></div>
+            <div class="readout-card is-ok"><span>Hardness out</span><strong id="soft-out">0.3 gpg</strong></div>
+            <div class="readout-card"><span>Ion released</span><strong id="soft-ion">Na⁺</strong></div>
+            <div class="readout-card is-ok" id="soft-regen-card"><span>Regeneration</span><strong id="soft-regen-need">Not yet</strong></div>
+          </div>
+          <p class="hint">Model tank: 24,000 grains. Gallons to empty ≈ capacity ÷ hardness.</p>
+        </aside>
+      </div>
+      <div class="explain">
+        <h3 id="soft-status-title">Softening</h3>
+        <p id="soft-status" aria-live="polite">Hard water is entering the resin tank. Calcium and magnesium stick to the beads. Sodium ions leave with the softened water.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="filter" role="tabpanel" aria-labelledby="filter-heading" hidden>
+      <h2 id="filter-heading">2. Whole-home filter: sediment then carbon</h2>
+      <p class="lede">A point-of-entry filter treats water as it enters the house. A sediment cartridge catches particles larger than its micron rating. Activated carbon adsorbs chlorine, taste, odor, and some VOCs.</p>
+      <p class="rule note-warn">This filter does not remove hardness or dissolved salts. Calcium, magnesium, sodium, and chloride stay in the water.</p>
+      <p class="motion-note">Motion is reduced on this device, so the cartridges show a still picture of what is caught.</p>
+
+      <div class="controls">
+        <button type="button" class="action is-primary" id="filt-run">Run water</button>
+        <button type="button" class="action" id="filt-replace">Replace filter</button>
+        <button type="button" class="action is-reset" id="filt-reset">Reset</button>
+        <label class="speed" for="filt-speed">Speed
+          <input id="filt-speed" type="range" min="0.5" max="2" step="0.5" value="1">
+          <span id="filt-speed-readout">1×</span>
+        </label>
+      </div>
+
+      <div class="work">
+        <div>
+          <div class="canvas-frame">
+            <canvas id="filt-canvas" class="sim-canvas" aria-hidden="true"></canvas>
+          </div>
+          <ul class="legend">
+            <li><span class="swatch swatch-sand"></span> Sand / rust, large</li>
+            <li><span class="swatch swatch-silt"></span> Silt, medium</li>
+            <li><span class="swatch swatch-cl"></span> Chlorine, adsorbed</li>
+            <li><span class="swatch swatch-ca"></span> Ca²⁺ / salts pass</li>
+          </ul>
+        </div>
+        <aside class="side-card">
+          <h3>Controls and readouts</h3>
+          <label class="field" for="filt-micron">Sediment micron rating
+            <select id="filt-micron">
+              <option value="50">50 μm · sand and large rust</option>
+              <option value="20" selected>20 μm · sand and some silt</option>
+              <option value="5">5 μm · silt and fine rust</option>
+              <option value="1">1 μm · fine silt</option>
+            </select>
+          </label>
+          <label class="field" for="filt-gallons">Gallons filtered
+            <input id="filt-gallons" type="range" min="0" max="8000" step="50" value="0">
+            <span class="readout" id="filt-gallons-readout">0 gal</span>
+          </label>
+          <div class="meter-wrap">
+            <div class="meter is-load" id="filt-meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Filter loading 0 percent">
+              <span id="filt-meter-fill"></span>
+            </div>
+            <p class="meter-label" id="filt-meter-label">Filter loading: 0%</p>
+          </div>
+          <div class="readouts">
+            <div class="readout-card"><span>Micron rating</span><strong id="filt-micron-out">20 μm</strong></div>
+            <div class="readout-card"><span>Pressure drop</span><strong id="filt-drop">2.0 psi</strong></div>
+            <div class="readout-card is-ok"><span>Hardness out</span><strong id="filt-hard">Unchanged</strong></div>
+            <div class="readout-card is-ok" id="filt-replace-card"><span>Cartridge</span><strong id="filt-need">In service</strong></div>
+          </div>
+          <p class="hint">A new cartridge starts near 2 psi drop. Loading raises the drop. Replace when flow feels weak.</p>
+        </aside>
+      </div>
+      <div class="explain">
+        <h3 id="filt-status-title">Filtering</h3>
+        <p id="filt-status" aria-live="polite">Particles larger than 20 μm stick in the sediment cartridge. Chlorine sticks to the carbon. Dissolved hardness ions pass through.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="ro" role="tabpanel" aria-labelledby="ro-heading" hidden>
+      <h2 id="ro-heading">3. Reverse osmosis: under-sink stages</h2>
+      <p class="lede">A point-of-use RO system sits under one sink. Sediment and carbon protect the membrane. Pressure pushes water through a semipermeable membrane. Dissolved ions are rejected to the drain.</p>
+      <p class="rule">Osmosis moves water toward the saltier side. Reverse osmosis uses extra pressure to push water the other way.</p>
+      <p class="motion-note">Motion is reduced on this device, so the membrane shows a still picture of rejection.</p>
+
+      <div class="controls">
+        <button type="button" class="action is-primary" id="ro-run">Run system</button>
+        <button type="button" class="action" id="ro-mode">Show osmosis</button>
+        <button type="button" class="action is-reset" id="ro-reset">Reset</button>
+        <label class="speed" for="ro-speed">Speed
+          <input id="ro-speed" type="range" min="0.5" max="2" step="0.5" value="1">
+          <span id="ro-speed-readout">1×</span>
+        </label>
+      </div>
+
+      <div class="work">
+        <div>
+          <div class="canvas-frame">
+            <canvas id="ro-canvas" class="sim-canvas" aria-hidden="true"></canvas>
+          </div>
+          <ul class="legend">
+            <li><span class="swatch swatch-h2o"></span> Water molecule</li>
+            <li><span class="swatch swatch-ion"></span> Dissolved ion, rejected</li>
+            <li><span class="swatch swatch-cl"></span> Carbon polish</li>
+          </ul>
+        </div>
+        <aside class="side-card">
+          <h3>Controls and readouts</h3>
+          <label class="field" for="ro-pressure">Feed pressure
+            <input id="ro-pressure" type="range" min="20" max="90" step="1" value="60">
+            <span class="readout" id="ro-pressure-readout">60 psi</span>
+          </label>
+          <label class="field" for="ro-tds">Feed TDS
+            <input id="ro-tds" type="range" min="50" max="1000" step="10" value="350">
+            <span class="readout" id="ro-tds-readout">350 ppm</span>
+          </label>
+          <div class="readouts">
+            <div class="readout-card"><span>Osmotic pressure</span><strong id="ro-osm">3.5 psi</strong></div>
+            <div class="readout-card is-ok"><span>Permeate TDS</span><strong id="ro-perm">18 ppm</strong></div>
+            <div class="readout-card is-ok"><span>Rejection</span><strong id="ro-rej">95%</strong></div>
+            <div class="readout-card"><span>Recovery</span><strong id="ro-rec">25%</strong></div>
+          </div>
+          <p class="hint" id="ro-ratio">About 1 gallon of product for every 3 gallons sent to the drain.</p>
+        </aside>
+      </div>
+      <div class="explain">
+        <h3 id="ro-status-title">Reverse osmosis</h3>
+        <p id="ro-status" aria-live="polite">Feed pressure is higher than osmotic pressure, so water crosses the membrane. Sodium, chloride, lead, and nitrate are mostly rejected to the concentrate drain.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="compare" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">What each system removes</h2>
+      <p class="lede">Match the tool to the substance. A house may use more than one of these systems because they solve different problems.</p>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Substance</th>
+              <th>Water softener</th>
+              <th>Whole-home filter</th>
+              <th>Reverse osmosis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Where it sits</strong></td>
+              <td>Point of entry, after the main valve</td>
+              <td>Point of entry, whole house</td>
+              <td>Point of use, usually one sink</td>
+            </tr>
+            <tr>
+              <td><strong>Calcium and magnesium hardness</strong></td>
+              <td>Removed by ion exchange</td>
+              <td>Not removed</td>
+              <td>Mostly rejected by the membrane</td>
+            </tr>
+            <tr>
+              <td><strong>Sand, rust, silt</strong></td>
+              <td>Not a sediment filter</td>
+              <td>Caught if larger than the micron rating</td>
+              <td>Caught by the sediment prefilter</td>
+            </tr>
+            <tr>
+              <td><strong>Chlorine, taste, odor</strong></td>
+              <td>Not removed</td>
+              <td>Adsorbed by activated carbon</td>
+              <td>Removed by carbon stages</td>
+            </tr>
+            <tr>
+              <td><strong>Dissolved salts such as Na⁺ and Cl⁻</strong></td>
+              <td>Hardness is swapped for sodium or potassium</td>
+              <td>Not removed</td>
+              <td>Mostly rejected; TDS falls</td>
+            </tr>
+            <tr>
+              <td><strong>Lead, nitrate, many dissolved ions</strong></td>
+              <td>Not the job of a softener</td>
+              <td>Not removed by sediment or plain carbon</td>
+              <td>Largely rejected when the membrane is healthy</td>
+            </tr>
+            <tr>
+              <td><strong>Waste or upkeep</strong></td>
+              <td>Uses salt; brine and hardness go to drain at regeneration</td>
+              <td>Cartridges load up and must be replaced</td>
+              <td>Sends concentrate to drain; prefilters and membrane need care</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <article class="student-guide" id="guide">
+      <p class="guide-kicker">Student and teacher guide</p>
+      <h2>How three home water systems treat different problems</h2>
+      <p>Tap water and well water are mixtures. Some bits are large enough to see, such as sand or rust flakes. Some molecules dissolve so well that they travel as ions, such as calcium, magnesium, sodium, chloride, nitrate, and traces of lead. A third group is dissolved gases and small organic molecules that change taste and odor, including chlorine added at a treatment plant. No single household device removes every part of that mixture. This page models three common tools: a water softener, a whole-home filter, and a reverse osmosis unit.</p>
+      <p>A <strong>point-of-entry</strong> system treats water as it enters the building, so every faucet can receive the treated water. Softeners and whole-home filters are usually point-of-entry. A <strong>point-of-use</strong> system treats water at one tap. Most home reverse osmosis units sit under a kitchen sink and fill a small storage tank for drinking and cooking. That split matters. Softening the laundry water does not, by itself, lower dissolved salts at the drinking tap. Filtering sediment for the whole house does not, by itself, make hard water soft.</p>
+      <p>The models on this page use simple, realistic classroom numbers. Hardness is shown in grains per gallon, the unit many softener labels use in the United States. One grain per gallon is about 17.1 milligrams per liter of hardness reported as calcium carbonate. Total dissolved solids, or TDS, are shown in parts per million. Pressure is shown in pounds per square inch. The pictures enlarge ions and particles so a class can see them. Real ions are far too small to see, and a real resin bead holds a huge number of exchange sites.</p>
+
+      <h2>Water softener: trading ions on resin beads</h2>
+      <p>Hard water contains dissolved calcium ions, Ca<sup>2+</sup>, and magnesium ions, Mg<sup>2+</sup>. Those ions come from rock and soil, especially limestone and dolomite. Hard water can leave scale in kettles and water heaters, and it can make soap form a dull scum instead of a rich lather. Softening does not mean “removing every mineral.” Softening means lowering the calcium and magnesium that cause those hardness problems.</p>
+      <p>A typical ion-exchange softener holds a tank of plastic <strong>resin beads</strong>. Fresh beads are loaded with sodium ions, Na<sup>+</sup>, or, in some homes, potassium ions, K<sup>+</sup>. The beads carry fixed negative sites. Positive ions are attracted to those sites. Calcium and magnesium have a stronger hold than sodium, so they take the sites and push sodium into the water. A simplified classroom equation for calcium is:</p>
+      <p>Ca<sup>2+</sup> + 2 Na–resin → Ca–resin + 2 Na<sup>+</sup></p>
+      <p>Magnesium trades in the same pattern. One hardness ion with a 2+ charge takes the place of two sodium ions with a 1+ charge, so the water stays electrically balanced. The treated water is softer, but it now carries extra sodium, or extra potassium if the tank was regenerated with potassium chloride. That is why a softener is the wrong tool if the goal is to lower total dissolved salts. The hardness ions leave the flowing water and sit on the beads. Other dissolved ions mostly continue downstream.</p>
+      <p>Resin has a limited number of sites. Softener capacity is often listed in <strong>grains</strong>. This model uses a 24,000-grain tank. If the incoming hardness is 12 grains per gallon, the tank can treat about 24,000 ÷ 12 = 2,000 gallons before the beads are spent. Harder water uses the capacity faster. Softer water lasts longer. As the beads fill, a little hardness can leak through, so outlet hardness rises from a small residual value toward the inlet value. Many homes regenerate before the tank is completely empty so that leak does not reach the faucets.</p>
+      <p><strong>Regeneration</strong> restores the beads. A brine tank holds a concentrated salt solution, either sodium chloride or potassium chloride. During a regeneration cycle the control valve takes the softener offline, rinses the resin, and sends brine through the beads. The high sodium or potassium concentration reverses the exchange. Calcium and magnesium leave the resin and flush to the drain with leftover brine. The beads are charged again with Na<sup>+</sup> or K<sup>+</sup>. After a rinse, the softener returns to service. Regeneration uses water, which is why the drain line is part of the picture.</p>
+      <p>On this page, set hardness, run water or slide the gallons used, and watch resin capacity fall. Choose sodium or potassium salt to change which ion the beads release. Press Regenerate when the readout says it is needed, or earlier if you want to see the brine wash. Hardness in and hardness out stay on the readout so you can compare them while the tank is fresh, nearly spent, and freshly regenerated.</p>
+
+      <h2>Whole-home filter: size first, then adsorption</h2>
+      <p>A whole-home filter is a different tool. The first cartridge is usually a <strong>sediment prefilter</strong>. Sediment is undissolved material: sand, silt, rust, and similar particles. A micron rating tells the size the cartridge is meant to catch. One micrometer, written μm, is one-millionth of a meter. A 50 μm cartridge catches coarse sand. A 20 μm cartridge also catches smaller grit. A 5 μm or 1 μm cartridge catches finer silt. Particles smaller than the rating can pass. Dissolved ions are far smaller than 1 μm, so a sediment cartridge does not take out hardness or salt.</p>
+      <p>The second stage is often <strong>activated carbon</strong>. Carbon is treated so it has a huge internal surface. Dissolved chlorine, chloramine in many city systems, taste-and-odor molecules, and some volatile organic compounds, or VOCs, stick to that surface. That sticking is called <strong>adsorption</strong>. The molecule adheres to the carbon. It does not have to be larger than a pore the way a sand grain is larger than a sediment gap. Carbon is useful for city water that smells of chlorine. It is not a hardness remover, and ordinary carbon is not a reliable remover of dissolved salts, nitrate, or many metals.</p>
+      <p>As both cartridges work, they load. Sediment pores fill with particles. Carbon sites fill with adsorbed molecules. Water still moves, but it has to squeeze through a tighter path, so the pressure drop across the housings rises. A new set may start near 2 psi of drop in this model. A loaded set can reach the teens. Flow at the shower or washer then feels weaker. The Replace filter button puts in fresh cartridges and returns the pressure drop to the starting value. Sliding gallons filtered shows the same loading without waiting for the animation.</p>
+      <p>Use the micron menu to test the size rule. At 50 μm, sand and large rust stop, while silt may continue. At 5 μm, silt and fine rust stop. At every rating, the calcium and salt markers keep moving through, and the hardness readout stays “Unchanged.” That is the point of the warning on the filter panel. Clear water is not the same as soft water. Soft water is not the same as low-TDS drinking water.</p>
+
+      <h2>Reverse osmosis, osmosis, and osmotic pressure</h2>
+      <p>A home reverse osmosis system is a stack of stages. Water first passes a sediment prefilter, then a carbon prefilter that protects the membrane from chlorine. Next is the <strong>semipermeable membrane</strong>. Product water, called permeate, fills a storage tank. When the tap opens, that water usually passes a post-carbon polish filter before the faucet. A separate line carries concentrate, sometimes called brine, to the drain. The concentrate holds the ions the membrane rejected.</p>
+      <p><strong>Osmosis</strong> is the natural movement of water through a semipermeable membrane from the side with fewer dissolved particles toward the side with more dissolved particles. The membrane lets water through more easily than it lets many ions through. If the two sides start with different concentrations, water flows until the concentrations are closer, or until a pressure difference stops the flow. The pressure needed to stop that osmotic flow is the <strong>osmotic pressure</strong>. A classroom estimate used on this page is about 0.01 psi of osmotic pressure for each part per million of TDS. At 350 ppm, that estimate is about 3.5 psi. Seawater is much saltier, so its osmotic pressure is hundreds of psi. Tap water is much lower, but the idea is the same.</p>
+      <p><strong>Reverse osmosis</strong> applies a feed pressure greater than the osmotic pressure, plus enough extra push to overcome membrane resistance. Water molecules are driven through the membrane. Many dissolved ions, including Na<sup>+</sup>, Cl<sup>−</sup>, and a large share of hardness, nitrate, and lead, stay on the feed side and leave with the concentrate. The membrane is not a perfect wall. A small fraction of ions still crosses, so permeate TDS is low but not zero. Rejection is the percent of feed TDS kept out of the product:</p>
+      <p>rejection % = (1 − permeate TDS ÷ feed TDS) × 100</p>
+      <p>Home membranes often reject about 90 to 98 percent of TDS when pressure is adequate and the membrane is in good condition. This model raises rejection as feed pressure rises above the minimum needed, and it lowers production if pressure is too close to the osmotic pressure. Typical household feed pressure is about 40 to 80 psi. At 20 to 30 psi, a home unit may make water slowly or poorly.</p>
+      <p><strong>Recovery</strong> is the share of feed water that becomes product. The rest becomes concentrate. Many home RO units recover only about 20 to 30 percent, so several gallons may go to the drain for each gallon of drinking water. Recovery in this model rises with feed pressure and falls a little when feed TDS, and therefore osmotic pressure, is high. Use the Show osmosis button to pause the high-pressure picture and watch water drift toward the saltier side. Then return to reverse osmosis and compare the two directions.</p>
+      <p>RO is usually point-of-use because membranes are slow and the storage tank is small. It can lower TDS at the drinking tap. It does not replace a whole-home sediment filter if the incoming water is sandy, and it does not soften every gallon used by a water heater. Carbon stages still matter, because chlorine can damage some membranes, and a post-filter can polish taste after storage.</p>
+
+      <h2>Worked examples to try in the models</h2>
+      <ol>
+        <li><strong>Spend a softener tank.</strong> Open the softener tab. Leave hardness at 12 gpg and salt on sodium chloride. Press Run water, or slide gallons used to 2,000. Capacity remaining should fall to about 0 percent, outlet hardness should rise, and the regeneration readout should say it is needed. Press Regenerate. Watch calcium and magnesium leave toward the drain while brine reloads the beads. After regeneration, outlet hardness should fall again. Repeat at 6 gpg and notice that the same 24,000-grain tank lasts about twice as many gallons.</li>
+        <li><strong>Change only the micron rating.</strong> Open the filter tab. Set 50 μm and run water. Large sand stops, but smaller silt can pass. Switch to 5 μm and run again. More particles now stick in the sediment cartridge. In both runs, chlorine still sticks to carbon, and the hardness ions still pass. Slide gallons filtered upward and watch loading and pressure drop climb. Press Replace filter and confirm that loading returns to 0 percent and pressure drop returns near 2 psi.</li>
+        <li><strong>Push water against osmotic pressure.</strong> Open the reverse osmosis tab. Set feed TDS to 350 ppm and read osmotic pressure near 3.5 psi. Set feed pressure to 60 psi and run the system. Permeate TDS should be far below feed TDS, rejection should be in the mid-90s, and recovery should be near one quarter of the feed. Lower the pressure to 25 psi and watch production and rejection worsen. Raise feed TDS and notice that osmotic pressure rises, so the same pump pressure has less leftover push. Use Show osmosis to see water move toward the salty side when extra pressure is not applied.</li>
+      </ol>
+
+      <h2>Key vocabulary</h2>
+      <ul>
+        <li><strong>Hard water:</strong> water with dissolved calcium and magnesium ions that can form scale and soap scum.</li>
+        <li><strong>Grains per gallon (gpg):</strong> a hardness unit. 1 gpg is about 17.1 mg/L as calcium carbonate.</li>
+        <li><strong>Ion exchange:</strong> swapping one ion for another on a charged solid, here a resin bead.</li>
+        <li><strong>Resin capacity:</strong> how many grains of hardness the beads can hold before regeneration.</li>
+        <li><strong>Regeneration:</strong> a brine rinse that strips hardness off the resin and reloads sodium or potassium.</li>
+        <li><strong>Micron rating:</strong> the particle size a sediment filter is meant to catch, in micrometers.</li>
+        <li><strong>Adsorption:</strong> sticking of molecules to a surface, as chlorine sticks to activated carbon.</li>
+        <li><strong>TDS:</strong> total dissolved solids, often reported in parts per million.</li>
+        <li><strong>Semipermeable membrane:</strong> a barrier that lets water through more easily than many dissolved ions.</li>
+        <li><strong>Osmotic pressure:</strong> the pressure that would stop osmosis across the membrane.</li>
+        <li><strong>Permeate:</strong> the product water that passed through the RO membrane.</li>
+        <li><strong>Recovery:</strong> product water divided by feed water, often written as a percent.</li>
+      </ul>
+
+      <h2>Check your understanding</h2>
+      <div class="qa">
+        <p><strong>1.</strong> Why does softened water often contain more sodium than the hard water that entered the tank?</p>
+        <details>
+          <summary>Show answer</summary>
+          <p>The resin releases sodium ions when it takes up calcium and magnesium. Hardness stays on the beads, and sodium leaves with the treated water. Potassium chloride regeneration releases potassium instead.</p>
+        </details>
+      </div>
+      <div class="qa">
+        <p><strong>2.</strong> A 24,000-grain softener receives 10 gpg water. About how many gallons can it treat before the beads are spent?</p>
+        <details>
+          <summary>Show answer</summary>
+          <p>About 2,400 gallons, because 24,000 ÷ 10 = 2,400. Harder water would use the same capacity in fewer gallons.</p>
+        </details>
+      </div>
+      <div class="qa">
+        <p><strong>3.</strong> A 5 μm sediment filter makes well water look clearer. Does that mean the water is soft?</p>
+        <details>
+          <summary>Show answer</summary>
+          <p>No. The filter can catch silt and rust larger than 5 μm. Dissolved calcium and magnesium are much smaller than 1 μm, so hardness stays in the water unless a softener or RO membrane removes it.</p>
+        </details>
+      </div>
+      <div class="qa">
+        <p><strong>4.</strong> Why can activated carbon improve chlorine taste even though chlorine is not a sand-sized particle?</p>
+        <details>
+          <summary>Show answer</summary>
+          <p>Carbon works mainly by adsorption. Chlorine and many taste-and-odor molecules stick to the carbon surface. That is a different process from straining particles by size.</p>
+        </details>
+      </div>
+      <div class="qa">
+        <p><strong>5.</strong> Feed water is 400 ppm TDS and permeate is 20 ppm. What is the rejection? If recovery is 25 percent, how many gallons of feed make 1 gallon of product?</p>
+        <details>
+          <summary>Show answer</summary>
+          <p>Rejection is (1 − 20/400) × 100 = 95 percent. At 25 percent recovery, 4 gallons of feed make 1 gallon of product and about 3 gallons of concentrate.</p>
+        </details>
+      </div>
+      <div class="qa">
+        <p><strong>6.</strong> Why must reverse osmosis use a feed pressure higher than the osmotic pressure?</p>
+        <details>
+          <summary>Show answer</summary>
+          <p>Osmosis would move water toward the saltier side. Extra pressure greater than the osmotic pressure, plus membrane resistance, is needed to push water the other way and make permeate.</p>
+        </details>
+      </div>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Calling every filter a softener. Sediment and carbon do not trade calcium for sodium.</li>
+        <li>Thinking a softener lowers TDS. It swaps hardness ions for sodium or potassium, so dissolved ions remain.</li>
+        <li>Using a micron rating as a promise about dissolved salts. Microns describe particle size, not ion size in any useful classroom sense.</li>
+        <li>Drawing RO as a simple strainer with holes that “catch salt.” The membrane is selective, and pressure has to beat osmotic pressure.</li>
+        <li>Forgetting the drain. Softener regeneration and RO both send a waste stream out of the house.</li>
+        <li>Assuming one device treats every tap and every substance. Point-of-entry and point-of-use tools solve different problems.</li>
+      </ul>
+
+      <h2>Classroom tips</h2>
+      <p>Start with a hardness test strip or a soap-lather demo if you have them, then open the softener tab and ask students to predict outlet hardness before they run water. Next use the filter tab to separate “looks clear” from “is soft.” Finish with the RO tab and the osmosis toggle so students see that direction of flow depends on concentration and pressure, not on a cartoon hole size.</p>
+      <p>A short exit ticket can ask students to place four labels on the comparison table: hardness, sand, chlorine taste, and dissolved sodium chloride. Then ask which single device they would choose first for each problem, and which device would leave that problem unchanged. Keep the conversation on models and labels. Real installation, water testing, and drinking-water decisions stay with adults and local water information. Pair this page with the <a href="../resources/periodic-table.html">Interactive Periodic Table</a> if students need a reminder that Ca, Mg, Na, K, and Cl form the ions named in the animations.</p>
+    </article>
+  </main>
+
+  <div class="ad-banner-wrapper">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-slot">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4365444453795543"
+           data-ad-slot="4468511317"
+           data-ad-format="auto"
+           data-full-width-responsive="true"
+           data-tag-for-age-treatment="1"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 STEMSimulators.org. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/water-treatment.js" defer></script>
+</body>
+</html>
