@@ -18,6 +18,7 @@
   <title>Home Water Treatment | STEM Simulators</title>
   <meta name="description" content="Interactive classroom models of a water softener, a whole-home filter, and a reverse osmosis system. See ion exchange, micron filtration, adsorption, and osmotic pressure.">
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/theme-dark.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
      data-tag-for-age-treatment="1"></script>
@@ -79,8 +80,8 @@
     .jumps a:hover { border-color: var(--blue); color: var(--blue); }
 
     .safety {
-      background: #eff6ff;
-      border: 2px solid #1d4ed8;
+      background: #102033;
+      border: 2px solid #9ad4ff;
       border-radius: 14px;
       padding: 0.85rem 1rem;
       margin: 0 0 1.15rem;
@@ -123,8 +124,8 @@
     }
 
     .note-warn {
-      background: #fff7ed;
-      color: #7c2d12;
+      background: #2a1810;
+      color: #fed7aa;
     }
 
     .tabs {
@@ -133,8 +134,9 @@
       gap: 0.4rem;
       margin: 0 0 1rem;
       padding: 0.3rem;
-      background: #e8eef5;
-      border-radius: 14px;
+      background: #0c121b;
+      border: 1px solid var(--line);
+      border-radius: 4px;
     }
 
     .tabs button {
@@ -151,8 +153,8 @@
 
     .tabs button[aria-selected="true"] {
       background: #fff;
-      color: var(--blue-text);
-      box-shadow: 0 1px 3px rgba(20, 32, 51, 0.12);
+      color: #05070c;
+      box-shadow: none;
     }
 
     .work {
@@ -166,7 +168,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       overflow: hidden;
-      background: #e7f0f7;
+      background: #0b1220;
     }
 
     .sim-canvas {
@@ -190,15 +192,15 @@
       padding: 0.45rem 0.75rem;
       border-radius: 12px;
       border: 2px solid var(--line);
-      background: #fff;
+      background: #0c121b;
       color: var(--ink);
       font-weight: 800;
       cursor: pointer;
     }
 
-    .action.is-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .action.is-primary:hover:not(:disabled) { background: var(--blue-dark); }
-    .action.is-reset { color: #9f1239; border-color: #fecdd3; }
+    .action.is-primary { background: #fff; border-color: #fff; color: #05070c; }
+    .action.is-primary:hover:not(:disabled) { background: #e8eef6; }
+    .action.is-reset { color: #fda4af; border-color: #9f1239; }
 
     .field {
       display: flex;
@@ -225,7 +227,7 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 0.4rem 0.7rem;
-      background: #fff;
+      background: #0c121b;
       color: var(--ink);
       font-weight: 700;
     }
@@ -249,9 +251,9 @@
     }
 
     .readout-card {
-      background: #f8fafc;
+      background: #0c121b;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 0.55rem 0.65rem;
     }
 
@@ -267,24 +269,26 @@
     .readout-card strong {
       display: block;
       margin-top: 0.15rem;
-      font-size: 1.02rem;
+      font-family: var(--mono);
+      font-size: 1.28rem;
+      letter-spacing: -0.03em;
     }
 
     .readout-card.is-alert {
-      background: #fff7ed;
-      border-color: #fdba74;
+      background: #2a1810;
+      border-color: #fb923c;
     }
 
     .readout-card.is-ok {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
+      background: #10241f;
+      border-color: #8ee0c8;
     }
 
     .meter-wrap { margin: 0.75rem 0 0.2rem; }
 
     .meter {
       height: 16px;
-      background: #e8eef5;
+      background: #0c121b;
       border: 1px solid var(--line);
       border-radius: 999px;
       overflow: hidden;
@@ -317,7 +321,7 @@
 
     .legend li { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 28px; }
 
-    .swatch { width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 50%; }
+    .swatch { width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 50%; box-shadow: 0 0 8px rgba(154, 212, 255, 0.35); }
     .swatch-ca { background: #fb7185; border: 2px solid #9f1239; }
     .swatch-mg { background: #c4b5fd; border: 2px solid #5b21b6; }
     .swatch-na { background: #7dd3fc; border: 2px solid #0369a1; }
@@ -330,7 +334,7 @@
 
     .explain {
       margin-top: 0.75rem;
-      background: #f8fafc;
+      background: #0c121b;
       border: 1px solid var(--line);
       border-left: 6px solid var(--blue);
       border-radius: 12px;
@@ -368,11 +372,11 @@
       vertical-align: top;
     }
 
-    .compare th { background: #f1f5f9; font-weight: 800; }
+    .compare th { background: #132033; font-weight: 800; color: var(--ink); }
     .compare td { color: var(--muted); }
     .compare td strong { color: var(--ink); }
 
-    .qa { margin: 0 0 0.7rem; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; padding: 0.15rem 0.9rem 0.7rem; }
+    .qa { margin: 0 0 0.7rem; border: 1px solid var(--line); border-radius: 4px; background: #0c121b; padding: 0.15rem 0.9rem 0.7rem; }
     .qa summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
     .qa p { margin: 0.35rem 0 0; }
 

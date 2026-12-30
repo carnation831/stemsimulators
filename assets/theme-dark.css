@@ -1,0 +1,635 @@
+/* Dark-space overrides for tool, practice, and simulation pages.
+   Loaded after site.css. Does not change page content or behavior. */
+
+body {
+  background:
+    radial-gradient(900px 280px at 80% -40px, rgba(154, 212, 255, 0.08), transparent 60%),
+    #05070c !important;
+  color: #f4f7fb !important;
+  font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif !important;
+}
+
+h1, h2, h3, .font-extrabold {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+input,
+select,
+textarea {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8b98a8;
+}
+
+.bg-white,
+.bg-slate-50,
+.bg-slate-50\/80,
+.bg-slate-50\/40,
+.bg-slate-100,
+.bg-white\/90,
+.bg-slate-200,
+.bg-blue-50,
+.bg-blue-50\/60,
+.bg-indigo-50,
+.bg-indigo-100,
+.bg-emerald-50,
+.bg-amber-50,
+.bg-amber-50\/70,
+.bg-amber-50\/80,
+.bg-amber-50\/90,
+.bg-rose-50,
+.bg-cyan-100,
+.bg-teal-50,
+.bg-teal-50\/50 {
+  background-color: #101722 !important;
+}
+
+.text-blue-800,
+.text-blue-900,
+.text-indigo-700,
+.text-indigo-800,
+.text-indigo-900,
+.text-emerald-700,
+.text-emerald-800,
+.text-cyan-800,
+.text-teal-800,
+.text-amber-900,
+.text-amber-950 {
+  color: #d7e7f7 !important;
+}
+
+.hover\:bg-slate-50:hover,
+.hover\:bg-slate-100:hover,
+.hover\:bg-slate-200:hover,
+.hover\:bg-slate-300:hover,
+.hover\:bg-white:hover,
+.hover\:bg-rose-50:hover {
+  background-color: #182232 !important;
+}
+
+.text-slate-900,
+.text-slate-800,
+.text-slate-700,
+.text-indigo-950 {
+  color: #f4f7fb !important;
+}
+
+.text-slate-600,
+.text-slate-500,
+.text-slate-400 {
+  color: #b7c3d2 !important;
+}
+
+.border-slate-200,
+.border-slate-200\/90,
+.border-slate-200\/80,
+.border-slate-300,
+.border-indigo-200 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.from-slate-50 { --tw-gradient-from: #0c121b !important; }
+.via-white { --tw-gradient-to: rgb(14 21 32 / 0) !important; --tw-gradient-stops: #0c121b, #0e1520, #101722 !important; }
+.to-slate-100\/70 { --tw-gradient-to: #101722 !important; }
+
+.shadow-lg,
+.shadow-2xs,
+.shadow-sm,
+.shadow-inner {
+  box-shadow: none !important;
+}
+
+.rounded-2xl,
+.rounded-xl,
+.rounded-lg {
+  border-radius: 4px !important;
+}
+
+/* Shared tool chrome used across classroom pages */
+.panel,
+.lookup-box,
+.pq-about-page .pq-standard,
+.student-guide,
+.prose-card {
+  background: #101722 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #f4f7fb;
+}
+
+.lookup-box {
+  box-shadow: none !important;
+}
+
+.safety {
+  background: #2a1810 !important;
+  border-color: #fb923c !important;
+}
+
+.safety strong,
+.safety p {
+  color: #fed7aa !important;
+}
+
+/* Classroom-model note, not a chemical hazard warning */
+.water-page .safety {
+  background: #102033 !important;
+  border-color: #9ad4ff !important;
+}
+
+.water-page .safety strong {
+  color: #cfe9ff !important;
+}
+
+.water-page .safety p {
+  color: #b7c3d2 !important;
+}
+
+.formula,
+.learn-more,
+.stage,
+.toggle {
+  background: #0b1220 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.toggle button[aria-checked="true"] {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.companion,
+.soap-jumps a,
+.jumps a {
+  border-radius: 0 !important;
+}
+
+.companion {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.lewis-stage,
+.model-stage {
+  background: #0b1220 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.view-switch {
+  background: #0c121b !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.view-switch button[aria-pressed="true"] {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.result-aside {
+  background: #2a1810 !important;
+  color: #fed7aa !important;
+}
+
+.graph-paper-bg {
+  background-color: #0b1220 !important;
+  background-image:
+    linear-gradient(to right, rgba(154, 212, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 212, 255, 0.08) 1px, transparent 1px) !important;
+}
+
+#app-shell,
+.tool-page > div,
+.tool-page header {
+  background: #101722;
+  color: #f4f7fb;
+}
+
+.choice-pill {
+  background: #0c121b !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #f4f7fb !important;
+}
+
+.choice-input:checked + .choice-pill {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: #05070c !important;
+}
+
+.answer-select.is-wrong {
+  background: #3f1219 !important;
+}
+
+/* Periodic table chrome; family tile colors stay classroom-standard */
+.pt-search input,
+.pt-heatmap select,
+.pt-presets button,
+.pt-tool-btn,
+.pt-inspector-close {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.pt-presets button[aria-pressed="true"],
+.pt-tool-btn[aria-expanded="true"] {
+  background: #fff !important;
+  color: #05070c !important;
+  border-color: #fff !important;
+}
+
+.pt-legend-card,
+.pt-fact,
+.pt-chip {
+  background: #0c121b !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f4f7fb;
+}
+
+.pt-callouts,
+.pt-group-label,
+.pt-period-label,
+.pt-fblock-label {
+  color: #b7c3d2 !important;
+}
+
+.pt-marker {
+  background: #182232 !important;
+  color: #d7e3f0 !important;
+}
+
+.pt-inspector-symbol.state-solid { color: #f4f7fb !important; }
+.pt-inspector-symbol.state-gas { color: #9ad4ff !important; }
+.pt-inspector-symbol.state-liquid { color: #fda4af !important; }
+
+.pt-chip.state-solid { color: #f4f7fb !important; }
+.pt-board.state-colors .state-solid .pt-symbol,
+.pt-legend-tile.state-solid .pt-symbol { color: #111111; }
+
+/* Periodic Quest menus that were light cards */
+.pq-panel,
+.pq-choice.ghost,
+.pq-actions button.ghost {
+  background: #101722 !important;
+  color: #f4f7fb !important;
+  border-color: rgba(154, 212, 255, 0.45) !important;
+}
+
+.pq-choice span,
+.pq-shop-btn small {
+  color: #b7c3d2 !important;
+}
+
+.pq-kicker {
+  background: transparent !important;
+  color: #9ad4ff !important;
+  letter-spacing: 0.16em;
+}
+
+/* Electron configuration layer toggle */
+#btn-layer-all.bg-white,
+#btn-add-electron {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+#btn-remove-electron,
+#btn-reset-electrons,
+#element-select,
+#btn-reset-camera {
+  background: transparent !important;
+  color: #f4f7fb !important;
+}
+
+.active-orbital-box {
+  background-color: #18283a !important;
+  border-color: #9ad4ff !important;
+}
+
+.chip,
+.text-button,
+.part-btn,
+.substance,
+.action,
+.drag-ghost,
+.lookup-row input,
+.pill {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.action.is-primary,
+.action.primary,
+.steps button.is-now,
+.part-btn.is-on,
+.substance.is-on {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.pill-yes {
+  background: #12352c !important;
+  color: #b8f0d8 !important;
+  border-color: #8ee0c8 !important;
+}
+
+fieldset,
+fieldset.is-primary,
+fieldset.is-secondary,
+.fat-card,
+.canvas-frame,
+.water-card,
+.diagram-card,
+.explain,
+.stats div,
+.mini-canvas,
+.vocab div,
+.feedback,
+.choice,
+.dir-pick label {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+fieldset.is-primary {
+  border-color: #9ad4ff !important;
+  box-shadow: none !important;
+}
+
+input.is-invalid {
+  background: #3f1219 !important;
+  border-color: #fb7185 !important;
+}
+
+.toggle button,
+.tool-btn,
+.text-btn,
+.stain-btn,
+.make-page .toggle button {
+  background: #0c121b !important;
+  color: #f4f7fb !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.toggle button[aria-checked="true"],
+.toggle button[aria-pressed="true"],
+.stain-btn[aria-pressed="true"],
+.choice[aria-pressed="true"] {
+  background: #fff !important;
+  color: #05070c !important;
+  border-color: #fff !important;
+}
+
+.choice.is-right {
+  background: #10241f !important;
+  border-color: #8ee0c8 !important;
+  color: #c8f5e6 !important;
+}
+
+.choice.is-wrong,
+.feedback.no {
+  background: #2a1810 !important;
+  border-color: #fb923c !important;
+  color: #fed7aa !important;
+}
+
+.feedback.ok {
+  background: #10241f !important;
+  color: #c8f5e6 !important;
+}
+
+.steps li,
+.steps button {
+  background: #132033 !important;
+  color: #b7c3d2 !important;
+}
+
+.steps li.is-now,
+.steps button.is-now {
+  background: #fff !important;
+  color: #05070c !important;
+}
+
+.steps li.is-done,
+.steps button.is-done {
+  background: #10241f !important;
+  color: #c8f5e6 !important;
+  border-color: #8ee0c8 !important;
+}
+
+.steps button.is-locked {
+  background: #0c121b !important;
+  color: #8b98a8 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.meter {
+  background: #0c121b !important;
+}
+
+@media print {
+  body, .bg-white, .bg-slate-50 {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}
+
+/* Stronger visualization restyle: stages, glass controls, HUD tiles */
+.bg-white,
+.bg-slate-50,
+.bg-slate-50\/80,
+.bg-slate-50\/40,
+.bg-slate-100,
+.panel,
+.lookup-box,
+.side-card,
+.water-card,
+.diagram-card,
+.fat-card,
+.canvas-frame,
+.pt-toolbar,
+.pt-inspector,
+.pt-legend-card,
+.pt-heatmap {
+  background:
+    linear-gradient(180deg, rgba(18, 32, 52, 0.78), rgba(8, 12, 20, 0.88)) !important;
+  border-color: rgba(154, 212, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(14px);
+}
+
+input[type="range"] {
+  accent-color: #9ad4ff;
+  height: 8px;
+}
+
+button,
+.btn,
+.action,
+.tool-btn,
+.choice-pill {
+  box-shadow: 0 0 0 1px rgba(154, 212, 255, 0.08);
+}
+
+.action.is-primary,
+.btn-primary,
+#btn-add-electron,
+.view-switch button[aria-pressed="true"],
+.toggle button[aria-checked="true"],
+.toggle button[aria-pressed="true"] {
+  box-shadow: 0 0 18px rgba(154, 212, 255, 0.28) !important;
+}
+
+.font-mono-code,
+.result-value,
+.result-formula,
+.readout-card strong,
+#full-electron-notation,
+#noble-gas-notation,
+#compound-formula,
+#equation-display {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace !important;
+}
+
+.readout-card,
+#latest-strip-container,
+#full-electron-notation,
+#noble-gas-notation,
+.bg-slate-900 {
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(154, 212, 255, 0.16), transparent 55%),
+    #071018 !important;
+  border: 1px solid rgba(154, 212, 255, 0.28) !important;
+  color: #f4f7fb !important;
+}
+
+.readout-card strong {
+  font-size: 1.28rem !important;
+  letter-spacing: -0.03em;
+  color: #e8f6ff !important;
+}
+
+#orbital-3d-canvas,
+.sim-canvas,
+#graphCanvas,
+.model-stage canvas,
+#pot-canvas,
+#mix-canvas,
+#wash-canvas {
+  filter: saturate(1.12);
+}
+
+.active-orbital-box {
+  background: rgba(154, 212, 255, 0.16) !important;
+  border-color: #9ad4ff !important;
+  box-shadow: 0 0 16px rgba(154, 212, 255, 0.45) !important;
+}
+
+#orbital-diagram-container .border-slate-300,
+#orbital-diagram-container .bg-white {
+  background: rgba(8, 14, 24, 0.92) !important;
+  border-color: rgba(154, 212, 255, 0.28) !important;
+}
+
+.lewis-stage,
+.model-stage {
+  background:
+    radial-gradient(80% 70% at 50% 20%, #16345c 0%, #071018 62%, #05070c 100%) !important;
+  border-color: rgba(154, 212, 255, 0.28) !important;
+  box-shadow: inset 0 0 40px rgba(154, 212, 255, 0.08) !important;
+}
+
+.lewis-stage svg line {
+  filter: drop-shadow(0 0 4px rgba(154, 212, 255, 0.7));
+}
+
+.lewis-stage svg circle {
+  filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.85));
+}
+
+.pt-board-wrap {
+  padding: 0.7rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(90% 70% at 20% 0%, rgba(154, 212, 255, 0.12), transparent 50%),
+    #070b12;
+  border: 1px solid rgba(154, 212, 255, 0.18);
+}
+
+.pt-tile {
+  border-color: rgba(8, 16, 28, 0.55) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 12px rgba(154, 212, 255, 0.16);
+}
+
+.pt-board-wrap {
+  box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.08), 0 0 24px rgba(56, 189, 248, 0.08);
+}
+
+.pt-tile:hover,
+.pt-tile.is-selected {
+  outline: 2px solid #9ad4ff !important;
+  box-shadow: 0 0 16px rgba(154, 212, 255, 0.45);
+}
+
+.pt-inspector-symbol {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  text-shadow: 0 0 18px rgba(154, 212, 255, 0.35);
+}
+
+.pq-shell {
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(154, 212, 255, 0.16), transparent 60%),
+    #070b14 !important;
+  border: 2px solid rgba(154, 212, 255, 0.55) !important;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.18), inset 0 0 24px rgba(154, 212, 255, 0.06) !important;
+}
+
+.pq-stage {
+  box-shadow: inset 0 0 0 1px rgba(154, 212, 255, 0.28), 0 0 22px rgba(56, 189, 248, 0.12);
+}
+
+.result-card {
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(154, 212, 255, 0.14), transparent 50%),
+    #071018 !important;
+  border-color: rgba(154, 212, 255, 0.24) !important;
+}
+
+.graph-paper-bg {
+  background-color: #071018 !important;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(232, 244, 255, 0.55) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 72% 38%, rgba(232, 244, 255, 0.4) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 44% 78%, rgba(232, 244, 255, 0.35) 0 1px, transparent 1.4px),
+    linear-gradient(to right, rgba(154, 212, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 212, 255, 0.12) 1px, transparent 1px) !important;
+  background-size: 180px 140px, 220px 160px, 160px 190px, 20px 20px, 20px 20px !important;
+}
+
+.legend li,
+.swatch {
+  filter: drop-shadow(0 0 6px rgba(154, 212, 255, 0.25));
+}
+
+.fact,
+.build-steps {
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(154, 212, 255, 0.16), transparent 55%),
+    #071018 !important;
+  border-color: rgba(154, 212, 255, 0.28) !important;
+  color: #f4f7fb !important;
+}
+
+.fact dd {
+  color: #e8f6ff !important;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.15rem;
+}

@@ -194,7 +194,7 @@
     var room = world.room;
     var h = 96;
     var t = 6;
-    var wall = 0xf1f5f9;
+    var wall = 0x1b2a3c;
     world.boxes.push({ x: room.x + room.w / 2, y: h / 2, z: room.z + t / 2, w: room.w, h: h, d: t, color: wall });
     if (doorZ == null) {
       world.boxes.push({ x: room.x + t / 2, y: h / 2, z: room.z + room.d / 2, w: t, h: h, d: room.d, color: wall });
@@ -358,13 +358,17 @@
     ctx.beginPath();
     ctx.rect(box.x, box.y, box.w, box.h);
     ctx.clip();
-    ctx.fillStyle = "#d7e6f4";
+    var stage = ctx.createRadialGradient(box.x + box.w * 0.5, box.y + box.h * 0.35, 8, box.x + box.w * 0.5, box.y + box.h * 0.5, Math.max(box.w, box.h) * 0.75);
+    stage.addColorStop(0, "#16345c");
+    stage.addColorStop(0.55, "#0b1730");
+    stage.addColorStop(1, "#05070c");
+    ctx.fillStyle = stage;
     ctx.fillRect(box.x, box.y, box.w, box.h);
     function sx(x) { return box.x + box.w / 2 + (x - cam.cx) * cam.ppm; }
     function sy(z) { return box.y + box.h / 2 + (z - cam.cz) * cam.ppm; }
     var room = world.room;
-    ctx.fillStyle = "#e7eef6";
-    ctx.strokeStyle = "#94a3b8";
+    ctx.fillStyle = "#132033";
+    ctx.strokeStyle = "#8aa0b8";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.rect(sx(room.x), sy(room.z), room.w * cam.ppm, room.d * cam.ppm);
@@ -408,7 +412,9 @@
       ctx.save();
       ctx.translate(px, py);
       ctx.rotate(stain.travel);
-      ctx.fillStyle = "#9f1239";
+      ctx.shadowColor = "rgba(251, 113, 133, 0.85)";
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = "#fb7185";
       ctx.beginPath();
       var base = stain.lCm * 0.18 * cam.ppm;
       var tip = (stain.lCm * 0.5 + stain.lCm * 0.42) * cam.ppm;
@@ -489,10 +495,10 @@
     var ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = "#0b1220";
     ctx.fillRect(0, 0, w, h);
     if (!opts || !opts.lMm) {
-      ctx.fillStyle = "#3d5168";
+      ctx.fillStyle = "#b7c3d2";
       ctx.font = "700 16px Nunito, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("Select a stain.", w / 2, h / 2);
@@ -510,7 +516,7 @@
     var mm;
     for (mm = -40; mm <= 80; mm += 1) {
       var major = mm % 5 === 0;
-      ctx.strokeStyle = major ? "#cbd5e1" : "#eef2f6";
+      ctx.strokeStyle = major ? "rgba(154, 212, 255, 0.28)" : "rgba(154, 212, 255, 0.1)";
       var vx = px(mm, 0).x;
       var hy = px(0, mm).y;
       ctx.moveTo(vx, 10);
@@ -540,13 +546,13 @@
     if (opts.mode === "guide") {
       drawArrow(ctx, px(-opts.lMm / 2, -opts.wMm / 2 - 4), px(opts.lMm / 2, -opts.wMm / 2 - 4), "#1d4ed8");
       drawArrow(ctx, px(-opts.lMm / 2 - 4, -opts.wMm / 2), px(-opts.lMm / 2 - 4, opts.wMm / 2), "#0f766e");
-      ctx.fillStyle = "#1e3a8a";
+      ctx.fillStyle = "#9ad4ff";
       ctx.textAlign = "center";
       ctx.fillText("L = " + n1(opts.lMm) + " mm", c.x, px(0, -opts.wMm / 2 - 4).y + 16);
       ctx.save();
       ctx.translate(px(-opts.lMm / 2 - 4, 0).x - 8, c.y);
       ctx.rotate(-Math.PI / 2);
-      ctx.fillStyle = "#134e4a";
+      ctx.fillStyle = "#8ee0c8";
       ctx.fillText("W = " + n1(opts.wMm) + " mm", 0, 0);
       ctx.restore();
     } else if (opts.jaws) {
@@ -556,20 +562,20 @@
       drawCaliper(ctx, g, jaws.w0, "w", opts, w, h);
       drawCaliper(ctx, g, jaws.w1, "w", opts, w, h);
       var wl = jawsToWL(jaws);
-      ctx.fillStyle = "#142033";
+      ctx.fillStyle = "#f4f7fb";
       ctx.font = "800 14px Nunito, sans-serif";
       ctx.textAlign = "left";
       ctx.fillText("Width " + n1(wl.w) + " mm", 14, 22);
       ctx.fillText("Length " + n1(wl.l) + " mm", 14, 40);
       if (p2.x < w - 64) {
-        ctx.fillStyle = "#7c2d12";
+        ctx.fillStyle = "#fdba74";
         ctx.font = "800 13px Nunito, sans-serif";
         ctx.fillText("travel", p2.x + 6, p2.y + 4);
       }
     }
     ctx.restore();
     if (opts.mode === "guide") {
-      ctx.fillStyle = "#7c2d12";
+      ctx.fillStyle = "#fdba74";
       ctx.font = "800 13px Nunito, sans-serif";
       ctx.textAlign = "right";
       ctx.fillText("tail = direction of travel", w - 12, 20);
@@ -716,14 +722,14 @@
     canvas.height = Math.round(h * dpr);
     var ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = "#0b1220";
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#142033";
+    ctx.fillStyle = "#f4f7fb";
     ctx.font = "800 14px Nunito, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText("Protractor: angle with the floor", 12, 22);
     if (!opts || opts.thetaDeg == null || !isFinite(opts.thetaDeg)) {
-      ctx.fillStyle = "#3d5168";
+      ctx.fillStyle = "#b7c3d2";
       ctx.font = "700 15px Nunito, sans-serif";
       ctx.fillText(opts && opts.angleOnly ? "Calculate the angle to see it here." : "The angle appears here.", 12, h / 2);
       return;
@@ -756,10 +762,10 @@
         else ctx.lineTo(px, py);
       }
       ctx.stroke();
-      ctx.fillStyle = "#7c2d12";
+      ctx.fillStyle = "#fdba74";
       ctx.font = "800 16px Nunito, sans-serif";
       ctx.fillText(n1(theta) + "°", originX + 56, baseY - 18);
-      ctx.fillStyle = "#3d5168";
+      ctx.fillStyle = "#b7c3d2";
       ctx.font = "700 13px Nunito, sans-serif";
       ctx.fillText("angle with the floor", originX, baseY + 22);
       return;
@@ -806,11 +812,11 @@
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-    ctx.fillStyle = "#7c2d12";
+    ctx.fillStyle = "#fdba74";
     ctx.font = "800 14px Nunito, sans-serif";
     var mid = rad(theta) * 0.55;
     ctx.fillText(n1(theta) + "°", stainX - Math.cos(mid) * (radius + 16) - 10, floorY - Math.sin(mid) * (radius + 16));
-    ctx.fillStyle = "#3d5168";
+    ctx.fillStyle = "#b7c3d2";
     ctx.font = "700 13px Nunito, sans-serif";
     if (opts.distanceCm != null) {
       ctx.textAlign = "center";
@@ -850,12 +856,12 @@
   function create3D(container, handlers) {
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0xd7e6f4, 1);
+    renderer.setClearColor(0x0b1220, 1);
     container.textContent = "";
     container.appendChild(renderer.domElement);
     var scene = new THREE.Scene();
     scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xdbe4ee, 0.42));
+    scene.add(new THREE.HemisphereLight(0xd7e7f7, 0x0b1220, 0.42));
     var sun = new THREE.DirectionalLight(0xffffff, 0.55);
     sun.position.set(4, 8, 3);
     scene.add(sun);
@@ -867,7 +873,7 @@
     var mouse = new THREE.Vector2();
     var floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
     var matCache = {};
-    var gridMat = new THREE.LineBasicMaterial({ color: 0xc5d4e4 });
+    var gridMat = new THREE.LineBasicMaterial({ color: 0x4d6d88 });
     var ghostMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
     var texCache = {};
     var world = null;
@@ -949,7 +955,7 @@
       var room = next.room;
       var floor = new THREE.Mesh(
         new THREE.PlaneGeometry(room.w * M, room.d * M),
-        lambert(0xe7eef6)
+        lambert(0x132033)
       );
       floor.rotation.x = -Math.PI / 2;
       floor.position.set((room.x + room.w / 2) * M, 0, (room.z + room.d / 2) * M);

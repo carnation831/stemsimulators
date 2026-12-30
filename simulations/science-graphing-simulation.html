@@ -67,6 +67,7 @@
         }
     </style>
     <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/theme-dark.css">
     <style>
         @media print {
             body * {
@@ -1094,10 +1095,16 @@
             const scale = getScaleParams();
 
             ctx.clearRect(0, 0, W, H);
+            const stage = ctx.createRadialGradient(W * 0.5, H * 0.35, 16, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+            stage.addColorStop(0, '#16345c');
+            stage.addColorStop(0.55, '#0b1730');
+            stage.addColorStop(1, '#05070c');
+            ctx.fillStyle = stage;
+            ctx.fillRect(0, 0, W, H);
 
             // 1. Minor Sub-grid Lines
             ctx.lineWidth = 0.6;
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+            ctx.strokeStyle = 'rgba(154, 212, 255, 0.16)';
             const subX = scale.xStep / 5;
             for (let x = scale.xMin; x <= scale.xMax + subX * 0.01; x += subX) {
                 const { px } = dataToPixel(x, scale.yMin, W, H, scale);
@@ -1121,8 +1128,8 @@
 
             // 2. Major Grid Lines & Tick Numbers
             ctx.lineWidth = 1;
-            ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
-            ctx.fillStyle = '#334155';
+            ctx.strokeStyle = 'rgba(154, 212, 255, 0.28)';
+            ctx.fillStyle = '#d7e3f0';
             ctx.font = `500 11px ${MONO_FONT}`;
 
             ctx.textAlign = 'center';
@@ -1154,33 +1161,36 @@
             }
 
             // 3. Solid Axes Border
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = '#0F172A';
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = '#9ad4ff';
+            ctx.shadowColor = 'rgba(154, 212, 255, 0.45)';
+            ctx.shadowBlur = 8;
             ctx.beginPath();
             ctx.moveTo(MARGIN.left, MARGIN.top);
             ctx.lineTo(MARGIN.left, MARGIN.top + plotH);
             ctx.lineTo(W - MARGIN.right, MARGIN.top + plotH);
             ctx.stroke();
+            ctx.shadowBlur = 0;
 
             // 4. Graph Title & Axis Labels
             const titleText = document.getElementById('graphTitleInput').value.trim() || 'Untitled Scientific Graph';
             const xLabelText = document.getElementById('xAxisLabelInput').value.trim() || 'X-Axis Label (units)';
             const yLabelText = document.getElementById('yAxisLabelInput').value.trim() || 'Y-Axis Label (units)';
 
-            ctx.fillStyle = titleText === 'Untitled Scientific Graph' ? '#94A3B8' : '#0F172A';
+            ctx.fillStyle = titleText === 'Untitled Scientific Graph' ? '#94A3B8' : '#f4f7fb';
             ctx.font = `700 13px ${UI_FONT}`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(titleText, MARGIN.left + plotW / 2, 24);
 
-            ctx.fillStyle = xLabelText.includes('(units)') ? '#94A3B8' : '#0F172A';
+            ctx.fillStyle = xLabelText.includes('(units)') ? '#94A3B8' : '#f4f7fb';
             ctx.font = `600 12px ${UI_FONT}`;
             ctx.fillText(xLabelText, MARGIN.left + plotW / 2, H - 16);
 
             ctx.save();
             ctx.translate(18, MARGIN.top + plotH / 2);
             ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = yLabelText.includes('(units)') ? '#94A3B8' : '#0F172A';
+            ctx.fillStyle = yLabelText.includes('(units)') ? '#94A3B8' : '#f4f7fb';
             ctx.font = `600 12px ${UI_FONT}`;
             ctx.fillText(yLabelText, 0, 0);
             ctx.restore();
@@ -1195,8 +1205,13 @@
                 ctx.clip();
 
                 if (lineMode === 'connect') {
-                    ctx.strokeStyle = '#0D9488';
-                    ctx.lineWidth = 2.2;
+                    const lineGrad = ctx.createLinearGradient(MARGIN.left, 0, W - MARGIN.right, 0);
+                    lineGrad.addColorStop(0, '#8ee0c8');
+                    lineGrad.addColorStop(1, '#9ad4ff');
+                    ctx.strokeStyle = lineGrad;
+                    ctx.shadowColor = 'rgba(142, 224, 200, 0.8)';
+                    ctx.shadowBlur = 12;
+                    ctx.lineWidth = 3;
                     ctx.beginPath();
                     sorted.forEach((pt, idx) => {
                         const { px, py } = dataToPixel(pt.x, pt.y, W, H, scale);
@@ -1217,8 +1232,10 @@
                         const startP = dataToPixel(scale.xMin, slope * scale.xMin + intercept, W, H, scale);
                         const endP = dataToPixel(scale.xMax, slope * scale.xMax + intercept, W, H, scale);
 
-                        ctx.strokeStyle = '#D97706';
-                        ctx.lineWidth = 2.2;
+                        ctx.strokeStyle = '#f0c36a';
+                        ctx.shadowColor = 'rgba(240, 195, 106, 0.8)';
+                        ctx.shadowBlur = 10;
+                        ctx.lineWidth = 2.6;
                         ctx.setLineDash([6, 4]);
                         ctx.beginPath();
                         ctx.moveTo(startP.px, startP.py);
@@ -1256,15 +1273,22 @@
             appState.plottedPoints.forEach((pt) => {
                 const { px, py } = dataToPixel(pt.x, pt.y, W, H, scale);
                 ctx.save();
-                ctx.fillStyle = '#0D9488';
-                ctx.strokeStyle = '#FFFFFF';
-                ctx.lineWidth = 2;
+                ctx.shadowColor = 'rgba(240, 195, 106, 0.9)';
+                ctx.shadowBlur = 12;
+                const pointGrad = ctx.createRadialGradient(px - 2, py - 2, 1, px, py, 7);
+                pointGrad.addColorStop(0, '#fff7d6');
+                pointGrad.addColorStop(0.55, '#f0c36a');
+                pointGrad.addColorStop(1, '#b45309');
+                ctx.fillStyle = pointGrad;
+                ctx.strokeStyle = '#fff7d6';
+                ctx.lineWidth = 1.6;
                 ctx.beginPath();
-                ctx.arc(px, py, 6, 0, Math.PI * 2);
+                ctx.arc(px, py, 6.5, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
+                ctx.shadowBlur = 0;
 
-                ctx.fillStyle = '#0F172A';
+                ctx.fillStyle = '#f4f7fb';
                 ctx.font = `600 10px ${MONO_FONT}`;
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'bottom';

@@ -267,7 +267,7 @@
     $("mix-copy").textContent = "The beaker is water again. The list below keeps what you already tried. Add another substance to compare.";
   }
 
-  function drawWaterMol(ctx, x, y, face, scale, labeled) {
+  function drawWaterMol(ctx, x, y, face, scale, labeled, onDark) {
     var bond = 18 * scale;
     var half = (104.5 * Math.PI / 180) / 2;
     var back = face + Math.PI;
@@ -295,22 +295,26 @@
       ctx.strokeStyle = "#0c4a6e";
       ctx.stroke();
     });
+    ctx.save();
+    ctx.shadowColor = "rgba(56, 189, 248, 0.85)";
+    ctx.shadowBlur = 10;
     ctx.beginPath();
     ctx.arc(x, y, or, 0, Math.PI * 2);
-    ctx.fillStyle = "#0284c7";
+    ctx.fillStyle = "#38bdf8";
     ctx.fill();
+    ctx.restore();
     ctx.lineWidth = Math.max(1, 1.5 * scale);
     ctx.strokeStyle = "#0c4a6e";
     ctx.stroke();
     if (labeled) {
-      ctx.fillStyle = "#0c4a6e";
+      ctx.fillStyle = onDark ? "#9ad4ff" : "#0c4a6e";
       ctx.font = "800 " + Math.round(12 * scale) + "px Nunito, Segoe UI, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       var lx = x + Math.cos(face) * (or + 12 * scale);
       var ly = y + Math.sin(face) * (or + 12 * scale);
       ctx.fillText("δ−", lx, ly);
-      ctx.fillStyle = "#1e3a8a";
+      ctx.fillStyle = onDark ? "#d7e7f7" : "#1e3a8a";
       [h1, h2].forEach(function (p) {
         var ang = Math.atan2(p[1] - y, p[0] - x);
         ctx.fillText("δ+", p[0] + Math.cos(ang) * (hr + 11 * scale), p[1] + Math.sin(ang) * (hr + 11 * scale));
@@ -413,9 +417,9 @@
   function drawCloseup(ctx, box, id, u) {
     ctx.save();
     traceRoundRect(ctx, box.x, box.y, box.w, box.h, 14);
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#101722";
     ctx.fill();
-    ctx.strokeStyle = "#d5e0eb";
+    ctx.strokeStyle = "#9ad4ff";
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.clip();
@@ -432,7 +436,7 @@
     var sc = clamp(Math.min(box.w / 230, box.h / 170), 0.62, 1.25);
 
     if (!id) {
-      drawWaterMol(ctx, cx, cy, -Math.PI / 2, sc * 1.35, true);
+      drawWaterMol(ctx, cx, cy, -Math.PI / 2, sc * 1.35, true, true);
       ctx.restore();
       return;
     }
@@ -440,11 +444,11 @@
     if (id === "salt") {
       var na = { x: cx - 8 * sc, y: cy - 28 * sc };
       var cl = { x: cx + 6 * sc, y: cy + 42 * sc };
-      drawWaterMol(ctx, na.x - 48 * sc, na.y, 0, sc, true);
-      drawWaterMol(ctx, na.x + 50 * sc, na.y - 6 * sc, Math.PI, sc, false);
+      drawWaterMol(ctx, na.x - 48 * sc, na.y, 0, sc, true, true);
+      drawWaterMol(ctx, na.x + 50 * sc, na.y - 6 * sc, Math.PI, sc, false, true);
       drawIon(ctx, na.x, na.y, "na", 16 * sc);
-      drawWaterMol(ctx, cl.x - 52 * sc, cl.y, Math.PI, sc, false);
-      drawWaterMol(ctx, cl.x + 54 * sc, cl.y + 2 * sc, 0, sc, false);
+      drawWaterMol(ctx, cl.x - 52 * sc, cl.y, Math.PI, sc, false, true);
+      drawWaterMol(ctx, cl.x + 54 * sc, cl.y + 2 * sc, 0, sc, false, true);
       drawIon(ctx, cl.x, cl.y, "cl", 16 * sc);
       ctx.restore();
       return;
@@ -452,7 +456,7 @@
 
     if (id === "sugar") {
       drawSugar(ctx, cx - 36 * sc, cy, sc * 1.15, true);
-      drawWaterMol(ctx, cx + 48 * sc, cy - 6 * sc, Math.PI, sc * 1.15, true);
+      drawWaterMol(ctx, cx + 48 * sc, cy - 6 * sc, Math.PI, sc * 1.15, true, true);
       ctx.save();
       ctx.setLineDash([4, 3]);
       ctx.strokeStyle = "#1d4ed8";
@@ -482,8 +486,8 @@
       ctx.textBaseline = "middle";
       ctx.fillText("oil", cx + 42 * sc, cy);
       ctx.restore();
-      drawWaterMol(ctx, cx - 58 * sc, cy - 16 * sc, 0.4, sc, true);
-      drawWaterMol(ctx, cx - 48 * sc, cy + 28 * sc, -0.5, sc * 0.9, false);
+      drawWaterMol(ctx, cx - 58 * sc, cy - 16 * sc, 0.4, sc, true, true);
+      drawWaterMol(ctx, cx - 48 * sc, cy + 28 * sc, -0.5, sc * 0.9, false, true);
       ctx.save();
       ctx.setLineDash([3, 4]);
       ctx.strokeStyle = "#9a3412";
@@ -498,8 +502,8 @@
       return;
     }
 
-    drawWaterMol(ctx, cx - 42 * sc, cy, -1.2, sc * 1.2, true);
-    drawWaterMol(ctx, cx + 42 * sc, cy + 8 * sc, 0.8, sc * 1.15, true);
+    drawWaterMol(ctx, cx - 42 * sc, cy, -1.2, sc * 1.2, true, true);
+    drawWaterMol(ctx, cx + 42 * sc, cy + 8 * sc, 0.8, sc * 1.15, true, true);
     pill(ctx, "same molecule", cx, box.y + box.h - 18, "middle");
     ctx.restore();
   }
@@ -536,7 +540,11 @@
     var lift = mixId === "water" ? 16 * u : 0;
     var fillTop = b.top + (b.bot - b.top) * 0.2 - lift;
 
-    ctx.fillStyle = "#e7f0f7";
+    var stage = ctx.createRadialGradient(w * 0.5, h * 0.3, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    stage.addColorStop(0, "#16345c");
+    stage.addColorStop(0.52, "#0b1730");
+    stage.addColorStop(1, "#05070c");
+    ctx.fillStyle = stage;
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();
@@ -905,7 +913,11 @@
       return false;
     }
 
-    ctx.fillStyle = "#e7f0f7";
+    var washStage = ctx.createRadialGradient(w * 0.5, h * 0.3, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    washStage.addColorStop(0, "#16345c");
+    washStage.addColorStop(0.52, "#0b1730");
+    washStage.addColorStop(1, "#05070c");
+    ctx.fillStyle = washStage;
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();

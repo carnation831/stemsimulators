@@ -1683,7 +1683,7 @@
       offsets.forEach(function (off) {
         svg.appendChild(svgEl("line", {
           x1: x1 + px * off, y1: y1 + py * off, x2: x2 + px * off, y2: y2 + py * off,
-          stroke: "#142033", "stroke-width": 2.4, "stroke-linecap": "round"
+          stroke: "#9ad4ff", "stroke-width": 2.8, "stroke-linecap": "round"
         }));
       });
     });
@@ -1695,7 +1695,7 @@
       if (!(mol.pubchem && atom.el === "C" && !showCH)) {
         var text = svgEl("text", {
           x: x, y: y + 6, "text-anchor": "middle",
-          fill: "#142033", "font-family": "Nunito, sans-serif", "font-size": 22, "font-weight": 800
+          fill: "#f4f7fb", "font-family": "Nunito, sans-serif", "font-size": 22, "font-weight": 800
         });
         text.textContent = label;
         svg.appendChild(text);
@@ -1707,8 +1707,8 @@
           var cy = y + Math.sin(ang) * loneR;
           var px = -Math.sin(ang);
           var py = Math.cos(ang);
-          svg.appendChild(svgEl("circle", { cx: cx + px * 3.4, cy: cy + py * 3.4, r: 2.3, fill: "#1d4ed8" }));
-          svg.appendChild(svgEl("circle", { cx: cx - px * 3.4, cy: cy - py * 3.4, r: 2.3, fill: "#1d4ed8" }));
+          svg.appendChild(svgEl("circle", { cx: cx + px * 3.4, cy: cy + py * 3.4, r: 2.6, fill: "#7dd3fc" }));
+          svg.appendChild(svgEl("circle", { cx: cx - px * 3.4, cy: cy - py * 3.4, r: 2.6, fill: "#7dd3fc" }));
         });
       }
       if (showCharge && atom.charge) {
@@ -1743,15 +1743,15 @@
     var h = y2 - y1;
     svg.appendChild(svgEl("path", {
       d: "M" + (x1 + 10) + " " + y1 + " H" + x1 + " V" + y2 + " H" + (x1 + 10),
-      fill: "none", stroke: "#142033", "stroke-width": 2.4
+      fill: "none", stroke: "#f4f7fb", "stroke-width": 2.4
     }));
     svg.appendChild(svgEl("path", {
       d: "M" + (x2 - 10) + " " + y1 + " H" + x2 + " V" + y2 + " H" + (x2 - 10),
-      fill: "none", stroke: "#142033", "stroke-width": 2.4
+      fill: "none", stroke: "#f4f7fb", "stroke-width": 2.4
     }));
     if (charge) {
       var t = svgEl("text", {
-        x: x2 + 6, y: y1 + 8, fill: "#142033", "font-family": "Nunito, sans-serif", "font-size": 16, "font-weight": 800
+        x: x2 + 6, y: y1 + 8, fill: "#f4f7fb", "font-family": "Nunito, sans-serif", "font-size": 16, "font-weight": 800
       });
       t.textContent = chargeText(charge);
       svg.appendChild(t);
@@ -1762,7 +1762,7 @@
     var svg = svgEl("svg", { viewBox: "0 0 280 220", role: "img", "aria-label": "Lewis electron-dot symbol for " + rec.name });
     var cx = 140, cy = 110;
     var text = svgEl("text", {
-      x: cx, y: cy + 10, "text-anchor": "middle", fill: "#142033",
+      x: cx, y: cy + 10, "text-anchor": "middle", fill: "#f4f7fb",
       "font-family": "Nunito, sans-serif", "font-size": 42, "font-weight": 800
     });
     text.textContent = rec.symbol;
@@ -1789,12 +1789,12 @@
       var px = -dir.y;
       var py = dir.x;
       if (count === 1) {
-        svg.appendChild(svgEl("circle", { cx: bx, cy: by, r: 4, fill: "#1d4ed8" }));
+        svg.appendChild(svgEl("circle", { cx: bx, cy: by, r: 4.2, fill: "#7dd3fc" }));
       } else {
         var n;
         for (n = 0; n < count; n++) {
           var off = (n - (count - 1) / 2) * 10;
-          svg.appendChild(svgEl("circle", { cx: bx + px * off, cy: by + py * off, r: 4, fill: "#1d4ed8" }));
+          svg.appendChild(svgEl("circle", { cx: bx + px * off, cy: by + py * off, r: 4.2, fill: "#7dd3fc" }));
         }
       }
     });
@@ -1827,7 +1827,7 @@
       drawBrackets(svg, x, y + 16, x + w, y + h - 16, piece.charge);
     } else if (piece.cation) {
       var t = svgEl("text", {
-        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#142033",
+        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#f4f7fb",
         "font-family": "Nunito, sans-serif", "font-size": 28, "font-weight": 800
       });
       t.textContent = piece.cation;
@@ -1835,7 +1835,7 @@
       drawBrackets(svg, x, y + 22, x + w, y + h - 22, piece.charge);
     } else if (piece.anion) {
       var t2 = svgEl("text", {
-        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#142033",
+        x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", fill: "#f4f7fb",
         "font-family": "Nunito, sans-serif", "font-size": 28, "font-weight": 800
       });
       t2.textContent = piece.anion;
@@ -1846,8 +1846,8 @@
         var pairs = piece.lone || 4;
         spots.forEach(function (sp, si) {
           if (si >= pairs) return;
-          svg.appendChild(svgEl("circle", { cx: cx + sp[0] - 3, cy: cy + sp[1], r: 2.4, fill: "#1d4ed8" }));
-          svg.appendChild(svgEl("circle", { cx: cx + sp[0] + 3, cy: cy + sp[1], r: 2.4, fill: "#1d4ed8" }));
+          svg.appendChild(svgEl("circle", { cx: cx + sp[0] - 3, cy: cy + sp[1], r: 2.6, fill: "#7dd3fc" }));
+          svg.appendChild(svgEl("circle", { cx: cx + sp[0] + 3, cy: cy + sp[1], r: 2.6, fill: "#7dd3fc" }));
         });
       }
       drawBrackets(svg, x, y + 22, x + w, y + h - 22, piece.charge);
@@ -2704,10 +2704,14 @@
       g.addColorStop(0.18, shade(color, 40));
       g.addColorStop(0.62, color);
       g.addColorStop(1, shade(color, -55));
+      ctx.save();
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fillStyle = g;
       ctx.fill();
+      ctx.restore();
       ctx.beginPath();
       ctx.arc(x - r * 0.28, y - r * 0.32, Math.max(1.4, r * 0.16), 0, Math.PI * 2);
       ctx.fillStyle = "rgba(255,255,255,0.72)";
@@ -2740,7 +2744,11 @@
       var view = resize();
       var ctx = view.ctx;
       ctx.clearRect(0, 0, view.w, view.h);
-      ctx.fillStyle = "#f4f7fb";
+      var stage = ctx.createRadialGradient(view.w * 0.5, view.h * 0.35, 12, view.w * 0.5, view.h * 0.5, Math.max(view.w, view.h) * 0.75);
+      stage.addColorStop(0, "#16345c");
+      stage.addColorStop(0.52, "#0b1730");
+      stage.addColorStop(1, "#05070c");
+      ctx.fillStyle = stage;
       ctx.fillRect(0, 0, view.w, view.h);
 
       var span = 1.6;

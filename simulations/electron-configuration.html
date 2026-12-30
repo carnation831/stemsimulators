@@ -22,6 +22,7 @@
     }
   </script>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/theme-dark.css">
   <style>
     body {
       font-family: "Nunito", "Segoe UI", sans-serif;
@@ -47,8 +48,8 @@
       50% { box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.15); }
     }
     .active-orbital-box {
-      border-color: #2563eb !important;
-      background-color: #eff6ff !important;
+      border-color: #9ad4ff !important;
+      background-color: rgba(154, 212, 255, 0.16) !important;
       animation: boxGlow 2s infinite;
     }
     /* Spin rotation badge animation */
@@ -871,25 +872,27 @@
       );
 
       if (phaseColor === "blue") {
-        grad.addColorStop(0, "#e0f2fe");
-        grad.addColorStop(0.32, "#60a5fa");
-        grad.addColorStop(0.78, "#2563eb");
-        grad.addColorStop(1, "#1e3a8a");
+        grad.addColorStop(0, "#f0fbff");
+        grad.addColorStop(0.28, "#7dd3fc");
+        grad.addColorStop(0.7, "#38bdf8");
+        grad.addColorStop(1, "#0369a1");
       } else {
-        grad.addColorStop(0, "#fce7f3");
-        grad.addColorStop(0.32, "#f472b6");
-        grad.addColorStop(0.78, "#e11d48");
-        grad.addColorStop(1, "#881337");
+        grad.addColorStop(0, "#fdf2f8");
+        grad.addColorStop(0.28, "#f0abfc");
+        grad.addColorStop(0.7, "#e879f9");
+        grad.addColorStop(1, "#a21caf");
       }
 
+      ctx.shadowColor = phaseColor === "blue" ? "rgba(56, 189, 248, 0.85)" : "rgba(232, 121, 249, 0.85)";
+      ctx.shadowBlur = isHighlighted ? 22 : 14;
       ctx.fillStyle = grad;
       ctx.fill();
 
       // Rim highlight / active glow border
-      ctx.lineWidth = isHighlighted ? 1.8 : 0.8;
+      ctx.lineWidth = isHighlighted ? 2.2 : 1.1;
       ctx.strokeStyle = isHighlighted
-        ? (phaseColor === "blue" ? "#1d4ed8" : "#be123c")
-        : (phaseColor === "blue" ? "rgba(30, 58, 138, 0.35)" : "rgba(136, 19, 55, 0.35)");
+        ? (phaseColor === "blue" ? "#e0f2fe" : "#fce7f3")
+        : (phaseColor === "blue" ? "rgba(186, 230, 253, 0.7)" : "rgba(251, 207, 232, 0.7)");
       ctx.stroke();
 
       ctx.restore();
@@ -907,11 +910,13 @@
         cx - r * 0.28, cy - r * 0.28, r * 0.06,
         cx, cy, r
       );
-      grad.addColorStop(0, "rgba(224, 242, 254, 0.95)");
-      grad.addColorStop(0.38, "rgba(96, 165, 250, 0.65)");
-      grad.addColorStop(0.82, "rgba(37, 99, 235, 0.45)");
-      grad.addColorStop(1, "rgba(30, 58, 138, 0.62)");
+      grad.addColorStop(0, "rgba(240, 251, 255, 0.98)");
+      grad.addColorStop(0.34, "rgba(125, 211, 252, 0.78)");
+      grad.addColorStop(0.78, "rgba(56, 189, 248, 0.42)");
+      grad.addColorStop(1, "rgba(14, 116, 144, 0.55)");
 
+      ctx.shadowColor = "rgba(56, 189, 248, 0.8)";
+      ctx.shadowBlur = isHighlighted ? 24 : 16;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.fillStyle = grad;
@@ -920,8 +925,8 @@
       // Subtle equatorial 3D latitude ring to emphasize spherical depth
       ctx.beginPath();
       ctx.ellipse(cx, cy, r, r * Math.max(0.18, Math.abs(Math.sin(camPitch)) * 0.65 + 0.2), 0, 0, Math.PI * 2);
-      ctx.lineWidth = isHighlighted ? 1.6 : 0.9;
-      ctx.strokeStyle = isHighlighted ? "rgba(29, 78, 216, 0.85)" : "rgba(59, 130, 246, 0.35)";
+      ctx.lineWidth = isHighlighted ? 1.8 : 1.1;
+      ctx.strokeStyle = isHighlighted ? "rgba(224, 242, 254, 0.95)" : "rgba(125, 211, 252, 0.55)";
       ctx.stroke();
 
       ctx.restore();
@@ -944,12 +949,14 @@
       }
       ctx.closePath();
 
+      ctx.shadowColor = "rgba(56, 189, 248, 0.8)";
+      ctx.shadowBlur = 16;
       ctx.lineWidth = tubeWidth * scale;
-      ctx.strokeStyle = isHighlighted ? "rgba(59, 130, 246, 0.72)" : "rgba(96, 165, 250, 0.48)";
+      ctx.strokeStyle = isHighlighted ? "rgba(125, 211, 252, 0.92)" : "rgba(56, 189, 248, 0.62)";
       ctx.stroke();
 
       ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(30, 58, 138, 0.45)";
+      ctx.strokeStyle = "rgba(224, 242, 254, 0.55)";
       ctx.stroke();
       ctx.restore();
     }
@@ -968,7 +975,9 @@
       // Soft outer glow halo (cyan/blue for Spin Up, magenta/pink for Spin Down)
       ctx.beginPath();
       ctx.arc(px, py, ringRadius + 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = isUp ? "rgba(6, 182, 212, 0.28)" : "rgba(236, 72, 153, 0.28)";
+      ctx.shadowColor = isUp ? "rgba(34, 211, 238, 0.9)" : "rgba(244, 114, 182, 0.9)";
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = isUp ? "rgba(34, 211, 238, 0.38)" : "rgba(244, 114, 182, 0.38)";
       ctx.fill();
 
       // Rotating dashed spin ring around electron
@@ -1031,10 +1040,22 @@
       const scale = Math.min(W, H) * 0.34;
 
       ctx.clearRect(0, 0, W, H);
+      const stage = ctx.createRadialGradient(W * 0.5, H * 0.38, 12, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+      stage.addColorStop(0, "#1a3d68");
+      stage.addColorStop(0.48, "#0b1730");
+      stage.addColorStop(1, "#05070c");
+      ctx.fillStyle = stage;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(232, 244, 255, 0.7)";
+      [[18, 22], [64, 48], [120, 18], [210, 36], [W - 28, 24], [36, H - 28], [W - 40, H - 34], [W * 0.42, 16]].forEach(function (star) {
+        ctx.beginPath();
+        ctx.arc(star[0], star[1], 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      });
 
       // 1. Draw subtle background coordinate grid plane (xy plane)
       ctx.save();
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.18)";
+      ctx.strokeStyle = "rgba(154, 212, 255, 0.22)";
       ctx.lineWidth = 1;
       for (let g = -1; g <= 1; g += 0.5) {
         const p1 = project3D(g, -1.1, 0, cx, cy, scale);
@@ -1056,9 +1077,9 @@
       // 2. Draw Negative Axis Lines (-x, -y, -z) behind the orbitals
       const axisLen = 1.24;
       const axes = [
-        { name: "x", vec: [1, 0, 0], color: "#334155" },
-        { name: "y", vec: [0, 1, 0], color: "#334155" },
-        { name: "z", vec: [0, 0, 1], color: "#0f172a" }
+        { name: "x", vec: [1, 0, 0], color: "#cbd5e1" },
+        { name: "y", vec: [0, 1, 0], color: "#cbd5e1" },
+        { name: "z", vec: [0, 0, 1], color: "#f8fafc" }
       ];
 
       axes.forEach(ax => {
@@ -1313,7 +1334,7 @@
 
         // Axis label (x, y, z)
         ctx.font = "italic 800 13px Inter, sans-serif";
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#f8fafc";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(ax.name, labelPt.px, labelPt.py);
@@ -1322,12 +1343,18 @@
 
       // Central Nucleus Dot at (0,0,0)
       ctx.save();
+      ctx.shadowColor = "rgba(240, 195, 106, 0.95)";
+      ctx.shadowBlur = 18;
       ctx.beginPath();
-      ctx.arc(cx, cy, 4.2, 0, Math.PI * 2);
-      ctx.fillStyle = "#0f172a";
+      ctx.arc(cx, cy, 6.2, 0, Math.PI * 2);
+      const nucleus = ctx.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, 6.2);
+      nucleus.addColorStop(0, "#fff7d6");
+      nucleus.addColorStop(0.55, "#f0c36a");
+      nucleus.addColorStop(1, "#b45309");
+      ctx.fillStyle = nucleus;
       ctx.fill();
       ctx.lineWidth = 1.2;
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = "#fff7d6";
       ctx.stroke();
       ctx.restore();
 
@@ -1431,22 +1458,22 @@
           const upIsNewest = box.up && (box.up.eNum === currentElectrons || box.up.isPromoted);
           const downIsNewest = box.down && (box.down.eNum === currentElectrons || box.down.isPromoted);
 
-          let boxBorderClass = "border-slate-300 bg-white";
+          let boxBorderClass = "border-sky-300/40 bg-slate-950";
           if (isNewestBox) {
             boxBorderClass = isExceptionSub
-              ? "border-amber-500 bg-amber-50 ring-2 ring-amber-300"
+              ? "border-amber-400 bg-amber-950/70 ring-2 ring-amber-300"
               : "active-orbital-box";
           } else if (isExceptionSub) {
-            boxBorderClass = "border-amber-400 bg-amber-50/70";
+            boxBorderClass = "border-amber-400 bg-amber-950/50";
           }
 
           const upArrowHtml = box.up
-            ? `<span class="text-lg sm:text-xl font-black text-blue-600 leading-none select-none ${upIsNewest && animateNewest ? "animate-arrow-pop" : ""}">↿</span>`
-            : `<span class="text-lg sm:text-xl font-black text-slate-200 leading-none select-none">↿</span>`;
+            ? `<span class="text-lg sm:text-xl font-black text-cyan-300 leading-none select-none ${upIsNewest && animateNewest ? "animate-arrow-pop" : ""}">↿</span>`
+            : `<span class="text-lg sm:text-xl font-black text-slate-600 leading-none select-none">↿</span>`;
 
           const downArrowHtml = box.down
-            ? `<span class="text-lg sm:text-xl font-black text-pink-600 leading-none select-none ${downIsNewest && animateNewest ? "animate-arrow-pop" : ""}">⇂</span>`
-            : `<span class="text-lg sm:text-xl font-black text-slate-200 leading-none select-none">⇂</span>`;
+            ? `<span class="text-lg sm:text-xl font-black text-fuchsia-300 leading-none select-none ${downIsNewest && animateNewest ? "animate-arrow-pop" : ""}">⇂</span>`
+            : `<span class="text-lg sm:text-xl font-black text-slate-600 leading-none select-none">⇂</span>`;
 
           return `
             <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg border-2 ${boxBorderClass} flex items-center justify-center gap-0.5 transition-all" title="${sub.orbitalLabels[bIdx]}">
@@ -1456,14 +1483,14 @@
           `;
         }).join("");
 
-        let rowClass = "border-slate-200/80 bg-white";
-        let labelClass = "text-slate-700";
+        let rowClass = "border-sky-300/25 bg-slate-950/80";
+        let labelClass = "text-slate-200";
         if (isExceptionSub) {
-          rowClass = "border-amber-300 bg-amber-50/80";
-          labelClass = "text-amber-900";
+          rowClass = "border-amber-400/70 bg-amber-950/40";
+          labelClass = "text-amber-200";
         } else if (isActiveSub) {
-          rowClass = "border-blue-300 bg-blue-50/60";
-          labelClass = "text-blue-700";
+          rowClass = "border-sky-300/70 bg-sky-950/50";
+          labelClass = "text-sky-200";
         }
 
         const exceptionPill = isExceptionSub

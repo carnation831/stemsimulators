@@ -47,28 +47,66 @@
   }
 
   function label(ctx, text, x, y, size, color, align) {
-    ctx.fillStyle = color || "#142033";
+    ctx.fillStyle = color || "#f4f7fb";
     ctx.font = "800 " + (size || 12) + "px " + FONT;
     ctx.textAlign = align || "center";
     ctx.textBaseline = "middle";
     ctx.fillText(text, x, y);
   }
 
+  function paintStage(ctx, w, h) {
+    var g = ctx.createRadialGradient(w * 0.5, h * 0.28, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    g.addColorStop(0, "#16345c");
+    g.addColorStop(0.5, "#0b1730");
+    g.addColorStop(1, "#05070c");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(232, 244, 255, 0.55)";
+    [[16, 18], [48, 42], [w - 24, 22], [w * 0.4, 14], [22, h - 20], [w - 30, h - 26]].forEach(function (star) {
+      ctx.beginPath();
+      ctx.arc(star[0], star[1], 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.strokeStyle = "rgba(154, 212, 255, 0.08)";
+    ctx.lineWidth = 1;
+    for (var x = 0; x < w; x += 22) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (var y = 0; y < h; y += 22) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+  }
+
   function ion(ctx, x, y, r, fill, stroke, text) {
+    ctx.save();
+    ctx.shadowColor = stroke;
+    ctx.shadowBlur = 12;
+    var g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+    g.addColorStop(0, "#ffffff");
+    g.addColorStop(0.38, fill);
+    g.addColorStop(1, stroke);
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fillStyle = fill;
+    ctx.fillStyle = g;
     ctx.fill();
+    ctx.shadowBlur = 0;
     ctx.lineWidth = 1.6;
     ctx.strokeStyle = stroke;
     ctx.stroke();
     if (text) {
-      ctx.fillStyle = "#142033";
+      ctx.fillStyle = "#071018";
       ctx.font = "800 " + Math.max(8, r * 0.85) + "px " + FONT;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(text, x, y + 0.5);
     }
+    ctx.restore();
   }
 
   /* -------------------- tabs -------------------- */
@@ -226,8 +264,7 @@
     var w = fit.w;
     var h = fit.h;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#e8f3fb";
-    ctx.fillRect(0, 0, w, h);
+    paintStage(ctx, w, h);
 
     var tankX = w * 0.24;
     var tankY = h * 0.08;
@@ -238,37 +275,41 @@
     var brineW = w * 0.24;
     var brineH = h * 0.30;
 
-    ctx.fillStyle = "#dbeafe";
+    ctx.fillStyle = "#132033";
     roundRect(ctx, w * 0.03, h * 0.28, w * 0.18, h * 0.16, 10);
     ctx.fill();
-    label(ctx, "Hard water in", w * 0.12, h * 0.36, 11, "#1e3a8a");
+    label(ctx, "Hard water in", w * 0.12, h * 0.36, 11, "#9ad4ff");
 
-    ctx.fillStyle = "#ccfbf1";
+    ctx.fillStyle = "#10241f";
     roundRect(ctx, w * 0.24, h * 0.78, w * 0.42, h * 0.16, 10);
     ctx.fill();
-    label(ctx, soft.regen ? "Softener offline" : "Soft water out", w * 0.45, h * 0.86, 12, "#115e59");
+    label(ctx, soft.regen ? "Softener offline" : "Soft water out", w * 0.45, h * 0.86, 12, "#8ee0c8");
 
-    ctx.fillStyle = "#f8fafc";
-    ctx.strokeStyle = "#1d4ed8";
+    ctx.save();
+    ctx.shadowColor = "rgba(154, 212, 255, 0.55)";
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = "rgba(16, 32, 52, 0.82)";
+    ctx.strokeStyle = "#9ad4ff";
     ctx.lineWidth = 3;
     roundRect(ctx, tankX, tankY, tankW, tankH, 16);
     ctx.fill();
     ctx.stroke();
-    label(ctx, "Resin tank", tankX + tankW / 2, tankY + 16, 13, "#1e3a8a");
+    ctx.restore();
+    label(ctx, "Resin tank", tankX + tankW / 2, tankY + 16, 13, "#9ad4ff");
 
-    ctx.fillStyle = "#fff7ed";
-    ctx.strokeStyle = "#c2410c";
+    ctx.fillStyle = "#2a1810";
+    ctx.strokeStyle = "#fb923c";
     ctx.lineWidth = 2.5;
     roundRect(ctx, brineX, brineY, brineW, brineH, 14);
     ctx.fill();
     ctx.stroke();
-    label(ctx, "Brine tank", brineX + brineW / 2, brineY + 16, 12, "#9a3412");
-    label(ctx, soft.salt === "kcl" ? "KCl brine" : "NaCl brine", brineX + brineW / 2, brineY + brineH - 16, 12, "#9a3412");
+    label(ctx, "Brine tank", brineX + brineW / 2, brineY + 16, 12, "#fdba74");
+    label(ctx, soft.salt === "kcl" ? "KCl brine" : "NaCl brine", brineX + brineW / 2, brineY + brineH - 16, 12, "#fdba74");
 
-    ctx.fillStyle = "#e2e8f0";
+    ctx.fillStyle = "#1a2330";
     roundRect(ctx, brineX, h * 0.52, brineW, h * 0.16, 10);
     ctx.fill();
-    label(ctx, "Drain", brineX + brineW / 2, h * 0.60, 13, "#334155");
+    label(ctx, "Drain", brineX + brineW / 2, h * 0.60, 13, "#d7e3f0");
 
     var cols = 7;
     var rows = 6;
@@ -378,7 +419,7 @@
       ctx.moveTo(brineX, brineY + brineH * 0.55);
       ctx.lineTo(tankX + tankW, tankY + tankH * 0.45);
       ctx.stroke();
-      label(ctx, "brine rinse", (brineX + tankX + tankW) / 2, tankY + tankH * 0.32, 11, "#9a3412");
+      label(ctx, "brine rinse", (brineX + tankX + tankW) / 2, tankY + tankH * 0.32, 11, "#fdba74");
     }
   }
 
@@ -513,8 +554,7 @@
     var w = fit.w;
     var h = fit.h;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#eef6f3";
-    ctx.fillRect(0, 0, w, h);
+    paintStage(ctx, w, h);
 
     var sedX = w * 0.26;
     var carX = w * 0.54;
@@ -522,19 +562,19 @@
     var boxY = h * 0.16;
     var boxH = h * 0.66;
 
-    ctx.fillStyle = "#dbeafe";
+    ctx.fillStyle = "#132033";
     roundRect(ctx, w * 0.03, h * 0.40, w * 0.18, h * 0.18, 10);
     ctx.fill();
-    label(ctx, "Raw water", w * 0.12, h * 0.36, 12, "#1e3a8a");
+    label(ctx, "Raw water", w * 0.12, h * 0.36, 12, "#9ad4ff");
 
-    ctx.fillStyle = "#fff";
-    ctx.strokeStyle = "#0f766e";
+    ctx.fillStyle = "#101722";
+    ctx.strokeStyle = "#8ee0c8";
     ctx.lineWidth = 3;
     roundRect(ctx, sedX, boxY, boxW, boxH, 14);
     ctx.fill();
     ctx.stroke();
-    label(ctx, "Sediment", sedX + boxW / 2, boxY + 16, 13, "#115e59");
-    label(ctx, filt.micron + " μm", sedX + boxW / 2, boxY + boxH - 16, 12, "#115e59");
+    label(ctx, "Sediment", sedX + boxW / 2, boxY + 16, 13, "#8ee0c8");
+    label(ctx, filt.micron + " μm", sedX + boxW / 2, boxY + boxH - 16, 12, "#8ee0c8");
 
     ctx.fillStyle = "#334155";
     roundRect(ctx, carX, boxY, boxW, boxH, 14);
@@ -542,10 +582,10 @@
     label(ctx, "Activated", carX + boxW / 2, boxY + 16, 13, "#e2e8f0");
     label(ctx, "carbon", carX + boxW / 2, boxY + 34, 13, "#e2e8f0");
 
-    ctx.fillStyle = "#ccfbf1";
+    ctx.fillStyle = "#10241f";
     roundRect(ctx, w * 0.80, h * 0.40, w * 0.17, h * 0.18, 10);
     ctx.fill();
-    label(ctx, "To house", w * 0.885, h * 0.36, 12, "#115e59");
+    label(ctx, "To house", w * 0.885, h * 0.36, 12, "#8ee0c8");
 
     var load = loadingPct() / 100;
     ctx.fillStyle = "rgba(146, 64, 14, " + (0.12 + load * 0.45) + ")";
@@ -735,15 +775,14 @@
     var w = fit.w;
     var h = fit.h;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#eef4fb";
-    ctx.fillRect(0, 0, w, h);
+    paintStage(ctx, w, h);
 
     var stages = [
-      { x: 0.03, label: "Sediment", fill: "#fff", stroke: "#0f766e" },
-      { x: 0.22, label: "Carbon", fill: "#334155", stroke: "#0f172a" },
-      { x: 0.41, label: w < 420 ? "RO" : "RO membrane", fill: "#dbeafe", stroke: "#1d4ed8" },
-      { x: 0.60, label: "Tank", fill: "#e0f2fe", stroke: "#0369a1" },
-      { x: 0.79, label: w < 420 ? "Polish" : "Post-carbon", fill: "#334155", stroke: "#0f172a" }
+      { x: 0.03, label: "Sediment", fill: "#101722", stroke: "#8ee0c8" },
+      { x: 0.22, label: "Carbon", fill: "#1e293b", stroke: "#94a3b8" },
+      { x: 0.41, label: w < 420 ? "RO" : "RO membrane", fill: "#132033", stroke: "#9ad4ff" },
+      { x: 0.60, label: "Tank", fill: "#102033", stroke: "#7dd3fc" },
+      { x: 0.79, label: w < 420 ? "Polish" : "Post-carbon", fill: "#1e293b", stroke: "#94a3b8" }
     ];
     stages.forEach(function (s) {
       ctx.fillStyle = s.fill;
@@ -752,22 +791,30 @@
       roundRect(ctx, s.x * w, h * 0.08, w * 0.17, h * 0.24, 12);
       ctx.fill();
       ctx.stroke();
-      label(ctx, s.label, (s.x + 0.085) * w, h * 0.20, w < 420 ? 10 : 11, s.fill === "#334155" ? "#e2e8f0" : "#142033");
+      label(ctx, s.label, (s.x + 0.085) * w, h * 0.20, w < 420 ? 10 : 11, "#f4f7fb");
     });
 
-    ctx.fillStyle = "#f8fafc";
-    ctx.strokeStyle = "#1d4ed8";
+    ctx.fillStyle = "#101722";
+    ctx.strokeStyle = "#9ad4ff";
     ctx.lineWidth = 3;
     roundRect(ctx, w * 0.06, h * 0.42, w * 0.88, h * 0.52, 14);
     ctx.fill();
     ctx.stroke();
-    label(ctx, ro.osmosis ? "Osmosis close-up" : "Membrane close-up", w * 0.5, h * 0.48, 13, "#1e3a8a");
+    label(ctx, ro.osmosis ? "Osmosis close-up" : "Membrane close-up", w * 0.5, h * 0.48, 13, "#9ad4ff");
 
     var memX = w * 0.5;
-    ctx.fillStyle = "#93c5fd";
+    ctx.save();
+    ctx.shadowColor = "rgba(125, 211, 252, 0.9)";
+    ctx.shadowBlur = 16;
+    var memGrad = ctx.createLinearGradient(memX - 6, 0, memX + 6, 0);
+    memGrad.addColorStop(0, "#0369a1");
+    memGrad.addColorStop(0.5, "#e0f2fe");
+    memGrad.addColorStop(1, "#0369a1");
+    ctx.fillStyle = memGrad;
     ctx.fillRect(memX - 6, h * 0.54, 12, h * 0.34);
-    label(ctx, "salty feed", w * 0.28, h * 0.90, 11, "#9a3412");
-    label(ctx, "permeate", w * 0.72, h * 0.90, 11, "#115e59");
+    ctx.restore();
+    label(ctx, "salty feed", w * 0.28, h * 0.90, 11, "#fdba74");
+    label(ctx, "permeate", w * 0.72, h * 0.90, 11, "#8ee0c8");
 
     if (!ro.osmosis) {
       ctx.fillStyle = "#1d4ed8";
@@ -781,13 +828,13 @@
       ctx.lineTo(w * 0.16, h * 0.76);
       ctx.closePath();
       ctx.fill();
-      label(ctx, ro.pressure + " psi", w * 0.22, h * 0.62, 11, "#1e3a8a");
+      label(ctx, ro.pressure + " psi", w * 0.22, h * 0.62, 11, "#9ad4ff");
     }
 
-    ctx.fillStyle = "#e2e8f0";
+    ctx.fillStyle = "#1a2330";
     roundRect(ctx, w * 0.38, h * 0.34, w * 0.24, 16, 6);
     ctx.fill();
-    label(ctx, "concentrate drain", w * 0.5, h * 0.355, 10, "#334155");
+    label(ctx, "concentrate drain", w * 0.5, h * 0.355, 10, "#d7e3f0");
 
     if (!reduceMotion && ro.running) {
       ro.spawn += dt * ro.speed;

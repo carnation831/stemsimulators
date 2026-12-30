@@ -364,16 +364,18 @@
 
   function tileFloor(ctx, x, y, indoor, checker) {
     if (indoor) {
-      ctx.fillStyle = checker ? "#dbeafe" : "#e0f2fe";
+      ctx.fillStyle = checker ? "#0b1c33" : "#102844";
       ctx.fillRect(x, y, 32, 32);
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.fillRect(x, y, 32, 3);
-      ctx.fillStyle = "rgba(30,64,175,0.08)";
-      ctx.fillRect(x, y + 29, 32, 3);
+      ctx.fillStyle = "rgba(154, 212, 255, 0.16)";
+      ctx.fillRect(x, y, 32, 2);
+      ctx.fillRect(x, y, 2, 32);
+      ctx.fillStyle = "rgba(56, 189, 248, 0.08)";
+      ctx.fillRect(x + 8, y + 8, 2, 2);
+      ctx.fillRect(x + 22, y + 20, 2, 2);
     } else {
-      ctx.fillStyle = checker ? "#4d9a2a" : "#5aaa32";
+      ctx.fillStyle = checker ? "#12351f" : "#184628";
       ctx.fillRect(x, y, 32, 32);
-      ctx.fillStyle = "#3f7d22";
+      ctx.fillStyle = "#2f7a45";
       ctx.fillRect(x + 6, y + 18, 3, 3);
       ctx.fillRect(x + 20, y + 10, 2, 2);
     }
@@ -383,13 +385,13 @@
     const indoor = map.indoor;
     const checker = (x + y) % 2 === 0;
     if (tile === "#") {
-      ctx.fillStyle = "#1e3a8a";
+      ctx.fillStyle = "#071525";
       ctx.fillRect(sx, sy, 32, 32);
-      ctx.fillStyle = "#1d4ed8";
+      ctx.fillStyle = "#123a5c";
       ctx.fillRect(sx, sy, 32, 6);
-      ctx.fillStyle = "#172554";
+      ctx.fillStyle = "#04101c";
       ctx.fillRect(sx, sy + 26, 32, 6);
-      ctx.fillStyle = "#93c5fd";
+      ctx.fillStyle = "#67e8f9";
       ctx.fillRect(sx + 6, sy + 12, 5, 5);
       ctx.fillRect(sx + 20, sy + 16, 4, 4);
     } else if (tile === "W") {
