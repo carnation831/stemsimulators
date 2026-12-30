@@ -1,0 +1,134 @@
+/* Simulation chrome for Direction B. Light workspace, dark header. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+
+:root {
+  --font: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  --display: "Space Grotesk", "Inter", sans-serif;
+}
+
+html, body {
+  background: #f4f5f7 !important;
+  color: #111318 !important;
+  font-family: var(--font) !important;
+}
+
+.mock-banner {
+  background: #111318;
+  color: #d7dde6;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.45rem 1rem;
+}
+
+.site-header {
+  background: rgba(5, 7, 12, 0.92) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(16px);
+}
+
+.site-header::before { display: none !important; }
+
+.header-inner { max-width: 1180px; }
+
+.logo {
+  color: #f4f7fb !important;
+  font-family: var(--display);
+  font-size: 0.95rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+}
+
+.logo span { color: #f4f7fb !important; }
+
+.logo-mark { color: #f4f7fb !important; width: 1.7rem; height: 1.7rem; }
+
+.nav-toggle {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.nav-toggle span:not(.sr-only) { background: #f4f7fb !important; }
+
+.site-nav a {
+  color: rgba(244, 247, 251, 0.74) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.site-nav a:hover { color: #fff !important; background: transparent !important; }
+
+.site-nav {
+  background: #070b12 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+#main > header,
+#main section,
+.student-guide {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-color: #e4e7ec !important;
+}
+
+.student-guide h2,
+.student-guide h3,
+#main h1,
+#main h2 {
+  font-family: var(--display);
+}
+
+#btn-add-electron {
+  background: #111318 !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+}
+
+#btn-remove-electron,
+#btn-reset-electrons,
+#element-select,
+#btn-reset-camera {
+  border-radius: 0 !important;
+}
+
+#header-atom-badge { border-radius: 0 !important; background: #111318 !important; }
+
+.ad-banner-slot {
+  background: #eceef2 !important;
+  border: 1px dashed #b7c0cc !important;
+  border-radius: 0 !important;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.site-footer {
+  background: #111318 !important;
+  border-top: 0 !important;
+  color: #c5ced8 !important;
+}
+
+.footer-links a {
+  color: #c5ced8 !important;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-links a:hover { color: #fff !important; }
+
+@media (max-width: 499px) {
+  .ad-banner-slot { min-height: 70vw; }
+}

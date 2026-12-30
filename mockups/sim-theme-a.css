@@ -1,0 +1,215 @@
+/* Simulation chrome for Direction A. Overrides live site.css and Tailwind utilities. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+
+:root {
+  --bg: #05070c;
+  --surface: #101722;
+  --ink: #f4f7fb;
+  --muted: #b7c3d2;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --accent: #9ad4ff;
+  --font: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  --display: "Space Grotesk", "Inter", sans-serif;
+  color-scheme: dark;
+}
+
+html, body {
+  background: #05070c !important;
+  color: #f4f7fb !important;
+  font-family: var(--font) !important;
+}
+
+.mock-banner {
+  background: #121826;
+  color: #d7e3f0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.45rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header {
+  background: rgba(5, 7, 12, 0.88) !important;
+  border-bottom: 1px solid var(--line) !important;
+  backdrop-filter: blur(16px);
+}
+
+.site-header::before { display: none !important; }
+
+.header-inner { max-width: 1180px; }
+
+.logo {
+  color: #f4f7fb !important;
+  font-family: var(--display);
+  font-size: 0.95rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+}
+
+.logo span { color: #f4f7fb !important; }
+
+.logo-mark { color: #f4f7fb !important; width: 1.7rem; height: 1.7rem; }
+
+.nav-toggle {
+  border-color: var(--line-strong) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.nav-toggle span:not(.sr-only) { background: #f4f7fb !important; }
+
+.site-nav a {
+  color: rgba(244, 247, 251, 0.72) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.site-nav a:hover { color: #fff !important; background: transparent !important; }
+
+.site-nav {
+  background: #070b12 !important;
+  border-bottom-color: var(--line) !important;
+}
+
+#main > header,
+#main section,
+.student-guide {
+  background: #101722 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #f4f7fb !important;
+}
+
+.student-guide {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.student-guide h2,
+.student-guide h3,
+.student-guide strong,
+#main h1,
+#main h2 {
+  color: #f4f7fb !important;
+  font-family: var(--display);
+}
+
+.student-guide p,
+.student-guide li,
+#main p {
+  color: #b7c3d2 !important;
+}
+
+.student-guide a { color: #9ad4ff !important; }
+
+.student-guide .guide-kicker {
+  color: #9ad4ff !important;
+  letter-spacing: 0.16em;
+}
+
+#main .bg-white,
+#main .bg-slate-50,
+#main .bg-slate-50\/80,
+#main .bg-slate-100,
+#main .bg-white\/90 {
+  background-color: #0c121b !important;
+}
+
+#main .text-slate-900,
+#main .text-slate-800,
+#main .text-slate-700 {
+  color: #f4f7fb !important;
+}
+
+#main .text-slate-600,
+#main .text-slate-500,
+#main .text-slate-400 {
+  color: #b7c3d2 !important;
+}
+
+#main .border-slate-200,
+#main .border-slate-200\/90,
+#main .border-slate-200\/80,
+#main .border-slate-300 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+#orbital-3d-canvas {
+  background: #f4f7fb;
+}
+
+#main .from-slate-50,
+#main .via-white,
+#main .to-slate-100\/70 {
+  --tw-gradient-from: #0c121b !important;
+  --tw-gradient-to: #101722 !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #0e1520, var(--tw-gradient-to) !important;
+}
+
+#btn-add-electron {
+  background: #fff !important;
+  color: #05070c !important;
+  border-radius: 0 !important;
+}
+
+#btn-remove-electron,
+#btn-reset-electrons,
+#element-select,
+#btn-reset-camera {
+  background: transparent !important;
+  color: #f4f7fb !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 0 !important;
+}
+
+#header-atom-badge {
+  background: #1a2838 !important;
+  border-radius: 0 !important;
+}
+
+.ad-banner-wrapper {
+  width: min(1180px, calc(100% - 2.4rem));
+}
+
+.ad-label { color: #8b98a8 !important; letter-spacing: 0.16em; }
+
+.ad-banner-slot {
+  background: #0b1018 !important;
+  border: 1px dashed rgba(255, 255, 255, 0.22) !important;
+  border-radius: 0 !important;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8b98a8;
+  font-size: 0.85rem;
+}
+
+.site-footer {
+  background: #05070c !important;
+  border-top: 1px solid var(--line) !important;
+  color: #b7c3d2 !important;
+}
+
+.footer-links a {
+  color: #b7c3d2 !important;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-links a:hover { color: #fff !important; }
+
+@media (max-width: 499px) {
+  .ad-banner-slot { min-height: 70vw; }
+}
