@@ -96,6 +96,9 @@
       min-height: 46px; border-radius: 10px; border: 1px solid var(--line-strong);
       padding: 0.55rem 0.7rem; font: inherit;
     }
+    .structure-figure { margin: 0.8rem 0; }
+    .structure-figure img, .structure-figure svg { width: 100%; max-width: 420px; height: auto; display: block; background: #05070c; border: 1px solid var(--line); border-radius: 10px; }
+    .structure-figure figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; }
     .share-text {
       white-space: pre-wrap; background: #0c121b; border: 1px solid var(--line);
       border-radius: 10px; padding: 0.7rem; font-family: var(--mono); font-size: 0.9rem;
@@ -145,7 +148,7 @@
     <div class="daily-intro">
       <p class="eyebrow">Daily chemistry practice</p>
       <h1>Daily Chemistry Challenge</h1>
-      <p>One puzzle each day. Everyone using the same local date gets the same challenge. No account, and nothing is sent to a server.</p>
+      <p>One puzzle each day. The puzzle changes at 12:00 AM Eastern Time, so everyone sees the same challenge on the same Eastern date. No account, and nothing is sent to a server.</p>
       <nav class="jumps" aria-label="On this page">
         <a href="#challenge">Today’s challenge</a>
         <a href="#guide">How to play</a>
@@ -171,18 +174,18 @@
         <noscript><p>This challenge needs JavaScript. The guide below still explains how the daily practice works.</p></noscript>
       </div>
       <div id="challenge-result" hidden></div>
-      <p class="side-note">Next puzzle in <strong id="countdown">--:--:--</strong> (local midnight).</p>
+      <p class="side-note">Next puzzle in <strong id="countdown">--:--:--</strong> · resets at 12:00 AM ET.</p>
       <p class="side-note" id="yesterday-answer">Yesterday’s answer loads with JavaScript.</p>
     </section>
 
     <article class="student-guide" id="guide">
       <p class="guide-kicker">Student and teacher guide</p>
       <h2>How to play</h2>
-      <p>The Daily Chemistry Challenge gives you one puzzle for the calendar day on your device. The page reads the local date, so a student in Ohio and a student in another time zone might see a new puzzle at different clock times, but everyone on the same date sees the same challenge. You do not need an account. The page stores today’s progress and your streak in the browser on that device only.</p>
+      <p>The Daily Chemistry Challenge gives you one puzzle for the Eastern Time calendar day. The page reads the date in America/New_York, so the puzzle changes at 12:00 AM ET for everyone, including during daylight saving time. You do not need an account. The page stores today’s progress and your streak in the browser on that device only.</p>
       <p>Most days rotate through three formats. Chemistry Trivia is one multiple-choice question. Choose an answer to see right away whether it is correct, then read a short explanation. Chemdle is a science word puzzle. Guess a five-letter science word in six tries. A green tile means the letter is in the right place. A yellow tile means the letter is in the word but in a different place. A gray tile means that letter is not needed, or not needed again. You can use the on-screen keyboard or a physical keyboard. Any five letters can be entered; the puzzle checks length, not a dictionary.</p>
       <p>Mystery Molecule gives hints one at a time, from a broad clue to a more specific one. Type the name when you think you know it. Spelling is forgiving: capital letters do not matter, and common alternate names are accepted. For example, vitamin C and ascorbic acid both count, and dynamite is accepted for the nitroglycerin story. If you use all five hints, a multiple-choice list appears so you can still finish. Fewer hints means more stars. After you solve it, a short history note explains why the molecule mattered.</p>
       <p>Some dates are pinned to a well-documented chemistry anniversary. On those days the page shows an “On this day in YEAR” badge and a Mystery Molecule tied to that discovery, patent, isolation, or announcement. Dates are pinned only when the historical record is solid. If sources disagree about the day, that anniversary is left unpinned and the regular rotation continues.</p>
-      <p>When you finish, you can copy a short result. The share text uses marks and stars and does not name the answer. A countdown shows the time until the next puzzle at local midnight. Yesterday’s answer is listed under the game so you can check a puzzle you missed.</p>
+      <p>When you finish, you can copy a short result. The share text uses marks and stars and does not name the answer. A countdown shows the time until the next puzzle and notes that it resets at 12:00 AM ET. Yesterday’s answer is listed under the game so you can check a puzzle you missed.</p>
 
       <h2>Why daily practice helps</h2>
       <p>Chemistry rewards short, repeated practice. A single question or puzzle takes only a few minutes, but it brings back vocabulary, formulas, and historical context that a longer worksheet might not revisit for weeks. Retrieval practice works because you have to pull the idea out of memory instead of only rereading it. The instant feedback then corrects a mistake while the question is still fresh.</p>
@@ -219,6 +222,7 @@
       </nav>
     </div>
   </footer>
+  <script src="../assets/chem-format.js" defer></script>
   <script src="../assets/site.js" defer></script>
   <script src="../assets/daily-challenge-data.js" defer></script>
   <script src="../assets/daily-challenge.js" defer></script>

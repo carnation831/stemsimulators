@@ -57,9 +57,37 @@
         }
       }
     } else {
-      d = new Date();
+      return easternDateInfo(new Date());
     }
     return dateInfo(d);
+  }
+
+  function easternParts(date) {
+    var fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    });
+    var map = {};
+    fmt.formatToParts(date).forEach(function (p) { map[p.type] = p.value; });
+    return {
+      y: Number(map.year),
+      m: Number(map.month),
+      d: Number(map.day),
+      h: Number(map.hour),
+      min: Number(map.minute),
+      s: Number(map.second)
+    };
+  }
+
+  function easternDateInfo(date) {
+    var p = easternParts(date);
+    return dateInfo(new Date(p.y, p.m - 1, p.d));
   }
 
   function dateInfo(d) {
@@ -74,6 +102,49 @@
   }
 
   function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  function chemHtml(text) {
+    if (window.formatFormula) return formatFormula(text);
+    return escapeHtml(text);
+  }
+
+  function structureFigure(id, name) {
+    if (!id) return "";
+    var src = "../assets/molecule-structures/" + id + ".svg";
+    return '<figure class="structure-figure"><img src="' + src + '" alt="Structure of ' + escapeHtml(name || id) + '"><figcaption>Structure of ' + escapeHtml(name || id) + "</figcaption></figure>";
+  }
+
+  function structureForTrivia(item) {
+    var blob = (item.q + " " + item.choices[item.answer] + " " + item.explain).toLowerCase();
+    var map = [
+      ["caffeine", "caffeine"], ["aspirin", "aspirin"], ["penicillin", "penicillin"],
+      ["glucose", "glucose"], ["sucrose", "sucrose"], ["methane", "methane"],
+      ["ammonia", "ammonia"], ["benzene", "benzene"], ["ozone", "ozone"],
+      ["urea", "urea"], ["ethanol", "ethanol"], ["cisplatin", "cisplatin"],
+      ["h2so4", "sulfuric-acid"], ["sulfuric acid", "sulfuric-acid"],
+      ["h2o2", "peroxide"], ["hydrogen peroxide", "peroxide"],
+      ["co2", "carbon-dioxide"], ["carbon dioxide", "carbon-dioxide"],
+      ["nacl", "salt"], ["sodium chloride", "salt"],
+      ["h2o", "water"], ["ch4", "methane"], ["nh3", "ammonia"],
+      ["c6h12o6", "glucose"], ["c6h6", "benzene"]
+    ];
+    for (var i = 0; i < map.length; i++) {
+      if (blob.indexOf(map[i][0]) !== -1) return structureFigure(map[i][1], map[i][1].replace(/-/g, " "));
+    }
+    return "";
+  }
+
+  function msUntilEasternMidnight(now) {
+    var startKey = easternDateInfo(now).key;
+    var lo = now.getTime();
+    var hi = lo + 36 * 3600000;
+    while (hi - lo > 500) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (easternDateInfo(new Date(mid)).key === startKey) lo = mid;
+      else hi = mid;
+    }
+    return Math.max(0, hi - now.getTime());
+  }
 
   function challengeFor(info) {
     var pin = DATA.pinned[info.mmdd];
@@ -185,7 +256,9 @@
     var yInfo = dateInfo(new Date(today.y, today.m - 1, today.d - 1));
     var yChallenge = challengeFor(yInfo);
     var answer = answerText(yChallenge);
-    els.yesterday.textContent = "Yesterday (" + yKey + ", " + yChallenge.label + "): " + answer;
+    var line = "Yesterday (" + yKey + ", " + yChallenge.label + "): " + answer;
+    if (window.formatFormula) els.yesterday.innerHTML = formatFormula(line);
+    else els.yesterday.textContent = line;
   }
 
   function answerText(ch) {
@@ -196,9 +269,7 @@
 
   function startCountdown() {
     function tick() {
-      var now = new Date();
-      var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-      var ms = next - now;
+      var ms = msUntilEasternMidnight(new Date());
       var h = Math.floor(ms / 3600000);
       var m = Math.floor((ms % 3600000) / 60000);
       var s = Math.floor((ms % 60000) / 1000);
@@ -220,18 +291,19 @@
   function renderTrivia() {
     var item = challenge.trivia;
     var locked = dayState && dayState.done;
-    var html = '<p class="prompt">' + escapeHtml(item.q) + "</p><div class=\"choice-grid\" role=\"group\" aria-label=\"Answer choices\">";
+    var html = '<p class="prompt">' + chemHtml(item.q) + "</p><div class=\"choice-grid\" role=\"group\" aria-label=\"Answer choices\">";
     item.choices.forEach(function (choice, i) {
       var cls = "choice-btn";
       if (locked) {
         if (i === item.answer) cls += " is-right";
         else if (dayState.choice === i) cls += " is-wrong";
       }
-      html += '<button type="button" class="' + cls + '" data-choice="' + i + '"' + (locked ? " disabled" : "") + ">" + escapeHtml(choice) + "</button>";
+      html += '<button type="button" class="' + cls + '" data-choice="' + i + '"' + (locked ? " disabled" : "") + ">" + chemHtml(choice) + "</button>";
     });
     html += "</div>";
     if (locked) {
-      html += '<p class="explain">' + escapeHtml(item.explain) + "</p>";
+      html += '<p class="explain">' + chemHtml(item.explain) + "</p>";
+      html += structureForTrivia(item);
     }
     els.stage.innerHTML = html;
     if (!locked) {
@@ -421,7 +493,7 @@
     var html = '<p class="prompt">Name the mystery molecule. Fewer hints means more stars.</p>';
     html += '<ol class="hint-list">';
     for (var i = 0; i < hints; i++) {
-      html += "<li>" + escapeHtml(mol.hints[i]) + "</li>";
+      html += "<li>" + chemHtml(mol.hints[i]) + "</li>";
     }
     html += "</ol>";
     html += '<p class="hint-count">Hints revealed: ' + hints + " of 5</p>";
@@ -442,8 +514,9 @@
       }
     } else {
       html += '<p class="explain"><strong>' + escapeHtml(mol.name) + "</strong>";
-      if (mol.formula) html += " · " + escapeHtml(mol.formula);
-      html += "</p><p class=\"explain\">" + escapeHtml(mol.history) + "</p>";
+      if (mol.formula) html += " · " + chemHtml(mol.formula);
+      html += "</p>" + structureFigure(mol.id, mol.name);
+      html += "<p class=\"explain\">" + chemHtml(mol.history) + "</p>";
     }
     els.stage.innerHTML = html;
     syncPinnedEvent();

@@ -167,7 +167,7 @@
   };
 
   function releasedIon() {
-    return soft.salt === "kcl" ? "K+" : "Na+";
+    return soft.salt === "kcl" ? "K⁺" : "Na⁺";
   }
 
   function grainsUsed() {
@@ -406,10 +406,10 @@
     drawIons.forEach(function (p) {
       var px = p.x * w;
       var py = p.y * h;
-      if (p.kind === "Ca") ion(ctx, px, py, 9, "#fb7185", "#9f1239", "Ca");
-      else if (p.kind === "Mg") ion(ctx, px, py, 9, "#c4b5fd", "#5b21b6", "Mg");
-      else if (p.kind === "K") ion(ctx, px, py, 9, "#fde68a", "#a16207", "K");
-      else ion(ctx, px, py, 9, "#7dd3fc", "#0369a1", "Na");
+      if (p.kind === "Ca") ion(ctx, px, py, 9, "#fb7185", "#9f1239", "Ca²⁺");
+      else if (p.kind === "Mg") ion(ctx, px, py, 9, "#c4b5fd", "#5b21b6", "Mg²⁺");
+      else if (p.kind === "K") ion(ctx, px, py, 9, "#fde68a", "#a16207", "K⁺");
+      else ion(ctx, px, py, 9, "#7dd3fc", "#0369a1", "Na⁺");
     });
 
     if (soft.regen) {
