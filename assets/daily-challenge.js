@@ -27,6 +27,7 @@
     previewNote: document.getElementById("preview-note")
   };
 
+  var previewMode = false;
   var today = resolveDate();
   var challenge = challengeFor(today);
   var store = loadStore();
@@ -48,9 +49,12 @@
       d = new Date(parts[0], parts[1] - 1, parts[2]);
       if (d.getFullYear() !== parts[0] || d.getMonth() !== parts[1] - 1 || d.getDate() !== parts[2]) {
         d = new Date();
-      } else if (els.previewNote) {
-        els.previewNote.hidden = false;
-        els.previewNote.textContent = "Previewing " + raw + ". Progress for a preview date is saved separately from today’s real puzzle.";
+      } else {
+        previewMode = true;
+        if (els.previewNote) {
+          els.previewNote.hidden = false;
+          els.previewNote.textContent = "Previewing " + raw + ". This preview does not change your real streak.";
+        }
       }
     } else {
       d = new Date();
@@ -130,6 +134,7 @@
   }
 
   function refreshStreakIfMissed(s, info) {
+    if (previewMode) return;
     var last = s.stats.lastPlayed;
     if (!last) return;
     var yest = shiftKey(info.key, -1);
@@ -541,7 +546,7 @@
   function recordFinish(state) {
     var already = store.days[today.key] && store.days[today.key].done;
     store.days[today.key] = state;
-    if (!already) {
+    if (!already && !previewMode) {
       store.stats.played = (store.stats.played || 0) + 1;
       if (state.won) {
         store.stats.won = (store.stats.won || 0) + 1;
