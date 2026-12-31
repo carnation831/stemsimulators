@@ -1,0 +1,602 @@
+(function () {
+  var DATA = window.DAILY_CHALLENGE_DATA;
+  if (!DATA) return;
+
+  var STORE_KEY = "stemsim_daily_challenge_v1";
+  var EPOCH = Date.UTC(2020, 0, 1);
+  var FORMATS = ["trivia", "wordle", "molecule"];
+  var FORMAT_LABEL = {
+    trivia: "Chemistry Trivia",
+    wordle: "Chemdle",
+    molecule: "Mystery Molecule"
+  };
+
+  var els = {
+    dateLabel: document.getElementById("challenge-date"),
+    formatLabel: document.getElementById("challenge-format"),
+    badge: document.getElementById("on-this-day"),
+    eventLine: document.getElementById("on-this-day-event"),
+    stage: document.getElementById("challenge-stage"),
+    result: document.getElementById("challenge-result"),
+    countdown: document.getElementById("countdown"),
+    yesterday: document.getElementById("yesterday-answer"),
+    streak: document.getElementById("stat-streak"),
+    maxStreak: document.getElementById("stat-max"),
+    played: document.getElementById("stat-played"),
+    won: document.getElementById("stat-won"),
+    previewNote: document.getElementById("preview-note")
+  };
+
+  var today = resolveDate();
+  var challenge = challengeFor(today);
+  var store = loadStore();
+  refreshStreakIfMissed(store, today);
+  var dayState = store.days[today.key] || null;
+
+  renderHeader();
+  renderStats();
+  renderYesterday();
+  startCountdown();
+  renderChallenge();
+
+  function resolveDate() {
+    var params = new URLSearchParams(location.search);
+    var raw = params.get("date");
+    var d;
+    if (raw && /^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+      var parts = raw.split("-").map(Number);
+      d = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (d.getFullYear() !== parts[0] || d.getMonth() !== parts[1] - 1 || d.getDate() !== parts[2]) {
+        d = new Date();
+      } else if (els.previewNote) {
+        els.previewNote.hidden = false;
+        els.previewNote.textContent = "Previewing " + raw + ". Progress for a preview date is saved separately from today’s real puzzle.";
+      }
+    } else {
+      d = new Date();
+    }
+    return dateInfo(d);
+  }
+
+  function dateInfo(d) {
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    var key = y + "-" + pad(m) + "-" + pad(day);
+    var mmdd = pad(m) + "-" + pad(day);
+    var utc = Date.UTC(y, m - 1, day);
+    var dayIndex = Math.round((utc - EPOCH) / 86400000);
+    return { y: y, m: m, d: day, key: key, mmdd: mmdd, dayIndex: dayIndex, date: d };
+  }
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  function challengeFor(info) {
+    var pin = DATA.pinned[info.mmdd];
+    if (pin) {
+      var mol = moleculeById(pin.moleculeId);
+      return {
+        format: "molecule",
+        pinned: pin,
+        molecule: mol,
+        label: FORMAT_LABEL.molecule
+      };
+    }
+    var format = FORMATS[((info.dayIndex % 3) + 3) % 3];
+    if (format === "trivia") {
+      var tIndex = positiveMod(info.dayIndex, DATA.trivia.length);
+      return { format: format, trivia: DATA.trivia[tIndex], label: FORMAT_LABEL.trivia };
+    }
+    if (format === "wordle") {
+      var wIndex = positiveMod(info.dayIndex, DATA.words.length);
+      return { format: format, word: DATA.words[wIndex], label: FORMAT_LABEL.wordle };
+    }
+    var mIndex = positiveMod(info.dayIndex, DATA.molecules.length);
+    return { format: format, molecule: DATA.molecules[mIndex], label: FORMAT_LABEL.molecule };
+  }
+
+  function positiveMod(n, m) { return ((n % m) + m) % m; }
+
+  function moleculeById(id) {
+    for (var i = 0; i < DATA.molecules.length; i++) {
+      if (DATA.molecules[i].id === id) return DATA.molecules[i];
+    }
+    return DATA.molecules[0];
+  }
+
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return emptyStore();
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return emptyStore();
+      parsed.days = parsed.days || {};
+      parsed.stats = parsed.stats || emptyStore().stats;
+      return parsed;
+    } catch (e) {
+      return emptyStore();
+    }
+  }
+
+  function emptyStore() {
+    return {
+      stats: { played: 0, won: 0, currentStreak: 0, maxStreak: 0, lastPlayed: "", lastWin: "" },
+      days: {}
+    };
+  }
+
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  function refreshStreakIfMissed(s, info) {
+    var last = s.stats.lastPlayed;
+    if (!last) return;
+    var yest = shiftKey(info.key, -1);
+    if (last !== info.key && last !== yest) {
+      s.stats.currentStreak = 0;
+      saveStore();
+    }
+  }
+
+  function shiftKey(key, delta) {
+    var p = key.split("-").map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2] + delta);
+    return dateInfo(d).key;
+  }
+
+  function renderHeader() {
+    var pretty = today.date.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    els.dateLabel.textContent = pretty;
+    els.formatLabel.textContent = challenge.label;
+    if (challenge.pinned) {
+      els.badge.hidden = false;
+      els.badge.textContent = "On this day in " + challenge.pinned.year;
+      els.eventLine.hidden = false;
+      els.eventLine.textContent = challenge.pinned.event;
+    } else {
+      els.badge.hidden = true;
+      els.eventLine.hidden = true;
+    }
+  }
+
+  function renderStats() {
+    els.streak.textContent = String(store.stats.currentStreak || 0);
+    els.maxStreak.textContent = String(store.stats.maxStreak || 0);
+    els.played.textContent = String(store.stats.played || 0);
+    els.won.textContent = String(store.stats.won || 0);
+  }
+
+  function renderYesterday() {
+    var yKey = shiftKey(today.key, -1);
+    var yInfo = dateInfo(new Date(today.y, today.m - 1, today.d - 1));
+    var yChallenge = challengeFor(yInfo);
+    var answer = answerText(yChallenge);
+    els.yesterday.textContent = "Yesterday (" + yKey + ", " + yChallenge.label + "): " + answer;
+  }
+
+  function answerText(ch) {
+    if (ch.format === "trivia") return ch.trivia.choices[ch.trivia.answer];
+    if (ch.format === "wordle") return ch.word;
+    return ch.molecule.name;
+  }
+
+  function startCountdown() {
+    function tick() {
+      var now = new Date();
+      var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      var ms = next - now;
+      var h = Math.floor(ms / 3600000);
+      var m = Math.floor((ms % 3600000) / 60000);
+      var s = Math.floor((ms % 60000) / 1000);
+      els.countdown.textContent = pad(h) + ":" + pad(m) + ":" + pad(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function renderChallenge() {
+    els.result.hidden = true;
+    els.result.innerHTML = "";
+    if (challenge.format === "trivia") renderTrivia();
+    else if (challenge.format === "wordle") renderWordle();
+    else renderMolecule();
+    if (dayState && dayState.done) showResult(dayState);
+  }
+
+  function renderTrivia() {
+    var item = challenge.trivia;
+    var locked = dayState && dayState.done;
+    var html = '<p class="prompt">' + escapeHtml(item.q) + "</p><div class=\"choice-grid\" role=\"group\" aria-label=\"Answer choices\">";
+    item.choices.forEach(function (choice, i) {
+      var cls = "choice-btn";
+      if (locked) {
+        if (i === item.answer) cls += " is-right";
+        else if (dayState.choice === i) cls += " is-wrong";
+      }
+      html += '<button type="button" class="' + cls + '" data-choice="' + i + '"' + (locked ? " disabled" : "") + ">" + escapeHtml(choice) + "</button>";
+    });
+    html += "</div>";
+    if (locked) {
+      html += '<p class="explain">' + escapeHtml(item.explain) + "</p>";
+    }
+    els.stage.innerHTML = html;
+    if (!locked) {
+      els.stage.querySelectorAll("[data-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          finishTrivia(Number(btn.getAttribute("data-choice")));
+        });
+      });
+    }
+  }
+
+  function finishTrivia(choice) {
+    var item = challenge.trivia;
+    var won = choice === item.answer;
+    dayState = {
+      done: true,
+      won: won,
+      format: "trivia",
+      choice: choice
+    };
+    recordFinish(dayState);
+    dayState.share = shareTrivia(won);
+    persistOpen();
+    renderTrivia();
+    showResult(dayState);
+  }
+
+  function shareTrivia(won) {
+    return "Daily Chemistry Challenge " + today.key + "\nTrivia " + (won ? "✅" : "❌") + "\n🔥 " + store.stats.currentStreak;
+  }
+
+  function renderWordle() {
+    var answer = challenge.word;
+    if (!dayState) {
+      dayState = { done: false, won: false, format: "wordle", guesses: [], current: "" };
+    }
+    var guesses = dayState.guesses || [];
+    var html = '<p class="prompt">Guess the 5-letter science word. You have 6 tries.</p>';
+    html += '<div class="wordle-grid" aria-label="Guess grid">';
+    for (var r = 0; r < 6; r++) {
+      var guess = guesses[r] || "";
+      var marks = guess ? scoreGuess(guess, answer) : [];
+      var typing = (!dayState.done && r === guesses.length) ? (dayState.current || "") : "";
+      html += '<div class="wordle-row">';
+      for (var c = 0; c < 5; c++) {
+        var letter = guess ? guess[c] : (typing[c] || "");
+        var mark = marks[c] ? " " + marks[c] : "";
+        html += '<span class="wordle-cell' + mark + '">' + escapeHtml(letter) + "</span>";
+      }
+      html += "</div>";
+    }
+    html += "</div>";
+    html += '<p class="wordle-msg" id="wordle-msg" role="status"></p>';
+    html += keyboardHtml(guesses, answer, dayState.done);
+    if (!dayState.done) {
+      html += '<div class="action-row"><button type="button" class="action is-primary" id="wordle-enter">Enter</button><button type="button" class="action" id="wordle-back">Delete</button></div>';
+    } else if (!dayState.won) {
+      html += '<p class="explain">The word was <strong>' + escapeHtml(answer) + "</strong>.</p>";
+    } else {
+      html += '<p class="explain">Solved in ' + guesses.length + (guesses.length === 1 ? " try." : " tries.") + "</p>";
+    }
+    els.stage.innerHTML = html;
+    if (!dayState.done) bindWordle();
+  }
+
+  function keyboardHtml(guesses, answer, done) {
+    var rank = { absent: 1, present: 2, correct: 3 };
+    var best = {};
+    guesses.forEach(function (g) {
+      var marks = scoreGuess(g, answer);
+      for (var i = 0; i < 5; i++) {
+        var L = g[i];
+        if (!best[L] || rank[marks[i]] > rank[best[L]]) best[L] = marks[i];
+      }
+    });
+    var rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+    var html = '<div class="kbd" aria-label="On-screen keyboard">';
+    rows.forEach(function (row) {
+      html += '<div class="kbd-row">';
+      row.split("").forEach(function (L) {
+        html += '<button type="button" class="kbd-key' + (best[L] ? " " + best[L] : "") + '" data-key="' + L + '"' + (done ? " disabled" : "") + ">" + L + "</button>";
+      });
+      html += "</div>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function bindWordle() {
+    els.stage.querySelectorAll("[data-key]").forEach(function (btn) {
+      btn.addEventListener("click", function () { typeLetter(btn.getAttribute("data-key")); });
+    });
+    var enter = document.getElementById("wordle-enter");
+    var back = document.getElementById("wordle-back");
+    if (enter) enter.addEventListener("click", submitGuess);
+    if (back) back.addEventListener("click", deleteLetter);
+  }
+
+  function typeLetter(L) {
+    if (!dayState || dayState.done || challenge.format !== "wordle") return;
+    dayState.current = dayState.current || "";
+    if (dayState.current.length >= 5) return;
+    dayState.current += L;
+    persistOpen();
+    renderWordle();
+  }
+
+  function deleteLetter() {
+    if (!dayState || dayState.done) return;
+    dayState.current = (dayState.current || "").slice(0, -1);
+    persistOpen();
+    renderWordle();
+  }
+
+  function submitGuess() {
+    if (!dayState || dayState.done) return;
+    var guess = (dayState.current || "").toUpperCase();
+    var msg = document.getElementById("wordle-msg");
+    if (!/^[A-Z]{5}$/.test(guess)) {
+      if (msg) msg.textContent = "Enter a 5-letter word.";
+      return;
+    }
+    dayState.guesses = dayState.guesses || [];
+    dayState.guesses.push(guess);
+    dayState.current = "";
+    if (guess === challenge.word) {
+      dayState.done = true;
+      dayState.won = true;
+      recordFinish(dayState);
+      dayState.share = shareWordle(true);
+      persistOpen();
+      renderWordle();
+      showResult(dayState);
+      return;
+    }
+    if (dayState.guesses.length >= 6) {
+      dayState.done = true;
+      dayState.won = false;
+      recordFinish(dayState);
+      dayState.share = shareWordle(false);
+      persistOpen();
+      renderWordle();
+      showResult(dayState);
+      return;
+    }
+    persistOpen();
+    renderWordle();
+  }
+
+  function scoreGuess(guess, answer) {
+    var res = ["absent", "absent", "absent", "absent", "absent"];
+    var counts = {};
+    for (var i = 0; i < 5; i++) counts[answer[i]] = (counts[answer[i]] || 0) + 1;
+    for (i = 0; i < 5; i++) {
+      if (guess[i] === answer[i]) {
+        res[i] = "correct";
+        counts[guess[i]]--;
+      }
+    }
+    for (i = 0; i < 5; i++) {
+      if (res[i] === "correct") continue;
+      if (counts[guess[i]] > 0) {
+        res[i] = "present";
+        counts[guess[i]]--;
+      }
+    }
+    return res;
+  }
+
+  function shareWordle(won) {
+    var lines = ["Daily Chemistry Challenge " + today.key, "Chemdle " + (won ? dayState.guesses.length : "X") + "/6"];
+    (dayState.guesses || []).forEach(function (g) {
+      lines.push(scoreGuess(g, challenge.word).map(function (m) {
+        return m === "correct" ? "🟩" : m === "present" ? "🟨" : "⬛";
+      }).join(""));
+    });
+    lines.push("🔥 " + store.stats.currentStreak);
+    return lines.join("\n");
+  }
+
+  function renderMolecule() {
+    var mol = challenge.molecule;
+    if (!dayState) {
+      dayState = { done: false, won: false, format: "molecule", hints: 1, guesses: [], wrong: [] };
+    }
+    var hints = Math.max(1, dayState.hints || 1);
+    var html = '<p class="prompt">Name the mystery molecule. Fewer hints means more stars.</p>';
+    html += '<ol class="hint-list">';
+    for (var i = 0; i < hints; i++) {
+      html += "<li>" + escapeHtml(mol.hints[i]) + "</li>";
+    }
+    html += "</ol>";
+    html += '<p class="hint-count">Hints revealed: ' + hints + " of 5</p>";
+    if (!dayState.done) {
+      if (hints < 5) {
+        html += '<button type="button" class="action" id="next-hint">Reveal next hint</button>';
+      }
+      html += '<form id="mol-form" class="guess-form"><label for="mol-guess">Your guess</label>';
+      html += '<input id="mol-guess" name="guess" type="text" autocomplete="off" maxlength="80" placeholder="Type the name">';
+      html += '<button type="submit" class="action is-primary">Check guess</button></form>';
+      html += '<p class="wordle-msg" id="mol-msg" role="status"></p>';
+      if (hints >= 5) {
+        html += '<div class="choice-grid" role="group" aria-label="Multiple choice fallback">';
+        fallbackChoices(mol).forEach(function (name) {
+          html += '<button type="button" class="choice-btn" data-mol="' + escapeHtml(name) + '">' + escapeHtml(name) + "</button>";
+        });
+        html += "</div>";
+      }
+    } else {
+      html += '<p class="explain"><strong>' + escapeHtml(mol.name) + "</strong>";
+      if (mol.formula) html += " · " + escapeHtml(mol.formula);
+      html += "</p><p class=\"explain\">" + escapeHtml(mol.history) + "</p>";
+    }
+    els.stage.innerHTML = html;
+    if (!dayState.done) bindMolecule();
+  }
+
+  function fallbackChoices(mol) {
+    var names = [mol.name];
+    var start = positiveMod(today.dayIndex, DATA.molecules.length);
+    for (var i = 0; i < DATA.molecules.length && names.length < 4; i++) {
+      var other = DATA.molecules[(start + i) % DATA.molecules.length];
+      if (other.id !== mol.id && names.indexOf(other.name) === -1) names.push(other.name);
+    }
+    return names.sort(function (a, b) {
+      return hash(a + today.key) - hash(b + today.key);
+    });
+  }
+
+  function hash(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    return h;
+  }
+
+  function bindMolecule() {
+    var next = document.getElementById("next-hint");
+    if (next) next.addEventListener("click", function () {
+      dayState.hints = Math.min(5, (dayState.hints || 1) + 1);
+      persistOpen();
+      renderMolecule();
+    });
+    var form = document.getElementById("mol-form");
+    if (form) form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById("mol-guess");
+      checkMolecule(input ? input.value : "", false);
+    });
+    els.stage.querySelectorAll("[data-mol]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        checkMolecule(btn.getAttribute("data-mol"), true);
+      });
+    });
+  }
+
+  function normalize(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function moleculeMatches(guess, mol) {
+    var g = normalize(guess);
+    if (!g) return false;
+    var aliases = (mol.aliases || []).concat([mol.name]);
+    for (var i = 0; i < aliases.length; i++) {
+      var a = normalize(aliases[i]);
+      if (g === a) return true;
+      if (a.length >= 4 && (g.indexOf(a) !== -1 || a.indexOf(g) !== -1 && g.length >= 4)) return true;
+    }
+    return false;
+  }
+
+  function checkMolecule(guess, fromChoice) {
+    var mol = challenge.molecule;
+    var msg = document.getElementById("mol-msg");
+    if (moleculeMatches(guess, mol) || (fromChoice && guess === mol.name)) {
+      dayState.done = true;
+      dayState.won = true;
+      dayState.stars = starCount(dayState.hints || 1, fromChoice);
+      recordFinish(dayState);
+      dayState.share = shareMolecule(true);
+      persistOpen();
+      renderMolecule();
+      showResult(dayState);
+      return;
+    }
+    dayState.wrong = dayState.wrong || [];
+    dayState.wrong.push(guess);
+    if ((dayState.hints || 1) >= 5 && (dayState.wrong.length >= 6 || fromChoice)) {
+      dayState.done = true;
+      dayState.won = false;
+      dayState.stars = 0;
+      recordFinish(dayState);
+      dayState.share = shareMolecule(false);
+      persistOpen();
+      renderMolecule();
+      showResult(dayState);
+      return;
+    }
+    if (msg) msg.textContent = "Not quite. Try again, or reveal another hint.";
+    persistOpen();
+  }
+
+  function starCount(hints, fromChoice) {
+    if (fromChoice) return 1;
+    return Math.max(1, 6 - hints);
+  }
+
+  function shareMolecule(won) {
+    var stars = dayState.stars || 0;
+    var grid = "";
+    for (var i = 0; i < 5; i++) grid += i < stars ? "★" : "☆";
+    return "Daily Chemistry Challenge " + today.key + "\nMystery Molecule " + (won ? grid : "☆☆☆☆☆") + "\nHints " + (dayState.hints || 1) + "/5\n🔥 " + store.stats.currentStreak;
+  }
+
+  function persistOpen() {
+    store.days[today.key] = dayState;
+    saveStore();
+  }
+
+  function recordFinish(state) {
+    var already = store.days[today.key] && store.days[today.key].done;
+    store.days[today.key] = state;
+    if (!already) {
+      store.stats.played = (store.stats.played || 0) + 1;
+      if (state.won) {
+        store.stats.won = (store.stats.won || 0) + 1;
+        var yest = shiftKey(today.key, -1);
+        if (store.stats.lastWin === yest) store.stats.currentStreak = (store.stats.currentStreak || 0) + 1;
+        else store.stats.currentStreak = 1;
+        store.stats.lastWin = today.key;
+        if (store.stats.currentStreak > (store.stats.maxStreak || 0)) store.stats.maxStreak = store.stats.currentStreak;
+      } else {
+        store.stats.currentStreak = 0;
+      }
+      store.stats.lastPlayed = today.key;
+    }
+    saveStore();
+    renderStats();
+  }
+
+  function showResult(state) {
+    var title = state.won ? "Solved" : "Come back tomorrow";
+    var detail = state.won ? "Nice work. Your result is saved on this device." : "The answer is saved in Yesterday’s reveal after midnight.";
+    if (state.format === "molecule" && state.won) detail = "You earned " + (state.stars || 1) + " star" + ((state.stars || 1) === 1 ? "" : "s") + ".";
+    els.result.hidden = false;
+    els.result.innerHTML =
+      "<h2>" + title + "</h2>" +
+      "<p>" + detail + "</p>" +
+      '<pre class="share-text" id="share-text">' + escapeHtml(state.share || "") + "</pre>" +
+      '<button type="button" class="action is-primary" id="copy-share">Copy result</button>' +
+      '<p class="wordle-msg" id="copy-msg" role="status"></p>';
+    var btn = document.getElementById("copy-share");
+    if (btn) btn.addEventListener("click", copyShare);
+  }
+
+  function copyShare() {
+    var text = (dayState && dayState.share) || "";
+    var msg = document.getElementById("copy-msg");
+    function ok() { if (msg) msg.textContent = "Copied. The share text has no spoilers."; }
+    function fail() { if (msg) msg.textContent = "Copy failed. Select the result text and copy it yourself."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fail);
+    } else {
+      fail();
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+
+  document.addEventListener("keydown", function (ev) {
+    if (challenge.format !== "wordle" || !dayState || dayState.done) return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.key === "Enter") { ev.preventDefault(); submitGuess(); }
+    else if (ev.key === "Backspace") { ev.preventDefault(); deleteLetter(); }
+    else if (/^[a-zA-Z]$/.test(ev.key)) { ev.preventDefault(); typeLetter(ev.key.toUpperCase()); }
+  });
+})();
