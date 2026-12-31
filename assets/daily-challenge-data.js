@@ -3718,7 +3718,7 @@ window.DAILY_CHALLENGE_DATA = {
       ],
       "formula": "NaCl",
       "hints": [
-        "This ionic compound is the main ingredient in table salt.",
+        "This ionic compound seasons food and forms cubic crystals.",
         "It forms cubic crystals and dissolves in water to give Na+ and Cl− ions.",
         "The mineral form is called halite. The body needs a controlled amount of sodium and chloride ions.",
         "Its formula is NaCl. It is made of a metal and a nonmetal, so it is ionic.",
@@ -3737,7 +3737,7 @@ window.DAILY_CHALLENGE_DATA = {
       ],
       "formula": "C6H12O6",
       "hints": [
-        "This sugar is a main fuel for cells and is often called blood sugar.",
+        "This sugar is a main fuel for cells.",
         "Plants make it during photosynthesis, and it is a building block of starch and cellulose.",
         "It is a monosaccharide, a simple sugar that other sugars are built from.",
         "Its formula is C6H12O6. It can form a ring structure in water.",
@@ -3985,7 +3985,7 @@ window.DAILY_CHALLENGE_DATA = {
       ],
       "formula": "CH4",
       "hints": [
-        "This gas is the main component of natural gas and burns as a fuel.",
+        "This gas is the simplest hydrocarbon and burns as a fuel.",
         "It is the simplest hydrocarbon, with one carbon atom and four hydrogen atoms.",
         "It is also a greenhouse gas and can be produced by microbes in wetlands and in cattle.",
         "Its formula is CH4. It is tetrahedral in shape.",
@@ -4005,7 +4005,7 @@ window.DAILY_CHALLENGE_DATA = {
       ],
       "formula": "C2H5OH",
       "hints": [
-        "This alcohol is the alcohol in alcoholic drinks, and it is also used as a fuel and solvent.",
+        "This compound is made when yeast ferments sugar, and it is also used as a solvent and fuel.",
         "It can be made by fermentation of sugars by yeast.",
         "It is also produced industrially from ethene.",
         "Its formula is C2H5OH. It is flammable.",
@@ -4065,7 +4065,7 @@ window.DAILY_CHALLENGE_DATA = {
       ],
       "formula": "CaCO3",
       "hints": [
-        "This compound is the main substance in limestone, chalk, and marble.",
+        "This white compound is found in eggshells and seashells and fizzes when an acid is added.",
         "Seashells and eggshells are also rich in it.",
         "Acids react with it and release carbon dioxide.",
         "Its formula is CaCO3. Heating it produces calcium oxide and carbon dioxide.",
@@ -4087,7 +4087,7 @@ window.DAILY_CHALLENGE_DATA = {
       "formula": "Fe2O3",
       "hints": [
         "This reddish-brown compound forms when iron corrodes in moist air.",
-        "The everyday name for the flaky coating on old iron is rust.",
+        "The flaky reddish coating on old iron is this compound.",
         "A common formula used in class is Fe2O3, iron(III) oxide.",
         "The mineral hematite is also mostly this compound and is an iron ore.",
         "The chemical name starts with I. The everyday name is rust."

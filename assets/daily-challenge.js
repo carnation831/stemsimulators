@@ -157,12 +157,20 @@
     if (challenge.pinned) {
       els.badge.hidden = false;
       els.badge.textContent = "On this day in " + challenge.pinned.year;
-      els.eventLine.hidden = false;
-      els.eventLine.textContent = challenge.pinned.event;
     } else {
       els.badge.hidden = true;
-      els.eventLine.hidden = true;
     }
+    syncPinnedEvent();
+  }
+
+  function syncPinnedEvent() {
+    if (!challenge.pinned || !dayState || !dayState.done) {
+      els.eventLine.hidden = true;
+      els.eventLine.textContent = "";
+      return;
+    }
+    els.eventLine.hidden = false;
+    els.eventLine.textContent = challenge.pinned.event;
   }
 
   function renderStats() {
@@ -438,6 +446,7 @@
       html += "</p><p class=\"explain\">" + escapeHtml(mol.history) + "</p>";
     }
     els.stage.innerHTML = html;
+    syncPinnedEvent();
     if (!dayState.done) bindMolecule();
   }
 
