@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<svg version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                      xmlns:rdkit='http://www.rdkit.org/xml'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
+                  xml:space='preserve'
+width='420px' height='280px' viewBox='0 0 420 280'>
+<!-- END OF HEADER -->
+<rect style='opacity:1.0;fill:#05070C;stroke:none' width='420.0' height='280.0' x='0.0' y='0.0'> </rect>
+<path class='atom-0' d='M 211.4 153.8
+L 208.5 145.4
+L 197.2 145.4
+L 194.4 153.8
+L 190.6 153.8
+L 200.3 125.4
+L 205.0 125.4
+L 215.2 153.8
+L 211.4 153.8
+M 198.4 142.2
+L 207.3 142.2
+L 202.8 129.4
+L 198.4 142.2
+' fill='#D8EAFF'/>
+<path class='atom-0' d='M 220.5 133.2
+L 220.9 136.0
+Q 223.1 132.8, 226.6 132.8
+Q 227.7 132.8, 229.2 133.2
+L 228.7 136.6
+Q 226.9 136.2, 226.0 136.2
+Q 224.3 136.2, 223.2 136.9
+Q 222.1 137.5, 221.2 139.1
+L 221.2 153.8
+L 217.5 153.8
+L 217.5 133.2
+L 220.5 133.2
+' fill='#D8EAFF'/>
+</svg>
