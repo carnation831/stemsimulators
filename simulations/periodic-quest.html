@@ -16,10 +16,10 @@
     })();
   </script>
   <title>Periodic Quest | STEM Simulators</title>
-  <meta name="description" content="Play Periodic Quest Region 1, an original chemistry RPG. Catch wild elements, solve the spectrometer gate, and earn the Orbital Badge.">
+  <meta name="description" content="Play Periodic Quest Regions 1 and 2, an original chemistry RPG. Catch wild elements, solve chemistry gates, and earn the Orbital and Trends Badges.">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/theme-dark.css">
-  <link rel="stylesheet" href="../assets/periodic-quest.css?v=24">
+  <link rel="stylesheet" href="../assets/periodic-quest.css?v=25">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4365444453795543"
      crossorigin="anonymous"
      data-tag-for-age-treatment="1"></script>
@@ -54,9 +54,9 @@
 
   <main id="main" class="pq-page">
     <div class="pq-intro">
-      <p class="pq-kicker">Chemistry RPG · Region 1 preview</p>
+      <p class="pq-kicker">Chemistry RPG · Regions 1 and 2</p>
       <h1>Periodic Quest</h1>
-      <p>Explore Mr. Carneal's lab, choose a starter element, and travel Route 1 in this original top-down chemistry adventure.</p>
+      <p>Explore Mr. Carneal's lab, choose a starter element, and travel from Element Town into Periodic Plains in this original top-down chemistry adventure.</p>
     </div>
 
     <div class="pq-shell" id="pq-shell">
@@ -66,7 +66,7 @@
         <div class="pq-overlay pq-center" id="pq-title">
           <div class="pq-panel pq-title-card">
             <h2>Periodic Quest</h2>
-            <p>Region 1 · Element Town</p>
+            <p>Regions 1 and 2 · Element Town to Periodic Plains</p>
             <div class="pq-actions" style="justify-content:center">
               <button type="button" id="pq-new">New Game</button>
               <button type="button" class="ghost" id="pq-continue">Continue</button>
@@ -79,7 +79,7 @@
           <div class="pq-panel">
             <h2>Choose your starter element</h2>
             <div class="pq-starter-grid">
-              <button type="button" class="pq-choice" id="pq-pick-na"><img data-sprite="11" alt="Sodium creature"><span class="pq-choice-copy"><strong>Sodium · Na · #11</strong><span class="pq-badge-row"><span class="pq-type-badge type-RM">Reactive Metals</span><span class="pq-type-badge prop-TH">Thermal</span></span><span>EN 0.93 · fast, high attack</span></span></button>
+              <button type="button" class="pq-choice" id="pq-pick-na"><img data-sprite="11" alt="Sodium creature"><span class="pq-choice-copy"><strong>Sodium · Na · #11</strong><span class="pq-badge-row"><span class="pq-type-badge type-alkali">Alkali Metal</span><span class="pq-type-badge prop-TH">Thermal</span></span><span>EN 0.93 · fast, high attack</span></span></button>
               <button type="button" class="pq-choice" id="pq-pick-o"><img data-sprite="8" alt="Oxygen creature"><span class="pq-choice-copy"><strong>Oxygen · O · #8</strong><span class="pq-badge-row"><span class="pq-type-badge type-NM">Nonmetals</span><span class="pq-type-badge prop-OX">Oxidizer</span></span><span>EN 3.44 · balanced and versatile</span></span></button>
               <button type="button" class="pq-choice" id="pq-pick-cl"><img data-sprite="17" alt="Chlorine creature"><span class="pq-choice-copy"><strong>Chlorine · Cl · #17</strong><span class="pq-badge-row"><span class="pq-type-badge type-HA">Halogens</span><span class="pq-type-badge prop-OX">Oxidizer</span></span><span>EN 3.16 · aggressive electron-grabber</span></span></button>
             </div>
@@ -239,12 +239,12 @@
           <button type="button" class="a-btn" id="pq-btn-a">A</button>
         </div>
       </div>
-      <p class="pq-status" id="pq-status">Region 1 preview · original classroom RPG</p>
+      <p class="pq-status" id="pq-status">Regions 1 and 2 · original classroom RPG</p>
     </div>
 
     <section class="pq-help" id="how-to-play">
       <h2>How to Play</h2>
-      <p>Periodic Quest is a classroom preview. Battles are strategy only. Chemistry gates ask a few questions before Route 2 and Tsarnix's Orbital Gym open.</p>
+      <p>Periodic Quest is a classroom game. Battles are strategy only. Chemistry gates ask questions before gyms open. After the Orbital Badge, the east trail leads to Periodic Plains.</p>
 
       <ul>
         <li><strong>Move:</strong> WASD or arrow keys. On a phone, use the D-pad under the canvas.</li>
@@ -254,13 +254,13 @@
         <li><strong>Catch:</strong> Walk in Route 1 or Route 2 grass. Weaken a wild element, then open Bag and throw a Beaker, Graduated Cylinder, Erlenmeyer Flask, or Volumetric Flask. Better glassware has a higher catch rate. Party holds 6; extras go to Lab Storage.</li>
         <li><strong>Bag:</strong> In battle, Bag holds Lab Glassware and Battle Items. Buffer Solution heals 30 HP. Catalyst Vial and Inhibitor Gel raise Attack or Defense. Ion Recharge restores 6 uses. Item crates and the Route 2 shop restock the Bag.</li>
         <li><strong>Trainers:</strong> Talk to student trainers or step into their line of sight. Each route and gym trainer has a school-club team.</li>
-        <li><strong>Heal:</strong> Use the Recharger in the lab, Element Town, or the Route 2 Field Healing Station.</li>
-        <li><strong>Gates:</strong> Clear the Atomic Structure Checkpoint, Spectrometer Barrier, and Periodic Trends Gate. Each asks chemistry questions.</li>
-        <li><strong>Gym:</strong> Answer each Gym Trainer's question, win those battles, then beat Leader Tsarnix's team of three to earn the Orbital Badge.</li>
+        <li><strong>Heal:</strong> Use a Recharger in the lab, Element Town, Route 2, Route 3, Periodic Plains Town, or Route 4.</li>
+        <li><strong>Gates:</strong> Clear the Atomic Structure Checkpoint, Spectrometer Barrier, Periodic Trends Gate, Atomic Radius Gate, Ionization Energy Gate, and Electronegativity Gate. Each asks chemistry questions.</li>
+        <li><strong>Gyms:</strong> In Gym 1, beat Kai, Maya, and Devon, then Leader Tsarnix for the Orbital Badge. In Gym 2, beat Iris, Noah, and Lina, then Leader Suchov for the Trends Badge.</li>
       </ul>
 
-      <h3>Region 1 elements</h3>
-      <p>Catchable now: H, He, Li, Be, B, C, N, O, F, Ne, Na, Mg, Al, Si, P, S, Cl, Ar, K, Ca, Fe, Cu. Later-region slots stay visible on the Periodic Table as future goals. Region 2: Periodic Plains is coming soon.</p>
+      <h3>Catchable elements</h3>
+      <p>Region 1: H, He, Li, Be, B, C, N, O, F, Ne, Na, Mg, Al, Si, P, S, Cl, Ar, K, Ca, Fe, Cu. Region 2 adds Sc, Ti, V, Cr, Mn, Co, Ni, Zn, Ga, Ge, As, Se, Br, Kr, Rb, Sr. Later-region slots stay visible on the Periodic Table as future goals. Preview Region 2 with <code>?region=2</code>.</p>
       <p><a class="pq-about-link" href="periodic-quest-about.html">About Periodic Quest &amp; Ohio Chemistry Standards</a></p>
     </section>
   </main>
@@ -293,8 +293,8 @@
   </footer>
   <script src="../assets/chem-format.js" defer></script>
   <script src="../assets/site.js" defer></script>
-  <script src="../assets/periodic-quest-sprites.js?v=3" defer></script>
-  <script src="../assets/periodic-quest-art.js?v=10" defer></script>
-  <script src="../assets/periodic-quest.js?v=23" defer></script>
+  <script src="../assets/periodic-quest-sprites.js?v=4" defer></script>
+  <script src="../assets/periodic-quest-art.js?v=11" defer></script>
+  <script src="../assets/periodic-quest.js?v=24" defer></script>
 </body>
 </html>

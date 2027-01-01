@@ -1,4 +1,4 @@
-/* Periodic Quest — Region 1 playable preview.
+/* Periodic Quest — Regions 1 and 2.
    Original classroom RPG. No external engine or sprite CDNs. */
 (function () {
   "use strict";
@@ -21,6 +21,8 @@
     RA: "Rare Earth"
   };
   const TYPE_KEYS = ["RM", "HA", "NG", "TM", "NM", "ML", "RA"];
+  const ALKALI_Z = { 3: true, 11: true, 19: true, 37: true, 55: true, 87: true };
+  const ALKALINE_Z = { 4: true, 12: true, 20: true, 38: true, 56: true, 88: true };
 
   const PROP = {
     TH: "Thermal",
@@ -195,6 +197,8 @@
   ];
 
   const REGION1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 26, 29];
+  const REGION2 = [21, 22, 23, 24, 25, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38];
+  const PLAYABLE = REGION1.concat(REGION2);
 
   const GLASSWARE_KEYS = ["beaker", "graduated_cylinder", "erlenmeyer_flask", "volumetric_flask"];
   const ITEM_KEYS = ["buffer", "catalyst", "inhibitor", "recharge"];
@@ -213,7 +217,9 @@
   const PICKUPS = [
     { id: "r1_catalyst", map: "route1", x: 5, y: 8, item: "catalyst", ground: "\"" },
     { id: "r2_inhibitor", map: "route2", x: 6, y: 12, item: "inhibitor", ground: "\"" },
-    { id: "r2_recharge", map: "route2", x: 14, y: 6, item: "recharge", ground: "," }
+    { id: "r2_recharge", map: "route2", x: 14, y: 6, item: "recharge", ground: "," },
+    { id: "r3_buffer", map: "route3", x: 8, y: 7, item: "buffer", ground: "\"" },
+    { id: "r4_catalyst", map: "route4", x: 20, y: 13, item: "catalyst", ground: "\"" }
   ];
   const RETIRED_PICKUPS = [
     { id: "town_buffer", map: "town", x: 4, y: 13, ground: "=" },
@@ -275,7 +281,23 @@
     19: "Potassium is an alkali metal that is vital for nerve signals in living cells.",
     20: "Calcium is an alkaline-earth metal found in bones, shells, and limestone.",
     26: "Iron is a transition metal that rusts in moist air and carries oxygen in hemoglobin.",
-    29: "Copper is a reddish transition metal prized for electrical wiring and pipes."
+    29: "Copper is a reddish transition metal prized for electrical wiring and pipes.",
+    21: "Scandium is a light transition metal used in strong aerospace alloys.",
+    22: "Titanium is a strong, corrosion-resistant transition metal used in implants and aircraft.",
+    23: "Vanadium is a transition metal that toughens steel and shows colorful ions.",
+    24: "Chromium is a hard transition metal that gives stainless steel its shine.",
+    25: "Manganese is a transition metal used in steel and in dry-cell batteries.",
+    27: "Cobalt is a magnetic transition metal used in blue pigments and superalloys.",
+    28: "Nickel is a transition metal used in coins, stainless steel, and rechargeable batteries.",
+    30: "Zinc is a transition metal that galvanizes iron and is needed by enzymes.",
+    31: "Gallium is a soft metal that melts in a warm hand.",
+    32: "Germanium is a metalloid semiconductor used in electronics and fiber optics.",
+    33: "Arsenic is a metalloid; its compounds are toxic and were once used in pesticides.",
+    34: "Selenium is a nonmetal used in photocells and as a trace nutrient.",
+    35: "Bromine is a reddish-brown halogen liquid at room temperature.",
+    36: "Krypton is a noble gas used in some bright lamps and lasers.",
+    37: "Rubidium is a soft alkali metal that is even more reactive than potassium.",
+    38: "Strontium is an alkaline earth metal whose salts burn bright red in fireworks."
   };
 
   /* Approximate classroom values used only to shape battle stats. */
@@ -422,7 +444,23 @@
     19: ["#f5d0fe", "#e879f9", "#c026d3", "#701a75"],
     20: ["#ffedd5", "#fdba74", "#f97316", "#9a3412"],
     26: ["#fecaca", "#b91c1c", "#7f1d1d", "#450a0a"],
-    29: ["#fed7aa", "#d97706", "#b45309", "#78350f"]
+    29: ["#fed7aa", "#d97706", "#b45309", "#78350f"],
+    21: ["#dbeafe", "#60a5fa", "#1d4ed8", "#1e3a8a"],
+    22: ["#e2e8f0", "#94a3b8", "#475569", "#0f172a"],
+    23: ["#ddd6fe", "#8b5cf6", "#6d28d9", "#4c1d95"],
+    24: ["#ccfbf1", "#2dd4bf", "#0f766e", "#134e4a"],
+    25: ["#fce7f3", "#f472b6", "#be185d", "#831843"],
+    27: ["#dbeafe", "#3b82f6", "#1e40af", "#1e3a8a"],
+    28: ["#dcfce7", "#4ade80", "#15803d", "#14532d"],
+    30: ["#e0f2fe", "#38bdf8", "#0369a1", "#0c4a6e"],
+    31: ["#ffedd5", "#fb923c", "#c2410c", "#7c2d12"],
+    32: ["#e0e7ff", "#818cf8", "#4338ca", "#312e81"],
+    33: ["#fef3c7", "#f59e0b", "#b45309", "#78350f"],
+    34: ["#fef9c3", "#eab308", "#a16207", "#713f12"],
+    35: ["#fecaca", "#ef4444", "#b91c1c", "#7f1d1d"],
+    36: ["#d1fae5", "#34d399", "#047857", "#064e3b"],
+    37: ["#fce7f3", "#fb7185", "#be123c", "#881337"],
+    38: ["#ffedd5", "#fdba74", "#ea580c", "#9a3412"]
   };
 
   const ELEMENTS = [null];
@@ -440,7 +478,8 @@
       prop: prop,
       en: mapped ? mapped[1] : (family === "NG" ? null : (EN_DEFAULT[row[0]] != null ? EN_DEFAULT[row[0]] : 1.5)),
       period: row[4],
-      region1: REGION1.indexOf(row[0]) !== -1
+      region1: REGION1.indexOf(row[0]) !== -1,
+      playable: PLAYABLE.indexOf(row[0]) !== -1
     };
   });
 
@@ -555,6 +594,40 @@
     }).join(" · ");
   }
 
+  function familyLabel(z) {
+    if (ALKALI_Z[z]) return "Alkali Metal";
+    if (ALKALINE_Z[z]) return "Alkaline Earth Metal";
+    const el = ELEMENTS[z];
+    return el ? (TYPE[el.type] || "") : "";
+  }
+
+  function familyBadge(z) {
+    const el = ELEMENTS[z];
+    if (!el) return "";
+    if (ALKALI_Z[z]) return "<span class=\"pq-type-badge type-alkali\">Alkali Metal</span>";
+    if (ALKALINE_Z[z]) return "<span class=\"pq-type-badge type-alkaline-earth\">Alkaline Earth Metal</span>";
+    return typeBadge(el.type);
+  }
+
+  function creatureDrawSize(z, base) {
+    let mul = 1;
+    if (z <= 10) mul = 0.78;
+    else if (z <= 20) mul = 0.86;
+    else if (z <= 38) mul = 0.96;
+    else if (z <= 54) mul = 1.08;
+    else mul = 1.18;
+    return Math.round(base * mul);
+  }
+
+  function playableCount() { return PLAYABLE.length; }
+
+  function badgeLabel() {
+    if (!game) return "none";
+    if (game.badges[1]) return "Trends";
+    if (game.badges[0]) return "Orbital";
+    return "none";
+  }
+
   function normalizeSave(data) {
     if (!data.flags) data.flags = {};
     if (!data.inventory) data.inventory = {};
@@ -581,7 +654,9 @@
     if (!data.flags.trainersDefeated || typeof data.flags.trainersDefeated !== "object") data.flags.trainersDefeated = {};
     if (!data.flags.gymTrainers || typeof data.flags.gymTrainers !== "object") data.flags.gymTrainers = {};
     if (!data.flags.gymQuiz || typeof data.flags.gymQuiz !== "object") data.flags.gymQuiz = {};
-    ["atomGateCleared", "trendsGateCleared", "atomGradGiven", "route2SupplyTaken"].forEach(function (key) {
+    if (!data.flags.gym2Trainers || typeof data.flags.gym2Trainers !== "object") data.flags.gym2Trainers = {};
+    ["atomGateCleared", "trendsGateCleared", "atomGradGiven", "route2SupplyTaken",
+      "radiusGateCleared", "ieGateCleared", "enGateCleared", "gym2Won"].forEach(function (key) {
       if (typeof data.flags[key] !== "boolean") data.flags[key] = false;
     });
     if (data.flags.gymWon) {
@@ -589,6 +664,15 @@
       data.flags.gymTrainers.kai = true;
       data.flags.gymTrainers.maya = true;
       data.flags.gymTrainers.devon = true;
+    }
+    if (data.flags.gym2Won) {
+      data.flags.radiusGateCleared = true;
+      data.flags.ieGateCleared = true;
+      data.flags.enGateCleared = true;
+      data.flags.gym2Trainers.iris = true;
+      data.flags.gym2Trainers.noah = true;
+      data.flags.gym2Trainers.lina = true;
+      if (data.badges) data.badges[1] = true;
     }
     migratePartyMoves(data);
     return data;
@@ -692,6 +776,11 @@
         gymTrainers: {},
         gymQuiz: {},
         gymWon: false,
+        radiusGateCleared: false,
+        ieGateCleared: false,
+        enGateCleared: false,
+        gym2Trainers: {},
+        gym2Won: false,
         firstWild: false,
         healedOnce: false,
         pickupsCollected: {}
@@ -903,7 +992,7 @@
       npcs: [
         { id: "guide", name: "Trail Guide", x: 6, y: 12, pal: "studentA", lines: ["Hydrogen likes the grass just outside town.", "Weaken a wild element, then open Glassware and throw a Beaker or better flask."] },
         { id: "mia", name: "Marching Band Mia", x: 9, y: 10, pal: "studentA", trainer: true, dir: "left", sight: 3, team: [[1, 4]], lines: ["Marching Band Mia: Keep the tempo! Hydrogen hits on the downbeat."], tip: "Hydrogen is light and speedy, like a piccolo run. Weaken it, then throw glassware." },
-        { id: "scoutleo", name: "Varsity Track Leo", x: 13, y: 11, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[3, 4], [6, 5]], lines: ["Varsity Track Leo: On your mark! Lithium and carbon bring the speed and energy."], tip: "Lithium is a speedy reactive metal. Carbon stores energy in strong networks." },
+        { id: "scoutleo", name: "Varsity Track Leo", x: 13, y: 11, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[3, 4], [6, 5]], lines: ["Varsity Track Leo: On your mark! Lithium and carbon bring the speed and energy."], tip: "Lithium is a speedy alkali metal. Carbon stores energy in strong networks." },
         { id: "zoe", name: "Theater Kid Zoe", x: 20, y: 10, pal: "studentA", trainer: true, dir: "left", sight: 3, team: [[4, 5], [9, 5]], lines: ["Theater Kid Zoe: Places, everyone! Beryllium and fluorine are ready for a dramatic reaction!"], tip: "Fluorine pulls electrons like a spotlight. Watch those oxidizer matchups." }
       ],
       encounters: true
@@ -972,6 +1061,8 @@
     setTile(rows, 10, 5, "G");
     setTile(rows, 9, 14, "D");
     setTile(rows, 10, 14, "D");
+    setTile(rows, 19, 7, "E");
+    setTile(rows, 19, 8, "E");
     setTile(rows, 16, 3, "S");
     return {
       id: "gym",
@@ -979,7 +1070,9 @@
       w: 20, h: 16, tiles: rows, indoor: true,
       warps: [
         { x: 9, y: 14, to: "route2", tx: 21, ty: 8, dir: "down" },
-        { x: 10, y: 14, to: "route2", tx: 21, ty: 9, dir: "down" }
+        { x: 10, y: 14, to: "route2", tx: 21, ty: 9, dir: "down" },
+        { x: 19, y: 7, to: "route3", tx: 2, ty: 10, dir: "right", needGate: "gymWon", needMsg: "The east trail to Periodic Plains opens after the Orbital Badge." },
+        { x: 19, y: 8, to: "route3", tx: 2, ty: 11, dir: "right", needGate: "gymWon", needMsg: "The east trail to Periodic Plains opens after the Orbital Badge." }
       ],
       npcs: [
         { id: "kai", name: "Honor Roll Kai", x: 10, y: 12, pal: "studentA", trainer: true, gym: true, dir: "down", sight: 2, team: [[5, 7], [10, 7]], lines: ["Honor Roll Kai: Pop quiz first. Then boron and neon take the stage."], tip: "Electron shells fill from the inside out. Neon keeps a full outer shell." },
@@ -991,7 +1084,172 @@
     };
   }
 
-  const MAPS = { lab: buildLab(), town: buildTown(), route1: buildRoute(), route2: buildRoute2(), gym: buildGym() };
+
+  function buildRoute3() {
+    const rows = fill(36, 22, ",");
+    rect(rows, 0, 0, 36, 1, "W");
+    rect(rows, 0, 21, 36, 1, "W");
+    rect(rows, 0, 0, 1, 22, "W");
+    rect(rows, 35, 0, 1, 22, "W");
+    rect(rows, 1, 10, 34, 3, "=");
+    rect(rows, 4, 4, 6, 4, "\"");
+    rect(rows, 10, 14, 6, 4, "\"");
+    rect(rows, 20, 4, 6, 4, "\"");
+    rect(rows, 26, 14, 6, 4, "\"");
+    setTile(rows, 1, 10, "E");
+    setTile(rows, 1, 11, "E");
+    for (let y = 0; y < 22; y++) {
+      if (y !== 10 && y !== 11) setTile(rows, 16, y, "W");
+    }
+    setTile(rows, 16, 10, "G");
+    setTile(rows, 16, 11, "G");
+    setTile(rows, 34, 10, "E");
+    setTile(rows, 34, 11, "E");
+    setTile(rows, 8, 7, "I");
+    setTile(rows, 15, 8, "S");
+    setTile(rows, 22, 8, "R");
+    return {
+      id: "route3",
+      name: "Route 3: Radius Trail",
+      w: 36, h: 22, tiles: rows, indoor: false,
+      warps: [
+        { x: 1, y: 10, to: "gym", tx: 18, ty: 7, dir: "left" },
+        { x: 1, y: 11, to: "gym", tx: 18, ty: 8, dir: "left" },
+        { x: 34, y: 10, to: "town2", tx: 2, ty: 12, dir: "right", needGate: "radiusGateCleared", needMsg: "The Atomic Radius Gate stays sealed until the puzzle is solved." },
+        { x: 34, y: 11, to: "town2", tx: 2, ty: 13, dir: "right", needGate: "radiusGateCleared", needMsg: "The Atomic Radius Gate stays sealed until the puzzle is solved." }
+      ],
+      npcs: [
+        { id: "r3guide", name: "Plains Guide", x: 5, y: 12, pal: "studentA", lines: ["Atomic radius grows down a group and shrinks across a period.", "The gate ahead asks you to order elements by size."] },
+        { id: "r3tess", name: "Garden Club Tess", x: 9, y: 10, pal: "studentA", trainer: true, dir: "left", sight: 3, team: [[19, 10], [20, 10]], lines: ["Garden Club Tess: Potassium and calcium grow big and bold on the plains!"], tip: "Potassium is an alkali metal. Calcium is an alkaline earth metal." },
+        { id: "r3jamal", name: "Track Jamal", x: 22, y: 11, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[21, 11], [24, 11]], lines: ["Track Jamal: Scandium and chromium, full sprint!"], tip: "Transition metals sit in the middle of the table and often form colorful ions." },
+        { id: "r3nina", name: "Photo Club Nina", x: 28, y: 10, pal: "studentA", trainer: true, dir: "left", sight: 3, team: [[31, 12], [34, 12]], lines: ["Photo Club Nina: Gallium and selenium, hold still for the shot!"], tip: "Gallium melts easily. Selenium is a nonmetal used in light sensors." },
+        { id: "r3healer", name: "Trail Healer", x: 22, y: 9, pal: "aide", heal: true, lines: ["Trail Recharger ready. Your team is fully restored!"] }
+      ],
+      encounters: true
+    };
+  }
+
+  function buildTown2() {
+    const rows = fill(24, 18, ",");
+    rect(rows, 0, 0, 24, 1, "W");
+    rect(rows, 0, 17, 24, 1, "W");
+    rect(rows, 0, 0, 1, 18, "W");
+    rect(rows, 23, 0, 1, 18, "W");
+    rect(rows, 8, 2, 8, 4, "H");
+    rect(rows, 3, 8, 5, 4, "H");
+    rect(rows, 16, 9, 5, 4, "H");
+    rect(rows, 10, 6, 4, 10, "=");
+    rect(rows, 4, 12, 16, 2, "=");
+    setTile(rows, 1, 12, "E");
+    setTile(rows, 1, 13, "E");
+    setTile(rows, 22, 12, "E");
+    setTile(rows, 22, 13, "E");
+    setTile(rows, 6, 13, "R");
+    setTile(rows, 18, 13, "S");
+    return {
+      id: "town2",
+      name: "Periodic Plains Town",
+      w: 24, h: 18, tiles: rows, indoor: false,
+      warps: [
+        { x: 1, y: 12, to: "route3", tx: 33, ty: 10, dir: "left" },
+        { x: 1, y: 13, to: "route3", tx: 33, ty: 11, dir: "left" },
+        { x: 22, y: 12, to: "route4", tx: 2, ty: 10, dir: "right" },
+        { x: 22, y: 13, to: "route4", tx: 2, ty: 11, dir: "right" }
+      ],
+      npcs: [
+        { id: "town2aide", name: "Recharger Aide", x: 6, y: 12, pal: "aide", heal: true, lines: ["Plains Recharger ready. Your team is fully restored!"] },
+        { id: "town2shop", name: "Lab Supply Clerk", x: 18, y: 12, pal: "aide", shop: true },
+        { id: "town2kim", name: "Kim", x: 11, y: 14, pal: "studentB", lines: ["Ionization energy is the energy needed to remove an electron.", "It generally rises up a group and across a period toward fluorine."] },
+        { id: "town2rio", name: "Rio", x: 14, y: 8, pal: "studentA", lines: ["Electronegativity pulls shared electrons.", "Fluorine sits at the high corner of that trend."] }
+      ]
+    };
+  }
+
+  function buildRoute4() {
+    const rows = fill(36, 22, ",");
+    rect(rows, 0, 0, 36, 1, "W");
+    rect(rows, 0, 21, 36, 1, "W");
+    rect(rows, 0, 0, 1, 22, "W");
+    rect(rows, 35, 0, 1, 22, "W");
+    rect(rows, 1, 10, 34, 3, "=");
+    rect(rows, 4, 4, 5, 4, "\"");
+    rect(rows, 14, 14, 6, 4, "\"");
+    rect(rows, 26, 4, 6, 4, "\"");
+    setTile(rows, 1, 10, "E");
+    setTile(rows, 1, 11, "E");
+    for (let y = 0; y < 22; y++) {
+      if (y !== 10 && y !== 11) {
+        setTile(rows, 12, y, "W");
+        setTile(rows, 24, y, "W");
+      }
+    }
+    setTile(rows, 12, 10, "G");
+    setTile(rows, 12, 11, "G");
+    setTile(rows, 24, 10, "G");
+    setTile(rows, 24, 11, "G");
+    setTile(rows, 34, 10, "E");
+    setTile(rows, 34, 11, "E");
+    setTile(rows, 11, 8, "S");
+    setTile(rows, 23, 8, "S");
+    setTile(rows, 20, 13, "I");
+    setTile(rows, 30, 8, "R");
+    return {
+      id: "route4",
+      name: "Route 4: Trend Ridge",
+      w: 36, h: 22, tiles: rows, indoor: false,
+      warps: [
+        { x: 1, y: 10, to: "town2", tx: 21, ty: 12, dir: "left" },
+        { x: 1, y: 11, to: "town2", tx: 21, ty: 13, dir: "left" },
+        { x: 34, y: 10, to: "gym2", tx: 9, ty: 13, dir: "up", needGate: "enGateCleared", needMsg: "The gym road stays sealed until the Electronegativity Gate opens." },
+        { x: 34, y: 11, to: "gym2", tx: 10, ty: 13, dir: "up", needGate: "enGateCleared", needMsg: "The gym road stays sealed until the Electronegativity Gate opens." }
+      ],
+      npcs: [
+        { id: "r4omar", name: "Chess Club Omar", x: 7, y: 10, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[25, 12], [27, 12]], lines: ["Chess Club Omar: Manganese and cobalt, think two moves ahead!"], tip: "Both are transition metals. Check property matchups before you swing." },
+        { id: "r4bea", name: "Choir Bea", x: 18, y: 11, pal: "studentA", trainer: true, dir: "left", sight: 3, team: [[32, 13], [35, 13]], lines: ["Choir Bea: Germanium and bromine, hit the high note!"], tip: "Bromine is a halogen. Germanium is a metalloid." },
+        { id: "r4luis", name: "Robotics Luis", x: 28, y: 10, pal: "studentB", trainer: true, dir: "left", sight: 3, team: [[37, 14], [38, 14]], lines: ["Robotics Luis: Rubidium and strontium power the next circuit!"], tip: "Rubidium is an alkali metal. Strontium is an alkaline earth metal." },
+        { id: "r4healer", name: "Ridge Healer", x: 30, y: 9, pal: "aide", heal: true, lines: ["Ridge Healing Station ready. Your team is fully restored before the gym!"] }
+      ],
+      encounters: true
+    };
+  }
+
+  function buildGym2() {
+    const rows = fill(20, 16, ".");
+    rect(rows, 0, 0, 20, 1, "#");
+    rect(rows, 0, 15, 20, 1, "#");
+    rect(rows, 0, 0, 1, 16, "#");
+    rect(rows, 19, 0, 1, 16, "#");
+    rect(rows, 1, 11, 18, 1, "G");
+    rect(rows, 1, 8, 18, 1, "G");
+    rect(rows, 1, 5, 18, 1, "G");
+    setTile(rows, 9, 11, "G");
+    setTile(rows, 10, 11, "G");
+    setTile(rows, 9, 8, "G");
+    setTile(rows, 10, 8, "G");
+    setTile(rows, 9, 5, "G");
+    setTile(rows, 10, 5, "G");
+    setTile(rows, 9, 14, "D");
+    setTile(rows, 10, 14, "D");
+    setTile(rows, 16, 3, "S");
+    return {
+      id: "gym2",
+      name: "Suchov's Trends Gym",
+      w: 20, h: 16, tiles: rows, indoor: true,
+      warps: [
+        { x: 9, y: 14, to: "route4", tx: 33, ty: 10, dir: "down" },
+        { x: 10, y: 14, to: "route4", tx: 33, ty: 11, dir: "down" }
+      ],
+      npcs: [
+        { id: "iris", name: "Honor Roll Iris", x: 10, y: 12, pal: "studentA", trainer: true, gym2: true, quiz: "iris", dir: "down", sight: 2, team: [[22, 13], [30, 13]], lines: ["Honor Roll Iris: Radius check first. Then titanium and zinc take the floor."], tip: "Atomic radius shrinks across a period as nuclear charge pulls electrons in." },
+        { id: "noah", name: "Quiz Bowl Noah", x: 10, y: 9, pal: "studentB", trainer: true, gym2: true, quiz: "noah", dir: "down", sight: 2, team: [[28, 14], [33, 14]], lines: ["Quiz Bowl Noah: Ionization lightning round! Nickel and arsenic, go!"], tip: "First ionization energy is higher when the outer electron is held tightly." },
+        { id: "lina", name: "Lab TA Lina", x: 10, y: 6, pal: "studentA", trainer: true, gym2: true, quiz: "lina", dir: "down", sight: 2, team: [[36, 15], [35, 15]], lines: ["Lab TA Lina: Electronegativity office hours. Krypton and bromine, suit up."], tip: "Electronegativity rises toward fluorine. Noble gases are the exception students often skip." },
+        { id: "suchov", name: "Leader Suchov", x: 10, y: 3, pal: "leader2", leader2: true },
+        { id: "gym2aide", name: "Lab Aide", x: 15, y: 13, pal: "aide", lines: ["Clear Iris, Noah, and Lina, then challenge Leader Suchov for the Trends Badge."] }
+      ]
+    };
+  }
+
+  const MAPS = { lab: buildLab(), town: buildTown(), route1: buildRoute(), route2: buildRoute2(), gym: buildGym(), route3: buildRoute3(), town2: buildTown2(), route4: buildRoute4(), gym2: buildGym2() };
 
   const PUZZLES = {
     atom: [
@@ -1006,12 +1264,30 @@
     ],
     trends: [
       { q: "Which element is more electronegative: sodium or chlorine?", choices: ["Sodium", "Chlorine", "They are equal", "Neither has electronegativity"], a: 1 },
-      { q: "Sodium belongs to which periodic family?", choices: ["Halogens", "Noble Gases", "Reactive Metals", "Metalloids"], a: 2 },
+      { q: "Sodium belongs to which periodic family?", choices: ["Halogens", "Noble Gases", "Alkali Metal", "Metalloids"], a: 2 },
       { q: "Atomic radius generally does what across a period from left to right?", choices: ["Increases", "Decreases", "Stays the same", "Becomes zero"], a: 1 }
     ],
     kai: [{ q: "How many electrons can the first electron shell hold?", choices: ["2", "8", "18", "32"], a: 0 }],
     maya: [{ q: "Electronegativity generally increases in which direction on the periodic table?", choices: ["Down a group", "Toward fluorine", "Toward francium", "Only in noble gases"], a: 1 }],
-    devon: [{ q: "How many valence electrons does a Group 2 metal such as calcium have?", choices: ["1", "2", "7", "8"], a: 1 }]
+    devon: [{ q: "How many valence electrons does a Group 2 metal such as calcium have?", choices: ["1", "2", "7", "8"], a: 1 }],
+    radius: [
+      { q: "Which list is ordered from smallest to largest atomic radius?", choices: ["K, Na, Li", "Li, Na, K", "Na, Li, K", "K, Li, Na"], a: 1 },
+      { q: "Across Period 3 from left to right, atomic radius generally", choices: ["Increases", "Decreases", "Stays the same", "Doubles each step"], a: 1 },
+      { q: "Which atom is larger: potassium or calcium?", choices: ["Potassium", "Calcium", "They are equal", "Neither has a radius"], a: 0 }
+    ],
+    ie: [
+      { q: "First ionization energy generally does what down a group?", choices: ["Increases", "Decreases", "Stays the same", "Becomes zero"], a: 1 },
+      { q: "Which atom has the higher first ionization energy: sodium or chlorine?", choices: ["Sodium", "Chlorine", "They are equal", "Neither has ionization energy"], a: 1 },
+      { q: "Ionization energy generally increases in which direction?", choices: ["Down and left", "Up and to the right", "Only in noble gases", "Toward francium"], a: 1 }
+    ],
+    en: [
+      { q: "Electronegativity generally increases toward which element?", choices: ["Francium", "Fluorine", "Helium only", "Cesium"], a: 1 },
+      { q: "Which atom is more electronegative: potassium or bromine?", choices: ["Potassium", "Bromine", "They are equal", "Neither"], a: 1 },
+      { q: "Metallic character generally increases in which direction?", choices: ["Up and to the right", "Down and to the left", "Only across Period 1", "Toward fluorine"], a: 1 }
+    ],
+    iris: [{ q: "Which atom has the smaller atomic radius: lithium or potassium?", choices: ["Lithium", "Potassium", "They are equal", "Neither"], a: 0 }],
+    noah: [{ q: "Which atom has the higher first ionization energy: rubidium or sodium?", choices: ["Rubidium", "Sodium", "They are equal", "Neither"], a: 1 }],
+    lina: [{ q: "Which atom is more electronegative: magnesium or chlorine?", choices: ["Magnesium", "Chlorine", "They are equal", "Neither"], a: 1 }]
   };
 
   function tileAt(map, x, y) {
@@ -1024,9 +1300,15 @@
     if (map.id === "route1" && x === 16) return !!game.flags.atomGateCleared;
     if (map.id === "route1" && x === 24) return !!game.flags.gateCleared;
     if (map.id === "route2") return !!game.flags.trendsGateCleared;
+    if (map.id === "route3") return !!game.flags.radiusGateCleared;
+    if (map.id === "route4" && x === 12) return !!game.flags.ieGateCleared;
+    if (map.id === "route4" && x === 24) return !!game.flags.enGateCleared;
     if (map.id === "gym" && y === 11) return !!game.flags.gymTrainers.kai;
     if (map.id === "gym" && y === 8) return !!game.flags.gymTrainers.maya;
     if (map.id === "gym" && y === 5) return !!game.flags.gymTrainers.devon;
+    if (map.id === "gym2" && y === 11) return !!game.flags.gym2Trainers.iris;
+    if (map.id === "gym2" && y === 8) return !!game.flags.gym2Trainers.noah;
+    if (map.id === "gym2" && y === 5) return !!game.flags.gym2Trainers.lina;
     return !!game.flags.gateCleared;
   }
 
@@ -1135,16 +1417,17 @@
   function drawTitleArt() {
     ctx.fillStyle = "#0b1220";
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    const titleIds = [1, 8, 11, 17, 19, 26, 21, 35, 36, 37, 38, 29, 55, 79, 92, 6, 9, 12];
     for (let i = 0; i < 18; i++) {
-      const z = REGION1[i % REGION1.length];
-      drawMon(z, 70 + (i % 6) * 100, 70 + Math.floor(i / 6) * 90, 78, false, 0);
+      const z = titleIds[i];
+      drawMon(z, 70 + (i % 6) * 100, 70 + Math.floor(i / 6) * 90, creatureDrawSize(z, 78), false, 0);
     }
     ctx.fillStyle = "#fde68a";
     ctx.font = "28px Nunito, sans-serif";
     ctx.fillText("PERIODIC QUEST", 196, 400);
     ctx.fillStyle = "#7dd3fc";
     ctx.font = "16px Nunito, sans-serif";
-    ctx.fillText("Region 1 Preview", 248, 424);
+    ctx.fillText("Regions 1 and 2", 248, 424);
   }
 
   function setBattleLayout(on) {
@@ -1153,9 +1436,12 @@
   }
 
   function battleSpriteLayout() {
+    const foeZ = battle && battle.foe ? battle.foe.z : 11;
+    const ally = game && battle ? game.party[battle.allyIndex] : null;
+    const allyZ = ally ? ally.z : 11;
     return {
-      foe: { x: CANVAS_W * 0.70, y: 168, size: 128 },
-      ally: { x: CANVAS_W * 0.28, y: 322, size: 136 }
+      foe: { x: CANVAS_W * 0.70, y: 168, size: creatureDrawSize(foeZ, 128) },
+      ally: { x: CANVAS_W * 0.28, y: 322, size: creatureDrawSize(allyZ, 136) }
     };
   }
 
@@ -1265,11 +1551,11 @@
   function setStatus() {
     syncHudBar();
     if (!game) {
-      ui.status.textContent = "Region 1 preview · original classroom RPG";
+      ui.status.textContent = "Regions 1 and 2 · original classroom RPG";
       return;
     }
     const caught = game.index.caught.length;
-    ui.status.textContent = MAPS[game.player.map].name + " · Glassware " + totalGlassware() + " · Items " + totalItems() + " · Credits " + (game.credits || 0) + " · Caught " + caught + "/22 · Badge " + (game.badges[0] ? "Orbital" : "none");
+    ui.status.textContent = MAPS[game.player.map].name + " · Glassware " + totalGlassware() + " · Items " + totalItems() + " · Credits " + (game.credits || 0) + " · Caught " + caught + "/" + playableCount() + " · Badge " + badgeLabel();
   }
 
   function spriteSrc(key) {
@@ -1295,7 +1581,7 @@
     const src = key ? spriteSrc(key) : "";
     if (src) {
       ui.dialoguePortrait.src = src;
-      ui.dialoguePortrait.alt = key === "carneal" ? "Mr. Carneal" : (key === "bohr" || key === "tsarnix") ? "Leader Tsarnix" : "";
+      ui.dialoguePortrait.alt = key === "carneal" ? "Mr. Carneal" : (key === "bohr" || key === "tsarnix") ? "Leader Tsarnix" : key === "suchov" ? "Leader Suchov" : "";
       ui.dialoguePortrait.hidden = false;
     } else {
       ui.dialoguePortrait.removeAttribute("src");
@@ -1308,6 +1594,7 @@
     let name = "";
     if (portrait === "carneal") name = "Mr. Carneal";
     else if (portrait === "bohr" || portrait === "tsarnix") name = "Leader Tsarnix";
+    else if (portrait === "suchov") name = "Leader Suchov";
     else {
       const match = String(line || "").match(/^([^:]{1,36}):\s+/);
       if (match) name = match[1];
@@ -1447,7 +1734,7 @@
       ELEMENTS[z].name + " joined your team!",
       "Take these 8 Beakers, 1 Buffer Solution, 1 Catalyst Vial, and your Periodic Table.",
       "Beakers are starter Lab Glassware. Battle Items go in your Bag.",
-      "The table tracks all 118 elements. Region 1 has 22 you can meet now.",
+      "The table tracks all 118 elements. Regions 1 and 2 have 38 you can meet.",
       "Heal at a Recharger, then explore Element Town and Route 1."
     ], function () { saveGame(false); }, "carneal");
   }
@@ -1510,7 +1797,17 @@
       } else if (game.player.map === "route2") {
         showDialogue(["Periodic Trends Gate ahead.", "Answer questions about electronegativity, families, and atomic radius to reach Tsarnix's Orbital Gym."]);
       } else if (game.player.map === "gym") {
-        showDialogue([game.flags.gymWon ? "Region 2: Periodic Plains is still being charted. Come back soon!" : "Clear the three Gym Trainers, then challenge Leader Tsarnix."], null, game.flags.gymWon ? null : "bohr");
+        showDialogue([game.flags.gymWon ? "The east door opens onto Route 3: Radius Trail." : "Clear the three Gym Trainers, then challenge Leader Tsarnix."], null, game.flags.gymWon ? null : "bohr");
+      } else if (game.player.map === "route3") {
+        showDialogue(["Atomic Radius Gate ahead.", "Order elements by size. Radius grows down a group and shrinks across a period."]);
+      } else if (game.player.map === "route4" && f.x === 11) {
+        showDialogue(["Ionization Energy Gate ahead.", "First ionization energy rises up a group and across a period."]);
+      } else if (game.player.map === "route4") {
+        showDialogue(["Electronegativity Gate ahead.", "Electronegativity rises toward fluorine. Metallic character rises down and left."]);
+      } else if (game.player.map === "gym2") {
+        showDialogue([game.flags.gym2Won ? "The Trends Badge is yours. Later regions are still being charted." : "Clear Iris, Noah, and Lina, then challenge Leader Suchov."], null, "suchov");
+      } else if (game.player.map === "town2") {
+        showDialogue(["Periodic Plains Town: heal at the Recharger or restock at the Lab Supply Shop."]);
       } else {
         showDialogue(["Element Town notice: Route 1 grass is lively today."]);
       }
@@ -1526,8 +1823,10 @@
       if (!game.flags.starter) {
         showDialogue(["Pick a starter element: Sodium, Oxygen, or Chlorine."], openStarter, "carneal");
       } else {
-        const lines = game.flags.gymWon
-          ? ["You earned the Orbital Badge! Region 2 will open later."]
+        const lines = game.flags.gym2Won
+          ? ["You earned the Orbital Badge and the Trends Badge! Later regions will open later."]
+          : game.flags.gymWon
+          ? ["You earned the Orbital Badge! The east trail from Tsarnix's Gym leads to Periodic Plains."]
           : ["Your Periodic Table is in the menu buttons.", "Route 1 is east of town. Hydrogen is a friendly first catch.", "Throw Lab Glassware to catch wild elements. Beakers are a good start."];
         if ((game.inventory.glassware.beaker || 0) < 8) {
           game.inventory.glassware.beaker = 8;
@@ -1575,20 +1874,32 @@
     }
     if (npc.leader) {
       if (game.flags.gymWon) {
-        showDialogue(["Leader Tsarnix: The Orbital Badge suits you. Study Region 2 when it arrives."], null, "bohr");
+        showDialogue(["Leader Tsarnix: The Orbital Badge suits you. The east trail leads to Periodic Plains."], null, "bohr");
       } else if (!game.flags.gymTrainers.kai || !game.flags.gymTrainers.maya || !game.flags.gymTrainers.devon) {
         showDialogue(["Leader Tsarnix: Defeat Kai, Maya, and Devon before you challenge me."], null, "bohr");
       } else {
         showDialogue(["Leader Tsarnix: Show me how well you know atomic structure in battle!"], function () {
-          startBattle({ kind: "leader", team: [makeCreature(18, 8), makeCreature(14, 9), makeCreature(29, 10)] });
+          startBattle({ kind: "leader", leaderId: "tsarnix", team: [makeCreature(18, 8), makeCreature(14, 9), makeCreature(29, 10)] });
         }, "bohr");
+      }
+      return;
+    }
+    if (npc.leader2) {
+      if (game.flags.gym2Won) {
+        showDialogue(["Leader Suchov: The Trends Badge suits you. Keep watching how properties shift across the table."], null, "suchov");
+      } else if (!game.flags.gym2Trainers.iris || !game.flags.gym2Trainers.noah || !game.flags.gym2Trainers.lina) {
+        showDialogue(["Leader Suchov: Defeat Iris, Noah, and Lina before you challenge me."], null, "suchov");
+      } else {
+        showDialogue(["Leader Suchov: Show me how well you can read periodic trends in battle!"], function () {
+          startBattle({ kind: "leader", leaderId: "suchov", team: [makeCreature(19, 14), makeCreature(26, 15), makeCreature(35, 16), makeCreature(36, 16)] });
+        }, "suchov");
       }
       return;
     }
     if (npc.tease) {
       showDialogue([
         game.flags.gymWon
-          ? "A trail marker points east: Region 2, Periodic Plains — coming soon."
+          ? "The east door is open. Route 3: Radius Trail leads into Periodic Plains."
           : "Beat Leader Tsarnix to earn the Orbital Badge."
       ]);
       return;
@@ -1726,7 +2037,7 @@
   }
 
   function trainerDefeated(id) {
-    return !!(game.flags.trainersDefeated && game.flags.trainersDefeated[id]) || !!(game.flags.gymTrainers && game.flags.gymTrainers[id === "gymmaya" ? "maya" : id]);
+    return !!(game.flags.trainersDefeated && game.flags.trainersDefeated[id]) || !!(game.flags.gymTrainers && game.flags.gymTrainers[id === "gymmaya" ? "maya" : id]) || !!(game.flags.gym2Trainers && game.flags.gym2Trainers[id]);
   }
 
   function startTrainerEncounter(npc) {
@@ -1734,8 +2045,8 @@
       showDialogue([npc.name + ": " + (npc.tip || "Good battle. Keep studying the elements.")]);
       return;
     }
-    if (npc.gym && !game.flags.gymQuiz[npc.id]) {
-      openPuzzle(npc.id === "gymmaya" ? "maya" : npc.id, npc);
+    if ((npc.gym || npc.gym2) && !game.flags.gymQuiz[npc.id]) {
+      openPuzzle(npc.quiz || (npc.id === "gymmaya" ? "maya" : npc.id), npc);
       return;
     }
     showDialogue(npc.lines && npc.lines.length ? npc.lines : [npc.name + ": Let's compare element teams!"], function () {
@@ -1802,6 +2113,9 @@
     if (map.id === "route1" && x === 16) openPuzzle("atom");
     else if (map.id === "route1") openPuzzle("spectro");
     else if (map.id === "route2") openPuzzle("trends");
+    else if (map.id === "route3") openPuzzle("radius");
+    else if (map.id === "route4" && x === 12) openPuzzle("ie");
+    else if (map.id === "route4") openPuzzle("en");
     else openPuzzle("spectro");
   }
 
@@ -1819,7 +2133,7 @@
   function renderPuzzle() {
     const list = currentPuzzles();
     const p = list[puzzleIndex];
-    const titles = { atom: "Atomic Structure Checkpoint", spectro: "Spectrometer Barrier", trends: "Periodic Trends Gate", kai: "Kai's Orbital Check", maya: "Maya's Electronegativity Check", devon: "Devon's Valence Check" };
+    const titles = { atom: "Atomic Structure Checkpoint", spectro: "Spectrometer Barrier", trends: "Periodic Trends Gate", kai: "Kai's Orbital Check", maya: "Maya's Electronegativity Check", devon: "Devon's Valence Check", radius: "Atomic Radius Gate", ie: "Ionization Energy Gate", en: "Electronegativity Gate", iris: "Iris's Radius Check", noah: "Noah's Ionization Check", lina: "Lina's Electronegativity Check" };
     ui.puzzleText.textContent = (titles[puzzleKind] || "Chemistry Gate") + " · " + (puzzleIndex + 1) + "/" + list.length + "  " + p.q;
     ui.puzzleChoices.innerHTML = "";
     p.choices.forEach(function (choice, i) {
@@ -1863,6 +2177,15 @@
       } else if (puzzleKind === "trends") {
         game.flags.trendsGateCleared = true;
         showDialogue(["The Periodic Trends Gate opens!", "Tsarnix's Orbital Gym is ahead."], function () { saveGame(false); });
+      } else if (puzzleKind === "radius") {
+        game.flags.radiusGateCleared = true;
+        showDialogue(["The Atomic Radius Gate opens!", "Periodic Plains Town is ahead."], function () { saveGame(false); });
+      } else if (puzzleKind === "ie") {
+        game.flags.ieGateCleared = true;
+        showDialogue(["The Ionization Energy Gate opens!", "The east half of Route 4 is clear."], function () { saveGame(false); });
+      } else if (puzzleKind === "en") {
+        game.flags.enGateCleared = true;
+        showDialogue(["The Electronegativity Gate opens!", "Suchov's Trends Gym is ahead."], function () { saveGame(false); });
       } else if (puzzleNpc) {
         game.flags.gymQuiz[puzzleNpc.id] = true;
         const npc = puzzleNpc;
@@ -1913,7 +2236,7 @@
     moving = null;
     if (warp) {
       if (warp.needGate && !game.flags[warp.needGate]) {
-        showDialogue([warp.needGate === "trendsGateCleared" ? "The gym road stays sealed until the Periodic Trends Gate opens." : "The path east stays sealed until the Spectrometer Barrier opens."]);
+        showDialogue([warp.needMsg || (warp.needGate === "trendsGateCleared" ? "The gym road stays sealed until the Periodic Trends Gate opens." : "The path east stays sealed until the Spectrometer Barrier opens.")]);
         return;
       }
       flash = 1;
@@ -1948,6 +2271,8 @@
 
   function wildPool() {
     if (game.player.map === "route2") return [12, 13, 14, 15, 16, 17, 18, 19, 20, 26, 29];
+    if (game.player.map === "route3") return [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
+    if (game.player.map === "route4") return [31, 32, 33, 34, 35, 36, 37, 38, 19, 20, 26, 29];
     const x = game.player.x;
     if (!game.flags.firstWild || x < 10) return [1, 1, 1, 2, 6, 7, 8];
     if (x < 18) return [1, 3, 6, 7, 8, 9, 11, 12, 14];
@@ -1959,7 +2284,10 @@
     const z = !game.flags.firstWild && game.player.map === "route1" ? 1 : pool[Math.floor(Math.random() * pool.length)];
     if (game.player.map === "route1") game.flags.firstWild = true;
     markSeen(z);
-    const level = game.player.map === "route2" ? 5 + Math.floor(Math.random() * 4) : (z === 1 ? 3 : 3 + Math.floor(Math.random() * 4));
+    let level = z === 1 ? 3 : 3 + Math.floor(Math.random() * 4);
+    if (game.player.map === "route2") level = 5 + Math.floor(Math.random() * 4);
+    if (game.player.map === "route3") level = 9 + Math.floor(Math.random() * 4);
+    if (game.player.map === "route4") level = 11 + Math.floor(Math.random() * 4);
     startBattle({ kind: "wild", team: [makeCreature(z, level)] });
   }
 
@@ -1977,6 +2305,7 @@
       allyIndex: firstHealthy(),
       trainerId: opts.trainerId || null,
       trainerName: opts.trainerName || null,
+      leaderId: opts.leaderId || (opts.kind === "leader" ? "tsarnix" : null),
       tip: opts.tip || null,
       log: "",
       menu: "main",
@@ -1999,7 +2328,7 @@
     };
     battle.foe = battle.foes[0];
     markSeen(battle.foe.z);
-    battle.recapNote = opts.kind === "wild" ? "A wild element appeared!" : (opts.kind === "trainer" ? (opts.trainerName + " sent out an element!") : "Leader Tsarnix sent out an element!");
+    battle.recapNote = opts.kind === "wild" ? ("A wild " + ELEMENTS[battle.foe.z].name + " appeared! Family: " + familyLabel(battle.foe.z) + ".") : (opts.kind === "trainer" ? (opts.trainerName + " sent out an element!") : ((opts.leaderId === "suchov" ? "Leader Suchov" : "Leader Tsarnix") + " sent out an element!"));
     battle.log = battle.recapNote;
     renderBattle();
   }
@@ -2080,8 +2409,8 @@
     const ally = game.party[battle.allyIndex];
     const fe = ELEMENTS[foe.z];
     const ae = ELEMENTS[ally.z];
-    ui.foeHp.innerHTML = fe.name + " Lv" + foe.level + "<div class=\"bar " + hpClass(foe) + "\"><span style=\"width:" + Math.max(0, (foe.hp / foe.maxHp) * 100) + "%\"></span></div>";
-    ui.allyHp.innerHTML = ae.name + " Lv" + ally.level + "  " + ally.hp + "/" + ally.maxHp + "<div class=\"bar " + hpClass(ally) + "\"><span style=\"width:" + Math.max(0, (ally.hp / ally.maxHp) * 100) + "%\"></span></div>";
+    ui.foeHp.innerHTML = fe.name + " Lv" + foe.level + " · " + familyLabel(foe.z) + "<div class=\"bar " + hpClass(foe) + "\"><span style=\"width:" + Math.max(0, (foe.hp / foe.maxHp) * 100) + "%\"></span></div>";
+    ui.allyHp.innerHTML = ae.name + " Lv" + ally.level + " · " + familyLabel(ally.z) + "  " + ally.hp + "/" + ally.maxHp + "<div class=\"bar " + hpClass(ally) + "\"><span style=\"width:" + Math.max(0, (ally.hp / ally.maxHp) * 100) + "%\"></span></div>";
     syncBattleLog();
     const recapHtml = recapLineHtml(battle.recapPlayer) + recapLineHtml(battle.recapFoe) + (battle.recapNote ? "<div class=\"pq-recap-note\">" + escHtml(battle.recapNote) + "</div>" : "");
     ui.battleLog.innerHTML = recapHtml || escHtml(battle.log);
@@ -2523,7 +2852,7 @@
         if (game.party.length < 6) game.party.push(caught);
         else game.box.push(caught);
         game.credits = (game.credits || 0) + 8;
-        battle.throwLabel = "Caught " + ELEMENTS[foe.z].name + " in " + spec.article + " " + spec.name + "!";
+        battle.throwLabel = "Caught " + ELEMENTS[foe.z].name + " (" + familyLabel(foe.z) + ") in " + spec.article + " " + spec.name + "!";
         battle.recapPlayer = { text: battle.throwLabel, badge: "CATCH", cls: "catch" };
         battle.recapNote = "+8 Lab Credits.";
         renderBattle();
@@ -2544,12 +2873,17 @@
     const kind = battle && battle.kind;
     const trainerId = battle && battle.trainerId;
     const tip = battle && battle.tip;
+    const leaderId = battle && battle.leaderId;
     clearBattleTimer();
     ui.battle.hidden = true;
     if (ui.battleBox) ui.battleBox.hidden = true;
     battle = null;
     setBattleLayout(false);
-    if (result === "win" && kind === "leader") {
+    if (result === "win" && kind === "leader" && leaderId === "suchov") {
+      game.flags.gym2Won = true;
+      game.badges[1] = true;
+      showDialogue(["Leader Suchov: Excellent!", "You earned the Trends Badge.", "Periodic trends will keep guiding later routes."], function () { saveGame(false); setStatus(); }, "suchov");
+    } else if (result === "win" && kind === "leader") {
       game.flags.gymWon = true;
       game.badges[0] = true;
       const gymLines = ["Leader Tsarnix: Excellent!", "You earned the Orbital Badge."];
@@ -2558,12 +2892,15 @@
         game.inventory.glassware.volumetric_flask += 1;
         gymLines.push("Take this Volumetric Flask. Catch rate 2.6x.");
       }
-      gymLines.push("A sign now hints at Region 2: Periodic Plains.");
+      gymLines.push("The east door now opens onto Route 3: Radius Trail.");
       showDialogue(gymLines, function () { saveGame(false); setStatus(); }, "bohr");
     } else if (result === "win" && kind === "trainer" && trainerId) {
       game.flags.trainersDefeated[trainerId] = true;
       if (trainerId === "kai" || trainerId === "gymmaya" || trainerId === "devon") {
         game.flags.gymTrainers[trainerId === "gymmaya" ? "maya" : trainerId] = true;
+      }
+      if (trainerId === "iris" || trainerId === "noah" || trainerId === "lina") {
+        game.flags.gym2Trainers[trainerId] = true;
       }
       showDialogue(["You won the trainer battle!", tip || "Good battle. Keep studying the elements."], function () { saveGame(false); });
     } else if (result === "win") {
@@ -2670,8 +3007,8 @@
     ui.detail.hidden = false;
     ui.detail.innerHTML = (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "<div></div>") +
       "<div><h3>" + el.name + " · " + el.symbol + " · #" + z + "</h3>" +
-      "<p>" + TYPE[el.type] + " · " + PROP[el.prop] + " · Period " + el.period + (caught ? " · Caught" : " · Seen") + "</p>" +
-      "<div class=\"pq-badge-row\">" + typeBadge(el.type) + propBadge(el.prop) + "</div>" +
+      "<p>" + familyLabel(z) + " · " + PROP[el.prop] + " · Period " + el.period + (caught ? " · Caught" : " · Seen") + "</p>" +
+      "<div class=\"pq-badge-row\">" + familyBadge(z) + propBadge(el.prop) + "</div>" +
       "<p>" + enLabel(el) + "</p>" +
       "<p>HP " + (st.maxHp || st.hp) + " · Atk " + st.atk + " · Def " + st.def + " · Spd " + st.spd + (mon ? " · Lv " + mon.level : "") + "</p>" +
       moveListHtml(moveIds, mon) +
@@ -2717,7 +3054,7 @@
       "<span class=\"pq-party-copy\"><strong>" + el.name + " · " + el.symbol + " · #" + mon.z + "</strong>" +
       "<span>Lv " + mon.level + (source === "party" && index === 0 ? " · Lead" : "") + "</span>" +
       hpBarHtml(mon) +
-      "<span class=\"pq-badge-row\">" + typeBadge(el.type) + propBadge(el.prop) + "</span></span></button>";
+      "<span class=\"pq-badge-row\">" + familyBadge(mon.z) + propBadge(el.prop) + "</span></span></button>";
   }
 
   function renderPartyScreen() {
@@ -2770,9 +3107,9 @@
       (src ? "<img src=\"" + src + "\" alt=\"" + el.name + " creature\">" : "") +
       "<div><h3>" + el.name + " · " + el.symbol + " · #" + mon.z + "</h3>" +
       "<p>Lv " + mon.level + " · XP " + mon.xp + " / " + xpNeed(mon.level) + "</p>" +
-      "<p>Family: " + TYPE[el.type] + " · Property: " + PROP[el.prop] + "</p>" +
+      "<p>Family: " + familyLabel(mon.z) + " · Property: " + PROP[el.prop] + "</p>" +
       "<p>" + enLabel(el) + "</p>" +
-      "<div class=\"pq-badge-row\">" + typeBadge(el.type) + propBadge(el.prop) + "</div></div></div>" +
+      "<div class=\"pq-badge-row\">" + familyBadge(mon.z) + propBadge(el.prop) + "</div></div></div>" +
       "<p>HP " + mon.hp + " / " + mon.maxHp + "</p>" + hpBarHtml(mon) +
       "<p>Attack " + st.atk + " · Defense " + st.def + " · Speed " + st.spd + "</p>" +
       "<h3>Moves</h3>" + moveListHtml(mon.moves, mon) +
@@ -2827,9 +3164,9 @@
     const seen = game.index.seen.indexOf(z) !== -1;
     if (caught) slot.classList.add("caught", "type-" + el.type);
     else if (seen) slot.classList.add("seen", "type-" + el.type);
-    else slot.classList.add(el.region1 ? "unknown" : "later");
-    slot.innerHTML = "<small>" + z + "</small>" + (caught || seen ? el.symbol : (el.region1 ? "?" : z));
-    slot.title = caught ? el.name + " · Caught" : seen ? el.name + " · Seen" : (el.region1 ? "Unknown Region 1 element" : "Later region");
+    else slot.classList.add(el.playable ? "unknown" : "later");
+    slot.innerHTML = "<small>" + z + "</small>" + (caught || seen ? el.symbol : (el.playable ? "?" : z));
+    slot.title = caught ? el.name + " · Caught" : seen ? el.name + " · Seen" : (el.playable ? "Unknown catchable element" : "Later region");
     slot.setAttribute("data-z", String(z));
     if (caught || seen) slot.addEventListener("click", function () { showDetail(z); });
     return slot;
@@ -3149,6 +3486,11 @@
         trainersDefeated: game && game.flags.trainersDefeated,
         gymTrainers: game && game.flags.gymTrainers,
         gymWon: game && game.flags.gymWon,
+        gym2Won: game && game.flags.gym2Won,
+        radiusGateCleared: game && game.flags.radiusGateCleared,
+        ieGateCleared: game && game.flags.ieGateCleared,
+        enGateCleared: game && game.flags.enGateCleared,
+        gym2Trainers: game && game.flags.gym2Trainers,
         badges: game && game.badges.slice(),
         battle: battle && { kind: battle.kind, foe: battle.foe.z, foeHp: battle.foe.hp, log: battle.log, waiting: false, busy: !!battle.busy, menu: battle.menu, recapPlayer: battle.recapPlayer, recapFoe: battle.recapFoe, recapNote: battle.recapNote, itemAtk: battle.itemAtk || 0, itemDef: battle.itemDef || 0 },
         alert: trainerAlert && trainerAlert.npc ? trainerAlert.npc.id : null,
@@ -3255,13 +3597,16 @@
     elementInfo: function (z) {
       const el = ELEMENTS[z];
       if (!el) return null;
-      return { z: el.z, symbol: el.symbol, name: el.name, type: el.type, prop: el.prop, en: el.en, period: el.period };
+      return { z: el.z, symbol: el.symbol, name: el.name, type: el.type, family: familyLabel(z), prop: el.prop, en: el.en, period: el.period };
     },
+    familyLabel: familyLabel,
     movesFor: movesFor,
     moveInfo: function (id) { return MOVES[id] ? { id: id, name: MOVES[id].name, type: MOVES[id].type, kind: MOVES[id].kind || "family", power: MOVES[id].power, acc: MOVES[id].acc, buff: MOVES[id].buff || null } : null; },
     talkCarneal: function () { talk({ id: "carneal" }); },
     talkBohr: function () { talk({ id: "bohr", leader: true }); },
     talkTsarnix: function () { talk({ id: "bohr", leader: true }); },
+    talkSuchov: function () { talk({ id: "suchov", leader2: true }); },
+    previewRegion2: startRegion2Preview,
     talkNpc: function (id) {
       if (!game) return;
       const map = MAPS[game.player.map];
@@ -3314,8 +3659,49 @@
     }
   };
 
+  function region2PreviewRequested() {
+    try {
+      const q = new URLSearchParams(location.search || "");
+      return q.get("region") === "2" || q.get("debug") === "region2";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function startRegion2Preview() {
+    game = defaultSave();
+    game.flags.starter = 11;
+    game.flags.introDone = true;
+    game.flags.glasswareGiven = true;
+    game.flags.capsulesGiven = true;
+    game.flags.gradGiven = true;
+    game.flags.flasksGiven = true;
+    game.flags.gymFlaskGiven = true;
+    game.flags.atomGateCleared = true;
+    game.flags.gateCleared = true;
+    game.flags.trendsGateCleared = true;
+    game.flags.gymWon = true;
+    game.flags.gymTrainers = { kai: true, maya: true, devon: true };
+    game.flags.firstWild = true;
+    game.badges[0] = true;
+    game.party = [makeCreature(11, 12), makeCreature(8, 12), makeCreature(17, 12), makeCreature(26, 11)];
+    game.party.forEach(function (mon) { markCaught(mon.z); });
+    [1, 3, 4, 12, 19, 20].forEach(markCaught);
+    game.inventory.glassware = { beaker: 8, graduated_cylinder: 4, erlenmeyer_flask: 3, volumetric_flask: 2 };
+    game.inventory.items = { buffer: 3, catalyst: 2, inhibitor: 2, recharge: 2 };
+    game.credits = 160;
+    game.player = { map: "route3", x: 3, y: 10, dir: "right", name: "Student" };
+    game.lastHeal = { map: "route3", x: 22, y: 9 };
+    restoreWorldFlags();
+    mode = "overworld";
+    hideAll();
+    showDialogue(["Region 2 preview jump.", "You start on Route 3 with the Orbital Badge. Solve the Atomic Radius Gate to reach Periodic Plains Town."]);
+    setStatus();
+  }
+
   if (window.PQArt && window.PQArt.preloadSprites) window.PQArt.preloadSprites();
   applyDomSprites();
-  showTitle();
+  if (region2PreviewRequested()) startRegion2Preview();
+  else showTitle();
   requestAnimationFrame(loop);
 })();

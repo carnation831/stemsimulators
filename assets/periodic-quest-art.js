@@ -549,7 +549,8 @@
       studentA: { hair: "#9a3412", hairDark: "#7c2d12", skin: "#fdba74", shirt: "#ea580c", shirtDark: "#c2410c", pants: "#1e3a8a", coat: null, accent: "#fde68a", pack: "#7c2d12", shoe: "#0f172a" },
       studentB: { hair: "#6d28d9", hairDark: "#5b21b6", skin: "#fde68a", shirt: "#7c3aed", shirtDark: "#6d28d9", pants: "#1e293b", coat: null, accent: "#c4b5fd", pack: "#4c1d95", shoe: "#0f172a" },
       aide: { hair: "#9f1239", hairDark: "#881337", skin: "#fecdd3", shirt: "#e11d48", shirtDark: "#be123c", pants: "#1e293b", coat: "#fff1f2", accent: "#fb7185", pack: null, shoe: "#0f172a" },
-      leader: { hair: "#1e3a8a", hairDark: "#0f172a", skin: "#e8d5c4", shirt: "#1e3a8a", shirtDark: "#172554", pants: "#0f172a", coat: "#1e293b", accent: "#38bdf8", pack: null, shoe: "#020617" }
+      leader: { hair: "#1e3a8a", hairDark: "#0f172a", skin: "#e8d5c4", shirt: "#1e3a8a", shirtDark: "#172554", pants: "#0f172a", coat: "#1e293b", accent: "#38bdf8", pack: null, shoe: "#020617" },
+      leader2: { hair: "#1e3a8a", hairDark: "#0f172a", skin: "#e8d5c4", shirt: "#0f766e", shirtDark: "#115e59", pants: "#0f172a", coat: "#134e4a", accent: "#5eead4", pack: null, shoe: "#020617" }
     }[kind] || { hair: "#1e293b", hairDark: "#0f172a", skin: "#f6d7a8", shirt: "#2563eb", shirtDark: "#1e40af", pants: "#1e293b", coat: null, accent: "#f59e0b", pack: null, shoe: "#0f172a" };
 
     function r(px, py, w, h, c) {
@@ -592,7 +593,7 @@
         r(14, 19, 4, 1, "#f8fafc");
         r(14, 21, 4, 1, "#f8fafc");
       }
-      if (kind === "leader") {
+      if (kind === "leader" || kind === "leader2") {
         r(7, 13, 18, 2, pal.shirtDark);
         r(15, 16, 3, 3, pal.accent);
       }

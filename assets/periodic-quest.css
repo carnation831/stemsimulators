@@ -1,4 +1,4 @@
-/* Periodic Quest — Region 1 preview. Canvas stays crisp; overlays sit above it. */
+/* Periodic Quest — Regions 1 and 2. Canvas stays crisp; overlays sit above it. */
 
 .pq-page {
   width: min(980px, calc(100% - 1.25rem));
@@ -606,6 +606,8 @@
 }
 
 .pq-type-badge.type-RM { background: #fdba74; }
+.pq-type-badge.type-alkali { background: #fdba74; }
+.pq-type-badge.type-alkaline-earth { background: #fcd34d; }
 .pq-type-badge.type-HA { background: #86efac; }
 .pq-type-badge.type-NG { background: #c4b5fd; }
 .pq-type-badge.type-TM { background: #fca5a5; }
