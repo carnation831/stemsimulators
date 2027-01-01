@@ -169,9 +169,14 @@
 
   function pinnedTopicSoon(topic, idx) {
     if (!topic) return false;
-    for (var d = 1; d < 10; d++) {
+    for (var d = 1; d < 7; d++) {
       var pin = DATA.pinned[infoFromIndex(idx + d).mmdd];
-      if (pin && pin.format === "trivia" && pin.trivia && pin.trivia.topic === topic) return true;
+      if (!pin) continue;
+      if (pin.format === "trivia" && pin.trivia && pin.trivia.topic === topic) return true;
+      if (pin.moleculeId) {
+        var mol = moleculeById(pin.moleculeId);
+        if (mol && mol.topic === topic) return true;
+      }
     }
     return false;
   }
@@ -222,7 +227,7 @@
     for (var step = 0; step < n; step++) {
       var item = DATA.trivia[(cursor + step) % n];
       var subjects = triviaSubjects(item);
-      if (topicRecent(lastTopic, item.topic, idx, 10)) continue;
+      if (topicRecent(lastTopic, item.topic, idx, 7)) continue;
       if (pinnedTopicSoon(item.topic, idx)) continue;
       if (subjectsRecent(lastSubject, subjects, idx, 21)) continue;
       if (pinnedSubjectsSoon(subjects, idx)) continue;
@@ -232,13 +237,15 @@
     return { item: fallback, cursor: (cursor + 1) % n };
   }
 
-  function pickMolecule(idx, lastMol, lastSubject, lastCategory) {
+  function pickMolecule(idx, lastMol, lastSubject, lastCategory, lastTopic) {
     var best = null;
     var bestAge = -1;
     for (var i = 0; i < DATA.molecules.length; i++) {
       var mol = DATA.molecules[i];
       var age = lastMol[mol.id] == null ? 9999 : idx - lastMol[mol.id];
       if (age < 60) continue;
+      if (topicRecent(lastTopic, mol.topic, idx, 7)) continue;
+      if (pinnedTopicSoon(mol.topic, idx)) continue;
       if (topicRecent(lastSubject, mol.subject || mol.id, idx, 21)) continue;
       if (pinnedSubjectsSoon([mol.subject || mol.id], idx)) continue;
       if (topicRecent(lastCategory, mol.category, idx, 10)) continue;
@@ -283,7 +290,7 @@
         triviaCursor: triviaCursor
       };
     }
-    var mol = pickMolecule(info.dayIndex, lastMol, lastSubject, lastCategory);
+    var mol = pickMolecule(info.dayIndex, lastMol, lastSubject, lastCategory, lastTopic);
     return {
       challenge: { format: "molecule", molecule: mol, label: FORMAT_LABEL.molecule },
       triviaCursor: triviaCursor
@@ -310,7 +317,8 @@
       }
       if (ch.format === "molecule") {
         lastMol[ch.molecule.id] = idx;
-        if (ch.molecule.subject || ch.molecule.id) lastSubject[ch.molecule.subject || ch.molecule.id] = idx;
+        if (ch.molecule.topic) lastTopic[ch.molecule.topic] = idx;
+        triviaSubjects(ch.molecule).forEach(function (subject) { lastSubject[subject] = idx; });
         if (ch.molecule.category) lastCategory[ch.molecule.category] = idx;
       }
     }
