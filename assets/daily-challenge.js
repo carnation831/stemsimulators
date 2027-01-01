@@ -19,7 +19,6 @@
     eventLine: document.getElementById("on-this-day-event"),
     stage: document.getElementById("challenge-stage"),
     result: document.getElementById("challenge-result"),
-    countdown: document.getElementById("countdown"),
     yesterday: document.getElementById("yesterday-answer"),
     streak: document.getElementById("stat-streak"),
     maxStreak: document.getElementById("stat-max"),
@@ -41,7 +40,6 @@
   renderHeader();
   renderStats();
   renderYesterday();
-  startCountdown();
   renderChallenge();
 
   function resolveDate() {
@@ -297,7 +295,25 @@
     };
   }
 
+  function challengeFromPlan(info) {
+    var slot = DATA.yearPlan && DATA.yearPlan[info.mmdd];
+    if (!slot) return null;
+    var pin = DATA.pinned[info.mmdd] || null;
+    if (slot.format === "trivia") {
+      var item = slot.pinned && pin ? pin.trivia : DATA.trivia[slot.index];
+      return { format: "trivia", trivia: item, pinned: slot.pinned ? pin : null, label: FORMAT_LABEL.trivia };
+    }
+    if (slot.format === "wordle") {
+      return { format: "wordle", word: slot.word, label: FORMAT_LABEL.wordle };
+    }
+    var mol = moleculeById(slot.id);
+    var kind = slot.format === "element" ? "element" : "molecule";
+    return { format: "molecule", molecule: mol, pinned: slot.pinned ? pin : null, label: FORMAT_LABEL[kind] };
+  }
+
   function challengeFor(info) {
+    var planned = challengeFromPlan(info);
+    if (planned) return planned;
     if (scheduleMemo[info.key]) return scheduleMemo[info.key];
     var lastTopic = {};
     var lastSubject = {};
@@ -504,18 +520,6 @@
     if (ch.format === "trivia") return ch.trivia.choices[ch.trivia.answer];
     if (ch.format === "wordle") return ch.word;
     return ch.molecule.name;
-  }
-
-  function startCountdown() {
-    function tick() {
-      var ms = msUntilEasternMidnight(new Date());
-      var h = Math.floor(ms / 3600000);
-      var m = Math.floor((ms % 3600000) / 60000);
-      var s = Math.floor((ms % 60000) / 1000);
-      els.countdown.textContent = pad(h) + ":" + pad(m) + ":" + pad(s);
-    }
-    tick();
-    setInterval(tick, 1000);
   }
 
   function renderChallenge() {
