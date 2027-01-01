@@ -8,7 +8,8 @@
   var FORMAT_LABEL = {
     trivia: "Chemistry Trivia",
     wordle: "Chemdle",
-    molecule: "Mystery Molecule"
+    molecule: "Mystery Molecule",
+    element: "Mystery Element"
   };
 
   var els = {
@@ -30,6 +31,7 @@
   };
 
   var previewMode = false;
+  var scheduleMemo = {};
   var today = resolveDate();
   var challenge = challengeFor(today);
   var store = loadStore();
@@ -148,35 +150,116 @@
     return Math.max(0, hi - now.getTime());
   }
 
-  function challengeFor(info) {
+  function infoFromIndex(idx) {
+    var utc = new Date(EPOCH + idx * 86400000);
+    return dateInfo(new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate()));
+  }
+
+  function topicRecent(last, topic, idx, windowDays) {
+    return topic && last[topic] != null && (idx - last[topic]) < windowDays;
+  }
+
+  function pinnedMoleculeNearby(id, idx) {
+    for (var d = 1; d <= 21; d++) {
+      var future = DATA.pinned[infoFromIndex(idx + d).mmdd];
+      if (future && future.moleculeId === id) return true;
+    }
+    return false;
+  }
+
+  function pickTrivia(idx, lastTopic, cursor) {
+    var n = DATA.trivia.length;
+    for (var step = 0; step < n; step++) {
+      var item = DATA.trivia[(cursor + step) % n];
+      if (!topicRecent(lastTopic, item.topic, idx, 21)) return { item: item, cursor: (cursor + step + 1) % n };
+    }
+    var fallback = DATA.trivia[cursor % n];
+    return { item: fallback, cursor: (cursor + 1) % n };
+  }
+
+  function pickMolecule(idx, lastMol, lastTopic) {
+    var best = null;
+    var bestAge = -1;
+    for (var i = 0; i < DATA.molecules.length; i++) {
+      var mol = DATA.molecules[i];
+      var age = lastMol[mol.id] == null ? 9999 : idx - lastMol[mol.id];
+      if (age < 60) continue;
+      if (topicRecent(lastTopic, mol.topic || mol.id, idx, 21)) continue;
+      if (pinnedMoleculeNearby(mol.id, idx)) continue;
+      if (age > bestAge) {
+        best = mol;
+        bestAge = age;
+      }
+    }
+    return best || DATA.molecules[positiveMod(idx, DATA.molecules.length)];
+  }
+
+  function buildChallenge(info, lastTopic, lastMol, triviaCursor) {
     var pin = DATA.pinned[info.mmdd];
-    if (pin) {
-      var mol = moleculeById(pin.moleculeId);
+    if (pin && pin.format === "trivia") {
       return {
-        format: "molecule",
-        pinned: pin,
-        molecule: mol,
-        label: FORMAT_LABEL.molecule
+        challenge: { format: "trivia", trivia: pin.trivia, pinned: pin, label: FORMAT_LABEL.trivia },
+        triviaCursor: triviaCursor
+      };
+    }
+    if (pin && (pin.format === "molecule" || pin.format === "element")) {
+      var pinnedMol = moleculeById(pin.moleculeId);
+      var kind = pin.format === "element" ? "element" : "molecule";
+      return {
+        challenge: { format: "molecule", pinned: pin, molecule: pinnedMol, label: FORMAT_LABEL[kind] },
+        triviaCursor: triviaCursor
       };
     }
     var format = FORMATS[((info.dayIndex % 3) + 3) % 3];
     if (format === "trivia") {
-      var tIndex = positiveMod(info.dayIndex, DATA.trivia.length);
-      return { format: format, trivia: DATA.trivia[tIndex], label: FORMAT_LABEL.trivia };
+      var picked = pickTrivia(info.dayIndex, lastTopic, triviaCursor);
+      return {
+        challenge: { format: "trivia", trivia: picked.item, label: FORMAT_LABEL.trivia },
+        triviaCursor: picked.cursor
+      };
     }
     if (format === "wordle") {
       var wIndex = positiveMod(info.dayIndex, DATA.words.length);
-      return { format: format, word: DATA.words[wIndex], label: FORMAT_LABEL.wordle };
+      return {
+        challenge: { format: "wordle", word: DATA.words[wIndex], label: FORMAT_LABEL.wordle },
+        triviaCursor: triviaCursor
+      };
     }
-    var mIndex = positiveMod(info.dayIndex, DATA.molecules.length);
-    return { format: format, molecule: DATA.molecules[mIndex], label: FORMAT_LABEL.molecule };
+    var mol = pickMolecule(info.dayIndex, lastMol, lastTopic);
+    return {
+      challenge: { format: "molecule", molecule: mol, label: FORMAT_LABEL.molecule },
+      triviaCursor: triviaCursor
+    };
+  }
+
+  function challengeFor(info) {
+    if (scheduleMemo[info.key]) return scheduleMemo[info.key];
+    var lastTopic = {};
+    var lastMol = {};
+    var triviaCursor = 0;
+    var end = Math.max(info.dayIndex, 0);
+    for (var idx = 0; idx <= end; idx++) {
+      var day = infoFromIndex(idx);
+      var built = buildChallenge(day, lastTopic, lastMol, triviaCursor);
+      triviaCursor = built.triviaCursor;
+      var ch = built.challenge;
+      scheduleMemo[day.key] = ch;
+      var topic = ch.format === "trivia" ? (ch.trivia.topic || "") : (ch.format === "molecule" ? (ch.molecule.topic || ch.molecule.id) : "");
+      if (topic) lastTopic[topic] = idx;
+      if (ch.format === "molecule") lastMol[ch.molecule.id] = idx;
+    }
+    scheduleBuiltTo = end;
+    return scheduleMemo[info.key];
   }
 
   function positiveMod(n, m) { return ((n % m) + m) % m; }
 
   function moleculeById(id) {
-    for (var i = 0; i < DATA.molecules.length; i++) {
-      if (DATA.molecules[i].id === id) return DATA.molecules[i];
+    var banks = [DATA.molecules, DATA.elements || []];
+    for (var b = 0; b < banks.length; b++) {
+      for (var i = 0; i < banks[b].length; i++) {
+        if (banks[b][i].id === id) return banks[b][i];
+      }
     }
     return DATA.molecules[0];
   }
@@ -574,7 +657,8 @@
       dayState = { done: false, won: false, format: "molecule", hints: 1, guesses: [], wrong: [] };
     }
     var hints = Math.max(1, dayState.hints || 1);
-    var html = '<p class="prompt">Name the mystery molecule. Fewer hints means more stars.</p>';
+    var noun = (mol.kind === "element" || challenge.label === "Mystery Element") ? "element" : "molecule";
+    var html = '<p class="prompt">Name the mystery ' + noun + '. Fewer hints means more stars.</p>';
     html += '<ol class="hint-list">';
     for (var i = 0; i < hints; i++) {
       html += "<li>" + chemHtml(mol.hints[i]) + "</li>";
@@ -608,10 +692,11 @@
   }
 
   function fallbackChoices(mol) {
+    var bank = (mol.kind === "element" && DATA.elements && DATA.elements.length) ? DATA.elements : DATA.molecules;
     var names = [mol.name];
-    var start = positiveMod(today.dayIndex, DATA.molecules.length);
-    for (var i = 0; i < DATA.molecules.length && names.length < 4; i++) {
-      var other = DATA.molecules[(start + i) % DATA.molecules.length];
+    var start = positiveMod(today.dayIndex, bank.length);
+    for (var i = 0; i < bank.length && names.length < 4; i++) {
+      var other = bank[(start + i) % bank.length];
       if (other.id !== mol.id && names.indexOf(other.name) === -1) names.push(other.name);
     }
     return names.sort(function (a, b) {
@@ -701,7 +786,7 @@
     var stars = dayState.stars || 0;
     var grid = "";
     for (var i = 0; i < 5; i++) grid += i < stars ? "★" : "☆";
-    return "Daily Chemistry Challenge " + today.key + "\nMystery Molecule " + (won ? grid : "☆☆☆☆☆") + "\nHints " + (dayState.hints || 1) + "/5\n" + shareStreakLine();
+    return "Daily Chemistry Challenge " + today.key + "\n" + challenge.label + " " + (won ? grid : "☆☆☆☆☆") + "\nHints " + (dayState.hints || 1) + "/5\n" + shareStreakLine();
   }
 
   function shareStreakLine() {

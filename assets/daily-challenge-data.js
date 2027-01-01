@@ -10,18 +10,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Faraday"
       ],
       "answer": 0,
-      "explain": "The poet and statesman Goethe gave Runge coffee beans and encouraged the analysis. Runge isolated caffeine in 1819."
+      "explain": "The poet and statesman Goethe gave Runge coffee beans and encouraged the analysis. Runge isolated caffeine in 1819.",
+      "topic": "caffeine"
     },
     {
       "q": "Caffeine belongs to which chemical family?",
       "choices": [
         "Purine alkaloids",
         "Steroid hormones",
-        "Simple sugars",
-        "Noble gases"
+        "Terpene alcohols",
+        "Amino acids"
       ],
       "answer": 0,
-      "explain": "Caffeine is a methylxanthine, a purine alkaloid. Its formula is C8H10N4O2."
+      "explain": "Caffeine is a methylxanthine, a purine alkaloid. Its formula is C8H10N4O2.",
+      "topic": "caffeine"
     },
     {
       "q": "What is the approximate molar mass of caffeine?",
@@ -32,18 +34,20 @@ window.DAILY_CHALLENGE_DATA = {
         "46 g/mol"
       ],
       "answer": 0,
-      "explain": "Caffeine, C8H10N4O2, has a molar mass near 194 g/mol."
+      "explain": "Caffeine, C8H10N4O2, has a molar mass near 194 g/mol.",
+      "topic": "caffeine"
     },
     {
       "q": "Which metal has the highest melting point?",
       "choices": [
         "Tungsten",
         "Iron",
-        "Gold",
-        "Aluminum"
+        "Titanium",
+        "Platinum"
       ],
       "answer": 0,
-      "explain": "Tungsten melts near 3422 °C, the highest melting point of any metal."
+      "explain": "Tungsten melts near 3422 °C, the highest melting point of any metal.",
+      "topic": "tungsten"
     },
     {
       "q": "Which element is the only nonmetal that is liquid at room temperature?",
@@ -54,18 +58,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Gallium"
       ],
       "answer": 0,
-      "explain": "Bromine is a reddish-brown liquid nonmetal. Mercury is the metal that is liquid at room temperature."
+      "explain": "Bromine is a reddish-brown liquid nonmetal. Mercury is the metal that is liquid at room temperature.",
+      "topic": "bromine"
     },
     {
       "q": "Gallium is unusual because a sample can",
       "choices": [
         "Melt in a warm hand",
-        "Float on water as a gas",
-        "Glow like radium",
-        "Turn into diamond"
+        "Stay solid until red heat",
+        "Sublime at room temperature",
+        "Freeze only below -40 °C"
       ],
       "answer": 0,
-      "explain": "Gallium melts at about 30 °C, just above room temperature, so body heat can melt it."
+      "explain": "Gallium melts at about 30 °C, just above room temperature, so body heat can melt it.",
+      "topic": "melt-in-a-warm-hand"
     },
     {
       "q": "The symbol W for tungsten comes from which older name?",
@@ -76,7 +82,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Wurtzite"
       ],
       "answer": 0,
-      "explain": "Tungsten's symbol W comes from wolfram. The English name refers to a heavy stone."
+      "explain": "Tungsten's symbol W comes from wolfram. The English name refers to a heavy stone.",
+      "topic": "element-name"
     },
     {
       "q": "Why is sodium's symbol Na rather than So?",
@@ -87,7 +94,8 @@ window.DAILY_CHALLENGE_DATA = {
         "The letter S was already used"
       ],
       "answer": 0,
-      "explain": "Sodium's symbol Na comes from natrium, an old name related to natron."
+      "explain": "Sodium's symbol Na comes from natrium, an old name related to natron.",
+      "topic": "element-name"
     },
     {
       "q": "Potassium's symbol K comes from",
@@ -98,7 +106,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Kaolin"
       ],
       "answer": 0,
-      "explain": "Potassium's symbol K comes from kalium."
+      "explain": "Potassium's symbol K comes from kalium.",
+      "topic": "element-name"
     },
     {
       "q": "Gold's symbol Au comes from the Latin",
@@ -109,7 +118,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Aurora"
       ],
       "answer": 0,
-      "explain": "Aurum is Latin for gold. Argentum is silver."
+      "explain": "Aurum is Latin for gold. Argentum is silver.",
+      "topic": "element-name"
     },
     {
       "q": "Lead's symbol Pb comes from",
@@ -120,18 +130,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Plaster"
       ],
       "answer": 0,
-      "explain": "Plumbum is Latin for lead. The word plumbing shares that root."
+      "explain": "Plumbum is Latin for lead. The word plumbing shares that root.",
+      "topic": "element-name"
     },
     {
       "q": "Mercury's symbol Hg comes from hydrargyrum, meaning",
       "choices": [
         "Liquid silver",
         "Heavy gold",
-        "Hot iron",
-        "Hidden gas"
+        "White iron",
+        "Soft copper"
       ],
       "answer": 0,
-      "explain": "Hydrargyrum means liquid silver, a name for mercury."
+      "explain": "Hydrargyrum means liquid silver, a name for mercury.",
+      "topic": "mercury"
     },
     {
       "q": "The name hydrogen comes from Greek roots meaning",
@@ -142,7 +154,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Light-bearer"
       ],
       "answer": 0,
-      "explain": "Hydrogen means water-former, because burning hydrogen produces water."
+      "explain": "Hydrogen means water-former, because burning hydrogen produces water.",
+      "topic": "element-name"
     },
     {
       "q": "Lavoisier named oxygen from Greek roots meaning",
@@ -153,18 +166,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Fire-eater"
       ],
       "answer": 0,
-      "explain": "Oxygen means acid-former. Lavoisier thought oxygen was present in all acids, which later proved wrong."
+      "explain": "Oxygen means acid-former. Lavoisier thought oxygen was present in all acids, which later proved wrong.",
+      "topic": "element-name"
     },
     {
       "q": "Helium was first noticed in",
       "choices": [
         "The Sun's spectrum",
-        "A volcano on Earth",
+        "A volcanic gas on Earth",
         "Sea water",
-        "A diamond mine"
+        "A uranium mine, years later"
       ],
       "answer": 0,
-      "explain": "In 1868, helium's spectral line was seen in sunlight before the gas was isolated on Earth."
+      "explain": "In 1868, helium's spectral line was seen in sunlight before the gas was isolated on Earth.",
+      "topic": "the-sun-s-spectrum"
     },
     {
       "q": "The name helium comes from Helios, the Greek name for",
@@ -175,7 +190,8 @@ window.DAILY_CHALLENGE_DATA = {
         "The wind"
       ],
       "answer": 0,
-      "explain": "Helium was named for the Sun, where its spectrum was first recognized."
+      "explain": "Helium was named for the Sun, where its spectrum was first recognized.",
+      "topic": "the-sun"
     },
     {
       "q": "Argon's name comes from a Greek word meaning",
@@ -186,7 +202,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Rare earth"
       ],
       "answer": 0,
-      "explain": "Argon means inactive. It is a noble gas and rarely forms compounds."
+      "explain": "Argon means inactive. It is a noble gas and rarely forms compounds.",
+      "topic": "element-name"
     },
     {
       "q": "Neon lights glow because neon",
@@ -197,7 +214,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Is a liquid metal"
       ],
       "answer": 0,
-      "explain": "An electric discharge excites neon atoms, which emit the familiar red-orange light."
+      "explain": "An electric discharge excites neon atoms, which emit the familiar red-orange light.",
+      "topic": "emits-light-when-excited-by-electricity"
     },
     {
       "q": "Which noble gas was named from the Greek word for new?",
@@ -208,7 +226,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Radon"
       ],
       "answer": 0,
-      "explain": "Neon comes from neos, meaning new."
+      "explain": "Neon comes from neos, meaning new.",
+      "topic": "neon"
     },
     {
       "q": "Xenon's name comes from a Greek word meaning",
@@ -219,7 +238,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Green"
       ],
       "answer": 0,
-      "explain": "Xenon means stranger. It is a rare noble gas in air."
+      "explain": "Xenon means stranger. It is a rare noble gas in air.",
+      "topic": "element-name"
     },
     {
       "q": "Which element is named after Poland?",
@@ -230,7 +250,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Ruthenium"
       ],
       "answer": 0,
-      "explain": "Marie Curie named polonium after her homeland, Poland."
+      "explain": "Marie Curie named polonium after her homeland, Poland.",
+      "topic": "element-name"
     },
     {
       "q": "Radium's name refers to",
@@ -241,7 +262,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Radishes"
       ],
       "answer": 0,
-      "explain": "Radium was named for the rays it emits. Radius is Latin for ray."
+      "explain": "Radium was named for the rays it emits. Radius is Latin for ray.",
+      "topic": "rays"
     },
     {
       "q": "Marie Curie is the only person to win Nobel Prizes in",
@@ -252,7 +274,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Medicine and chemistry"
       ],
       "answer": 0,
-      "explain": "Curie shared the 1903 physics prize and won the 1911 chemistry prize."
+      "explain": "Curie shared the 1903 physics prize and won the 1911 chemistry prize.",
+      "topic": "nobel"
     },
     {
       "q": "Who was the first person to win two Nobel Prizes?",
@@ -263,7 +286,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Frederick Sanger"
       ],
       "answer": 0,
-      "explain": "Marie Curie won physics in 1903 and chemistry in 1911. Pauling later won chemistry and peace."
+      "explain": "Marie Curie won physics in 1903 and chemistry in 1911. Pauling later won chemistry and peace.",
+      "topic": "nobel"
     },
     {
       "q": "The first Nobel Prize in Chemistry, in 1901, went to",
@@ -274,18 +298,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Emil Fischer"
       ],
       "answer": 0,
-      "explain": "Van 't Hoff received the 1901 chemistry prize for chemical dynamics and osmotic pressure."
+      "explain": "Van 't Hoff received the 1901 chemistry prize for chemical dynamics and osmotic pressure.",
+      "topic": "nobel"
     },
     {
       "q": "Alfred Nobel's fortune, which funded the Nobel Prizes, came largely from",
       "choices": [
         "Dynamite and related explosives",
-        "Aspirin sales",
+        "Aspirin manufacturing",
         "Aluminum refining",
-        "Nylon stockings"
+        "Synthetic dyes"
       ],
       "answer": 0,
-      "explain": "Nobel patented dynamite and built an explosives business. His will created the prizes."
+      "explain": "Nobel patented dynamite and built an explosives business. His will created the prizes.",
+      "topic": "nobel"
     },
     {
       "q": "Dynamite was designed to make nitroglycerin",
@@ -296,7 +322,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Dissolve in water"
       ],
       "answer": 0,
-      "explain": "Nobel absorbed nitroglycerin into kieselguhr. The history matters; this is not a how-to."
+      "explain": "Nobel absorbed nitroglycerin into kieselguhr. The history matters; this is not a how-to.",
+      "topic": "safer-to-handle-by-absorbing-it-in-a-porous-soli"
     },
     {
       "q": "Who isolated morphine from opium in the early 1800s?",
@@ -307,7 +334,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Robert Boyle"
       ],
       "answer": 0,
-      "explain": "Sertürner isolated morphine and named it after Morpheus. It remains a hospital pain medicine."
+      "explain": "Sertürner isolated morphine and named it after Morpheus. It remains a hospital pain medicine.",
+      "topic": "friedrich-sert-rner"
     },
     {
       "q": "Quinine, a historical malaria treatment, comes from",
@@ -318,29 +346,32 @@ window.DAILY_CHALLENGE_DATA = {
         "Poppy seeds"
       ],
       "answer": 0,
-      "explain": "Quinine is an alkaloid from cinchona bark. Perkin found mauveine while trying to synthesize quinine."
+      "explain": "Quinine is an alkaloid from cinchona bark. Perkin found mauveine while trying to synthesize quinine.",
+      "topic": "cinchona-bark"
     },
     {
       "q": "Willow bark remedies are chemically related to",
       "choices": [
         "Salicylic acid",
+        "Acetaminophen",
         "Caffeine",
-        "Insulin",
-        "Nylon"
+        "Morphine"
       ],
       "answer": 0,
-      "explain": "Willow bark contains salicylates. Aspirin is acetylsalicylic acid, a derivative of salicylic acid."
+      "explain": "Willow bark contains salicylates. Aspirin is acetylsalicylic acid, a derivative of salicylic acid.",
+      "topic": "salicylic-acid"
     },
     {
       "q": "Bayer sold acetylsalicylic acid under the trade name",
       "choices": [
         "Aspirin",
-        "Nylon",
-        "Teflon",
-        "Vaseline"
+        "Phenacetin",
+        "Antipyrine",
+        "Salol"
       ],
       "answer": 0,
-      "explain": "Pure acetylsalicylic acid was prepared at Bayer in 1897 and sold as Aspirin from 1899."
+      "explain": "Pure acetylsalicylic acid was prepared at Bayer in 1897 and sold as Aspirin from 1899.",
+      "topic": "aspirin"
     },
     {
       "q": "Alexander Fleming noticed penicillin because a mold",
@@ -351,7 +382,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Produced chlorine gas"
       ],
       "answer": 0,
-      "explain": "In 1928 Fleming saw a clear zone around Penicillium on a Staphylococcus plate."
+      "explain": "In 1928 Fleming saw a clear zone around Penicillium on a Staphylococcus plate.",
+      "topic": "penicillin"
     },
     {
       "q": "Fleming shared the 1945 Nobel Prize with",
@@ -362,7 +394,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Curie and Becquerel"
       ],
       "answer": 0,
-      "explain": "Howard Florey and Ernst Chain helped turn penicillin into a usable medicine."
+      "explain": "Howard Florey and Ernst Chain helped turn penicillin into a usable medicine.",
+      "topic": "penicillin"
     },
     {
       "q": "The first clearly successful insulin treatment of a patient used a purified extract in",
@@ -373,7 +406,8 @@ window.DAILY_CHALLENGE_DATA = {
         "1869"
       ],
       "answer": 0,
-      "explain": "A purified extract given on January 23, 1922, produced a clear improvement in Leonard Thompson."
+      "explain": "A purified extract given on January 23, 1922, produced a clear improvement in Leonard Thompson.",
+      "topic": "insulin"
     },
     {
       "q": "Insulin was first isolated in a useful extract in",
@@ -384,18 +418,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Tokyo"
       ],
       "answer": 0,
-      "explain": "Banting and Best worked in Toronto. Collip helped purify the extract."
+      "explain": "Banting and Best worked in Toronto. Collip helped purify the extract.",
+      "topic": "insulin"
     },
     {
       "q": "Scurvy on long voyages was linked to a lack of",
       "choices": [
         "Vitamin C",
-        "Table salt",
-        "Iron filings",
-        "Vitamin D only"
+        "Vitamin A",
+        "Vitamin D",
+        "Vitamin B12"
       ],
       "answer": 0,
-      "explain": "Vitamin C, ascorbic acid, prevents scurvy. Citrus fruit was a famous historical source."
+      "explain": "Vitamin C, ascorbic acid, prevents scurvy. Citrus fruit was a famous historical source.",
+      "topic": "vitamin"
     },
     {
       "q": "Who crystallized citric acid from lemon juice in 1784?",
@@ -406,7 +442,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Amedeo Avogadro"
       ],
       "answer": 0,
-      "explain": "Scheele isolated citric acid from lemon juice. He also worked on oxygen, chlorine, and other substances."
+      "explain": "Scheele isolated citric acid from lemon juice. He also worked on oxygen, chlorine, and other substances.",
+      "topic": "carl-wilhelm-scheele"
     },
     {
       "q": "The green color of many leaves comes from chlorophyll, which contains",
@@ -417,7 +454,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Zinc"
       ],
       "answer": 0,
-      "explain": "Chlorophyll has a magnesium ion at its center. Hemoglobin, by contrast, contains iron."
+      "explain": "Chlorophyll has a magnesium ion at its center. Hemoglobin, by contrast, contains iron.",
+      "topic": "magnesium"
     },
     {
       "q": "Hemoglobin carries oxygen using",
@@ -428,18 +466,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Iodine"
       ],
       "answer": 0,
-      "explain": "Each heme group in hemoglobin contains iron that can bind oxygen."
+      "explain": "Each heme group in hemoglobin contains iron that can bind oxygen.",
+      "topic": "iron"
     },
     {
       "q": "Carbon monoxide is dangerous partly because it",
       "choices": [
         "Binds hemoglobin more strongly than oxygen does",
-        "Turns blood into salt water",
-        "Removes all nitrogen from air",
-        "Freezes red blood cells"
+        "Dissolves red blood cells",
+        "Removes nitrogen from air",
+        "Freezes plasma"
       ],
       "answer": 0,
-      "explain": "Carbon monoxide binds tightly to hemoglobin and blocks oxygen transport."
+      "explain": "Carbon monoxide binds tightly to hemoglobin and blocks oxygen transport.",
+      "topic": "binds-hemoglobin-more-strongly-than-oxygen-does"
     },
     {
       "q": "Iodized salt was introduced mainly to help prevent",
@@ -450,7 +490,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Tooth decay only"
       ],
       "answer": 0,
-      "explain": "Adding iodide to salt helped reduce iodine-deficiency goiter in many regions."
+      "explain": "Adding iodide to salt helped reduce iodine-deficiency goiter in many regions.",
+      "topic": "iodine-deficiency-goiter"
     },
     {
       "q": "Fluoride is added to many toothpastes because it",
@@ -461,7 +502,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Turns enamel into metal"
       ],
       "answer": 0,
-      "explain": "Fluoride helps enamel resist acid attack. It is used in small, regulated amounts."
+      "explain": "Fluoride helps enamel resist acid attack. It is used in small, regulated amounts.",
+      "topic": "water-treatment"
     },
     {
       "q": "The sharp smell of rain on dry earth is often called",
@@ -472,7 +514,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Menthol"
       ],
       "answer": 0,
-      "explain": "Petrichor is the earthy smell after rain, linked to plant oils and soil compounds such as geosmin."
+      "explain": "Petrichor is the earthy smell after rain, linked to plant oils and soil compounds such as geosmin.",
+      "topic": "petrichor"
     },
     {
       "q": "Chili peppers taste hot mainly because of",
@@ -483,7 +526,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Caffeine"
       ],
       "answer": 0,
-      "explain": "Capsaicin activates heat and pain receptors. It is not the same as the cooling compound menthol."
+      "explain": "Capsaicin activates heat and pain receptors. It is not the same as the cooling compound menthol.",
+      "topic": "spice"
     },
     {
       "q": "Menthol feels cool because it",
@@ -494,7 +538,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Removes all nerves"
       ],
       "answer": 0,
-      "explain": "Menthol triggers cold-sensitive receptors, so the skin feels cool even when temperature barely changes."
+      "explain": "Menthol triggers cold-sensitive receptors, so the skin feels cool even when temperature barely changes.",
+      "topic": "spice"
     },
     {
       "q": "Vanilla's main aroma compound is",
@@ -505,7 +550,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Caffeine"
       ],
       "answer": 0,
-      "explain": "Vanillin is the principal flavor compound of vanilla, though real vanilla contains many other aromas."
+      "explain": "Vanillin is the principal flavor compound of vanilla, though real vanilla contains many other aromas.",
+      "topic": "spice"
     },
     {
       "q": "The Statue of Liberty is green because its copper skin",
@@ -516,7 +562,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Is made of oxidized iron"
       ],
       "answer": 0,
-      "explain": "Copper weathers to a green patina. The statue's skin is copper, not iron."
+      "explain": "Copper weathers to a green patina. The statue's skin is copper, not iron.",
+      "topic": "formed-a-patina-of-copper-compounds"
     },
     {
       "q": "Diamond and graphite are both made of",
@@ -527,29 +574,32 @@ window.DAILY_CHALLENGE_DATA = {
         "Sulfur"
       ],
       "answer": 0,
-      "explain": "They are allotropes of carbon. Diamond is a 3D network; graphite is stacked sheets."
+      "explain": "They are allotropes of carbon. Diamond is a 3D network; graphite is stacked sheets.",
+      "topic": "carbon"
     },
     {
       "q": "Graphene is",
       "choices": [
         "A single sheet of carbon atoms",
-        "A type of salt",
-        "Liquid helium",
-        "A noble gas"
+        "A crystal of sodium chloride",
+        "A chain of silicon atoms",
+        "A cage of nitrogen atoms"
       ],
       "answer": 0,
-      "explain": "Graphene is one atom thick. Geim and Novoselov shared the 2010 physics Nobel for graphene work."
+      "explain": "Graphene is one atom thick. Geim and Novoselov shared the 2010 physics Nobel for graphene work.",
+      "topic": "a-single-sheet-of-carbon-atoms"
     },
     {
       "q": "Buckminsterfullerene is a carbon molecule shaped like",
       "choices": [
         "A soccer ball",
-        "A cube of salt",
-        "A straight chain only",
-        "A spiral staircase"
+        "A flat sheet",
+        "A straight chain",
+        "A double helix"
       ],
       "answer": 0,
-      "explain": "C60 is a cage of 60 carbon atoms. Curl, Kroto, and Smalley won the 1996 chemistry Nobel."
+      "explain": "C60 is a cage of 60 carbon atoms. Curl, Kroto, and Smalley won the 1996 chemistry Nobel.",
+      "topic": "a-soccer-ball"
     },
     {
       "q": "Who invented Kevlar?",
@@ -560,18 +610,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Lise Meitner"
       ],
       "answer": 0,
-      "explain": "Kwolek prepared the cloudy polymer solution at DuPont in 1965 that led to Kevlar."
+      "explain": "Kwolek prepared the cloudy polymer solution at DuPont in 1965 that led to Kevlar.",
+      "topic": "polymer"
     },
     {
       "q": "Teflon was discovered when a cylinder of gas",
       "choices": [
         "Would not empty, and a white powder was found inside",
-        "Exploded into diamond",
-        "Turned into nylon",
-        "Froze into dry ice"
+        "Exploded and left graphite",
+        "Condensed into a liquid refrigerant",
+        "Escaped and left the cylinder empty"
       ],
       "answer": 0,
-      "explain": "In 1938 Roy Plunkett found that tetrafluoroethylene had polymerized into PTFE, later called Teflon."
+      "explain": "In 1938 Roy Plunkett found that tetrafluoroethylene had polymerized into PTFE, later called Teflon.",
+      "topic": "polymer"
     },
     {
       "q": "Nylon 6,6 was first prepared at DuPont in",
@@ -582,7 +634,8 @@ window.DAILY_CHALLENGE_DATA = {
         "1953"
       ],
       "answer": 0,
-      "explain": "On February 28, 1935, the Carothers group prepared nylon 6,6."
+      "explain": "On February 28, 1935, the Carothers group prepared nylon 6,6.",
+      "topic": "polymer"
     },
     {
       "q": "Polyethylene, the common plastic in many bags, was found at ICI in",
@@ -593,7 +646,8 @@ window.DAILY_CHALLENGE_DATA = {
         "2004"
       ],
       "answer": 0,
-      "explain": "Gibson and Fawcett found a waxy solid in 1933. A trace of oxygen helped start the polymerization."
+      "explain": "Gibson and Fawcett found a waxy solid in 1933. A trace of oxygen helped start the polymerization.",
+      "topic": "polymer"
     },
     {
       "q": "Bakelite, an early synthetic plastic, was developed by",
@@ -604,40 +658,44 @@ window.DAILY_CHALLENGE_DATA = {
         "Robert Bunsen"
       ],
       "answer": 0,
-      "explain": "Baekeland's phenol-formaldehyde resin became Bakelite. A key U.S. patent was granted in 1909."
+      "explain": "Baekeland's phenol-formaldehyde resin became Bakelite. A key U.S. patent was granted in 1909.",
+      "topic": "polymer"
     },
     {
       "q": "Goodyear's key rubber discovery was that heating rubber with sulfur",
       "choices": [
         "Made it more stable and elastic",
         "Turned it into glass",
-        "Made it edible",
-        "Removed all carbon"
+        "Made it water-soluble",
+        "Removed all of its sulfur later"
       ],
       "answer": 0,
-      "explain": "Vulcanization with sulfur made rubber less sticky in heat and less brittle in cold."
+      "explain": "Vulcanization with sulfur made rubber less sticky in heat and less brittle in cold.",
+      "topic": "polymer"
     },
     {
       "q": "Silly Putty began as",
       "choices": [
         "An accidental silicone material from wartime rubber research",
-        "A failed batch of nylon",
-        "Dried milk protein",
-        "Powdered glass"
+        "A failed batch of synthetic rubber",
+        "Dried casein plastic",
+        "A cellulose acetate film"
       ],
       "answer": 0,
-      "explain": "A silicone bounce material from substitute-rubber research later became the toy Silly Putty."
+      "explain": "A silicone bounce material from substitute-rubber research later became the toy Silly Putty.",
+      "topic": "polymer"
     },
     {
       "q": "Dry ice is useful for shipping frozen food because it",
       "choices": [
         "Sublimes and does not leave a puddle",
-        "Melts into a salty liquid",
-        "Turns into helium",
-        "Becomes metallic sodium"
+        "Melts into liquid carbon dioxide",
+        "Turns into water ice",
+        "Evaporates only above 100 °C"
       ],
       "answer": 0,
-      "explain": "Dry ice is solid carbon dioxide. At ordinary pressure it changes from solid to gas without becoming a liquid."
+      "explain": "Dry ice is solid carbon dioxide. At ordinary pressure it changes from solid to gas without becoming a liquid.",
+      "topic": "sublimes-and-does-not-leave-a-puddle"
     },
     {
       "q": "A helium balloon rises because helium is",
@@ -648,18 +706,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Magnetic"
       ],
       "answer": 0,
-      "explain": "Helium is much less dense than air. It is also nonflammable, unlike hydrogen."
+      "explain": "Helium is much less dense than air. It is also nonflammable, unlike hydrogen.",
+      "topic": "less-dense-than-air"
     },
     {
       "q": "The Hindenburg airship used which flammable gas?",
       "choices": [
         "Hydrogen",
         "Helium",
-        "Nitrogen",
-        "Argon"
+        "Oxygen",
+        "Carbon"
       ],
       "answer": 0,
-      "explain": "The Hindenburg used hydrogen. Helium is nonflammable but was not available to Germany in the same way."
+      "explain": "The Hindenburg used hydrogen. Helium is nonflammable but was not available to Germany in the same way.",
+      "topic": "hydrogen"
     },
     {
       "q": "Sodium street lamps glow",
@@ -670,7 +730,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Purple"
       ],
       "answer": 0,
-      "explain": "Excited sodium atoms emit a strong yellow light, the same yellow seen in a sodium flame test."
+      "explain": "Excited sodium atoms emit a strong yellow light, the same yellow seen in a sodium flame test.",
+      "topic": "yellow"
     },
     {
       "q": "A flame test for potassium is often",
@@ -681,7 +742,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Blue-green"
       ],
       "answer": 0,
-      "explain": "Potassium gives a lilac flame. Sodium's strong yellow can mask it, so cobalt glass is sometimes used."
+      "explain": "Potassium gives a lilac flame. Sodium's strong yellow can mask it, so cobalt glass is sometimes used.",
+      "topic": "lilac"
     },
     {
       "q": "Copper compounds often color a flame",
@@ -692,18 +754,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Crimson"
       ],
       "answer": 0,
-      "explain": "Many copper salts give a blue-green flame test."
+      "explain": "Many copper salts give a blue-green flame test.",
+      "topic": "blue-green"
     },
     {
       "q": "Litmus, a classic acid-base indicator, comes from",
       "choices": [
         "Lichens",
-        "Coal tar only",
+        "Coal tar",
         "Sea salt",
         "Iron ore"
       ],
       "answer": 0,
-      "explain": "Litmus is extracted from lichens. It is red in acid and blue in base."
+      "explain": "Litmus is extracted from lichens. It is red in acid and blue in base.",
+      "topic": "lichens"
     },
     {
       "q": "Phenolphthalein is colorless in acid and",
@@ -714,7 +778,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Yellow in every solution"
       ],
       "answer": 0,
-      "explain": "Phenolphthalein turns pink in basic solution and is colorless in acid."
+      "explain": "Phenolphthalein turns pink in basic solution and is colorless in acid.",
+      "topic": "pink-in-base"
     },
     {
       "q": "The pH scale was introduced by",
@@ -725,7 +790,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Amadeo Avogadro"
       ],
       "answer": 0,
-      "explain": "Sorensen proposed pH in 1909 while working at the Carlsberg Laboratory."
+      "explain": "Sorensen proposed pH in 1909 while working at the Carlsberg Laboratory.",
+      "topic": "s-p-l-sorensen"
     },
     {
       "q": "A pH of 3 is how many times more acidic, in hydrogen-ion terms, than a pH of 5?",
@@ -736,73 +802,80 @@ window.DAILY_CHALLENGE_DATA = {
         "15"
       ],
       "answer": 0,
-      "explain": "Each pH unit is a factor of 10. From 5 to 3 is two steps, so 100 times."
+      "explain": "Each pH unit is a factor of 10. From 5 to 3 is two steps, so 100 times.",
+      "topic": "100"
     },
     {
       "q": "Hard water leaves scale because it contains",
       "choices": [
         "Calcium and magnesium ions",
-        "Only pure H2O",
-        "Dissolved gold",
-        "Helium bubbles"
+        "Sodium and potassium ions only",
+        "Dissolved oxygen only",
+        "Chloride ions only"
       ],
       "answer": 0,
-      "explain": "Calcium and magnesium ions form insoluble deposits. Softeners swap those ions for sodium or potassium."
+      "explain": "Calcium and magnesium ions form insoluble deposits. Softeners swap those ions for sodium or potassium.",
+      "topic": "water-treatment"
     },
     {
       "q": "Soap cleans partly because one end of the molecule",
       "choices": [
         "Mixes with water and the other mixes with oil",
-        "Is pure metal",
-        "Is a noble gas",
-        "Is solid carbon only"
+        "Is a pure metal",
+        "Is a noble-gas atom",
+        "Is solid carbon"
       ],
       "answer": 0,
-      "explain": "Soap ions have a water-loving end and an oil-loving tail, so they can lift grease into water."
+      "explain": "Soap ions have a water-loving end and an oil-loving tail, so they can lift grease into water.",
+      "topic": "mixes-with-water-and-the-other-mixes-with-oil"
     },
     {
       "q": "The Solvay process is an industrial route to",
       "choices": [
         "Sodium carbonate",
-        "Aspirin",
-        "Nylon",
-        "Insulin"
+        "Sodium bicarbonate",
+        "Sodium hydroxide",
+        "Calcium carbonate"
       ],
       "answer": 0,
-      "explain": "The Solvay process makes sodium carbonate, also called soda ash, from salt, limestone, and ammonia."
+      "explain": "The Solvay process makes sodium carbonate, also called soda ash, from salt, limestone, and ammonia.",
+      "topic": "sodium-carbonate"
     },
     {
       "q": "The Haber-Bosch process makes",
       "choices": [
         "Ammonia",
-        "Aspirin",
-        "Glass",
-        "Soap"
+        "Nitric acid",
+        "Urea only",
+        "Ammonium chloride only"
       ],
       "answer": 0,
-      "explain": "Haber and Bosch developed industrial ammonia from nitrogen and hydrogen. Ammonia is a key fertilizer ingredient."
+      "explain": "Haber and Bosch developed industrial ammonia from nitrogen and hydrogen. Ammonia is a key fertilizer ingredient.",
+      "topic": "ammonia"
     },
     {
       "q": "Fritz Haber received the 1918 Nobel Prize in Chemistry for",
       "choices": [
         "Ammonia synthesis",
-        "Discovering penicillin",
-        "Inventing nylon",
-        "Finding the neutron"
+        "Sulfuric acid manufacture",
+        "Nitric acid production",
+        "Chlor-alkali electrolysis"
       ],
       "answer": 0,
-      "explain": "Haber was recognized for ammonia synthesis from nitrogen and hydrogen. Carl Bosch later shared the 1931 prize for high-pressure methods."
+      "explain": "Haber was recognized for ammonia synthesis from nitrogen and hydrogen. Carl Bosch later shared the 1931 prize for high-pressure methods.",
+      "topic": "nobel"
     },
     {
       "q": "Mendeleev left gaps in his 1869 table and predicted an element he called",
       "choices": [
         "Eka-aluminum",
-        "Oxygen",
-        "Gold",
-        "Helium"
+        "Eka-silicon",
+        "Eka-boron",
+        "Dvi-manganese"
       ],
       "answer": 0,
-      "explain": "Eka-aluminum was later discovered and named gallium. The match supported the periodic table."
+      "explain": "Eka-aluminum was later discovered and named gallium. The match supported the periodic table.",
+      "topic": "eka-aluminum"
     },
     {
       "q": "Gallium was discovered in 1875 by",
@@ -813,7 +886,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Niels Bohr"
       ],
       "answer": 0,
-      "explain": "Boisbaudran discovered gallium. Its properties closely matched Mendeleev's prediction."
+      "explain": "Boisbaudran discovered gallium. Its properties closely matched Mendeleev's prediction.",
+      "topic": "paul-emile-lecoq-de-boisbaudran"
     },
     {
       "q": "Dmitri Mendeleev published his famous periodic table in",
@@ -824,7 +898,8 @@ window.DAILY_CHALLENGE_DATA = {
         "1953"
       ],
       "answer": 0,
-      "explain": "Mendeleev's 1869 table arranged elements by properties and left spaces for undiscovered elements."
+      "explain": "Mendeleev's 1869 table arranged elements by properties and left spaces for undiscovered elements.",
+      "topic": "1869"
     },
     {
       "q": "John Newlands' law of octaves was",
@@ -835,7 +910,8 @@ window.DAILY_CHALLENGE_DATA = {
         "A rule for naming ions"
       ],
       "answer": 0,
-      "explain": "Newlands noticed repeating properties every eighth element. Critics laughed, but the pattern pointed toward periodicity."
+      "explain": "Newlands noticed repeating properties every eighth element. Critics laughed, but the pattern pointed toward periodicity.",
+      "topic": "mocked-at-first-then-seen-as-an-early-periodic-p"
     },
     {
       "q": "Antoine Lavoisier helped establish that mass is",
@@ -846,7 +922,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Unrelated to weighing"
       ],
       "answer": 0,
-      "explain": "Lavoisier's careful weighing helped overturn phlogiston and establish conservation of mass."
+      "explain": "Lavoisier's careful weighing helped overturn phlogiston and establish conservation of mass.",
+      "topic": "conserved-in-a-chemical-change"
     },
     {
       "q": "Phlogiston was an old theory that burning released",
@@ -857,51 +934,56 @@ window.DAILY_CHALLENGE_DATA = {
         "Neutrons"
       ],
       "answer": 0,
-      "explain": "Phlogiston was imagined as the substance released during burning. Lavoisier's oxygen chemistry replaced that idea."
+      "explain": "Phlogiston was imagined as the substance released during burning. Lavoisier's oxygen chemistry replaced that idea.",
+      "topic": "a-supposed-fire-substance"
     },
     {
       "q": "Joseph Priestley prepared oxygen in 1774 by heating",
       "choices": [
         "Mercuric oxide",
-        "Table salt",
-        "Limestone only",
-        "Diamond"
+        "Potassium nitrate",
+        "Lead carbonate",
+        "Manganese dioxide"
       ],
       "answer": 0,
-      "explain": "Priestley heated mercuric oxide and collected a gas that made flames burn brightly. He called it dephlogisticated air."
+      "explain": "Priestley heated mercuric oxide and collected a gas that made flames burn brightly. He called it dephlogisticated air.",
+      "topic": "mercuric-oxide"
     },
     {
       "q": "Carl Wilhelm Scheele isolated oxygen",
       "choices": [
         "Before Priestley published, but published later",
-        "In 1953",
-        "From nylon",
-        "Only on the Moon"
+        "After the discovery of argon",
+        "Only from liquid air",
+        "From decomposed ammonia"
       ],
       "answer": 0,
-      "explain": "Scheele prepared oxygen earlier, but his publication came after Priestley's. Both used the language of phlogiston."
+      "explain": "Scheele prepared oxygen earlier, but his publication came after Priestley's. Both used the language of phlogiston.",
+      "topic": "before-priestley-published-but-published-later"
     },
     {
       "q": "Henry Cavendish is known for experiments on",
       "choices": [
         "Hydrogen, which he called inflammable air",
-        "Nylon fibers",
-        "DNA crystals",
-        "Teflon powder"
+        "Oxygen, which he called fire air",
+        "Nitrogen, which he called mephitic air",
+        "Carbon dioxide, which he called fixed air"
       ],
       "answer": 0,
-      "explain": "Cavendish studied hydrogen and showed that burning it produced water."
+      "explain": "Cavendish studied hydrogen and showed that burning it produced water.",
+      "topic": "hydrogen-which-he-called-inflammable-air"
     },
     {
       "q": "Humphry Davy isolated potassium in 1807 using",
       "choices": [
         "Electrolysis",
-        "A magnet only",
+        "A magnet",
         "Boiling water",
-        "Sunlight on salt"
+        "Sunlight on dry salt"
       ],
       "answer": 0,
-      "explain": "Davy used a powerful battery to electrolyze potash and isolate potassium, then sodium."
+      "explain": "Davy used a powerful battery to electrolyze potash and isolate potassium, then sodium.",
+      "topic": "electrolysis"
     },
     {
       "q": "Michael Faraday isolated benzene in",
@@ -912,29 +994,32 @@ window.DAILY_CHALLENGE_DATA = {
         "1985"
       ],
       "answer": 0,
-      "explain": "Faraday isolated benzene from an oily residue of compressed oil gas and announced it in 1825."
+      "explain": "Faraday isolated benzene from an oily residue of compressed oil gas and announced it in 1825.",
+      "topic": "1825"
     },
     {
       "q": "Friedrich Wohler’s 1828 urea synthesis mattered because it showed",
       "choices": [
         "An organic compound could be made outside a living body",
-        "Urea is a noble gas",
-        "Kidneys are made of salt",
-        "Air is an element"
+        "Urea is an element",
+        "Kidneys contain no nitrogen",
+        "Air is a compound of urea"
       ],
       "answer": 0,
-      "explain": "Wohler made urea from ammonium cyanate. The result weakened the idea that only life could make organic compounds."
+      "explain": "Wohler made urea from ammonium cyanate. The result weakened the idea that only life could make organic compounds.",
+      "topic": "an-organic-compound-could-be-made-outside-a-livi"
     },
     {
       "q": "August Kekule proposed that benzene has",
       "choices": [
         "A ring structure",
-        "A cubic lattice of salt",
-        "No carbon atoms",
+        "A cubic salt lattice",
+        "A chain with no carbon",
         "A triple helix"
       ],
       "answer": 0,
-      "explain": "Kekule proposed a ring structure for benzene in 1865. The famous dream story is disputed, so the ring proposal is the solid fact."
+      "explain": "Kekule proposed a ring structure for benzene in 1865. The famous dream story is disputed, so the ring proposal is the solid fact.",
+      "topic": "a-ring-structure"
     },
     {
       "q": "Who announced evidence for the electron in 1897?",
@@ -945,7 +1030,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Niels Bohr"
       ],
       "answer": 0,
-      "explain": "Thomson showed cathode rays were streams of light negative particles, later called electrons."
+      "explain": "Thomson showed cathode rays were streams of light negative particles, later called electrons.",
+      "topic": "j-j-thomson"
     },
     {
       "q": "Rutherford’s gold-foil experiment supported",
@@ -956,7 +1042,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Electrons heavier than nuclei"
       ],
       "answer": 0,
-      "explain": "Most alpha particles passed through foil, but some bounced back, pointing to a tiny dense nucleus."
+      "explain": "Most alpha particles passed through foil, but some bounced back, pointing to a tiny dense nucleus.",
+      "topic": "a-small-dense-atomic-nucleus"
     },
     {
       "q": "James Chadwick’s 1932 discovery filled a gap in the nucleus:",
@@ -967,7 +1054,8 @@ window.DAILY_CHALLENGE_DATA = {
         "The neutrino only"
       ],
       "answer": 0,
-      "explain": "Chadwick showed that beryllium radiation included a neutral particle with about the mass of a proton."
+      "explain": "Chadwick showed that beryllium radiation included a neutral particle with about the mass of a proton.",
+      "topic": "the-neutron"
     },
     {
       "q": "Niels Bohr’s model placed electrons",
@@ -978,7 +1066,8 @@ window.DAILY_CHALLENGE_DATA = {
         "In a solid metal shell"
       ],
       "answer": 0,
-      "explain": "Bohr proposed that electrons occupy allowed orbits or energy levels."
+      "explain": "Bohr proposed that electrons occupy allowed orbits or energy levels.",
+      "topic": "in-specific-energy-levels"
     },
     {
       "q": "Robert Millikan measured",
@@ -989,7 +1078,8 @@ window.DAILY_CHALLENGE_DATA = {
         "The pH of vinegar"
       ],
       "answer": 0,
-      "explain": "Millikan’s oil-drop experiment measured the electron’s charge."
+      "explain": "Millikan’s oil-drop experiment measured the electron’s charge.",
+      "topic": "the-charge-of-the-electron"
     },
     {
       "q": "Henri Becquerel discovered radioactivity when uranium salts",
@@ -1000,7 +1090,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Released pure oxygen"
       ],
       "answer": 0,
-      "explain": "In 1896 Becquerel found uranium salts exposed plates without sunlight."
+      "explain": "In 1896 Becquerel found uranium salts exposed plates without sunlight.",
+      "topic": "nuclear"
     },
     {
       "q": "The Curies announced polonium in",
@@ -1011,7 +1102,8 @@ window.DAILY_CHALLENGE_DATA = {
         "1953"
       ],
       "answer": 0,
-      "explain": "Marie and Pierre Curie announced polonium in July 1898 and radium that December."
+      "explain": "Marie and Pierre Curie announced polonium in July 1898 and radium that December.",
+      "topic": "nuclear"
     },
     {
       "q": "Wilhelm Rontgen discovered X-rays in",
@@ -1022,7 +1114,8 @@ window.DAILY_CHALLENGE_DATA = {
         "1942"
       ],
       "answer": 0,
-      "explain": "Rontgen found X-rays in 1895 and soon imaged the bones of a hand."
+      "explain": "Rontgen found X-rays in 1895 and soon imaged the bones of a hand.",
+      "topic": "1895"
     },
     {
       "q": "The first Nobel Prize in Physics, in 1901, went to",
@@ -1033,7 +1126,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Niels Bohr"
       ],
       "answer": 0,
-      "explain": "Rontgen received the first physics Nobel for discovering X-rays."
+      "explain": "Rontgen received the first physics Nobel for discovering X-rays.",
+      "topic": "nobel"
     },
     {
       "q": "Who discovered the neutron?",
@@ -1044,7 +1138,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Marie Curie"
       ],
       "answer": 0,
-      "explain": "Chadwick published evidence for the neutron in 1932 and won the 1935 physics Nobel."
+      "explain": "Chadwick published evidence for the neutron in 1932 and won the 1935 physics Nobel.",
+      "topic": "james-chadwick"
     },
     {
       "q": "Ernest Rutherford received the 1908 Nobel Prize in",
@@ -1055,51 +1150,56 @@ window.DAILY_CHALLENGE_DATA = {
         "Medicine"
       ],
       "answer": 0,
-      "explain": "Rutherford’s Nobel was in chemistry, for work on radioactivity and elements."
+      "explain": "Rutherford’s Nobel was in chemistry, for work on radioactivity and elements.",
+      "topic": "nobel"
     },
     {
       "q": "Frederick Soddy’s Nobel-winning work helped establish the idea of",
       "choices": [
         "Isotopes",
-        "Nylon",
-        "Aspirin",
-        "Soap micelles"
+        "Allotropes only",
+        "Isomers only",
+        "Colloids"
       ],
       "answer": 0,
-      "explain": "Soddy received the 1921 chemistry prize. Isotopes are atoms of one element with different neutron counts."
+      "explain": "Soddy received the 1921 chemistry prize. Isotopes are atoms of one element with different neutron counts.",
+      "topic": "nobel"
     },
     {
       "q": "Francis Aston’s mass spectrograph helped chemists",
       "choices": [
         "Measure atomic masses and find isotopes",
-        "Weave nylon",
-        "Bake bread",
-        "Polish diamonds"
+        "Weave polymer fibers",
+        "Measure flame colors only",
+        "Separate blood proteins"
       ],
       "answer": 0,
-      "explain": "Aston won the 1922 chemistry prize for the mass spectrograph and isotope studies."
+      "explain": "Aston won the 1922 chemistry prize for the mass spectrograph and isotope studies.",
+      "topic": "measure-atomic-masses-and-find-isotopes"
     },
     {
       "q": "Harold Urey won the 1934 chemistry Nobel for discovering",
       "choices": [
         "Deuterium",
-        "Nylon",
-        "Penicillin",
-        "Graphene"
+        "Tritium only",
+        "Protium only",
+        "Helium-3"
       ],
       "answer": 0,
-      "explain": "Deuterium is hydrogen-2, a heavy isotope of hydrogen."
+      "explain": "Deuterium is hydrogen-2, a heavy isotope of hydrogen.",
+      "topic": "nobel"
     },
     {
       "q": "Irene and Frederic Joliot-Curie won the 1935 chemistry Nobel for",
       "choices": [
         "Artificial radioactivity",
-        "Inventing dynamite",
-        "Discovering helium",
-        "Making Bakelite"
+        "Natural uranium ores",
+        "The neutron itself",
+        "X-ray tubes"
       ],
       "answer": 0,
-      "explain": "They produced radioactive isotopes by nuclear reactions."
+      "explain": "They produced radioactive isotopes by nuclear reactions.",
+      "topic": "nobel"
     },
     {
       "q": "Linus Pauling won the 1954 chemistry Nobel for",
@@ -1110,51 +1210,56 @@ window.DAILY_CHALLENGE_DATA = {
         "Making Teflon"
       ],
       "answer": 0,
-      "explain": "Pauling’s bonding work included electronegativity and resonance ideas. He later won the Nobel Peace Prize."
+      "explain": "Pauling’s bonding work included electronegativity and resonance ideas. He later won the Nobel Peace Prize.",
+      "topic": "nobel"
     },
     {
       "q": "Dorothy Hodgkin used X-ray crystallography to solve structures including",
       "choices": [
         "Penicillin and vitamin B12",
-        "Only table salt",
-        "Air",
-        "Sound waves"
+        "Hemoglobin and myoglobin",
+        "DNA and RNA",
+        "Cholesterol and cortisone"
       ],
       "answer": 0,
-      "explain": "Hodgkin won the 1964 chemistry Nobel. She later also determined the structure of insulin."
+      "explain": "Hodgkin won the 1964 chemistry Nobel. She later also determined the structure of insulin.",
+      "topic": "vitamin"
     },
     {
       "q": "Max Perutz and John Kendrew won the 1962 chemistry Nobel for",
       "choices": [
         "Structures of hemoglobin and myoglobin",
-        "Inventing nylon",
-        "Finding helium",
-        "Making aspirin"
+        "The sequence of insulin",
+        "The double helix of DNA",
+        "The structure of vitamin C"
       ],
       "answer": 0,
-      "explain": "Their X-ray work revealed the shapes of these oxygen-related proteins."
+      "explain": "Their X-ray work revealed the shapes of these oxygen-related proteins.",
+      "topic": "nobel"
     },
     {
       "q": "Melvin Calvin won the 1961 chemistry Nobel for mapping",
       "choices": [
         "The path of carbon in photosynthesis",
-        "The recipe for soap",
-        "The colors of neon",
-        "The hardness of diamond"
+        "The path of nitrogen in fertilizer",
+        "The steps of fermentation",
+        "The breakdown of glucose in muscle"
       ],
       "answer": 0,
-      "explain": "Calvin traced how plants incorporate carbon dioxide into sugars."
+      "explain": "Calvin traced how plants incorporate carbon dioxide into sugars.",
+      "topic": "nobel"
     },
     {
       "q": "Willard Libby won the 1960 chemistry Nobel for",
       "choices": [
         "Radiocarbon dating",
-        "Inventing dynamite",
-        "Discovering oxygen",
-        "Making glass"
+        "Uranium-lead dating only",
+        "Tree-ring counting only",
+        "Potassium-argon dating only"
       ],
       "answer": 0,
-      "explain": "Carbon-14 dating uses the decay of carbon-14 to estimate the age of once-living material."
+      "explain": "Carbon-14 dating uses the decay of carbon-14 to estimate the age of once-living material.",
+      "topic": "nobel"
     },
     {
       "q": "Archer Martin and Richard Synge won the 1952 chemistry Nobel for",
@@ -1165,18 +1270,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Vulcanized rubber"
       ],
       "answer": 0,
-      "explain": "Chromatography separates mixtures. Martin and Synge developed partition chromatography."
+      "explain": "Chromatography separates mixtures. Martin and Synge developed partition chromatography.",
+      "topic": "nobel"
     },
     {
       "q": "Hermann Staudinger won the 1953 chemistry Nobel for showing that polymers are",
       "choices": [
         "Very large molecules",
-        "Tiny salt crystals",
-        "Noble gases",
-        "Mixtures of sand"
+        "Loose clusters of salt",
+        "Noble-gas mixtures",
+        "Colloidal sand"
       ],
       "answer": 0,
-      "explain": "Staudinger argued that polymers are macromolecules, not loose aggregates."
+      "explain": "Staudinger argued that polymers are macromolecules, not loose aggregates.",
+      "topic": "nobel"
     },
     {
       "q": "Karl Ziegler and Giulio Natta won the 1963 chemistry Nobel for",
@@ -1187,7 +1294,8 @@ window.DAILY_CHALLENGE_DATA = {
         "X-ray tubes"
       ],
       "answer": 0,
-      "explain": "Their catalysts made new kinds of polyethylene and polypropylene possible."
+      "explain": "Their catalysts made new kinds of polyethylene and polypropylene possible.",
+      "topic": "nobel"
     },
     {
       "q": "Paul Flory won the 1974 chemistry Nobel for",
@@ -1198,29 +1306,32 @@ window.DAILY_CHALLENGE_DATA = {
         "Neon signs"
       ],
       "answer": 0,
-      "explain": "Flory explained how long polymer chains behave in solution and in bulk."
+      "explain": "Flory explained how long polymer chains behave in solution and in bulk.",
+      "topic": "nobel"
     },
     {
       "q": "The 1996 chemistry Nobel went to the discoverers of",
       "choices": [
         "Fullerenes",
-        "Nylon",
-        "Aspirin",
-        "Urea"
+        "Zeolites",
+        "Silicones",
+        "Graphite electrodes"
       ],
       "answer": 0,
-      "explain": "Curl, Kroto, and Smalley shared the prize for fullerenes such as C60."
+      "explain": "Curl, Kroto, and Smalley shared the prize for fullerenes such as C60.",
+      "topic": "nobel"
     },
     {
       "q": "The 2000 chemistry Nobel recognized",
       "choices": [
         "Conducting polymers",
-        "The first periodic table",
-        "Dry ice",
-        "Table salt"
+        "Insulating ceramics",
+        "Liquid crystals only",
+        "Metallic glasses"
       ],
       "answer": 0,
-      "explain": "Heeger, MacDiarmid, and Shirakawa showed that some plastics can conduct electricity."
+      "explain": "Heeger, MacDiarmid, and Shirakawa showed that some plastics can conduct electricity.",
+      "topic": "nobel"
     },
     {
       "q": "The 2010 chemistry Nobel honored palladium-catalyzed",
@@ -1231,7 +1342,8 @@ window.DAILY_CHALLENGE_DATA = {
         "pH meters"
       ],
       "answer": 0,
-      "explain": "Heck, Negishi, and Suzuki developed coupling reactions widely used to build complex molecules."
+      "explain": "Heck, Negishi, and Suzuki developed coupling reactions widely used to build complex molecules.",
+      "topic": "nobel"
     },
     {
       "q": "The 2019 chemistry Nobel went to developers of",
@@ -1242,73 +1354,80 @@ window.DAILY_CHALLENGE_DATA = {
         "Lead paint"
       ],
       "answer": 0,
-      "explain": "Goodenough, Whittingham, and Yoshino were recognized for lithium-ion batteries."
+      "explain": "Goodenough, Whittingham, and Yoshino were recognized for lithium-ion batteries.",
+      "topic": "nobel"
     },
     {
       "q": "The 2020 chemistry Nobel recognized",
       "choices": [
         "CRISPR gene editing",
-        "The invention of glass",
-        "Baking soda",
-        "Neon lights"
+        "PCR only",
+        "Gel electrophoresis",
+        "Sanger sequencing"
       ],
       "answer": 0,
-      "explain": "Emmanuelle Charpentier and Jennifer Doudna shared the prize for CRISPR-Cas9 gene editing."
+      "explain": "Emmanuelle Charpentier and Jennifer Doudna shared the prize for CRISPR-Cas9 gene editing.",
+      "topic": "nobel"
     },
     {
       "q": "The 1995 chemistry Nobel honored work showing how",
       "choices": [
         "Nitrogen oxides and CFCs affect ozone",
-        "Soap removes grease",
-        "Salt melts ice",
-        "Glass is blown"
+        "Sulfur dioxide causes acid rain only",
+        "Methane is inert in air",
+        "Oxygen blocks all UV light"
       ],
       "answer": 0,
-      "explain": "Crutzen, Molina, and Rowland explained ozone chemistry, including the role of CFCs."
+      "explain": "Crutzen, Molina, and Rowland explained ozone chemistry, including the role of CFCs.",
+      "topic": "nobel"
     },
     {
       "q": "The Montreal Protocol is an international agreement to",
       "choices": [
         "Phase down ozone-depleting chemicals",
-        "Ban all nitrogen",
-        "Stop making glass",
-        "End the periodic table"
+        "Ban all nitrogen fertilizers",
+        "Stop glass manufacture",
+        "End pesticide use entirely"
       ],
       "answer": 0,
-      "explain": "The 1987 Montreal Protocol targeted CFCs and related ozone-depleting substances."
+      "explain": "The 1987 Montreal Protocol targeted CFCs and related ozone-depleting substances.",
+      "topic": "ozone"
     },
     {
       "q": "Rachel Carson’s Silent Spring drew attention to",
       "choices": [
         "Environmental harm from persistent pesticides",
-        "The taste of vanilla",
-        "How to blow glass",
-        "The color of gold"
+        "The nutritional value of carrots",
+        "The invention of glassblowing",
+        "The color of gold alloys"
       ],
       "answer": 0,
-      "explain": "Carson’s 1962 book helped launch modern environmental awareness of chemicals such as DDT."
+      "explain": "Carson’s 1962 book helped launch modern environmental awareness of chemicals such as DDT.",
+      "topic": "environmental-harm-from-persistent-pesticides"
     },
     {
       "q": "DDT is remembered both as an insecticide and as",
       "choices": [
         "A persistent pollutant",
-        "A noble gas",
-        "A vitamin",
-        "A type of steel"
+        "A short-lived soil nutrient",
+        "A biodegradable soap",
+        "A vitamin supplement"
       ],
       "answer": 0,
-      "explain": "DDT helped control insect-borne disease but persisted in food chains. Carson’s book focused public attention on that harm."
+      "explain": "DDT helped control insect-borne disease but persisted in food chains. Carson’s book focused public attention on that harm.",
+      "topic": "a-persistent-pollutant"
     },
     {
       "q": "Chlorofluorocarbons were once common in",
       "choices": [
         "Refrigerators and aerosol propellants",
-        "Only pencil lead",
-        "Only table salt",
-        "Only cotton cloth"
+        "Pencil leads",
+        "Table-salt mines",
+        "Cotton mills"
       ],
       "answer": 0,
-      "explain": "CFCs were used as refrigerants and propellants before their ozone harm was recognized."
+      "explain": "CFCs were used as refrigerants and propellants before their ozone harm was recognized.",
+      "topic": "refrigerators-and-aerosol-propellants"
     },
     {
       "q": "The ozone layer is important because it",
@@ -1319,18 +1438,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Is pure nitrogen"
       ],
       "answer": 0,
-      "explain": "Stratospheric ozone absorbs UV radiation that would otherwise damage living tissue."
+      "explain": "Stratospheric ozone absorbs UV radiation that would otherwise damage living tissue.",
+      "topic": "ozone"
     },
     {
       "q": "Ground-level ozone is",
       "choices": [
         "An air pollutant",
-        "The same as the protective ozone layer in every way",
-        "A noble gas",
-        "A metal"
+        "The same protective layer found in the stratosphere",
+        "A harmless component of clean air",
+        "A metal fume"
       ],
       "answer": 0,
-      "explain": "Ozone high in the stratosphere protects Earth. Ozone near the ground is a harmful pollutant."
+      "explain": "Ozone high in the stratosphere protects Earth. Ozone near the ground is a harmful pollutant.",
+      "topic": "ozone"
     },
     {
       "q": "Carbon dioxide is a greenhouse gas because it",
@@ -1341,51 +1462,56 @@ window.DAILY_CHALLENGE_DATA = {
         "Freezes at 100 °C"
       ],
       "answer": 0,
-      "explain": "CO2 lets sunlight in but absorbs outgoing infrared radiation, warming the lower atmosphere."
+      "explain": "CO2 lets sunlight in but absorbs outgoing infrared radiation, warming the lower atmosphere.",
+      "topic": "soda-foam"
     },
     {
       "q": "The Keeling Curve tracks",
       "choices": [
         "Rising atmospheric carbon dioxide",
-        "The price of gold",
-        "Ocean salt only",
-        "The number of Nobel prizes"
+        "Falling ocean salt",
+        "A steady oxygen decline only",
+        "The number of weather stations"
       ],
       "answer": 0,
-      "explain": "Charles David Keeling’s measurements at Mauna Loa showed CO2 rising over decades."
+      "explain": "Charles David Keeling’s measurements at Mauna Loa showed CO2 rising over decades.",
+      "topic": "soda-foam"
     },
     {
       "q": "Photosynthesis removes carbon dioxide and releases",
       "choices": [
         "Oxygen",
-        "Helium",
-        "Chlorine",
-        "Argon"
+        "Silicon",
+        "Iron",
+        "Aluminum"
       ],
       "answer": 0,
-      "explain": "Plants use CO2 and water, with light, to make sugars and release oxygen."
+      "explain": "Plants use CO2 and water, with light, to make sugars and release oxygen.",
+      "topic": "soda-foam"
     },
     {
       "q": "Yeast makes bread rise mainly by producing",
       "choices": [
         "Carbon dioxide",
-        "Helium",
-        "Chlorine",
-        "Ozone"
+        "Oxygen",
+        "Nitrogen",
+        "Hydrogen"
       ],
       "answer": 0,
-      "explain": "Fermentation releases CO2, which inflates the dough."
+      "explain": "Fermentation releases CO2, which inflates the dough.",
+      "topic": "soda-foam"
     },
     {
       "q": "Baking soda helps cakes rise when it",
       "choices": [
         "Releases carbon dioxide",
-        "Turns into helium",
-        "Becomes metallic sodium",
-        "Freezes the batter"
+        "Releases oxygen only",
+        "Releases hydrogen",
+        "Releases chlorine"
       ],
       "answer": 0,
-      "explain": "Sodium bicarbonate releases CO2 when heated or mixed with acid."
+      "explain": "Sodium bicarbonate releases CO2 when heated or mixed with acid.",
+      "topic": "soda-foam"
     },
     {
       "q": "Vinegar and baking soda fizz because they produce",
@@ -1396,7 +1522,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Chlorine"
       ],
       "answer": 0,
-      "explain": "The acid in vinegar reacts with bicarbonate and releases carbon dioxide."
+      "explain": "The acid in vinegar reacts with bicarbonate and releases carbon dioxide.",
+      "topic": "soda-foam"
     },
     {
       "q": "An iron nail rusts faster when it is",
@@ -1407,40 +1534,44 @@ window.DAILY_CHALLENGE_DATA = {
         "Stored in pure argon"
       ],
       "answer": 0,
-      "explain": "Rusting needs iron, water, and oxygen. Dry or oxygen-free storage slows it."
+      "explain": "Rusting needs iron, water, and oxygen. Dry or oxygen-free storage slows it.",
+      "topic": "wet-and-exposed-to-oxygen"
     },
     {
       "q": "Galvanizing protects iron by coating it with",
       "choices": [
         "Zinc",
-        "Gold leaf only",
-        "Table salt",
-        "Sulfur powder"
+        "Tin only",
+        "Copper only",
+        "Chromium paint only"
       ],
       "answer": 0,
-      "explain": "Zinc coatings protect steel. Zinc can also corrode preferentially and shield the iron."
+      "explain": "Zinc coatings protect steel. Zinc can also corrode preferentially and shield the iron.",
+      "topic": "zinc"
     },
     {
       "q": "Stainless steel resists rust largely because it contains",
       "choices": [
         "Chromium",
-        "Only pure iron",
-        "Helium",
-        "Sodium"
+        "Nickel only",
+        "Zinc only",
+        "Tin only"
       ],
       "answer": 0,
-      "explain": "Chromium forms a thin protective oxide layer on stainless steel."
+      "explain": "Chromium forms a thin protective oxide layer on stainless steel.",
+      "topic": "chromium"
     },
     {
       "q": "Aluminum resists further corrosion because",
       "choices": [
         "A thin oxide layer seals the surface",
         "It never reacts with oxygen",
-        "It is a noble gas",
-        "It is coated with salt"
+        "It is coated with salt",
+        "It is a noble metal"
       ],
       "answer": 0,
-      "explain": "Aluminum oxide forms quickly and protects the metal underneath."
+      "explain": "Aluminum oxide forms quickly and protects the metal underneath.",
+      "topic": "a-thin-oxide-layer-seals-the-surface"
     },
     {
       "q": "The Hall-Heroult process produces aluminum using",
@@ -1451,7 +1582,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Magnetism alone"
       ],
       "answer": 0,
-      "explain": "Aluminum oxide dissolved in molten cryolite is electrolyzed. Hall and Heroult developed the process independently in 1886."
+      "explain": "Aluminum oxide dissolved in molten cryolite is electrolyzed. Hall and Heroult developed the process independently in 1886.",
+      "topic": "electricity"
     },
     {
       "q": "Before the Hall-Heroult process, aluminum was",
@@ -1462,117 +1594,128 @@ window.DAILY_CHALLENGE_DATA = {
         "Used only as a gas"
       ],
       "answer": 0,
-      "explain": "Aluminum is abundant in Earth’s crust, but early extraction was costly. Napoleon III is said to have reserved aluminum utensils for honored guests."
+      "explain": "Aluminum is abundant in Earth’s crust, but early extraction was costly. Napoleon III is said to have reserved aluminum utensils for honored guests.",
+      "topic": "expensive-sometimes-treated-like-a-precious-meta"
     },
     {
       "q": "Cryolite is important in aluminum production because it",
       "choices": [
         "Dissolves alumina at a workable temperature",
-        "Is a flavoring",
-        "Is a noble gas",
-        "Is solid carbon dioxide"
+        "Acts as the anode metal",
+        "Supplies the oxygen gas",
+        "Cools the cell below freezing"
       ],
       "answer": 0,
-      "explain": "Molten cryolite dissolves aluminum oxide so it can be electrolyzed."
+      "explain": "Molten cryolite dissolves aluminum oxide so it can be electrolyzed.",
+      "topic": "dissolves-alumina-at-a-workable-temperature"
     },
     {
       "q": "Glass is made mostly from",
       "choices": [
         "Silica sand",
-        "Table salt",
-        "Pure gold",
-        "Nylon pellets"
+        "Limestone only",
+        "Gypsum only",
+        "Feldspar only"
       ],
       "answer": 0,
-      "explain": "Ordinary glass is mostly silicon dioxide, often with sodium and calcium compounds."
+      "explain": "Ordinary glass is mostly silicon dioxide, often with sodium and calcium compounds.",
+      "topic": "silica-sand"
     },
     {
       "q": "Fiber-optic cables carry light through",
       "choices": [
         "Very pure glass",
-        "Copper wire only",
-        "Wooden rods",
-        "Salt crystals"
+        "Copper wire",
+        "Drawn polymer fiber",
+        "Hollow steel tube"
       ],
       "answer": 0,
-      "explain": "Optical fibers are usually made of highly pure silica glass."
+      "explain": "Optical fibers are usually made of highly pure silica glass.",
+      "topic": "very-pure-glass"
     },
     {
       "q": "Sapphire watch crystals are often made of",
       "choices": [
         "Aluminum oxide",
-        "Table salt",
-        "Solid helium",
-        "Nylon"
+        "Silicon dioxide",
+        "Magnesium oxide",
+        "Titanium metal"
       ],
       "answer": 0,
-      "explain": "Synthetic sapphire is crystalline aluminum oxide, hard and scratch-resistant."
+      "explain": "Synthetic sapphire is crystalline aluminum oxide, hard and scratch-resistant.",
+      "topic": "aluminum-oxide"
     },
     {
       "q": "Most sand on many beaches is rich in quartz, which is chemically",
       "choices": [
         "Silicon dioxide",
         "Sodium chloride",
-        "Solid helium",
-        "Nylon"
+        "Calcium carbonate",
+        "Iron oxide"
       ],
       "answer": 0,
-      "explain": "Quartz is SiO2. It is hard, common, and the main ingredient of many sands."
+      "explain": "Quartz is SiO2. It is hard, common, and the main ingredient of many sands.",
+      "topic": "silicon-dioxide"
     },
     {
       "q": "Acid rain slowly dissolves marble statues because marble is mostly",
       "choices": [
         "Calcium carbonate",
-        "Pure gold",
-        "Solid helium",
-        "Nylon"
+        "Silica",
+        "Calcium phosphate",
+        "Chitin only"
       ],
       "answer": 0,
-      "explain": "Marble, limestone, and chalk are mostly calcium carbonate, which reacts with acids."
+      "explain": "Marble, limestone, and chalk are mostly calcium carbonate, which reacts with acids.",
+      "topic": "calcium-carbonate"
     },
     {
       "q": "Acid rain can damage marble statues because marble",
       "choices": [
         "Reacts with acid and releases carbon dioxide",
-        "Is pure gold",
         "Melts in rain",
-        "Is a noble gas"
+        "Dissolves only in oil",
+        "Turns into gypsum"
       ],
       "answer": 0,
-      "explain": "Calcium carbonate reacts with acids. Over time, acid rain erodes marble and limestone."
+      "explain": "Calcium carbonate reacts with acids. Over time, acid rain erodes marble and limestone.",
+      "topic": "soda-foam"
     },
     {
       "q": "The white cliffs associated with Dover are largely",
       "choices": [
         "Chalk, a form of calcium carbonate",
-        "Pure salt",
-        "Solid carbon dioxide",
-        "Nylon"
+        "Rock salt",
+        "Gypsum plaster",
+        "Quartz sandstone"
       ],
       "answer": 0,
-      "explain": "Chalk is a soft limestone made mostly of calcium carbonate, often from ancient marine organisms."
+      "explain": "Chalk is a soft limestone made mostly of calcium carbonate, often from ancient marine organisms.",
+      "topic": "chalk-a-form-of-calcium-carbonate"
     },
     {
       "q": "Eggshells are rich in",
       "choices": [
         "Calcium carbonate",
-        "Pure iron",
-        "Nylon",
-        "Helium"
+        "Silica",
+        "Calcium phosphate",
+        "Chitin only"
       ],
       "answer": 0,
-      "explain": "Eggshells are mostly calcium carbonate, the same compound family as limestone."
+      "explain": "Eggshells are mostly calcium carbonate, the same compound family as limestone.",
+      "topic": "calcium-carbonate"
     },
     {
       "q": "Plaster of Paris is made by heating",
       "choices": [
         "Gypsum",
-        "Table salt",
-        "Diamond",
-        "Nylon"
+        "Limestone",
+        "Halite",
+        "Quartz"
       ],
       "answer": 0,
-      "explain": "Heating gypsum drives off some water and leaves plaster of Paris, which hardens again when water returns."
+      "explain": "Heating gypsum drives off some water and leaves plaster of Paris, which hardens again when water returns.",
+      "topic": "gypsum"
     },
     {
       "q": "Gypsum’s chemical identity is",
@@ -1583,106 +1726,116 @@ window.DAILY_CHALLENGE_DATA = {
         "Silicon"
       ],
       "answer": 0,
-      "explain": "Gypsum is calcium sulfate dihydrate. It is used in plaster and drywall."
+      "explain": "Gypsum is calcium sulfate dihydrate. It is used in plaster and drywall.",
+      "topic": "calcium-sulfate"
     },
     {
       "q": "Quicklime is",
       "choices": [
         "Calcium oxide",
-        "Sodium chloride",
-        "Carbon dioxide",
-        "Helium"
+        "Calcium hydroxide",
+        "Calcium carbonate",
+        "Calcium sulfate"
       ],
       "answer": 0,
-      "explain": "Heating limestone drives off CO2 and leaves calcium oxide, called quicklime."
+      "explain": "Heating limestone drives off CO2 and leaves calcium oxide, called quicklime.",
+      "topic": "calcium-oxide"
     },
     {
       "q": "Slaked lime is made when quicklime reacts with",
       "choices": [
         "Water",
-        "Gold",
-        "Helium",
-        "Neon"
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen"
       ],
       "answer": 0,
-      "explain": "Calcium oxide reacts with water to form calcium hydroxide, slaked lime."
+      "explain": "Calcium oxide reacts with water to form calcium hydroxide, slaked lime.",
+      "topic": "water"
     },
     {
       "q": "Mortar and some cements rely on compounds of",
       "choices": [
         "Calcium",
-        "Helium",
-        "Neon",
-        "Gold"
+        "Iron",
+        "Potassium",
+        "Sodium"
       ],
       "answer": 0,
-      "explain": "Lime and cement chemistry centers on calcium compounds that set into hard solids."
+      "explain": "Lime and cement chemistry centers on calcium compounds that set into hard solids.",
+      "topic": "calcium"
     },
     {
       "q": "The Romans used a durable concrete that included",
       "choices": [
         "Volcanic ash",
-        "Nylon fibers",
-        "Liquid helium",
-        "Aspirin"
+        "Ground glass only",
+        "Clay brick dust only",
+        "River sand only"
       ],
       "answer": 0,
-      "explain": "Roman concrete used volcanic ash and lime. Some harbor structures have lasted for centuries."
+      "explain": "Roman concrete used volcanic ash and lime. Some harbor structures have lasted for centuries.",
+      "topic": "volcanic-ash"
     },
     {
       "q": "Portland cement was named because the hardened product resembled",
       "choices": [
         "Stone from Portland, England",
-        "A type of wine",
-        "A noble gas",
-        "A French cheese"
+        "A French limestone cave",
+        "A Roman aqueduct",
+        "A Greek marble quarry"
       ],
       "answer": 0,
-      "explain": "Joseph Aspdin patented Portland cement in 1824. The name compares the set cement to Portland stone."
+      "explain": "Joseph Aspdin patented Portland cement in 1824. The name compares the set cement to Portland stone.",
+      "topic": "stone-from-portland-england"
     },
     {
       "q": "Soap was traditionally made by reacting fats with",
       "choices": [
         "A strong base such as lye",
-        "Only pure water",
-        "Helium",
-        "Table sugar"
+        "A weak acid such as vinegar",
+        "Pure ethanol",
+        "Table sugar syrup"
       ],
       "answer": 0,
-      "explain": "Saponification turns fats and a base into soap and glycerol. Lye is caustic and not a student experiment."
+      "explain": "Saponification turns fats and a base into soap and glycerol. Lye is caustic and not a student experiment.",
+      "topic": "a-strong-base-such-as-lye"
     },
     {
       "q": "Glycerol, a byproduct of soap making, is also called",
       "choices": [
         "Glycerin",
-        "Helium",
-        "Ozone",
-        "Neon"
+        "Ethanol",
+        "Acetone",
+        "Ethylene glycol"
       ],
       "answer": 0,
-      "explain": "Glycerol is a sweet, viscous alcohol used in foods, cosmetics, and other products."
+      "explain": "Glycerol is a sweet, viscous alcohol used in foods, cosmetics, and other products.",
+      "topic": "glycerin"
     },
     {
       "q": "Hard water can make soap form",
       "choices": [
         "A dull scum",
-        "Pure gold",
-        "Helium bubbles only",
-        "Diamond"
+        "A clear gel",
+        "A sweet syrup",
+        "A metallic film"
       ],
       "answer": 0,
-      "explain": "Calcium and magnesium ions react with soap and form insoluble scum."
+      "explain": "Calcium and magnesium ions react with soap and form insoluble scum.",
+      "topic": "water-treatment"
     },
     {
       "q": "Detergents were developed partly because they",
       "choices": [
         "Work better than soap in hard water",
-        "Are noble gases",
-        "Are pure metals",
-        "Never dissolve"
+        "Never dissolve in water",
+        "Are stronger acids than vinegar",
+        "Contain no surfactant"
       ],
       "answer": 0,
-      "explain": "Many detergents do not form the same scum with calcium and magnesium that soap does."
+      "explain": "Many detergents do not form the same scum with calcium and magnesium that soap does.",
+      "topic": "water-treatment"
     },
     {
       "q": "The Haber process needs high pressure mainly because",
@@ -1693,7 +1846,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Air is pure oxygen"
       ],
       "answer": 0,
-      "explain": "N2 + 3H2 makes 2NH3. Higher pressure favors the side with fewer gas molecules."
+      "explain": "N2 + 3H2 makes 2NH3. Higher pressure favors the side with fewer gas molecules.",
+      "topic": "the-ammonia-equilibrium-is-favored-by-fewer-gas-"
     },
     {
       "q": "Nitrogen makes up about what fraction of dry air?",
@@ -1704,7 +1858,8 @@ window.DAILY_CHALLENGE_DATA = {
         "50%"
       ],
       "answer": 0,
-      "explain": "Dry air is about 78% nitrogen, 21% oxygen, and almost 1% argon."
+      "explain": "Dry air is about 78% nitrogen, 21% oxygen, and almost 1% argon.",
+      "topic": "78"
     },
     {
       "q": "Argon is the third most abundant gas in dry air, at about",
@@ -1715,7 +1870,8 @@ window.DAILY_CHALLENGE_DATA = {
         "10%"
       ],
       "answer": 0,
-      "explain": "Argon is nearly 1% of dry air, more abundant than carbon dioxide."
+      "explain": "Argon is nearly 1% of dry air, more abundant than carbon dioxide.",
+      "topic": "0-9"
     },
     {
       "q": "Carbon dioxide is only about what share of today’s air?",
@@ -1726,18 +1882,20 @@ window.DAILY_CHALLENGE_DATA = {
         "10%"
       ],
       "answer": 0,
-      "explain": "CO2 is a small fraction of air, but it is a major greenhouse gas and the carbon source for photosynthesis."
+      "explain": "CO2 is a small fraction of air, but it is a major greenhouse gas and the carbon source for photosynthesis.",
+      "topic": "soda-foam"
     },
     {
       "q": "The bends can affect divers because a rapid pressure drop can",
       "choices": [
         "Release dissolved nitrogen as bubbles",
-        "Turn blood into helium",
+        "Turn blood plasma into foam from oxygen only",
         "Freeze the lungs",
-        "Remove all oxygen instantly"
+        "Remove carbon dioxide instantly"
       ],
       "answer": 0,
-      "explain": "Nitrogen dissolved under pressure can form bubbles if a diver surfaces too fast."
+      "explain": "Nitrogen dissolved under pressure can form bubbles if a diver surfaces too fast.",
+      "topic": "release-dissolved-nitrogen-as-bubbles"
     },
     {
       "q": "Helium is used in some deep-diving gas mixes because it",
@@ -1748,18 +1906,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Is denser than water"
       ],
       "answer": 0,
-      "explain": "Helium mixes reduce nitrogen narcosis. Divers still need careful training and equipment."
+      "explain": "Helium mixes reduce nitrogen narcosis. Divers still need careful training and equipment.",
+      "topic": "is-less-likely-than-nitrogen-to-cause-narcosis"
     },
     {
       "q": "Liquid nitrogen is cold enough to",
       "choices": [
         "Freeze many foods and tissues quickly",
-        "Boil water instantly",
-        "Melt tungsten",
-        "Turn into gold"
+        "Boil water on contact",
+        "Melt steel",
+        "Sterilize by heat"
       ],
       "answer": 0,
-      "explain": "Liquid nitrogen boils at about -196 °C. It is a laboratory coolant, handled with training."
+      "explain": "Liquid nitrogen boils at about -196 °C. It is a laboratory coolant, handled with training.",
+      "topic": "freeze-many-foods-and-tissues-quickly"
     },
     {
       "q": "Absolute zero is",
@@ -1770,7 +1930,8 @@ window.DAILY_CHALLENGE_DATA = {
         "32 °F"
       ],
       "answer": 0,
-      "explain": "Absolute zero is the lowest temperature on the Kelvin scale. No ordinary sample reaches it exactly."
+      "explain": "Absolute zero is the lowest temperature on the Kelvin scale. No ordinary sample reaches it exactly.",
+      "topic": "0-k-about-273-c"
     },
     {
       "q": "The Celsius and Fahrenheit scales meet at",
@@ -1781,7 +1942,8 @@ window.DAILY_CHALLENGE_DATA = {
         "32 degrees"
       ],
       "answer": 0,
-      "explain": "-40 °C equals -40 °F. That is a handy conversion check."
+      "explain": "-40 °C equals -40 °F. That is a handy conversion check.",
+      "topic": "40-degrees"
     },
     {
       "q": "Water is densest at about",
@@ -1792,40 +1954,44 @@ window.DAILY_CHALLENGE_DATA = {
         "-40 °C"
       ],
       "answer": 0,
-      "explain": "Liquid water reaches maximum density near 4 °C. That is why ice floats and lakes freeze from the top."
+      "explain": "Liquid water reaches maximum density near 4 °C. That is why ice floats and lakes freeze from the top.",
+      "topic": "4-c"
     },
     {
       "q": "Ice floats on water because ice is",
       "choices": [
         "Less dense than liquid water",
-        "Heavier than liquid water",
-        "A metal",
-        "A noble gas"
+        "Denser than liquid water",
+        "Equal in density to ice water",
+        "Denser than mercury"
       ],
       "answer": 0,
-      "explain": "The open hydrogen-bonded structure of ice makes it less dense than liquid water."
+      "explain": "The open hydrogen-bonded structure of ice makes it less dense than liquid water.",
+      "topic": "less-dense-than-liquid-water"
     },
     {
       "q": "Heavy water is water made with",
       "choices": [
         "Deuterium instead of ordinary hydrogen",
-        "Helium instead of oxygen",
-        "Salt instead of hydrogen",
-        "Nitrogen instead of oxygen"
+        "Tritium instead of ordinary hydrogen",
+        "Oxygen-18 instead of oxygen-16",
+        "Extra dissolved hydrogen gas"
       ],
       "answer": 0,
-      "explain": "Heavy water is D2O. Deuterium is a heavier isotope of hydrogen."
+      "explain": "Heavy water is D2O. Deuterium is a heavier isotope of hydrogen.",
+      "topic": "deuterium-instead-of-ordinary-hydrogen"
     },
     {
       "q": "Carbon-14 dating works because living things",
       "choices": [
         "Take in carbon, including a tiny amount of carbon-14",
-        "Are made of helium",
-        "Never contain carbon",
-        "Glow like radium"
+        "Absorb carbon-14 only after death",
+        "Contain no carbon while alive",
+        "Exchange carbon only with soil minerals"
       ],
       "answer": 0,
-      "explain": "After death, carbon-14 decays. Measuring what remains helps estimate age."
+      "explain": "After death, carbon-14 decays. Measuring what remains helps estimate age.",
+      "topic": "take-in-carbon-including-a-tiny-amount-of-carbon"
     },
     {
       "q": "A half-life is the time for",
@@ -1836,18 +2002,20 @@ window.DAILY_CHALLENGE_DATA = {
         "A mole to disappear"
       ],
       "answer": 0,
-      "explain": "After one half-life, half of the original radioactive nuclei remain."
+      "explain": "After one half-life, half of the original radioactive nuclei remain.",
+      "topic": "nuclear"
     },
     {
       "q": "Alpha particles are",
       "choices": [
         "Helium nuclei",
         "Electrons",
-        "Photons only",
+        "Protons only",
         "Neutrons only"
       ],
       "answer": 0,
-      "explain": "An alpha particle is two protons and two neutrons, the same as a helium-4 nucleus."
+      "explain": "An alpha particle is two protons and two neutrons, the same as a helium-4 nucleus.",
+      "topic": "helium-nuclei"
     },
     {
       "q": "Beta particles in the common classroom model are",
@@ -1858,18 +2026,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Neutrons"
       ],
       "answer": 0,
-      "explain": "A common beta particle is an electron emitted from a nucleus."
+      "explain": "A common beta particle is an electron emitted from a nucleus.",
+      "topic": "high-energy-electrons"
     },
     {
       "q": "Gamma rays are",
       "choices": [
         "High-energy electromagnetic radiation",
         "Helium nuclei",
-        "Streams of sodium ions",
+        "Streams of ions",
         "Sound waves"
       ],
       "answer": 0,
-      "explain": "Gamma rays are photons. They are more penetrating than alpha or beta particles."
+      "explain": "Gamma rays are photons. They are more penetrating than alpha or beta particles.",
+      "topic": "high-energy-electromagnetic-radiation"
     },
     {
       "q": "Which radiation is usually stopped by paper or skin?",
@@ -1880,18 +2050,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Neutrinos"
       ],
       "answer": 0,
-      "explain": "Alpha particles are stopped easily. They are dangerous mainly if the source is inhaled or swallowed."
+      "explain": "Alpha particles are stopped easily. They are dangerous mainly if the source is inhaled or swallowed.",
+      "topic": "alpha"
     },
     {
       "q": "Lead is used as radiation shielding partly because it is",
       "choices": [
         "Dense and absorbs penetrating radiation well",
-        "A noble gas",
         "Transparent to gamma rays",
-        "Lighter than paper"
+        "Lighter than aluminum",
+        "Radioactive itself"
       ],
       "answer": 0,
-      "explain": "Dense materials such as lead absorb X-rays and gamma rays better than light materials."
+      "explain": "Dense materials such as lead absorb X-rays and gamma rays better than light materials.",
+      "topic": "dense-and-absorbs-penetrating-radiation-well"
     },
     {
       "q": "The becquerel is a unit of",
@@ -1902,73 +2074,80 @@ window.DAILY_CHALLENGE_DATA = {
         "Flame color"
       ],
       "answer": 0,
-      "explain": "One becquerel is one nuclear decay per second. It is named for Henri Becquerel."
+      "explain": "One becquerel is one nuclear decay per second. It is named for Henri Becquerel.",
+      "topic": "nuclear"
     },
     {
       "q": "The curie is an older unit named for",
       "choices": [
         "Marie and Pierre Curie",
-        "A type of cheese",
-        "A French river",
-        "A noble gas"
+        "Henri Becquerel",
+        "Ernest Rutherford",
+        "Wilhelm Rontgen"
       ],
       "answer": 0,
-      "explain": "The curie measured radioactivity. The SI unit is now the becquerel."
+      "explain": "The curie measured radioactivity. The SI unit is now the becquerel.",
+      "topic": "nuclear"
     },
     {
       "q": "Cherenkov radiation is the blue glow seen when",
       "choices": [
         "Charged particles move faster than light moves in that material",
-        "Salt burns yellow",
-        "Ice melts",
-        "Soap forms micelles"
+        "Salt crystals burn yellow",
+        "Ice melts under pressure",
+        "Electrons leave a metal in vacuum"
       ],
       "answer": 0,
-      "explain": "In water, fast charged particles can outrun light in that medium and produce a blue glow."
+      "explain": "In water, fast charged particles can outrun light in that medium and produce a blue glow.",
+      "topic": "charged-particles-move-faster-than-light-moves-i"
     },
     {
       "q": "The Sun’s energy comes mainly from",
       "choices": [
         "Nuclear fusion",
-        "Burning coal",
-        "Rusting iron",
-        "Dissolving salt"
+        "Chemical burning of hydrogen",
+        "Radioactive decay of uranium",
+        "Gravitational collapse alone"
       ],
       "answer": 0,
-      "explain": "In the Sun, hydrogen nuclei fuse and release energy."
+      "explain": "In the Sun, hydrogen nuclei fuse and release energy.",
+      "topic": "nuclear"
     },
     {
       "q": "Nuclear fission splits",
       "choices": [
         "A heavy nucleus into smaller nuclei",
-        "A water molecule into salt",
-        "A noble gas into metals",
-        "Glass into sand"
+        "Two light nuclei into one",
+        "A molecule into atoms",
+        "An atom into ions"
       ],
       "answer": 0,
-      "explain": "Fission of heavy nuclei such as uranium-235 releases energy and neutrons."
+      "explain": "Fission of heavy nuclei such as uranium-235 releases energy and neutrons.",
+      "topic": "nuclear"
     },
     {
       "q": "Chicago Pile-1, in 1942, achieved",
       "choices": [
         "The first controlled nuclear chain reaction",
-        "The first nylon stocking",
-        "The first aspirin tablet",
-        "The first neon sign"
+        "The first atomic bomb test",
+        "The first nuclear power plant",
+        "The discovery of the neutron"
       ],
       "answer": 0,
-      "explain": "Fermi’s team built CP-1 under Stagg Field. It showed a fission chain reaction could be controlled."
+      "explain": "Fermi’s team built CP-1 under Stagg Field. It showed a fission chain reaction could be controlled.",
+      "topic": "nuclear"
     },
     {
       "q": "Uranium was named after",
       "choices": [
         "The planet Uranus",
-        "A Greek god of salt",
-        "A type of glass",
-        "A French river"
+        "The planet Neptune",
+        "The dwarf planet Pluto",
+        "The asteroid Ceres"
       ],
       "answer": 0,
-      "explain": "Uranium was named in 1789, shortly after the discovery of the planet Uranus."
+      "explain": "Uranium was named in 1789, shortly after the discovery of the planet Uranus.",
+      "topic": "planet-atmosphere"
     },
     {
       "q": "Plutonium was named after",
@@ -1979,7 +2158,8 @@ window.DAILY_CHALLENGE_DATA = {
         "The Pacific Ocean"
       ],
       "answer": 0,
-      "explain": "Plutonium was named after Pluto, following the uranium-Neptune-plutonium naming pattern."
+      "explain": "Plutonium was named after Pluto, following the uranium-Neptune-plutonium naming pattern.",
+      "topic": "element-name"
     },
     {
       "q": "Neptunium was named after",
@@ -1990,172 +2170,188 @@ window.DAILY_CHALLENGE_DATA = {
         "A type of cloud"
       ],
       "answer": 0,
-      "explain": "Neptunium sits after uranium, just as Neptune lies beyond Uranus."
+      "explain": "Neptunium sits after uranium, just as Neptune lies beyond Uranus.",
+      "topic": "element-name"
     },
     {
       "q": "Seaborgium is unusual because it was named",
       "choices": [
         "While Glenn Seaborg was still alive",
-        "After a noble gas",
-        "After a type of soap",
-        "Before uranium"
+        "Before uranium was named",
+        "After the element was found in nature",
+        "Only after Seaborg’s death"
       ],
       "answer": 0,
-      "explain": "Element 106 was named seaborgium. Naming an element for a living person was rare."
+      "explain": "Element 106 was named seaborgium. Naming an element for a living person was rare.",
+      "topic": "while-glenn-seaborg-was-still-alive"
     },
     {
       "q": "The periodic table’s f-block includes",
       "choices": [
         "Lanthanides and actinides",
-        "Only noble gases",
-        "Only alkali metals",
-        "Only halogens"
+        "Alkali metals and halogens",
+        "Noble gases",
+        "Transition metals only"
       ],
       "answer": 0,
-      "explain": "The lanthanides and actinides are the f-block elements, often shown in two rows below the table."
+      "explain": "The lanthanides and actinides are the f-block elements, often shown in two rows below the table.",
+      "topic": "lanthanides-and-actinides"
     },
     {
       "q": "Rare earth elements are",
       "choices": [
         "Not all actually rare in Earth’s crust",
-        "All noble gases",
-        "All liquids",
-        "All synthetic"
+        "All synthetic",
+        "All radioactive",
+        "All gases at room temperature"
       ],
       "answer": 0,
-      "explain": "Many rare earths are more abundant than silver. They were called rare because pure samples were hard to separate."
+      "explain": "Many rare earths are more abundant than silver. They were called rare because pure samples were hard to separate.",
+      "topic": "not-all-actually-rare-in-earth-s-crust"
     },
     {
       "q": "Cerium is named after",
       "choices": [
         "The dwarf planet Ceres",
-        "A type of soap",
-        "A noble gas",
-        "A Roman emperor only"
+        "The planet Mars",
+        "The asteroid Vesta",
+        "The Moon"
       ],
       "answer": 0,
-      "explain": "Cerium was named after Ceres, discovered a few years earlier."
+      "explain": "Cerium was named after Ceres, discovered a few years earlier.",
+      "topic": "planet-atmosphere"
     },
     {
       "q": "Titanium is named after the Titans of Greek myth because",
       "choices": [
         "Early chemists chose mythological names for some new metals",
-        "It is liquid helium",
         "It was found only in Greece",
-        "It is a noble gas"
+        "It is the lightest metal",
+        "It was named for a river"
       ],
       "answer": 0,
-      "explain": "Klaproth named titanium after the Titans. The metal is strong and corrosion-resistant."
+      "explain": "Klaproth named titanium after the Titans. The metal is strong and corrosion-resistant.",
+      "topic": "planet-atmosphere"
     },
     {
       "q": "Vanadium was named after",
       "choices": [
         "Vanadis, a name associated with the Norse goddess Freyja",
-        "A type of salt",
-        "A noble gas",
-        "A Roman road"
+        "A Swedish mine owner",
+        "The city of Vienna",
+        "A type of green glass"
       ],
       "answer": 0,
-      "explain": "Vanadium’s colorful compounds inspired a name linked to Vanadis."
+      "explain": "Vanadium’s colorful compounds inspired a name linked to Vanadis.",
+      "topic": "element-name"
     },
     {
       "q": "Cobalt’s name is related to",
       "choices": [
         "A mischievous mine spirit, the kobold",
-        "A type of bread",
-        "A noble gas",
-        "A Roman coin"
+        "A blue dye plant",
+        "A Cornish town",
+        "A type of furnace"
       ],
       "answer": 0,
-      "explain": "Miners blamed kobolds when cobalt ores failed to yield the expected metal. The name stuck."
+      "explain": "Miners blamed kobolds when cobalt ores failed to yield the expected metal. The name stuck.",
+      "topic": "a-mischievous-mine-spirit-the-kobold"
     },
     {
       "q": "Nickel’s name also comes from",
       "choices": [
         "A miners’ nickname involving a deceptive ore",
-        "A noble gas",
-        "A type of glass",
-        "A French river"
+        "A German chemist’s surname",
+        "A type of green pigment",
+        "A Swedish coin"
       ],
       "answer": 0,
-      "explain": "Kupfernickel meant a copper-like ore that did not yield copper. Nickel was later isolated from such ores."
+      "explain": "Kupfernickel meant a copper-like ore that did not yield copper. Nickel was later isolated from such ores.",
+      "topic": "a-miners-nickname-involving-a-deceptive-ore"
     },
     {
       "q": "The word cobalt is linked to ores that could also release",
       "choices": [
         "Toxic arsenic fumes",
-        "Pure gold vapor",
-        "Helium",
-        "Neon"
+        "Harmless carbon dioxide",
+        "Pure sulfur vapor",
+        "Nitrogen"
       ],
       "answer": 0,
-      "explain": "Some cobalt ores contain arsenic. Historical mining hazards are one reason the ore had a bad reputation."
+      "explain": "Some cobalt ores contain arsenic. Historical mining hazards are one reason the ore had a bad reputation.",
+      "topic": "toxic-arsenic-fumes"
     },
     {
       "q": "Arsenic was once used in",
       "choices": [
         "Some green pigments and pesticides",
-        "Only helium balloons",
-        "Only nylon",
-        "Only table salt"
+        "Only laboratory glass",
+        "Only photographic film",
+        "Only fertilizer"
       ],
       "answer": 0,
-      "explain": "Arsenic compounds appeared in old pigments and poisons. They are toxic, which is why those uses were abandoned."
+      "explain": "Arsenic compounds appeared in old pigments and poisons. They are toxic, which is why those uses were abandoned.",
+      "topic": "dye"
     },
     {
       "q": "Scheele’s green was a pigment that contained",
       "choices": [
         "Copper and arsenic",
-        "Only chalk",
-        "Only gold",
-        "Only nylon"
+        "Iron and sulfur",
+        "Lead and tin",
+        "Zinc and oxygen"
       ],
       "answer": 0,
-      "explain": "Scheele’s green was a copper arsenite pigment. It was later abandoned because arsenic is toxic."
+      "explain": "Scheele’s green was a copper arsenite pigment. It was later abandoned because arsenic is toxic.",
+      "topic": "dye"
     },
     {
       "q": "Lead white was a common historical paint pigment, later restricted because",
       "choices": [
         "Lead compounds are toxic",
-        "It was made of helium",
-        "It evaporated as neon",
-        "It was edible sugar"
+        "The pigment faded in a week",
+        "It reacted with every oil",
+        "It was too expensive to grind"
       ],
       "answer": 0,
-      "explain": "Lead carbonate pigments were widely used. Lead toxicity led to bans in household paint."
+      "explain": "Lead carbonate pigments were widely used. Lead toxicity led to bans in household paint.",
+      "topic": "dye"
     },
     {
       "q": "Titanium dioxide is widely used as",
       "choices": [
         "A white pigment",
-        "A noble gas",
-        "A liquid metal",
-        "A type of sugar"
+        "A blue pigment",
+        "A black pigment",
+        "A red pigment"
       ],
       "answer": 0,
-      "explain": "TiO2 is a bright white pigment in paints, paper, and many other products."
+      "explain": "TiO2 is a bright white pigment in paints, paper, and many other products.",
+      "topic": "planet-atmosphere"
     },
     {
       "q": "Carbon black is used to",
       "choices": [
         "Reinforce rubber and darken inks",
-        "Sweeten food",
-        "Make helium",
-        "Replace all metals"
+        "Sweeten foods",
+        "Bleach paper",
+        "Harden glass"
       ],
       "answer": 0,
-      "explain": "Carbon black strengthens tires and is a common black pigment."
+      "explain": "Carbon black strengthens tires and is a common black pigment.",
+      "topic": "polymer"
     },
     {
       "q": "Prussian blue, an early synthetic pigment, contains",
       "choices": [
         "Iron",
-        "Only gold",
-        "Only helium",
-        "Only nylon"
+        "Aluminum",
+        "Copper",
+        "Zinc"
       ],
       "answer": 0,
-      "explain": "Prussian blue is an iron cyanide pigment, discovered in the early 1700s."
+      "explain": "Prussian blue is an iron cyanide pigment, discovered in the early 1700s.",
+      "topic": "dye"
     },
     {
       "q": "Indigo dye was once so valuable that it was called",
@@ -2163,230 +2359,251 @@ window.DAILY_CHALLENGE_DATA = {
         "Blue gold",
         "White lead",
         "Red mercury",
-        "Green salt"
+        "Green vitriol"
       ],
       "answer": 0,
-      "explain": "Natural indigo was a major trade dye. Synthetic indigo later made blue jeans inexpensive to dye."
+      "explain": "Natural indigo was a major trade dye. Synthetic indigo later made blue jeans inexpensive to dye.",
+      "topic": "dye"
     },
     {
       "q": "Mauveine launched the synthetic dye industry after Perkin",
       "choices": [
         "Tried to make quinine and found a purple dye",
-        "Isolated helium",
-        "Invented dynamite",
-        "Discovered penicillin"
+        "Tried to copy indigo from woad",
+        "Tried to synthesize aspirin",
+        "Tried to isolate caffeine"
       ],
       "answer": 0,
-      "explain": "In 1856 Perkin oxidized aniline and obtained mauveine, a purple dye."
+      "explain": "In 1856 Perkin oxidized aniline and obtained mauveine, a purple dye.",
+      "topic": "dye"
     },
     {
       "q": "Aniline dyes are historically linked to",
       "choices": [
         "Coal tar",
-        "Sea salt only",
-        "Pure gold",
-        "Helium"
+        "Wood ash",
+        "Sea salt",
+        "Limestone"
       ],
       "answer": 0,
-      "explain": "Coal tar supplied aniline and other starting materials for the synthetic dye industry."
+      "explain": "Coal tar supplied aniline and other starting materials for the synthetic dye industry.",
+      "topic": "dye"
     },
     {
       "q": "The first synthetic plastic, Bakelite, was made from",
       "choices": [
         "Phenol and formaldehyde",
-        "Only table salt",
-        "Only helium",
-        "Only gold"
+        "Urea and formaldehyde",
+        "Ethene and chlorine",
+        "Styrene and butadiene"
       ],
       "answer": 0,
-      "explain": "Bakelite is a phenol-formaldehyde resin. Formaldehyde is toxic, so this is history, not a lab recipe."
+      "explain": "Bakelite is a phenol-formaldehyde resin. Formaldehyde is toxic, so this is history, not a lab recipe.",
+      "topic": "polymer"
     },
     {
       "q": "Celluloid, an early plastic, was based on",
       "choices": [
         "Cellulose nitrate",
-        "Pure iron",
-        "Helium",
-        "Table salt"
+        "Cellulose acetate only",
+        "Casein",
+        "Natural rubber"
       ],
       "answer": 0,
-      "explain": "Celluloid used cellulose nitrate and camphor. It was useful but flammable."
+      "explain": "Celluloid used cellulose nitrate and camphor. It was useful but flammable.",
+      "topic": "polymer"
     },
     {
       "q": "Rayon is a fiber made from",
       "choices": [
         "Regenerated cellulose",
-        "Pure gold",
-        "Helium",
-        "Solid neon"
+        "Melt-spun polyester",
+        "Drawn nylon",
+        "Wool protein"
       ],
       "answer": 0,
-      "explain": "Rayon is manufactured from cellulose, often from wood pulp."
+      "explain": "Rayon is manufactured from cellulose, often from wood pulp.",
+      "topic": "polymer"
     },
     {
       "q": "Nylon is a",
       "choices": [
         "Polyamide",
-        "Noble gas",
-        "Pure metal",
-        "Type of salt crystal only"
+        "Polyester",
+        "Polyolefin",
+        "Polycarbonate"
       ],
       "answer": 0,
-      "explain": "Nylon 6,6 is a polyamide made from a diacid and a diamine."
+      "explain": "Nylon 6,6 is a polyamide made from a diacid and a diamine.",
+      "topic": "polymer"
     },
     {
       "q": "Polyester fabric is built from",
       "choices": [
         "Ester linkages in a polymer chain",
-        "Only metallic bonds",
-        "Only ionic salt crystals",
-        "Noble-gas atoms"
+        "Amide linkages only",
+        "Ether linkages only",
+        "Ionic cross-links only"
       ],
       "answer": 0,
-      "explain": "Polyesters contain repeating ester groups. PET is a common polyester in bottles and fibers."
+      "explain": "Polyesters contain repeating ester groups. PET is a common polyester in bottles and fibers.",
+      "topic": "polymer"
     },
     {
       "q": "PET plastic bottles are made of",
       "choices": [
         "Polyethylene terephthalate",
-        "Pure gold",
-        "Solid helium",
-        "Table salt"
+        "Polyvinyl chloride",
+        "Polystyrene",
+        "Polypropylene"
       ],
       "answer": 0,
-      "explain": "PET is a polyester. Recycling codes help sort it from other plastics."
+      "explain": "PET is a polyester. Recycling codes help sort it from other plastics.",
+      "topic": "polymer"
     },
     {
       "q": "PVC stands for",
       "choices": [
         "Polyvinyl chloride",
-        "Pure vanadium carbide",
-        "Potassium vapor compound",
-        "A noble gas"
+        "Polyethylene",
+        "Polystyrene",
+        "Polypropylene"
       ],
       "answer": 0,
-      "explain": "PVC is polyvinyl chloride, used in pipes and many other products."
+      "explain": "PVC is polyvinyl chloride, used in pipes and many other products.",
+      "topic": "polymer"
     },
     {
       "q": "The recycling number 1 is commonly",
       "choices": [
         "PET",
-        "Glass only",
-        "Steel only",
-        "Paper only"
+        "PVC",
+        "HDPE",
+        "PP"
       ],
       "answer": 0,
-      "explain": "Resin code 1 is PET, used in many drink bottles."
+      "explain": "Resin code 1 is PET, used in many drink bottles.",
+      "topic": "polymer"
     },
     {
       "q": "Teflon’s chemical name is",
       "choices": [
         "Polytetrafluoroethylene",
         "Polyethylene",
-        "Nylon",
-        "Bakelite"
+        "Polyvinyl chloride",
+        "Polystyrene"
       ],
       "answer": 0,
-      "explain": "PTFE is a polymer of tetrafluoroethylene. Its carbon-fluorine bonds make it unusually unreactive."
+      "explain": "PTFE is a polymer of tetrafluoroethylene. Its carbon-fluorine bonds make it unusually unreactive.",
+      "topic": "polymer"
     },
     {
       "q": "Why does food stick less to PTFE?",
       "choices": [
         "The surface has very low friction and weak attraction for many substances",
         "It is magnetic",
-        "It is made of salt",
-        "It melts at room temperature"
+        "It melts and flows at room temperature",
+        "It is coated with oil"
       ],
       "answer": 0,
-      "explain": "PTFE is slippery and chemically stubborn. Those properties, not magic, reduce sticking."
+      "explain": "PTFE is slippery and chemically stubborn. Those properties, not magic, reduce sticking.",
+      "topic": "the-surface-has-very-low-friction-and-weak-attra"
     },
     {
       "q": "Silicone polymers have a backbone of",
       "choices": [
         "Silicon and oxygen",
-        "Only carbon and hydrogen",
-        "Only iron",
-        "Only salt"
+        "Carbon and hydrogen only",
+        "Carbon and chlorine",
+        "Silicon and carbon only"
       ],
       "answer": 0,
-      "explain": "Silicones are built from silicon-oxygen chains with organic side groups."
+      "explain": "Silicones are built from silicon-oxygen chains with organic side groups.",
+      "topic": "polymer"
     },
     {
       "q": "Superglue is based on",
       "choices": [
         "Cyanoacrylate",
-        "Table salt",
-        "Helium",
-        "Pure iron"
+        "Epoxy resin",
+        "Polyvinyl acetate",
+        "Silicone sealant"
       ],
       "answer": 0,
-      "explain": "Cyanoacrylate adhesives polymerize quickly, often with traces of moisture."
+      "explain": "Cyanoacrylate adhesives polymerize quickly, often with traces of moisture.",
+      "topic": "cyanoacrylate"
     },
     {
       "q": "Epoxy resins harden when",
       "choices": [
         "A resin and a hardener react",
-        "They are frozen in helium",
-        "They are mixed with neon",
-        "They are only painted with salt"
+        "The mixture freezes",
+        "The solvent evaporates only",
+        "The resin crystallizes like salt"
       ],
       "answer": 0,
-      "explain": "Two-part epoxies cure by a chemical reaction between resin and hardener."
+      "explain": "Two-part epoxies cure by a chemical reaction between resin and hardener.",
+      "topic": "a-resin-and-a-hardener-react"
     },
     {
       "q": "Vulcanized rubber contains",
       "choices": [
         "Sulfur cross-links",
-        "Only helium",
-        "Only table salt",
-        "Only gold"
+        "Oxygen cross-links",
+        "Chlorine cross-links",
+        "Metal ions only"
       ],
       "answer": 0,
-      "explain": "Sulfur links polymer chains, so the rubber keeps its shape better."
+      "explain": "Sulfur links polymer chains, so the rubber keeps its shape better.",
+      "topic": "polymer"
     },
     {
       "q": "Natural rubber comes mainly from",
       "choices": [
         "Latex of the rubber tree",
-        "Sea salt",
-        "Iron ore",
-        "Helium wells"
+        "Pine resin",
+        "Maple sap",
+        "Cotton seed oil"
       ],
       "answer": 0,
-      "explain": "Hevea latex is the classic source of natural rubber."
+      "explain": "Hevea latex is the classic source of natural rubber.",
+      "topic": "polymer"
     },
     {
       "q": "The Goodyear who developed vulcanization was",
       "choices": [
         "Charles Goodyear",
-        "A Roman emperor",
-        "A noble-gas chemist only",
-        "The inventor of nylon"
+        "Charles Macintosh",
+        "Leo Baekeland",
+        "Wallace Carothers"
       ],
       "answer": 0,
-      "explain": "Charles Goodyear pursued vulcanization in the nineteenth century. The tire company was named later in his honor."
+      "explain": "Charles Goodyear pursued vulcanization in the nineteenth century. The tire company was named later in his honor.",
+      "topic": "charles-goodyear"
     },
     {
       "q": "Charles Macintosh’s waterproof fabric used",
       "choices": [
         "Rubber between layers of cloth",
-        "Only nylon from 1935",
-        "Only Teflon",
-        "Only glass fibers"
+        "Waxed linen only",
+        "Oiled silk only",
+        "Tarred canvas only"
       ],
       "answer": 0,
-      "explain": "Macintosh cloth used rubber to waterproof fabric. The raincoat name comes from him."
+      "explain": "Macintosh cloth used rubber to waterproof fabric. The raincoat name comes from him.",
+      "topic": "polymer"
     },
     {
       "q": "Bunsen and Kirchhoff developed spectroscopy and discovered",
       "choices": [
         "Cesium and rubidium",
-        "Nylon and Teflon",
-        "Aspirin and insulin",
-        "DNA and RNA"
+        "Gallium and indium",
+        "Neon and argon",
+        "Radium and polonium"
       ],
       "answer": 0,
-      "explain": "They found cesium and rubidium by spectral lines in 1860 and 1861."
+      "explain": "They found cesium and rubidium by spectral lines in 1860 and 1861.",
+      "topic": "cesium-and-rubidium"
     },
     {
       "q": "Cesium’s name comes from the Latin for",
@@ -2397,7 +2614,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Green leaf"
       ],
       "answer": 0,
-      "explain": "Cesium was named for the blue lines in its spectrum."
+      "explain": "Cesium was named for the blue lines in its spectrum.",
+      "topic": "element-name"
     },
     {
       "q": "Rubidium’s name comes from the Latin for",
@@ -2408,7 +2626,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Black"
       ],
       "answer": 0,
-      "explain": "Rubidium was named for its red spectral lines."
+      "explain": "Rubidium was named for its red spectral lines.",
+      "topic": "element-name"
     },
     {
       "q": "The Bunsen burner was popularized by",
@@ -2419,7 +2638,8 @@ window.DAILY_CHALLENGE_DATA = {
         "John Dalton"
       ],
       "answer": 0,
-      "explain": "Bunsen improved a gas burner that gave a hot, clean flame for laboratory work."
+      "explain": "Bunsen improved a gas burner that gave a hot, clean flame for laboratory work.",
+      "topic": "robert-bunsen"
     },
     {
       "q": "A Bunsen burner flame is hottest in the",
@@ -2430,62 +2650,68 @@ window.DAILY_CHALLENGE_DATA = {
         "Air hole only"
       ],
       "answer": 0,
-      "explain": "A properly adjusted blue flame is much hotter than a yellow, sooty flame."
+      "explain": "A properly adjusted blue flame is much hotter than a yellow, sooty flame.",
+      "topic": "nearly-invisible-blue-cone-region"
     },
     {
       "q": "Sooty yellow flames often mean",
       "choices": [
         "Incomplete combustion",
-        "Pure helium",
-        "No carbon present",
-        "A noble-gas discharge"
+        "Complete combustion",
+        "A noble-gas discharge",
+        "Evaporation of water"
       ],
       "answer": 0,
-      "explain": "A yellow flame often contains glowing soot from incomplete burning."
+      "explain": "A yellow flame often contains glowing soot from incomplete burning.",
+      "topic": "incomplete-combustion"
     },
     {
       "q": "Complete combustion of a hydrocarbon produces",
       "choices": [
         "Carbon dioxide and water",
-        "Only helium",
-        "Only salt",
-        "Only ozone"
+        "Carbon monoxide and hydrogen",
+        "Carbon and water",
+        "Methane and oxygen"
       ],
       "answer": 0,
-      "explain": "With enough oxygen, hydrocarbons burn to CO2 and H2O."
+      "explain": "With enough oxygen, hydrocarbons burn to CO2 and H2O.",
+      "topic": "soda-foam"
     },
     {
       "q": "Carbon monoxide can form when combustion is",
       "choices": [
         "Incomplete",
         "Always complete",
-        "Done in pure helium",
-        "Impossible"
+        "Impossible in air",
+        "Limited to hydrogen"
       ],
       "answer": 0,
-      "explain": "Limited oxygen can leave carbon monoxide instead of only carbon dioxide. CO is toxic."
+      "explain": "Limited oxygen can leave carbon monoxide instead of only carbon dioxide. CO is toxic.",
+      "topic": "incomplete"
     },
     {
       "q": "Catalytic converters in cars help turn harmful exhaust into",
       "choices": [
         "Less harmful gases such as CO2, N2, and water",
-        "Pure gold",
-        "Helium",
-        "Table salt"
+        "Pure oxygen and hydrogen",
+        "Ozone and methane",
+        "Carbon monoxide and soot"
       ],
       "answer": 0,
-      "explain": "Catalysts speed reactions that oxidize CO and hydrocarbons and reduce nitrogen oxides."
+      "explain": "Catalysts speed reactions that oxidize CO and hydrocarbons and reduce nitrogen oxides.",
+      "topic": "less-harmful-gases-such-as-co2-n2-and-water"
     },
     {
       "q": "Leaded gasoline was phased out largely because",
       "choices": [
         "Lead is toxic and poisons catalytic converters",
-        "Lead made engines too quiet",
-        "Lead is a noble gas",
-        "Lead turned fuel into helium"
+        "Lead made engines seize",
+        "Lead turned fuel into water",
+        "Lead lowered octane too far"
       ],
       "answer": 0,
-      "explain": "Tetraethyllead raised octane but released toxic lead and damaged catalysts."
+      "explain": "Tetraethyllead raised octane but released toxic lead and damaged catalysts.",
+      "topic": "lead-is-toxic-and-poisons-catalytic-converters"
     },
     {
       "q": "Octane rating describes",
@@ -2496,260 +2722,284 @@ window.DAILY_CHALLENGE_DATA = {
         "The fuel’s density only"
       ],
       "answer": 0,
-      "explain": "Higher octane fuels resist premature ignition, or knock, in an engine."
+      "explain": "Higher octane fuels resist premature ignition, or knock, in an engine.",
+      "topic": "how-well-a-fuel-resists-knocking"
     },
     {
       "q": "Antifreeze in many cars is based on",
       "choices": [
         "Ethylene glycol",
-        "Table salt",
-        "Helium",
-        "Pure gold"
+        "Methanol only",
+        "Glycerol only",
+        "Propylene carbonate"
       ],
       "answer": 0,
-      "explain": "Ethylene glycol lowers the freezing point of coolant. It is toxic if swallowed."
+      "explain": "Ethylene glycol lowers the freezing point of coolant. It is toxic if swallowed.",
+      "topic": "ethylene-glycol"
     },
     {
       "q": "Road salt melts ice mainly by",
       "choices": [
         "Lowering the freezing point of water",
         "Burning the ice",
-        "Turning ice into helium",
+        "Absorbing the ice as vapor",
         "Magnetizing the road"
       ],
       "answer": 0,
-      "explain": "Dissolved salt makes it harder for water to freeze, so ice melts at a lower temperature."
+      "explain": "Dissolved salt makes it harder for water to freeze, so ice melts at a lower temperature.",
+      "topic": "lowering-the-freezing-point-of-water"
     },
     {
       "q": "Calcium chloride is sometimes used on icy roads because it",
       "choices": [
         "Releases heat as it dissolves and lowers the freezing point",
-        "Is a noble gas",
-        "Burns like gasoline",
-        "Turns ice into glass"
+        "Burns on contact with ice",
+        "Freezes water faster",
+        "Turns ice into steam"
       ],
       "answer": 0,
-      "explain": "CaCl2 is deliquescent and releases heat when it dissolves, which helps melt ice."
+      "explain": "CaCl2 is deliquescent and releases heat when it dissolves, which helps melt ice.",
+      "topic": "releases-heat-as-it-dissolves-and-lowers-the-fre"
     },
     {
       "q": "Desiccants such as silica gel",
       "choices": [
         "Absorb moisture",
-        "Produce helium",
-        "Melt steel",
-        "Sweeten food"
+        "Release oxygen",
+        "Absorb carbon dioxide only",
+        "Melt at room temperature"
       ],
       "answer": 0,
-      "explain": "Silica gel is a drying agent. The packets say “do not eat” because they are not food."
+      "explain": "Silica gel is a drying agent. The packets say “do not eat” because they are not food.",
+      "topic": "absorb-moisture"
     },
     {
       "q": "Activated charcoal is used in some filters because it",
       "choices": [
         "Adsorbs many dissolved molecules",
-        "Is a noble gas",
-        "Is pure gold",
-        "Melts at room temperature"
+        "Dissolves completely in water",
+        "Reacts to form salt",
+        "Filters only by pore size like paper"
       ],
       "answer": 0,
-      "explain": "Activated carbon has a huge surface area. Molecules stick to that surface."
+      "explain": "Activated carbon has a huge surface area. Molecules stick to that surface.",
+      "topic": "adsorbs-many-dissolved-molecules"
     },
     {
       "q": "Chlorine is used in many water systems to",
       "choices": [
         "Kill microbes",
         "Sweeten the water",
-        "Add helium",
-        "Remove all minerals instantly"
+        "Remove all dissolved minerals",
+        "Add fluoride"
       ],
       "answer": 0,
-      "explain": "Chlorine and related compounds disinfect drinking water. Doses are carefully controlled."
+      "explain": "Chlorine and related compounds disinfect drinking water. Doses are carefully controlled.",
+      "topic": "water-treatment"
     },
     {
       "q": "Fluoridation of drinking water is intended to",
       "choices": [
         "Reduce tooth decay",
         "Sweeten water",
-        "Add caffeine",
-        "Remove all salt"
+        "Soften hard water",
+        "Remove chlorine taste"
       ],
       "answer": 0,
-      "explain": "Low, controlled fluoride levels can reduce cavities. The practice is a public-health choice, not a classroom experiment."
+      "explain": "Low, controlled fluoride levels can reduce cavities. The practice is a public-health choice, not a classroom experiment.",
+      "topic": "water-treatment"
     },
     {
       "q": "Distilled water is",
       "choices": [
         "Water purified by boiling and condensing the vapor",
-        "Water with extra salt",
-        "Liquid helium",
-        "A type of soap"
+        "Water filtered only through sand",
+        "Water with extra minerals added",
+        "Water frozen and thawed"
       ],
       "answer": 0,
-      "explain": "Distillation leaves many dissolved minerals behind. Distilled water is nearly pure H2O."
+      "explain": "Distillation leaves many dissolved minerals behind. Distilled water is nearly pure H2O.",
+      "topic": "water-treatment"
     },
     {
       "q": "Reverse osmosis pushes water through a membrane that",
       "choices": [
         "Rejects many dissolved ions",
-        "Adds helium",
-        "Creates gold",
-        "Removes all water molecules"
+        "Adds calcium ions",
+        "Removes only bacteria",
+        "Boils the water"
       ],
       "answer": 0,
-      "explain": "Pressure drives water through the membrane. Many salts stay behind in the concentrate."
+      "explain": "Pressure drives water through the membrane. Many salts stay behind in the concentrate.",
+      "topic": "water-treatment"
     },
     {
       "q": "A water softener replaces calcium and magnesium with",
       "choices": [
         "Sodium or potassium ions",
-        "Helium atoms",
-        "Gold ions",
-        "Neon"
+        "Calcium ions",
+        "Iron ions",
+        "Hydrogen ions only"
       ],
       "answer": 0,
-      "explain": "Ion-exchange resin trades hardness ions for sodium or potassium."
+      "explain": "Ion-exchange resin trades hardness ions for sodium or potassium.",
+      "topic": "water-treatment"
     },
     {
       "q": "The Haber process helped feed a growing population because ammonia is used to make",
       "choices": [
         "Fertilizer",
-        "Helium",
-        "Glass only",
-        "Nylon only"
+        "Glass",
+        "Soap",
+        "Steel"
       ],
       "answer": 0,
-      "explain": "Ammonia is a starting material for nitrogen fertilizers."
+      "explain": "Ammonia is a starting material for nitrogen fertilizers.",
+      "topic": "fertilizer"
     },
     {
       "q": "Fritz Haber’s ammonia work is historically double-edged because he also",
       "choices": [
         "Directed chemical-weapons work in World War I",
         "Discovered penicillin",
-        "Invented nylon",
+        "Led the Manhattan Project",
         "Wrote Silent Spring"
       ],
       "answer": 0,
-      "explain": "Haber’s ammonia process fed agriculture. He also led German chemical-warfare efforts. Both facts are part of the history."
+      "explain": "Haber’s ammonia process fed agriculture. He also led German chemical-warfare efforts. Both facts are part of the history.",
+      "topic": "directed-chemical-weapons-work-in-world-war-i"
     },
     {
       "q": "Clara Immerwahr, Haber’s first wife, was",
       "choices": [
         "One of the first women in Germany to earn a chemistry doctorate",
-        "The inventor of nylon",
-        "The discoverer of helium",
+        "The discoverer of radium",
+        "The inventor of the Bunsen burner",
         "A Nobel literature winner"
       ],
       "answer": 0,
-      "explain": "Immerwahr earned a chemistry doctorate in 1900. Her story is part of the history of women in chemistry."
+      "explain": "Immerwahr earned a chemistry doctorate in 1900. Her story is part of the history of women in chemistry.",
+      "topic": "one-of-the-first-women-in-germany-to-earn-a-chem"
     },
     {
       "q": "Lise Meitner helped explain",
       "choices": [
         "Nuclear fission",
-        "The recipe for soap",
-        "How to blow glass",
-        "The taste of vanilla"
+        "Nuclear fusion",
+        "Radioactive decay of radium",
+        "The photoelectric effect"
       ],
       "answer": 0,
-      "explain": "Meitner and Otto Frisch explained fission after Hahn and Strassmann’s experiments. Hahn received the 1944 chemistry Nobel."
+      "explain": "Meitner and Otto Frisch explained fission after Hahn and Strassmann’s experiments. Hahn received the 1944 chemistry Nobel.",
+      "topic": "nuclear"
     },
     {
       "q": "The element meitnerium is named for",
       "choices": [
         "Lise Meitner",
-        "A noble gas",
-        "A type of soap",
-        "A Roman coin"
+        "Marie Curie",
+        "Ida Noddack",
+        "Irène Joliot-Curie"
       ],
       "answer": 0,
-      "explain": "Meitnerium honors Lise Meitner, whose fission insight was long under-recognized."
+      "explain": "Meitnerium honors Lise Meitner, whose fission insight was long under-recognized.",
+      "topic": "lise-meitner"
     },
     {
       "q": "Ida Noddack suggested in 1934 that nuclei might",
       "choices": [
         "Break into large fragments",
-        "Turn into helium balloons",
-        "Become noble gases only",
-        "Melt into glass"
+        "Split only into alpha particles",
+        "Fuse into heavier nuclei",
+        "Emit only gamma rays"
       ],
       "answer": 0,
-      "explain": "Noddack proposed nuclear breakup years before fission was confirmed. Her suggestion was largely ignored at the time."
+      "explain": "Noddack proposed nuclear breakup years before fission was confirmed. Her suggestion was largely ignored at the time.",
+      "topic": "break-into-large-fragments"
     },
     {
       "q": "Glenn Seaborg helped discover",
       "choices": [
         "Plutonium and other transuranium elements",
-        "Nylon",
-        "Aspirin",
-        "Helium"
+        "Radium and polonium",
+        "Neon and argon",
+        "Deuterium and tritium"
       ],
       "answer": 0,
-      "explain": "Seaborg shared the 1951 chemistry Nobel with Edwin McMillan for transuranium elements."
+      "explain": "Seaborg shared the 1951 chemistry Nobel with Edwin McMillan for transuranium elements.",
+      "topic": "nuclear"
     },
     {
       "q": "The Manhattan Project produced",
       "choices": [
         "Nuclear weapons",
-        "The first nylon",
-        "The first aspirin",
-        "The first neon sign"
+        "The first nuclear reactor only",
+        "Medical isotopes only",
+        "Uranium glass"
       ],
       "answer": 0,
-      "explain": "The wartime project built the first nuclear weapons. The science grew from fission research."
+      "explain": "The wartime project built the first nuclear weapons. The science grew from fission research.",
+      "topic": "nuclear"
     },
     {
       "q": "Oppenheimer is most associated with",
       "choices": [
         "Leading the Los Alamos laboratory",
-        "Inventing nylon",
-        "Discovering penicillin",
-        "Naming helium"
+        "Directing Chicago Pile-1",
+        "Discovering fission",
+        "Building the first cyclotron"
       ],
       "answer": 0,
-      "explain": "J. Robert Oppenheimer directed Los Alamos during the Manhattan Project."
+      "explain": "J. Robert Oppenheimer directed Los Alamos during the Manhattan Project.",
+      "topic": "leading-the-los-alamos-laboratory"
     },
     {
       "q": "Marie Curie’s notebooks are still",
       "choices": [
         "Radioactive",
-        "Made of nylon",
-        "Filled with helium",
-        "Edible"
+        "Sterile",
+        "Magnetic",
+        "Fluorescent only under UV"
       ],
       "answer": 0,
-      "explain": "Curie’s papers remain contaminated with radium. They are handled with protective procedures."
+      "explain": "Curie’s papers remain contaminated with radium. They are handled with protective procedures.",
+      "topic": "nuclear"
     },
     {
       "q": "Radium was once painted onto watch dials, which later caused",
       "choices": [
         "Serious radiation illness in the workers",
-        "The watches to become gold",
-        "Helium leaks",
-        "Instant rust"
+        "Mild skin dryness only",
+        "Temporary hair color change",
+        "No lasting harm"
       ],
       "answer": 0,
-      "explain": "Dial painters ingested radium. The tragedy led to stronger radiation-safety rules."
+      "explain": "Dial painters ingested radium. The tragedy led to stronger radiation-safety rules.",
+      "topic": "serious-radiation-illness-in-the-workers"
     },
     {
       "q": "Henri Becquerel carried a radium sample in his pocket and",
       "choices": [
         "Developed a skin burn",
-        "Turned the cloth into gold",
-        "Froze the sample",
-        "Created helium"
+        "Felt no effect",
+        "Saw the sample glow only",
+        "Measured a temperature drop"
       ],
       "answer": 0,
-      "explain": "Becquerel’s radium burn was early evidence that radiation harms tissue."
+      "explain": "Becquerel’s radium burn was early evidence that radiation harms tissue.",
+      "topic": "nuclear"
     },
     {
       "q": "X-rays were used medically within months of Rontgen’s discovery because they",
       "choices": [
         "Could image bones",
-        "Sweetened medicine",
-        "Made helium",
-        "Melted glass"
+        "Could sterilize instruments",
+        "Could measure blood pressure",
+        "Could replace surgery"
       ],
       "answer": 0,
-      "explain": "Physicians quickly used X-rays to see fractures. Early workers did not yet know the radiation risks."
+      "explain": "Physicians quickly used X-rays to see fractures. Early workers did not yet know the radiation risks.",
+      "topic": "could-image-bones"
     },
     {
       "q": "Rosalind Franklin’s Photo 51 was crucial evidence for",
@@ -2760,7 +3010,8 @@ window.DAILY_CHALLENGE_DATA = {
         "The hardness of steel"
       ],
       "answer": 0,
-      "explain": "Franklin’s X-ray image showed patterns expected from a helix. Watson and Crick used that evidence."
+      "explain": "Franklin’s X-ray image showed patterns expected from a helix. Watson and Crick used that evidence.",
+      "topic": "the-helical-structure-of-dna"
     },
     {
       "q": "Watson, Crick, and Wilkins shared the 1962 Nobel Prize in",
@@ -2771,18 +3022,20 @@ window.DAILY_CHALLENGE_DATA = {
         "Economics"
       ],
       "answer": 0,
-      "explain": "Their prize was for DNA structure. Franklin had died in 1958 and was not eligible."
+      "explain": "Their prize was for DNA structure. Franklin had died in 1958 and was not eligible.",
+      "topic": "nobel"
     },
     {
       "q": "Erwin Chargaff found that in DNA",
       "choices": [
         "Adenine matches thymine, and guanine matches cytosine",
-        "All bases are identical",
-        "DNA contains no nitrogen",
-        "DNA is a noble gas"
+        "Adenine matches guanine",
+        "All four bases are present in equal amounts in every species",
+        "DNA contains no nitrogen"
       ],
       "answer": 0,
-      "explain": "Chargaff’s rules were a key clue for base pairing."
+      "explain": "Chargaff’s rules were a key clue for base pairing.",
+      "topic": "adenine-matches-thymine-and-guanine-matches-cyto"
     },
     {
       "q": "DNA’s sugar is",
@@ -2793,7 +3046,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Fructose only"
       ],
       "answer": 0,
-      "explain": "DNA stands for deoxyribonucleic acid. RNA uses ribose instead."
+      "explain": "DNA stands for deoxyribonucleic acid. RNA uses ribose instead.",
+      "topic": "sugar-food"
     },
     {
       "q": "RNA uses uracil in place of DNA’s",
@@ -2804,29 +3058,32 @@ window.DAILY_CHALLENGE_DATA = {
         "Cytosine"
       ],
       "answer": 0,
-      "explain": "RNA pairs uracil with adenine. DNA pairs thymine with adenine."
+      "explain": "RNA pairs uracil with adenine. DNA pairs thymine with adenine.",
+      "topic": "thymine"
     },
     {
       "q": "The genetic code is read in",
       "choices": [
         "Triplets of bases",
-        "Single atoms of iron",
-        "Pairs of noble gases",
-        "Groups of ten sugars only"
+        "Pairs of bases",
+        "Single bases",
+        "Groups of five bases"
       ],
       "answer": 0,
-      "explain": "Each codon is three bases and usually specifies one amino acid."
+      "explain": "Each codon is three bases and usually specifies one amino acid.",
+      "topic": "triplets-of-bases"
     },
     {
       "q": "Insulin was the first protein",
       "choices": [
         "Sequenced by Frederick Sanger",
-        "Seen by the naked eye",
-        "Made of helium",
-        "Found in table salt"
+        "Crystallized by Dorothy Hodgkin first",
+        "Synthesized by Wöhler",
+        "Seen by Hooke"
       ],
       "answer": 0,
-      "explain": "Sanger determined insulin’s amino-acid sequence and won the 1958 chemistry Nobel."
+      "explain": "Sanger determined insulin’s amino-acid sequence and won the 1958 chemistry Nobel.",
+      "topic": "insulin"
     },
     {
       "q": "Frederick Sanger is one of the few people to win",
@@ -2837,18 +3094,20 @@ window.DAILY_CHALLENGE_DATA = {
         "No scientific prizes"
       ],
       "answer": 0,
-      "explain": "Sanger won chemistry in 1958 for insulin sequencing and again in 1980 for DNA sequencing methods."
+      "explain": "Sanger won chemistry in 1958 for insulin sequencing and again in 1980 for DNA sequencing methods.",
+      "topic": "nobel"
     },
     {
       "q": "PCR, the polymerase chain reaction, copies",
       "choices": [
         "DNA",
-        "Only table salt",
-        "Only helium",
-        "Only glass"
+        "RNA only",
+        "Proteins only",
+        "Lipids"
       ],
       "answer": 0,
-      "explain": "Kary Mullis shared the 1993 chemistry Nobel for PCR, which amplifies DNA."
+      "explain": "Kary Mullis shared the 1993 chemistry Nobel for PCR, which amplifies DNA.",
+      "topic": "polymer"
     },
     {
       "q": "Green fluorescent protein, used to tag cells, led to a Nobel Prize in",
@@ -2859,73 +3118,80 @@ window.DAILY_CHALLENGE_DATA = {
         "Economics"
       ],
       "answer": 0,
-      "explain": "Shimomura, Chalfie, and Tsien shared the 2008 chemistry prize for GFP."
+      "explain": "Shimomura, Chalfie, and Tsien shared the 2008 chemistry prize for GFP.",
+      "topic": "nobel"
     },
     {
       "q": "The 2017 chemistry Nobel recognized",
       "choices": [
         "Cryo-electron microscopy",
-        "The invention of glass",
-        "Baking soda",
-        "Neon signs"
+        "X-ray crystallography only",
+        "Light microscopy",
+        "NMR spectroscopy only"
       ],
       "answer": 0,
-      "explain": "Dubochet, Frank, and Henderson were honored for cryo-EM, which images biomolecules in frozen samples."
+      "explain": "Dubochet, Frank, and Henderson were honored for cryo-EM, which images biomolecules in frozen samples.",
+      "topic": "nobel"
     },
     {
       "q": "Quasicrystals, recognized by the 2011 chemistry Nobel, have order but",
       "choices": [
         "Lack ordinary repeating crystal patterns",
-        "Are noble gases",
         "Are always liquids",
-        "Contain no atoms"
+        "Contain no metal atoms",
+        "Diffract no X-rays"
       ],
       "answer": 0,
-      "explain": "Dan Shechtman observed quasicrystals. Their diffraction patterns were unexpected."
+      "explain": "Dan Shechtman observed quasicrystals. Their diffraction patterns were unexpected.",
+      "topic": "nobel"
     },
     {
       "q": "Aerogels are famous for being",
       "choices": [
         "Extremely low-density solids",
-        "Heavier than lead",
+        "The densest known solids",
         "Liquid metals",
-        "Noble gases"
+        "Frozen gases"
       ],
       "answer": 0,
-      "explain": "Silica aerogel is mostly air trapped in a solid network, so it is extraordinarily light."
+      "explain": "Silica aerogel is mostly air trapped in a solid network, so it is extraordinarily light.",
+      "topic": "extremely-low-density-solids"
     },
     {
       "q": "Graphite conducts electricity because",
       "choices": [
         "Electrons can move through its sheets",
-        "It is a metal alloy",
-        "It is liquid helium",
-        "It contains salt water"
+        "It contains free sodium ions",
+        "It is a liquid metal",
+        "It absorbs water and conducts"
       ],
       "answer": 0,
-      "explain": "Graphite’s layered carbon structure lets electrons travel along the sheets."
+      "explain": "Graphite’s layered carbon structure lets electrons travel along the sheets.",
+      "topic": "electrons-can-move-through-its-sheets"
     },
     {
       "q": "Diamond does not conduct electricity like a metal because",
       "choices": [
         "Its electrons are held in covalent bonds",
-        "It is a noble gas",
-        "It is liquid",
-        "It contains free sodium ions"
+        "It contains mobile ions",
+        "It is a metal alloy",
+        "It is full of salt water"
       ],
       "answer": 0,
-      "explain": "Diamond’s electrons are tied up in the carbon network, so it is an electrical insulator."
+      "explain": "Diamond’s electrons are tied up in the carbon network, so it is an electrical insulator.",
+      "topic": "its-electrons-are-held-in-covalent-bonds"
     },
     {
       "q": "Silicon is a metalloid widely used in",
       "choices": [
         "Computer chips",
-        "Table salt",
-        "Helium balloons",
-        "Soap only"
+        "Table-salt crystals",
+        "Optical fibers only",
+        "Window glass only"
       ],
       "answer": 0,
-      "explain": "Purified silicon is the base of most semiconductor electronics."
+      "explain": "Purified silicon is the base of most semiconductor electronics.",
+      "topic": "computer-chips"
     },
     {
       "q": "The transistor, invented in 1947, replaced many",
@@ -2936,51 +3202,56 @@ window.DAILY_CHALLENGE_DATA = {
         "Soap recipes"
       ],
       "answer": 0,
-      "explain": "Bardeen, Brattain, and Shockley shared the 1956 physics Nobel for the transistor."
+      "explain": "Bardeen, Brattain, and Shockley shared the 1956 physics Nobel for the transistor.",
+      "topic": "vacuum-tubes"
     },
     {
       "q": "LEDs emit light when",
       "choices": [
         "Electrons and holes recombine in a semiconductor",
-        "Salt burns",
-        "Glass melts",
-        "Helium freezes"
+        "A filament is heated white-hot",
+        "A gas discharge emits light",
+        "A phosphor is struck by electrons"
       ],
       "answer": 0,
-      "explain": "Light-emitting diodes convert electrical energy into light. Blue LEDs completed the set needed for white LED lighting."
+      "explain": "Light-emitting diodes convert electrical energy into light. Blue LEDs completed the set needed for white LED lighting.",
+      "topic": "electrons-and-holes-recombine-in-a-semiconductor"
     },
     {
       "q": "The 2014 physics Nobel recognized",
       "choices": [
         "Blue light-emitting diodes",
-        "The first periodic table",
-        "Nylon",
-        "Aspirin"
+        "Red LEDs only",
+        "Fluorescent tubes",
+        "Sodium lamps"
       ],
       "answer": 0,
-      "explain": "Akasaki, Amano, and Nakamura were honored for efficient blue LEDs."
+      "explain": "Akasaki, Amano, and Nakamura were honored for efficient blue LEDs.",
+      "topic": "nobel"
     },
     {
       "q": "Neon, argon, and other gases are used in",
       "choices": [
         "Discharge lamps and some lasers",
-        "Only table salt",
-        "Only soap",
-        "Only cotton"
+        "Lead-acid batteries",
+        "Catalytic converters",
+        "Photographic film"
       ],
       "answer": 0,
-      "explain": "Electric discharges in noble gases produce characteristic colors and laser light."
+      "explain": "Electric discharges in noble gases produce characteristic colors and laser light.",
+      "topic": "discharge-lamps-and-some-lasers"
     },
     {
       "q": "The red color of some fireworks can come from",
       "choices": [
         "Strontium compounds",
-        "Helium",
-        "Pure water",
-        "Nylon"
+        "Barium compounds",
+        "Copper compounds",
+        "Sodium compounds"
       ],
       "answer": 0,
-      "explain": "Strontium salts often give red fireworks. Other metals give other colors."
+      "explain": "Strontium salts often give red fireworks. Other metals give other colors.",
+      "topic": "strontium-compounds"
     },
     {
       "q": "Barium compounds can color fireworks",
@@ -2991,7 +3262,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Only black"
       ],
       "answer": 0,
-      "explain": "Barium salts are a classic source of green in fireworks."
+      "explain": "Barium salts are a classic source of green in fireworks.",
+      "topic": "green"
     },
     {
       "q": "Sodium compounds give fireworks",
@@ -3002,7 +3274,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Violet only"
       ],
       "answer": 0,
-      "explain": "Sodium’s strong yellow emission is hard to hide in a flame or firework."
+      "explain": "Sodium’s strong yellow emission is hard to hide in a flame or firework.",
+      "topic": "yellow"
     },
     {
       "q": "Copper compounds can give fireworks",
@@ -3013,172 +3286,188 @@ window.DAILY_CHALLENGE_DATA = {
         "Only black"
       ],
       "answer": 0,
-      "explain": "Copper is a classic source of blue in fireworks. Blue is one of the harder colors to make cleanly."
+      "explain": "Copper is a classic source of blue in fireworks. Blue is one of the harder colors to make cleanly.",
+      "topic": "blue"
     },
     {
       "q": "Gunpowder, or black powder, is a mixture that includes",
       "choices": [
         "Saltpeter, charcoal, and sulfur",
-        "Only helium",
-        "Only nylon",
-        "Only gold"
+        "Saltpeter, sugar, and iron",
+        "Charcoal, lime, and sand",
+        "Sulfur, salt, and clay"
       ],
       "answer": 0,
-      "explain": "Traditional black powder is potassium nitrate, charcoal, and sulfur. This is history, not a recipe to try."
+      "explain": "Traditional black powder is potassium nitrate, charcoal, and sulfur. This is history, not a recipe to try.",
+      "topic": "saltpeter-charcoal-and-sulfur"
     },
     {
       "q": "Saltpeter is another name for",
       "choices": [
         "Potassium nitrate",
-        "Table sugar",
-        "Helium",
-        "Nylon"
+        "Sodium nitrate only",
+        "Potassium chloride",
+        "Ammonium sulfate"
       ],
       "answer": 0,
-      "explain": "Saltpeter is KNO3. It supplied oxygen for early gunpowder and was also used in curing meat."
+      "explain": "Saltpeter is KNO3. It supplied oxygen for early gunpowder and was also used in curing meat.",
+      "topic": "potassium-nitrate"
     },
     {
       "q": "Why do some old cookbooks warn that too much baking soda can make a cake taste soapy?",
       "choices": [
         "Leftover baking soda is alkaline",
-        "Baking soda is pure sugar",
-        "Baking soda is helium",
-        "Baking soda is metallic sodium"
+        "Leftover baking soda is a sugar",
+        "Baking soda turns the batter acidic",
+        "Baking soda caramelizes into toffee"
       ],
       "answer": 0,
-      "explain": "Sodium bicarbonate is a base. If too much remains unreacted, the crumb can taste bitter or soapy."
+      "explain": "Sodium bicarbonate is a base. If too much remains unreacted, the crumb can taste bitter or soapy.",
+      "topic": "leftover-baking-soda-is-alkaline"
     },
     {
       "q": "Washing soda and baking soda are related, but washing soda is",
       "choices": [
         "More alkaline sodium carbonate",
-        "Just table salt",
-        "A noble gas",
-        "Solid helium"
+        "A weaker acid",
+        "Neutral sodium chloride",
+        "A sugar"
       ],
       "answer": 0,
-      "explain": "Washing soda is sodium carbonate, Na2CO3. It is a stronger base than baking soda, sodium bicarbonate."
+      "explain": "Washing soda is sodium carbonate, Na2CO3. It is a stronger base than baking soda, sodium bicarbonate.",
+      "topic": "more-alkaline-sodium-carbonate"
     },
     {
       "q": "Why was salt valuable enough to trade across long distances in the ancient world?",
       "choices": [
         "People and animals need it, and pure sources were not everywhere",
-        "It was the only known fuel",
-        "It was used as a noble gas",
-        "It melted into helium"
+        "It was the only fuel that burned cleanly",
+        "It was the main lamp oil of the ancient world",
+        "It was prized only as a building stone"
       ],
       "answer": 0,
-      "explain": "Salt is essential in the diet and was long used to preserve food. Reliable salt sources were worth trading for."
+      "explain": "Salt is essential in the diet and was long used to preserve food. Reliable salt sources were worth trading for.",
+      "topic": "people-and-animals-need-it-and-pure-sources-were"
     },
     {
       "q": "Epsom salt, named for a town in England, is a compound of",
       "choices": [
         "Magnesium and sulfate",
-        "Sodium and chloride only",
-        "Helium and neon",
-        "Gold and silver"
+        "Sodium and chloride",
+        "Calcium and carbonate",
+        "Potassium and nitrate"
       ],
       "answer": 0,
-      "explain": "Epsom salt is magnesium sulfate. It was found in mineral springs at Epsom."
+      "explain": "Epsom salt is magnesium sulfate. It was found in mineral springs at Epsom.",
+      "topic": "magnesium-and-sulfate"
     },
     {
       "q": "Plaster, chalk, and limestone are linked by",
       "choices": [
         "Calcium compounds",
-        "Helium",
-        "Nylon",
-        "Gold"
+        "Sodium compounds",
+        "Iron compounds",
+        "Silicon compounds only"
       ],
       "answer": 0,
-      "explain": "Calcium carbonate and calcium sulfate appear in chalk, limestone, plaster, and related materials."
+      "explain": "Calcium carbonate and calcium sulfate appear in chalk, limestone, plaster, and related materials.",
+      "topic": "calcium-compounds"
     },
     {
       "q": "Halite, the mineral that seasons food, is mostly",
       "choices": [
         "Sodium chloride",
-        "Diamond",
-        "Solid helium",
-        "Nylon"
+        "Potassium chloride",
+        "Calcium chloride",
+        "Magnesium chloride"
       ],
       "answer": 0,
-      "explain": "Halite is rock salt. Its crystals are cubes of sodium and chloride ions."
+      "explain": "Halite is rock salt. Its crystals are cubes of sodium and chloride ions.",
+      "topic": "sodium-chloride"
     },
     {
       "q": "Fool’s gold is",
       "choices": [
         "Pyrite, iron sulfide",
-        "Real gold dust",
-        "Solid helium",
-        "Nylon"
+        "Chalcopyrite",
+        "Galena",
+        "Hematite"
       ],
       "answer": 0,
-      "explain": "Pyrite is FeS2. Its metallic yellow look fooled many prospectors."
+      "explain": "Pyrite is FeS2. Its metallic yellow look fooled many prospectors.",
+      "topic": "iron-ore"
     },
     {
       "q": "The ore hematite is an important source of",
       "choices": [
         "Iron",
-        "Helium",
-        "Neon",
-        "Gold only"
+        "Aluminum",
+        "Copper",
+        "Zinc"
       ],
       "answer": 0,
-      "explain": "Hematite is largely iron oxide, Fe2O3."
+      "explain": "Hematite is largely iron oxide, Fe2O3.",
+      "topic": "iron-ore"
     },
     {
       "q": "Bauxite is the main ore of",
       "choices": [
         "Aluminum",
-        "Gold",
-        "Helium",
-        "Sodium metal"
+        "Iron",
+        "Magnesium",
+        "Titanium"
       ],
       "answer": 0,
-      "explain": "Bauxite is rich in aluminum hydroxides and oxides. It is the usual starting ore for aluminum."
+      "explain": "Bauxite is rich in aluminum hydroxides and oxides. It is the usual starting ore for aluminum.",
+      "topic": "aluminum"
     },
     {
       "q": "Cinnabar is a red ore of",
       "choices": [
         "Mercury",
-        "Gold",
-        "Helium",
-        "Aluminum"
+        "Lead",
+        "Silver",
+        "Antimony"
       ],
       "answer": 0,
-      "explain": "Cinnabar is mercury sulfide. It was used as a red pigment and as a mercury ore."
+      "explain": "Cinnabar is mercury sulfide. It was used as a red pigment and as a mercury ore.",
+      "topic": "mercury"
     },
     {
       "q": "The pigment vermilion is made from",
       "choices": [
         "Mercury sulfide",
-        "Pure helium",
-        "Nylon",
-        "Table sugar"
+        "Lead oxide",
+        "Iron oxide",
+        "Cadmium sulfide"
       ],
       "answer": 0,
-      "explain": "Vermilion is mercury sulfide. Historical use declined because mercury compounds are toxic."
+      "explain": "Vermilion is mercury sulfide. Historical use declined because mercury compounds are toxic.",
+      "topic": "mercury"
     },
     {
       "q": "Malachite is a green mineral containing",
       "choices": [
         "Copper",
-        "Helium",
-        "Neon",
-        "Sodium only"
+        "Iron",
+        "Nickel",
+        "Cobalt"
       ],
       "answer": 0,
-      "explain": "Malachite is a green copper carbonate mineral, used as a pigment and ornament."
+      "explain": "Malachite is a green copper carbonate mineral, used as a pigment and ornament.",
+      "topic": "copper"
     },
     {
       "q": "Azurite is a blue mineral containing",
       "choices": [
         "Copper",
-        "Helium",
-        "Neon",
-        "Iron only"
+        "Iron",
+        "Nickel",
+        "Cobalt"
       ],
       "answer": 0,
-      "explain": "Azurite is a blue copper carbonate mineral, related to malachite."
+      "explain": "Azurite is a blue copper carbonate mineral, related to malachite.",
+      "topic": "copper"
     },
     {
       "q": "Lapis lazuli was ground to make the pigment",
@@ -3189,40 +3478,44 @@ window.DAILY_CHALLENGE_DATA = {
         "Vermilion"
       ],
       "answer": 0,
-      "explain": "Ultramarine came from lapis lazuli and was once extremely expensive."
+      "explain": "Ultramarine came from lapis lazuli and was once extremely expensive.",
+      "topic": "dye"
     },
     {
       "q": "Tyrian purple was historically obtained from",
       "choices": [
         "Sea snails",
-        "Helium wells",
-        "Iron ore",
-        "Nylon plants"
+        "Madder root",
+        "Woad leaves",
+        "Cochineal insects"
       ],
       "answer": 0,
-      "explain": "Phoenician dyers extracted Tyrian purple from murex snails. The dye was rare and costly."
+      "explain": "Phoenician dyers extracted Tyrian purple from murex snails. The dye was rare and costly.",
+      "topic": "dye"
     },
     {
       "q": "Cochineal red comes from",
       "choices": [
         "Insects",
-        "Helium",
-        "Iron nails",
-        "Nylon"
+        "Madder root",
+        "Sea snails",
+        "Logwood"
       ],
       "answer": 0,
-      "explain": "Cochineal dye is made from scale insects. It was a major red dye in the colonial trade."
+      "explain": "Cochineal dye is made from scale insects. It was a major red dye in the colonial trade.",
+      "topic": "dye"
     },
     {
       "q": "Ultramarine was once more expensive than gold because it was ground from",
       "choices": [
         "Lapis lazuli",
-        "Table salt",
-        "Helium ice",
-        "Nylon"
+        "Azurite",
+        "Indigo",
+        "Cobalt glass"
       ],
       "answer": 0,
-      "explain": "Natural ultramarine came from lapis lazuli. Synthetic ultramarine later made the blue affordable."
+      "explain": "Natural ultramarine came from lapis lazuli. Synthetic ultramarine later made the blue affordable.",
+      "topic": "dye"
     },
     {
       "q": "Which planet’s atmosphere is famous for sulfuric-acid clouds?",
@@ -3233,40 +3526,44 @@ window.DAILY_CHALLENGE_DATA = {
         "Earth"
       ],
       "answer": 0,
-      "explain": "Venus is wrapped in clouds of sulfuric acid. The surface is hot enough to melt lead."
+      "explain": "Venus is wrapped in clouds of sulfuric acid. The surface is hot enough to melt lead.",
+      "topic": "planet-atmosphere"
     },
     {
       "q": "Mars looks red mainly because its surface is rich in",
       "choices": [
         "Iron oxides",
-        "Solid helium",
-        "Nylon dust",
-        "Pure gold"
+        "Sulfur crystals",
+        "Copper carbonates",
+        "Frozen carbon dioxide"
       ],
       "answer": 0,
-      "explain": "Iron oxide minerals give Martian dust its rusty color."
+      "explain": "Iron oxide minerals give Martian dust its rusty color.",
+      "topic": "planet-atmosphere"
     },
     {
       "q": "The atmosphere of Titan, Saturn’s moon, is rich in",
       "choices": [
         "Nitrogen and methane",
-        "Pure oxygen",
-        "Helium only",
-        "Chlorine gas"
+        "Oxygen and carbon dioxide",
+        "Hydrogen and helium",
+        "Carbon dioxide only"
       ],
       "answer": 0,
-      "explain": "Titan has a thick nitrogen atmosphere with methane clouds and lakes."
+      "explain": "Titan has a thick nitrogen atmosphere with methane clouds and lakes.",
+      "topic": "planet-atmosphere"
     },
     {
       "q": "Jupiter and Saturn contain large amounts of",
       "choices": [
         "Hydrogen and helium",
-        "Pure oxygen",
-        "Liquid iron only",
-        "Nylon"
+        "Nitrogen and oxygen",
+        "Methane and ammonia only",
+        "Carbon dioxide and water"
       ],
       "answer": 0,
-      "explain": "The gas giants are mostly hydrogen and helium."
+      "explain": "The gas giants are mostly hydrogen and helium.",
+      "topic": "planet-atmosphere"
     },
     {
       "q": "The most abundant element in the universe is",
@@ -3277,7 +3574,8 @@ window.DAILY_CHALLENGE_DATA = {
         "Silicon"
       ],
       "answer": 0,
-      "explain": "Hydrogen makes up most of the ordinary matter in stars and interstellar gas."
+      "explain": "Hydrogen makes up most of the ordinary matter in stars and interstellar gas.",
+      "topic": "abundance"
     },
     {
       "q": "The most abundant element in Earth’s crust is",
@@ -3288,62 +3586,68 @@ window.DAILY_CHALLENGE_DATA = {
         "Aluminum"
       ],
       "answer": 0,
-      "explain": "Oxygen is locked in minerals such as silicates and oxides. Silicon is second."
+      "explain": "Oxygen is locked in minerals such as silicates and oxides. Silicon is second.",
+      "topic": "abundance"
     },
     {
       "q": "Aluminum is the most abundant",
       "choices": [
         "Metal in Earth’s crust",
-        "Noble gas in air",
         "Element in the universe",
-        "Liquid at room temperature"
+        "Gas in dry air",
+        "Metal in seawater"
       ],
       "answer": 0,
-      "explain": "Aluminum is common in crustal minerals, even though the pure metal was once expensive."
+      "explain": "Aluminum is common in crustal minerals, even though the pure metal was once expensive.",
+      "topic": "metal-in-earth-s-crust"
     },
     {
       "q": "The most abundant metal in the human body is",
       "choices": [
         "Calcium",
         "Iron",
-        "Sodium",
-        "Gold"
+        "Potassium",
+        "Sodium"
       ],
       "answer": 0,
-      "explain": "Most body calcium is in bones and teeth. Iron is vital but present in smaller amounts."
+      "explain": "Most body calcium is in bones and teeth. Iron is vital but present in smaller amounts.",
+      "topic": "calcium"
     },
     {
       "q": "A typical human body contains enough iron to make",
       "choices": [
         "A small nail",
-        "A car",
-        "A bridge",
-        "A gold ring only"
+        "A steel beam",
+        "A copper wire spool",
+        "A gold ring"
       ],
       "answer": 0,
-      "explain": "The body holds only a few grams of iron, mostly in hemoglobin. The small-nail comparison is a common classroom fact."
+      "explain": "The body holds only a few grams of iron, mostly in hemoglobin. The small-nail comparison is a common classroom fact.",
+      "topic": "a-small-nail"
     },
     {
       "q": "Bones and teeth are strengthened by",
       "choices": [
         "Calcium phosphate minerals",
-        "Pure helium",
-        "Nylon fibers only",
-        "Table sugar"
+        "Calcium carbonate only",
+        "Silica",
+        "Iron oxide"
       ],
       "answer": 0,
-      "explain": "Hydroxyapatite, a calcium phosphate mineral, is the main mineral in bone and enamel."
+      "explain": "Hydroxyapatite, a calcium phosphate mineral, is the main mineral in bone and enamel.",
+      "topic": "calcium-phosphate-minerals"
     },
     {
       "q": "Tooth enamel is the hardest substance in the human body and is mostly",
       "choices": [
         "Hydroxyapatite",
-        "Pure iron",
-        "Nylon",
-        "Helium"
+        "Calcite",
+        "Gypsum",
+        "Fluorite only"
       ],
       "answer": 0,
-      "explain": "Enamel is a calcium phosphate mineral, harder than bone."
+      "explain": "Enamel is a calcium phosphate mineral, harder than bone.",
+      "topic": "hydroxyapatite"
     },
     {
       "q": "Stomach acid is mainly",
@@ -3354,106 +3658,116 @@ window.DAILY_CHALLENGE_DATA = {
         "Acetic acid"
       ],
       "answer": 0,
-      "explain": "Gastric juice contains hydrochloric acid, which helps digest food and kill microbes."
+      "explain": "Gastric juice contains hydrochloric acid, which helps digest food and kill microbes.",
+      "topic": "hydrochloric-acid"
     },
     {
       "q": "Antacids often contain",
       "choices": [
         "A mild base such as calcium carbonate or magnesium hydroxide",
-        "Pure hydrochloric acid",
-        "Helium",
-        "Metallic sodium"
+        "A strong acid",
+        "Pure sodium metal",
+        "Concentrated bleach"
       ],
       "answer": 0,
-      "explain": "Antacids neutralize excess stomach acid. They are medicines, used as directed."
+      "explain": "Antacids neutralize excess stomach acid. They are medicines, used as directed.",
+      "topic": "a-mild-base-such-as-calcium-carbonate-or-magnesi"
     },
     {
       "q": "Milk of magnesia is a suspension of",
       "choices": [
         "Magnesium hydroxide",
-        "Table salt",
-        "Helium",
-        "Iron filings"
+        "Aluminum hydroxide only",
+        "Sodium bicarbonate only",
+        "Calcium carbonate only"
       ],
       "answer": 0,
-      "explain": "Magnesium hydroxide is a mild base used in some antacids and laxatives."
+      "explain": "Magnesium hydroxide is a mild base used in some antacids and laxatives.",
+      "topic": "magnesium-hydroxide"
     },
     {
       "q": "Aspirin can irritate the stomach partly because it is",
       "choices": [
         "An acid",
-        "A noble gas",
-        "A metal",
-        "Pure helium"
+        "A base",
+        "A neutral salt",
+        "A metal"
       ],
       "answer": 0,
-      "explain": "Acetylsalicylic acid is acidic. Enteric coatings are one way manufacturers reduce stomach irritation."
+      "explain": "Acetylsalicylic acid is acidic. Enteric coatings are one way manufacturers reduce stomach irritation.",
+      "topic": "an-acid"
     },
     {
       "q": "Theobromine, a caffeine relative, is found in",
       "choices": [
         "Chocolate",
-        "Table salt",
-        "Helium",
-        "Glass"
+        "Coffee only",
+        "Tea only",
+        "Cola only"
       ],
       "answer": 0,
-      "explain": "Chocolate contains theobromine, a bitter methylxanthine related to caffeine."
+      "explain": "Chocolate contains theobromine, a bitter methylxanthine related to caffeine.",
+      "topic": "caffeine"
     },
     {
       "q": "Tea contains caffeine and also",
       "choices": [
         "Theanine, an amino acid",
-        "Pure helium",
-        "Nylon",
-        "Table salt only"
+        "Capsaicin",
+        "Menthol",
+        "Vanillin"
       ],
       "answer": 0,
-      "explain": "L-theanine is an amino acid in tea. It is one reason tea’s stimulant effect can feel different from coffee."
+      "explain": "L-theanine is an amino acid in tea. It is one reason tea’s stimulant effect can feel different from coffee.",
+      "topic": "caffeine"
     },
     {
       "q": "Decaf coffee is not caffeine-free because",
       "choices": [
         "Decaffeination removes most, not all, caffeine",
-        "Decaf is pure helium",
-        "Decaf is made of salt",
-        "Decaf contains more caffeine than regular coffee"
+        "Decaf beans contain no caffeine compounds at all",
+        "Decaf is roasted longer and gains caffeine",
+        "Decaf is flavored with tea extract"
       ],
       "answer": 0,
-      "explain": "Decaffeination lowers caffeine sharply but usually leaves a small amount."
+      "explain": "Decaffeination lowers caffeine sharply but usually leaves a small amount.",
+      "topic": "caffeine"
     },
     {
       "q": "The bitter taste of coffee is due partly to",
       "choices": [
         "Caffeine and other bitter compounds",
-        "Only table salt",
-        "Only helium",
-        "Only sugar"
+        "Only sucrose",
+        "Only citric acid",
+        "Only sodium chloride"
       ],
       "answer": 0,
-      "explain": "Caffeine is bitter, but roasting also creates many other bitter and aromatic compounds."
+      "explain": "Caffeine is bitter, but roasting also creates many other bitter and aromatic compounds.",
+      "topic": "caffeine"
     },
     {
       "q": "Espresso is concentrated, but a typical espresso shot often has",
       "choices": [
         "Less caffeine than a large mug of drip coffee",
         "No caffeine at all",
-        "Only helium",
-        "Only salt"
+        "More caffeine than a full pot",
+        "Only theobromine and no caffeine"
       ],
       "answer": 0,
-      "explain": "Espresso is strong tasting, but a small shot often contains less caffeine than a large cup of drip coffee."
+      "explain": "Espresso is strong tasting, but a small shot often contains less caffeine than a large cup of drip coffee.",
+      "topic": "caffeine"
     },
     {
       "q": "Chocolate can be toxic to dogs largely because of",
       "choices": [
         "Theobromine",
-        "Table salt only",
-        "Helium",
-        "Nylon"
+        "Caffeine only",
+        "Nicotine",
+        "Capsaicin"
       ],
       "answer": 0,
-      "explain": "Dogs metabolize theobromine slowly. Chocolate is a veterinary hazard, not a treat."
+      "explain": "Dogs metabolize theobromine slowly. Chocolate is a veterinary hazard, not a treat.",
+      "topic": "caffeine"
     },
     {
       "q": "Nutmeg contains myristicin and is unsafe",
@@ -3464,84 +3778,92 @@ window.DAILY_CHALLENGE_DATA = {
         "When stored dry"
       ],
       "answer": 0,
-      "explain": "A normal cooking pinch is not the issue. Large amounts of nutmeg can be toxic."
+      "explain": "A normal cooking pinch is not the issue. Large amounts of nutmeg can be toxic.",
+      "topic": "in-large-medicinal-doses"
     },
     {
       "q": "Apple seeds contain a compound that can release",
       "choices": [
         "Cyanide if the seeds are crushed and eaten in quantity",
-        "Helium",
-        "Gold",
-        "Nylon"
+        "Caffeine",
+        "Oxalic acid only",
+        "Vitamin C"
       ],
       "answer": 0,
-      "explain": "Amygdalin in apple seeds can release cyanide. Swallowing a few whole seeds is different from eating a cup of crushed seeds."
+      "explain": "Amygdalin in apple seeds can release cyanide. Swallowing a few whole seeds is different from eating a cup of crushed seeds.",
+      "topic": "cyanide-if-the-seeds-are-crushed-and-eaten-in-qu"
     },
     {
       "q": "Cassava must be properly processed because raw bitter varieties contain",
       "choices": [
         "Cyanogenic compounds",
-        "Helium",
-        "Nylon",
-        "Pure gold"
+        "Capsaicin",
+        "Caffeine",
+        "Oxalate only"
       ],
       "answer": 0,
-      "explain": "Some cassava releases cyanide unless it is soaked, fermented, or cooked correctly."
+      "explain": "Some cassava releases cyanide unless it is soaked, fermented, or cooked correctly.",
+      "topic": "cyanogenic-compounds"
     },
     {
       "q": "Pufferfish poison, tetrodotoxin, is dangerous because it",
       "choices": [
         "Blocks nerve sodium channels",
-        "Is a vitamin",
-        "Is table salt",
-        "Is helium"
+        "Blocks vitamin absorption",
+        "Destroys stomach acid",
+        "Stops photosynthesis"
       ],
       "answer": 0,
-      "explain": "Tetrodotoxin can cause paralysis. Only licensed preparation makes fugu legal in some places."
+      "explain": "Tetrodotoxin can cause paralysis. Only licensed preparation makes fugu legal in some places.",
+      "topic": "blocks-nerve-sodium-channels"
     },
     {
       "q": "Botulinum toxin is produced by",
       "choices": [
         "A bacterium",
-        "A noble gas",
-        "Table salt",
-        "Helium"
+        "A virus",
+        "A mold spore only",
+        "A plant alkaloid"
       ],
       "answer": 0,
-      "explain": "Clostridium botulinum can grow in improperly canned food. The toxin is among the most potent known."
+      "explain": "Clostridium botulinum can grow in improperly canned food. The toxin is among the most potent known.",
+      "topic": "a-bacterium"
     },
     {
       "q": "Penicillin works against bacteria, not viruses, because it",
       "choices": [
         "Disrupts bacterial cell-wall building",
-        "Freezes viruses",
-        "Is a vaccine",
-        "Adds helium to cells"
+        "Freezes viral RNA",
+        "Acts as a vaccine",
+        "Kills human cells first"
       ],
       "answer": 0,
-      "explain": "Penicillin interferes with peptidoglycan wall synthesis. Viruses do not build that kind of wall."
+      "explain": "Penicillin interferes with peptidoglycan wall synthesis. Viruses do not build that kind of wall.",
+      "topic": "penicillin"
     },
     {
       "q": "Alexander Fleming’s lab was famously",
       "choices": [
         "Untidy, which helped the mold contamination get noticed",
-        "On the Moon",
-        "Inside a salt mine only",
-        "Filled with helium"
+        "Kept in a sealed clean room",
+        "Located on a hospital ship",
+        "Limited to plant extracts"
       ],
       "answer": 0,
-      "explain": "Fleming was not a tidy bacteriologist. The contaminated plate still needed his attention to become a discovery."
+      "explain": "Fleming was not a tidy bacteriologist. The contaminated plate still needed his attention to become a discovery.",
+      "topic": "penicillin"
     },
     {
       "q": "Howard Florey’s Oxford team grew penicillin mold in",
       "choices": [
         "Bedpans and other improvised vessels",
-        "Only gold flasks",
-        "Helium balloons",
-        "Nylon socks"
+        "Only sealed steel tanks",
+        "Only imported German glassware",
+        "Only wooden wine barrels"
       ],
       "answer": 0,
-      "explain": " wartime shortages pushed the Oxford team to culture mold in whatever vessels they could find, including bedpans."
+      "explain": " wartime shortages pushed the Oxford team to culture mold in whatever vessels they could find, including bedpans.",
+      "topic": "penicillin"
     },
     {
       "q": "The first patients treated with penicillin included people with",
@@ -3552,51 +3874,56 @@ window.DAILY_CHALLENGE_DATA = {
         "Tooth decay only"
       ],
       "answer": 0,
-      "explain": "Early penicillin was scarce and reserved for serious infections such as septicemia."
+      "explain": "Early penicillin was scarce and reserved for serious infections such as septicemia.",
+      "topic": "penicillin"
     },
     {
       "q": "Insulin is a protein hormone, so early treatment used",
       "choices": [
         "Injections rather than pills",
-        "Only skin cream",
-        "Helium inhalation",
-        "Table salt"
+        "Skin creams only",
+        "Inhalers only",
+        "Tablets that survive digestion unchanged"
       ],
       "answer": 0,
-      "explain": "Digestive enzymes would break insulin down if it were swallowed as an ordinary pill. Inhaled insulin came much later and is a different product."
+      "explain": "Digestive enzymes would break insulin down if it were swallowed as an ordinary pill. Inhaled insulin came much later and is a different product.",
+      "topic": "insulin"
     },
     {
       "q": "Banting and Macleod shared the 1923 Nobel Prize for",
       "choices": [
         "Insulin",
         "Penicillin",
-        "Nylon",
-        "Aspirin"
+        "Cortisone",
+        "Thyroxine"
       ],
       "answer": 0,
-      "explain": "The prize recognized the discovery of insulin. Banting shared his award with Best, and Macleod shared his with Collip."
+      "explain": "The prize recognized the discovery of insulin. Banting shared his award with Best, and Macleod shared his with Collip.",
+      "topic": "insulin"
     },
     {
       "q": "Frederick Banting was unusual among Nobel winners because he",
       "choices": [
         "Was a young surgeon, not a career laboratory chemist",
-        "Never attended school",
-        "Discovered helium",
-        "Invented dynamite"
+        "Was a retired industrialist",
+        "Had never studied medicine",
+        "Worked only as a pharmacist"
       ],
       "answer": 0,
-      "explain": "Banting was a surgeon who proposed the pancreas experiment. Best was a student assistant."
+      "explain": "Banting was a surgeon who proposed the pancreas experiment. Best was a student assistant.",
+      "topic": "insulin"
     },
     {
       "q": "Charles Best was left off the 1923 Nobel citation, so Banting",
       "choices": [
         "Shared his prize money with Best",
         "Refused the prize",
-        "Gave it to Nobel",
-        "Returned it for helium"
+        "Gave the prize to the Nobel Foundation",
+        "Shared it with Fleming"
       ],
       "answer": 0,
-      "explain": "Banting publicly shared his share with Best after the Nobel committee named Macleod instead."
+      "explain": "Banting publicly shared his share with Best after the Nobel committee named Macleod instead.",
+      "topic": "insulin"
     },
     {
       "q": "The name insulin comes from the Latin for",
@@ -3607,260 +3934,236 @@ window.DAILY_CHALLENGE_DATA = {
         "Pancreas only"
       ],
       "answer": 0,
-      "explain": "Insulin is named for the islets of Langerhans, the pancreatic cell clusters that make it."
+      "explain": "Insulin is named for the islets of Langerhans, the pancreatic cell clusters that make it.",
+      "topic": "insulin"
     },
     {
       "q": "Glucagon, also made in the pancreas,",
       "choices": [
         "Raises blood sugar",
-        "Is table salt",
-        "Is helium",
-        "Is nylon"
+        "Lowers blood sugar",
+        "Digests starch in the mouth",
+        "Stores iron in the liver"
       ],
       "answer": 0,
-      "explain": "Insulin lowers blood glucose. Glucagon raises it. The two hormones work as a pair."
+      "explain": "Insulin lowers blood glucose. Glucagon raises it. The two hormones work as a pair.",
+      "topic": "sugar-food"
     },
     {
       "q": "Type 1 diabetes involves",
       "choices": [
         "Little or no insulin production",
-        "Too much table salt only",
-        "Helium in the blood",
-        "Nylon in the pancreas"
+        "Too much insulin production",
+        "A vitamin C deficiency",
+        "A lack of stomach acid"
       ],
       "answer": 0,
-      "explain": "In type 1 diabetes, the insulin-making cells are destroyed. People need insulin treatment."
+      "explain": "In type 1 diabetes, the insulin-making cells are destroyed. People need insulin treatment.",
+      "topic": "insulin"
     },
     {
       "q": "Scurvy causes old wounds to reopen partly because vitamin C is needed to",
       "choices": [
         "Make collagen",
-        "Make helium",
-        "Make nylon",
-        "Make table salt"
+        "Make hemoglobin",
+        "Make keratin only",
+        "Make insulin"
       ],
       "answer": 0,
-      "explain": "Collagen synthesis depends on vitamin C. Without it, connective tissue weakens."
+      "explain": "Collagen synthesis depends on vitamin C. Without it, connective tissue weakens.",
+      "topic": "vitamin"
     },
     {
       "q": "James Lind’s 1747 shipboard trial found that citrus",
       "choices": [
         "Helped sailors with scurvy",
         "Caused scurvy",
-        "Turned into helium",
-        "Replaced all food"
+        "Prevented only seasickness",
+        "Replaced all other food"
       ],
       "answer": 0,
-      "explain": "Lind compared treatments and found oranges and lemons helped. The Royal Navy later adopted citrus."
+      "explain": "Lind compared treatments and found oranges and lemons helped. The Royal Navy later adopted citrus.",
+      "topic": "vitamin"
     },
     {
       "q": "British sailors were called limeys partly because the Navy issued",
       "choices": [
         "Lime or lemon juice",
-        "Helium",
-        "Nylon",
-        "Aspirin only"
+        "Cod-liver oil only",
+        "Salt pork only",
+        "Beer only"
       ],
       "answer": 0,
-      "explain": "Lime juice was used to prevent scurvy. Limes have less vitamin C than lemons, which caused later problems."
+      "explain": "Lime juice was used to prevent scurvy. Limes have less vitamin C than lemons, which caused later problems.",
+      "topic": "lime-or-lemon-juice"
     },
     {
       "q": "Rickets is linked to a lack of",
       "choices": [
         "Vitamin D",
-        "Table salt only",
-        "Helium",
-        "Nylon"
+        "Vitamin C",
+        "Vitamin A",
+        "Vitamin K"
       ],
       "answer": 0,
-      "explain": "Vitamin D helps the body use calcium. Sunlight and diet both contribute vitamin D."
+      "explain": "Vitamin D helps the body use calcium. Sunlight and diet both contribute vitamin D.",
+      "topic": "vitamin"
     },
     {
       "q": "Vitamin D can be made in skin when it is exposed to",
       "choices": [
         "Ultraviolet light",
-        "Helium",
-        "Nylon dust",
-        "Table salt"
+        "Infrared heat",
+        "Visible green light",
+        "Radio waves"
       ],
       "answer": 0,
-      "explain": "UV light starts the skin’s vitamin D pathway. Sunscreen and indoor life can reduce that production."
+      "explain": "UV light starts the skin’s vitamin D pathway. Sunscreen and indoor life can reduce that production.",
+      "topic": "vitamin"
     },
     {
       "q": "Night blindness can result from a lack of",
       "choices": [
         "Vitamin A",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin B1"
       ],
       "answer": 0,
-      "explain": "Vitamin A is needed for the light-sensing pigment in the eye. Carrots supply beta-carotene, which the body can convert."
+      "explain": "Vitamin A is needed for the light-sensing pigment in the eye. Carrots supply beta-carotene, which the body can convert.",
+      "topic": "vitamin"
     },
     {
       "q": "Carrots are linked to vitamin A because they contain",
       "choices": [
         "Beta-carotene",
-        "Pure helium",
-        "Nylon",
-        "Table salt"
+        "Lycopene",
+        "Chlorophyll",
+        "Anthocyanin"
       ],
       "answer": 0,
-      "explain": "Beta-carotene is an orange pigment the body can turn into vitamin A."
+      "explain": "Beta-carotene is an orange pigment the body can turn into vitamin A.",
+      "topic": "vitamin"
     },
     {
       "q": "The orange color of carrots, and of autumn leaves after chlorophyll fades, involves",
       "choices": [
         "Carotenoids",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Anthocyanins",
+        "Chlorophyll only",
+        "Tannins"
       ],
       "answer": 0,
-      "explain": "Carotenoids are orange and yellow pigments. They remain visible when chlorophyll breaks down."
+      "explain": "Carotenoids are orange and yellow pigments. They remain visible when chlorophyll breaks down.",
+      "topic": "vitamin"
     },
     {
       "q": "Chlorophyll breaks down in autumn, revealing",
       "choices": [
         "Carotenoids and other pigments",
-        "Pure helium",
-        "Nylon",
-        "Table salt"
+        "Only anthocyanins",
+        "Only chlorophyll breakdown with no other pigments",
+        "Iron oxides"
       ],
       "answer": 0,
-      "explain": "Yellow and orange leaf pigments are often present all summer and show when green chlorophyll fades."
+      "explain": "Yellow and orange leaf pigments are often present all summer and show when green chlorophyll fades.",
+      "topic": "dye"
     },
     {
       "q": "Anthocyanins help make some autumn leaves",
       "choices": [
         "Red and purple",
-        "Only blue metal",
-        "Only white salt",
-        "Only clear glass"
+        "Blue and green only",
+        "Black",
+        "Colorless"
       ],
       "answer": 0,
-      "explain": "Anthocyanins are red-purple pigments. Sugar trapped in leaves can increase their production in fall."
+      "explain": "Anthocyanins are red-purple pigments. Sugar trapped in leaves can increase their production in fall.",
+      "topic": "red-and-purple"
     },
     {
       "q": "Litmus and anthocyanins are both",
       "choices": [
         "Natural pH-sensitive colors",
-        "Noble gases",
-        "Metals",
-        "Types of nylon"
+        "Metal flame colors",
+        "Radioactive glows",
+        "Soap dyes only"
       ],
       "answer": 0,
-      "explain": "Many plant pigments change color with pH. Red cabbage juice is a classroom indicator for that reason."
+      "explain": "Many plant pigments change color with pH. Red cabbage juice is a classroom indicator for that reason.",
+      "topic": "natural-ph-sensitive-colors"
     },
     {
       "q": "Red cabbage juice turns pink in acid and",
       "choices": [
         "Green or yellow in base",
-        "Always black",
-        "Always clear",
-        "Always gold"
+        "Always blue in base",
+        "Always colorless in base",
+        "Always black in base"
       ],
       "answer": 0,
-      "explain": "Anthocyanins in red cabbage shift color across the pH range, from red toward green and yellow."
+      "explain": "Anthocyanins in red cabbage shift color across the pH range, from red toward green and yellow.",
+      "topic": "green-or-yellow-in-base"
     },
     {
       "q": "Turmeric turns red-brown in",
       "choices": [
         "Base",
-        "Only pure water",
-        "Only helium",
-        "Only salt crystals"
+        "Acid",
+        "Neutral salt water",
+        "Pure oil"
       ],
       "answer": 0,
-      "explain": "Curcumin, the yellow pigment in turmeric, changes color in alkaline conditions."
+      "explain": "Curcumin, the yellow pigment in turmeric, changes color in alkaline conditions.",
+      "topic": "base"
     },
     {
       "q": "The yellow of turmeric comes from",
       "choices": [
         "Curcumin",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Crocin",
+        "Capsaicin",
+        "Chlorophyll"
       ],
       "answer": 0,
-      "explain": "Curcumin is the main yellow pigment in turmeric."
+      "explain": "Curcumin is the main yellow pigment in turmeric.",
+      "topic": "curcumin"
     },
     {
       "q": "Saffron, one of the most expensive spices, gets its color from",
       "choices": [
         "Crocin",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Curcumin",
+        "Lycopene",
+        "Indigo"
       ],
       "answer": 0,
-      "explain": "Crocin is a carotenoid pigment in saffron. Each flower yields only a few stigmas."
+      "explain": "Crocin is a carotenoid pigment in saffron. Each flower yields only a few stigmas.",
+      "topic": "crocin"
     },
     {
       "q": "Indigo is unusual among dyes because the dyed cloth",
       "choices": [
         "Oxidizes from yellow-green to blue in air",
-        "Turns into helium",
-        "Melts like gallium",
-        "Becomes table salt"
+        "Dissolves completely in cold water",
+        "Turns red in sunlight",
+        "Bleaches to white in air"
       ],
       "answer": 0,
-      "explain": "Indigo is applied in a reduced form and turns blue when it oxidizes in air."
+      "explain": "Indigo is applied in a reduced form and turns blue when it oxidizes in air.",
+      "topic": "dye"
     },
     {
       "q": "Denim’s blue fades because indigo",
       "choices": [
         "Sits on the fiber surface and rubs off",
-        "Is a noble gas",
-        "Is pure gold",
-        "Dissolves into helium"
+        "Bonds as deeply as a reactive dye",
+        "Is a metal coating",
+        "Is woven in as colored fiber"
       ],
       "answer": 0,
-      "explain": "Indigo does not bond as deeply as some dyes, so abrasion fades jeans."
-    },
-    {
-      "q": "The first blue jeans dye was",
-      "choices": [
-        "Indigo",
-        "Mauveine only",
-        "Chlorophyll",
-        "Hemoglobin"
-      ],
-      "answer": 0,
-      "explain": "Jeans were dyed with indigo. Synthetic indigo later replaced most natural indigo."
-    },
-    {
-      "q": "Levi Strauss and Jacob Davis patented riveted work pants in",
-      "choices": [
-        "1873",
-        "1935",
-        "1774",
-        "2004"
-      ],
-      "answer": 0,
-      "explain": "The rivet patent helped create blue jeans. The dye was indigo, not a synthetic invented for jeans."
-    },
-    {
-      "q": "Mauveine was so fashionable in the 1850s that the period was nicknamed",
-      "choices": [
-        "The mauve decade’s earlier mauve craze",
-        "The helium age",
-        "The salt age",
-        "The nylon age"
-      ],
-      "answer": 0,
-      "explain": "Perkin’s purple dye became a fashion sensation. Queen Victoria wore mauve, which helped the craze."
-    },
-    {
-      "q": "Queen Victoria’s mauve clothing helped",
-      "choices": [
-        "Popularize Perkin’s dye",
-        "Ban indigo",
-        "Discover helium",
-        "Invent nylon"
-      ],
-      "answer": 0,
-      "explain": "Royal fashion amplified the mauve craze after Perkin’s 1856 discovery."
+      "explain": "Indigo does not bond as deeply as some dyes, so abrasion fades jeans.",
+      "topic": "dye"
     },
     {
       "q": "Perkin left college to manufacture mauveine when he was about",
@@ -3871,62 +4174,68 @@ window.DAILY_CHALLENGE_DATA = {
         "40"
       ],
       "answer": 0,
-      "explain": "Perkin was a teenager when he patented mauveine and started a dye works."
+      "explain": "Perkin was a teenager when he patented mauveine and started a dye works.",
+      "topic": "dye"
     },
     {
       "q": "William Perkin’s teacher, August Hofmann, had set him the task of",
       "choices": [
         "Synthesizing quinine",
-        "Isolating helium",
-        "Making nylon",
-        "Finding the neutron"
+        "Isolating caffeine",
+        "Making aniline from benzene",
+        "Finding a substitute for indigo"
       ],
       "answer": 0,
-      "explain": "Hofmann wanted synthetic quinine. Perkin’s failed quinine attempt produced mauveine instead."
+      "explain": "Hofmann wanted synthetic quinine. Perkin’s failed quinine attempt produced mauveine instead.",
+      "topic": "synthesizing-quinine"
     },
     {
       "q": "The Perkin Medal is named for",
       "choices": [
         "William Henry Perkin",
-        "A type of salt",
-        "A noble gas",
-        "A nylon brand"
+        "August Hofmann",
+        "William Perkin senior",
+        "Adolf von Baeyer"
       ],
       "answer": 0,
-      "explain": "The Society of Chemical Industry’s Perkin Medal honors applied chemistry."
+      "explain": "The Society of Chemical Industry’s Perkin Medal honors applied chemistry.",
+      "topic": "william-henry-perkin"
     },
     {
       "q": "Coal tar, once a waste from gas lighting, became",
       "choices": [
         "A source of dyes and other chemicals",
-        "A noble gas",
-        "A vitamin",
-        "A type of steel"
+        "A clean fuel only",
+        "A fertilizer only",
+        "A food preservative"
       ],
       "answer": 0,
-      "explain": "Coal-tar chemistry launched synthetic dyes, drugs, and other industries."
+      "explain": "Coal-tar chemistry launched synthetic dyes, drugs, and other industries.",
+      "topic": "dye"
     },
     {
       "q": "Gas lighting in the 1800s produced coal tar, which chemists later used to make",
       "choices": [
         "Dyes such as mauveine",
-        "Helium balloons only",
-        "Table salt only",
-        "Pure gold"
+        "Only lamp fuel",
+        "Only road tar",
+        "Only pencil graphite"
       ],
       "answer": 0,
-      "explain": "What began as a messy byproduct became a feedstock for the synthetic dye industry."
+      "explain": "What began as a messy byproduct became a feedstock for the synthetic dye industry.",
+      "topic": "dye"
     },
     {
       "q": "The Haber process uses nitrogen from",
       "choices": [
         "Air",
-        "Table salt",
-        "Helium wells only",
-        "Nylon"
+        "Saltpeter mines only",
+        "Ammonium chloride only",
+        "Nitric acid only"
       ],
       "answer": 0,
-      "explain": "Air is about 78% nitrogen. The industrial challenge was making that unreactive gas combine with hydrogen."
+      "explain": "Air is about 78% nitrogen. The industrial challenge was making that unreactive gas combine with hydrogen.",
+      "topic": "air"
     },
     {
       "q": "Nitrogen gas is unreactive partly because of its",
@@ -3937,51 +4246,56 @@ window.DAILY_CHALLENGE_DATA = {
         "Ionic lattice"
       ],
       "answer": 0,
-      "explain": "The N≡N triple bond is very strong, so nitrogen fixation needs energy, catalysts, or lightning."
+      "explain": "The N≡N triple bond is very strong, so nitrogen fixation needs energy, catalysts, or lightning.",
+      "topic": "strong-triple-bond"
     },
     {
       "q": "Lightning can fix nitrogen by",
       "choices": [
         "Making nitrogen oxides in air",
-        "Turning air into helium",
-        "Creating nylon",
-        "Melting sand into gold"
+        "Turning nitrogen into ammonia only",
+        "Splitting oxygen into ozone only",
+        "Freezing water vapor into nitrate ice"
       ],
       "answer": 0,
-      "explain": "Lightning provides enough energy to combine nitrogen and oxygen. Rain then carries nitrates to soil."
+      "explain": "Lightning provides enough energy to combine nitrogen and oxygen. Rain then carries nitrates to soil.",
+      "topic": "making-nitrogen-oxides-in-air"
     },
     {
       "q": "Legume roots host bacteria that",
       "choices": [
         "Fix nitrogen",
-        "Make helium",
-        "Produce nylon",
-        "Turn salt into gold"
+        "Fix oxygen",
+        "Produce methane only",
+        "Release chlorine"
       ],
       "answer": 0,
-      "explain": "Rhizobia in root nodules convert nitrogen gas into ammonia the plant can use."
+      "explain": "Rhizobia in root nodules convert nitrogen gas into ammonia the plant can use.",
+      "topic": "fix-nitrogen"
     },
     {
       "q": "Crop rotation with clover or beans helps soil because those plants",
       "choices": [
         "Support nitrogen-fixing bacteria",
-        "Add helium",
-        "Add nylon",
-        "Remove all minerals"
+        "Add phosphorus only",
+        "Remove all soil nitrogen",
+        "Kill soil microbes"
       ],
       "answer": 0,
-      "explain": "Legumes enrich soil nitrogen through symbiotic bacteria."
+      "explain": "Legumes enrich soil nitrogen through symbiotic bacteria.",
+      "topic": "support-nitrogen-fixing-bacteria"
     },
     {
       "q": "Fritz Haber’s ammonia catalyst work used high pressure, which Carl Bosch",
       "choices": [
         "Scaled up in steel reactors",
-        "Replaced with sunlight only",
-        "Abandoned for helium",
-        "Turned into nylon"
+        "Replaced with sunlight",
+        "Abandoned for electrolysis",
+        "Limited to glass flasks"
       ],
       "answer": 0,
-      "explain": "Bosch solved the engineering problem of containing high-pressure ammonia synthesis."
+      "explain": "Bosch solved the engineering problem of containing high-pressure ammonia synthesis.",
+      "topic": "scaled-up-in-steel-reactors"
     },
     {
       "q": "The first industrial Haber-Bosch plant opened at",
@@ -3992,337 +4306,368 @@ window.DAILY_CHALLENGE_DATA = {
         "Paris, in 1774"
       ],
       "answer": 0,
-      "explain": "BASF started industrial ammonia production at Oppau in 1913."
+      "explain": "BASF started industrial ammonia production at Oppau in 1913.",
+      "topic": "oppau-in-1913"
     },
     {
       "q": "Ammonia smells sharp and is",
       "choices": [
         "A weak base in water",
-        "A noble gas",
-        "A metal",
-        "A sugar"
+        "A strong acid in water",
+        "A neutral salt",
+        "An acidic oxide"
       ],
       "answer": 0,
-      "explain": "Ammonia, NH3, dissolves in water to form a basic solution. Household ammonia must never be mixed with bleach."
+      "explain": "Ammonia, NH3, dissolves in water to form a basic solution. Household ammonia must never be mixed with bleach.",
+      "topic": "a-weak-base-in-water"
     },
     {
       "q": "Mixing ammonia and bleach is dangerous because it can release",
       "choices": [
         "Toxic chloramine gases",
-        "Helium",
-        "Oxygen only",
-        "Nitrogen only"
+        "Harmless oxygen",
+        "Pure nitrogen",
+        "Carbon dioxide only"
       ],
       "answer": 0,
-      "explain": "Bleach and ammonia can form chloramines. Cleaning products should not be mixed."
+      "explain": "Bleach and ammonia can form chloramines. Cleaning products should not be mixed.",
+      "topic": "toxic-chloramine-gases"
     },
     {
       "q": "Chlorine bleach is usually a solution of",
       "choices": [
         "Sodium hypochlorite",
-        "Pure helium",
-        "Table sugar",
-        "Nylon"
+        "Sodium chloride",
+        "Hydrogen peroxide",
+        "Sodium hydroxide only"
       ],
       "answer": 0,
-      "explain": "Household bleach is typically sodium hypochlorite in water."
+      "explain": "Household bleach is typically sodium hypochlorite in water.",
+      "topic": "water-treatment"
     },
     {
       "q": "Hydrogen peroxide decomposes into",
       "choices": [
         "Water and oxygen",
-        "Helium and neon",
-        "Salt and sugar",
-        "Iron and carbon"
+        "Hydrogen and oxygen",
+        "Water and ozone",
+        "Hydrogen peroxide and salt"
       ],
       "answer": 0,
-      "explain": "H2O2 breaks down to H2O and O2, faster with a catalyst or light."
+      "explain": "H2O2 breaks down to H2O and O2, faster with a catalyst or light.",
+      "topic": "water-and-oxygen"
     },
     {
       "q": "The foam when hydrogen peroxide meets a cut is partly",
       "choices": [
         "Oxygen released by catalase in blood",
-        "Helium from the skin",
-        "Nylon fibers",
-        "Table salt crystals"
+        "Hydrogen released by iron",
+        "Chlorine from the skin",
+        "Carbon dioxide from soap"
       ],
       "answer": 0,
-      "explain": "Catalase in blood rapidly decomposes peroxide and releases oxygen bubbles."
+      "explain": "Catalase in blood rapidly decomposes peroxide and releases oxygen bubbles.",
+      "topic": "oxygen-released-by-catalase-in-blood"
     },
     {
       "q": "Elephant toothpaste classroom demos use peroxide and",
       "choices": [
         "A catalyst such as iodide or yeast",
-        "Only helium",
-        "Only table salt",
-        "Only nylon"
+        "Only cold water",
+        "Only table sugar",
+        "Only vinegar"
       ],
       "answer": 0,
-      "explain": "A catalyst rapidly decomposes concentrated peroxide. The demo needs teacher supervision; concentrated peroxide is corrosive."
+      "explain": "A catalyst rapidly decomposes concentrated peroxide. The demo needs teacher supervision; concentrated peroxide is corrosive.",
+      "topic": "a-catalyst-such-as-iodide-or-yeast"
     },
     {
       "q": "Potassium iodide can catalyze peroxide decomposition and produce",
       "choices": [
         "Oxygen foam",
-        "Helium",
-        "Nylon",
-        "Gold"
+        "Hydrogen foam",
+        "Chlorine gas",
+        "Carbon dioxide only"
       ],
       "answer": 0,
-      "explain": "Iodide speeds the breakdown of hydrogen peroxide. Classroom versions still require safety supervision."
+      "explain": "Iodide speeds the breakdown of hydrogen peroxide. Classroom versions still require safety supervision.",
+      "topic": "oxygen-foam"
     },
     {
       "q": "Mentos and cola foam mostly because",
       "choices": [
         "Rough candy surfaces release dissolved CO2",
-        "The candy creates helium",
-        "Cola is liquid nitrogen",
-        "Mentos are metallic sodium"
+        "The candy creates a new gas",
+        "Cola freezes and cracks",
+        "Mentos react as a metal"
       ],
       "answer": 0,
-      "explain": "Nucleation sites on the candy let carbon dioxide escape quickly. It is a physical release, not a new gas being synthesized."
+      "explain": "Nucleation sites on the candy let carbon dioxide escape quickly. It is a physical release, not a new gas being synthesized.",
+      "topic": "soda-foam"
     },
     {
       "q": "Diet cola is often used in Mentos geysers because",
       "choices": [
         "It foams readily and is less sticky",
-        "It contains helium",
-        "It is liquid nitrogen",
-        "It has no carbon dioxide"
+        "It contains no carbon dioxide",
+        "It is more acidic than vinegar",
+        "It freezes on contact"
       ],
       "answer": 0,
-      "explain": "The geyser is dissolved CO2 escaping. Diet soda is popular for the demo because it is less sticky."
+      "explain": "The geyser is dissolved CO2 escaping. Diet soda is popular for the demo because it is less sticky.",
+      "topic": "soda-foam"
     },
     {
       "q": "Pop rocks crackle because they contain",
       "choices": [
         "Pressurized carbon dioxide bubbles",
-        "Helium metal",
-        "Nylon springs",
-        "Liquid salt"
+        "Trapped air only",
+        "Nitrogen bubbles",
+        "Steam pockets"
       ],
       "answer": 0,
-      "explain": "Carbon dioxide is trapped in the candy and pops when saliva dissolves the sugar glass."
+      "explain": "Carbon dioxide is trapped in the candy and pops when saliva dissolves the sugar glass.",
+      "topic": "soda-foam"
     },
     {
       "q": "Cotton candy is spun sugar that",
       "choices": [
         "Melts and flings into thin threads",
-        "Is helium foam",
-        "Is nylon fiber",
-        "Is table salt"
+        "Is whipped cream",
+        "Is spun glass",
+        "Is cotton fiber"
       ],
       "answer": 0,
-      "explain": "Heated sugar becomes a syrup that spins into glass-like threads."
+      "explain": "Heated sugar becomes a syrup that spins into glass-like threads.",
+      "topic": "sugar-food"
     },
     {
       "q": "Caramel flavor and color develop when sugar is",
       "choices": [
         "Heated and browns",
-        "Frozen in helium",
-        "Mixed with nylon",
-        "Turned into salt"
+        "Frozen quickly",
+        "Dissolved in oil",
+        "Mixed with salt only"
       ],
       "answer": 0,
-      "explain": "Caramelization is the browning of heated sugar, distinct from the Maillard reaction with amino acids."
+      "explain": "Caramelization is the browning of heated sugar, distinct from the Maillard reaction with amino acids.",
+      "topic": "sugar-food"
     },
     {
       "q": "The Maillard reaction browns foods when",
       "choices": [
         "Sugars react with amino acids",
-        "Helium freezes",
-        "Salt melts",
-        "Nylon burns only"
+        "Sugars crystallize",
+        "Fats freeze",
+        "Salt melts"
       ],
       "answer": 0,
-      "explain": "Maillard browning creates the flavor of toast, seared meat, and roasted coffee."
+      "explain": "Maillard browning creates the flavor of toast, seared meat, and roasted coffee.",
+      "topic": "sugar-food"
     },
     {
       "q": "Roasting coffee creates hundreds of aroma compounds, many from",
       "choices": [
         "Maillard and related browning reactions",
-        "Helium infusion",
-        "Nylon fibers",
-        "Table salt"
+        "Fermentation only",
+        "Freezing only",
+        "Added caramel color only"
       ],
       "answer": 0,
-      "explain": "Green coffee is mild. Roasting builds the familiar aroma through browning chemistry."
+      "explain": "Green coffee is mild. Roasting builds the familiar aroma through browning chemistry.",
+      "topic": "caffeine"
     },
     {
       "q": "Espresso crema is a foam stabilized partly by",
       "choices": [
         "Coffee oils and carbon dioxide",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Milk fat only",
+        "Added egg white",
+        "Dissolved sugar crystals"
       ],
       "answer": 0,
-      "explain": "Pressure brewing releases CO2 that helps form the crema on espresso."
+      "explain": "Pressure brewing releases CO2 that helps form the crema on espresso.",
+      "topic": "caffeine"
     },
     {
       "q": "Instant coffee is usually made by",
       "choices": [
         "Brewing coffee and drying the extract",
-        "Grinding nylon",
-        "Freezing helium",
-        "Crushing salt"
+        "Grinding beans finer",
+        "Freezing whole beans",
+        "Roasting beans twice"
       ],
       "answer": 0,
-      "explain": "Instant coffee is dehydrated brewed coffee, sometimes freeze-dried."
+      "explain": "Instant coffee is dehydrated brewed coffee, sometimes freeze-dried.",
+      "topic": "caffeine"
     },
     {
       "q": "Freeze-drying removes water by",
       "choices": [
         "Sublimation under vacuum",
         "Boiling in oil",
-        "Adding helium",
-        "Melting salt"
+        "Sun drying only",
+        "Pressing out water"
       ],
       "answer": 0,
-      "explain": "Ice sublimes when pressure is low enough. Freeze-dried coffee keeps more aroma than some heat-dried products."
+      "explain": "Ice sublimes when pressure is low enough. Freeze-dried coffee keeps more aroma than some heat-dried products.",
+      "topic": "sublimation-under-vacuum"
     },
     {
       "q": "Honey resists spoilage partly because it is",
       "choices": [
         "Low in water and slightly acidic",
-        "Full of helium",
-        "Made of nylon",
-        "Pure table salt"
+        "High in water",
+        "Strongly alkaline",
+        "Full of live yeast"
       ],
       "answer": 0,
-      "explain": "Honey’s low moisture and acidity make it hard for many microbes to grow. It can still contain dormant spores, so it is not fed to infants."
+      "explain": "Honey’s low moisture and acidity make it hard for many microbes to grow. It can still contain dormant spores, so it is not fed to infants.",
+      "topic": "sugar-food"
     },
     {
       "q": "Bees make honey from nectar by",
       "choices": [
         "Evaporating water and adding enzymes",
-        "Adding helium",
-        "Spinning nylon",
-        "Crushing salt"
+        "Adding cane sugar crystals",
+        "Boiling nectar dry",
+        "Mixing in beeswax"
       ],
       "answer": 0,
-      "explain": "Worker bees reduce nectar’s water content and convert sucrose into glucose and fructose."
+      "explain": "Worker bees reduce nectar’s water content and convert sucrose into glucose and fructose.",
+      "topic": "sugar-food"
     },
     {
       "q": "Honey can crystallize because it is",
       "choices": [
         "A supersaturated sugar solution",
-        "Liquid helium",
-        "Molten nylon",
-        "Pure salt water"
+        "A dilute syrup",
+        "Mostly water",
+        "Crystallized salt"
       ],
       "answer": 0,
-      "explain": "Glucose in honey can form crystals. Gentle warming redissolves them."
+      "explain": "Glucose in honey can form crystals. Gentle warming redissolves them.",
+      "topic": "sugar-food"
     },
     {
       "q": "Maple syrup comes from sap that is",
       "choices": [
         "Boiled down to concentrate sugar",
-        "Frozen into helium",
-        "Spun into nylon",
-        "Mixed with salt only"
+        "Frozen into crystals",
+        "Fermented into vinegar",
+        "Filtered and left raw"
       ],
       "answer": 0,
-      "explain": "Maple sap is mostly water. Boiling removes water and develops flavor."
+      "explain": "Maple sap is mostly water. Boiling removes water and develops flavor.",
+      "topic": "sugar-food"
     },
     {
       "q": "The sugar in ripe fruit is mostly",
       "choices": [
         "Fructose, glucose, and sucrose",
-        "Table salt",
-        "Helium",
-        "Nylon"
+        "Lactose and maltose only",
+        "Starch only",
+        "Cellulose only"
       ],
       "answer": 0,
-      "explain": "Fruit sweetness comes from those sugars. Ripening also breaks down starches and acids."
+      "explain": "Fruit sweetness comes from those sugars. Ripening also breaks down starches and acids.",
+      "topic": "sugar-food"
     },
     {
       "q": "Bananas taste sweeter as they ripen because",
       "choices": [
         "Starch turns into sugar",
-        "They absorb helium",
-        "They form nylon",
-        "They crystallize salt"
+        "Sugar turns into starch",
+        "Water evaporates completely",
+        "Acids crystallize as salt"
       ],
       "answer": 0,
-      "explain": "Ripening enzymes convert banana starch into sugars."
+      "explain": "Ripening enzymes convert banana starch into sugars.",
+      "topic": "sugar-food"
     },
     {
       "q": "Onions make cooks cry because cutting them releases",
       "choices": [
         "A volatile sulfur compound that forms an irritant",
-        "Helium",
-        "Nylon dust",
-        "Table salt vapor"
+        "Citric acid vapor",
+        "Ammonia gas",
+        "Menthol vapor"
       ],
       "answer": 0,
-      "explain": "Damaged onion cells release enzymes that produce syn-propanethial-S-oxide, which irritates eyes."
+      "explain": "Damaged onion cells release enzymes that produce syn-propanethial-S-oxide, which irritates eyes.",
+      "topic": "spice"
     },
     {
       "q": "Chilling an onion before cutting can",
       "choices": [
         "Slow the enzyme reaction that makes the irritant",
-        "Turn it into helium",
-        "Turn it into nylon",
-        "Remove all sulfur instantly"
+        "Destroy all sulfur",
+        "Turn the onion sweet instantly",
+        "Remove the cell walls"
       ],
       "answer": 0,
-      "explain": "Cold slows the enzymes. The effect is partial, not a complete cure."
+      "explain": "Cold slows the enzymes. The effect is partial, not a complete cure.",
+      "topic": "spice"
     },
     {
       "q": "Garlic’s smell develops when cells are crushed and",
       "choices": [
         "Alliin is converted to allicin",
-        "Helium is released",
-        "Nylon forms",
-        "Salt evaporates"
+        "Starch becomes sugar",
+        "Chlorophyll breaks down",
+        "Water freezes in the cells"
       ],
       "answer": 0,
-      "explain": "The enzyme alliinase converts alliin into allicin, a reactive sulfur compound."
+      "explain": "The enzyme alliinase converts alliin into allicin, a reactive sulfur compound.",
+      "topic": "spice"
     },
     {
       "q": "Cooked garlic tastes milder partly because",
       "choices": [
         "Heat destroys the enzyme that makes allicin",
-        "Heat adds helium",
-        "Heat creates nylon",
-        "Heat removes all sulfur"
+        "Heat creates more allicin",
+        "Heat adds sulfur",
+        "Heat turns garlic into onion"
       ],
       "answer": 0,
-      "explain": "Cooking changes garlic chemistry. Raw garlic is sharper because the enzyme is still active."
+      "explain": "Cooking changes garlic chemistry. Raw garlic is sharper because the enzyme is still active.",
+      "topic": "spice"
     },
     {
       "q": "Mustard’s heat comes from",
       "choices": [
         "Isothiocyanates",
-        "Helium",
-        "Nylon",
-        "Table salt only"
+        "Capsaicin",
+        "Piperine",
+        "Menthol"
       ],
       "answer": 0,
-      "explain": "Crushing mustard seeds lets enzymes form pungent isothiocyanates. Vinegar can slow that reaction."
+      "explain": "Crushing mustard seeds lets enzymes form pungent isothiocyanates. Vinegar can slow that reaction.",
+      "topic": "spice"
     },
     {
       "q": "Horseradish and wasabi feel hot in the nose because of",
       "choices": [
         "Allyl isothiocyanate",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Capsaicin",
+        "Piperine",
+        "Allicin"
       ],
       "answer": 0,
-      "explain": "That volatile irritant rises into the nasal passages. Capsaicin from chilies acts more on the tongue."
+      "explain": "That volatile irritant rises into the nasal passages. Capsaicin from chilies acts more on the tongue.",
+      "topic": "spice"
     },
     {
       "q": "Capsaicin is measured on the Scoville scale, which originally relied on",
       "choices": [
         "Taste testers diluting the pepper extract",
-        "A helium meter",
-        "A nylon thread",
-        "A salt crystal"
+        "A thermometer in the pepper",
+        "A pH meter",
+        "A color chart only"
       ],
       "answer": 0,
-      "explain": "Wilbur Scoville’s 1912 test diluted extract until tasters could no longer detect heat. Modern labs often use HPLC."
+      "explain": "Wilbur Scoville’s 1912 test diluted extract until tasters could no longer detect heat. Modern labs often use HPLC.",
+      "topic": "spice"
     },
     {
       "q": "Pure capsaicin rates about",
@@ -4333,183 +4678,200 @@ window.DAILY_CHALLENGE_DATA = {
         "500 units"
       ],
       "answer": 0,
-      "explain": "Pure capsaicin is far hotter than any whole pepper. Pepper sprays use related chemistry and are not toys."
+      "explain": "Pure capsaicin is far hotter than any whole pepper. Pepper sprays use related chemistry and are not toys.",
+      "topic": "spice"
     },
     {
       "q": "Milk helps after a chili burn better than water because",
       "choices": [
         "Casein helps wash away capsaicin, which is oily",
-        "Milk is helium",
-        "Milk is nylon",
-        "Milk freezes the tongue"
+        "Milk freezes the tongue",
+        "Milk neutralizes capsaicin as an acid",
+        "Milk is colder than ice water"
       ],
       "answer": 0,
-      "explain": "Capsaicin dissolves poorly in water. Milk proteins and fat help remove it."
+      "explain": "Capsaicin dissolves poorly in water. Milk proteins and fat help remove it.",
+      "topic": "spice"
     },
     {
       "q": "Menthol is found in",
       "choices": [
         "Peppermint oil",
-        "Table salt",
-        "Helium",
-        "Nylon"
+        "Cinnamon oil",
+        "Clove oil",
+        "Lemon peel oil"
       ],
       "answer": 0,
-      "explain": "Menthol is a terpene alcohol from mint. It activates cold receptors."
+      "explain": "Menthol is a terpene alcohol from mint. It activates cold receptors.",
+      "topic": "spice"
     },
     {
       "q": "Camphor, used historically in liniments, is a",
       "choices": [
         "Terpene ketone",
-        "Noble gas",
-        "Metal",
-        "Sugar"
+        "Alkaloid",
+        "Ester",
+        "Fatty acid"
       ],
       "answer": 0,
-      "explain": "Camphor comes from the camphor tree and related sources. It has a strong smell and is not for eating."
+      "explain": "Camphor comes from the camphor tree and related sources. It has a strong smell and is not for eating.",
+      "topic": "terpene-ketone"
     },
     {
       "q": "Eucalyptus oil’s familiar smell is largely",
       "choices": [
         "Eucalyptol",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Limonene",
+        "Menthol",
+        "Pinene"
       ],
       "answer": 0,
-      "explain": "Eucalyptol, also called cineole, is the main aroma compound in many eucalyptus oils."
+      "explain": "Eucalyptol, also called cineole, is the main aroma compound in many eucalyptus oils.",
+      "topic": "eucalyptol"
     },
     {
       "q": "Citrus peel oils are rich in",
       "choices": [
         "Limonene",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Pinene",
+        "Menthol",
+        "Vanillin"
       ],
       "answer": 0,
-      "explain": "Limonene is a terpene that gives lemons and oranges much of their peel aroma."
+      "explain": "Limonene is a terpene that gives lemons and oranges much of their peel aroma.",
+      "topic": "limonene"
     },
     {
       "q": "Pine cleaner smells like pine partly because of",
       "choices": [
         "Pinene",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Limonene",
+        "Menthol",
+        "Eugenol"
       ],
       "answer": 0,
-      "explain": "Pinene is a terpene in pine resin and many pine-scented products."
+      "explain": "Pinene is a terpene in pine resin and many pine-scented products.",
+      "topic": "pinene"
     },
     {
       "q": "The smell of old books comes partly from",
       "choices": [
         "Breakdown products of paper, including vanillin-like compounds",
-        "Helium",
-        "Nylon only",
-        "Table salt"
+        "Printer’s ink only",
+        "Leather covers only",
+        "Dust mites only"
       ],
       "answer": 0,
-      "explain": "Aging paper releases volatile compounds. Some smell sweet or vanilla-like because of lignin breakdown."
+      "explain": "Aging paper releases volatile compounds. Some smell sweet or vanilla-like because of lignin breakdown.",
+      "topic": "breakdown-products-of-paper-including-vanillin-l"
     },
     {
       "q": "Lignin is the polymer that helps make wood",
       "choices": [
         "Rigid",
-        "A noble gas",
-        "A liquid metal",
-        "Edible sugar"
+        "Flexible like rubber",
+        "Soluble in water",
+        "Edible"
       ],
       "answer": 0,
-      "explain": "Lignin and cellulose are the main structural materials in wood."
+      "explain": "Lignin and cellulose are the main structural materials in wood.",
+      "topic": "polymer"
     },
     {
       "q": "Paper is mostly",
       "choices": [
         "Cellulose fibers",
-        "Nylon from 1935",
-        "Helium",
-        "Table salt"
+        "Protein fibers",
+        "Glass fibers",
+        "Polyester fibers"
       ],
       "answer": 0,
-      "explain": "Paper is a mat of cellulose fibers, usually from wood pulp."
+      "explain": "Paper is a mat of cellulose fibers, usually from wood pulp.",
+      "topic": "cellulose-fibers"
     },
     {
       "q": "Parchment was made from",
       "choices": [
         "Animal skin",
-        "Nylon",
-        "Helium",
-        "Glass"
+        "Wood pulp",
+        "Papyrus pith",
+        "Cotton rag only"
       ],
       "answer": 0,
-      "explain": "Parchment is prepared animal skin, not paper. It was a major writing material before cheap paper."
+      "explain": "Parchment is prepared animal skin, not paper. It was a major writing material before cheap paper.",
+      "topic": "animal-skin"
     },
     {
       "q": "The word paper comes from papyrus, which was made from",
       "choices": [
         "A reed",
-        "Nylon",
-        "Helium",
-        "Iron"
+        "A tree bark",
+        "An animal skin",
+        "A cotton boll"
       ],
       "answer": 0,
-      "explain": "Papyrus sheets were made from the pith of the papyrus plant."
+      "explain": "Papyrus sheets were made from the pith of the papyrus plant.",
+      "topic": "a-reed"
     },
     {
       "q": "Ink in many ballpoint pens is a",
       "choices": [
         "Dye or pigment in a thick solvent",
-        "Noble gas",
-        "Liquid metal only",
-        "Helium solution"
+        "Water and salt only",
+        "Molten wax only",
+        "Liquid metal"
       ],
       "answer": 0,
-      "explain": "Ballpoint ink is viscous so it does not leak. Fountain-pen ink is thinner and water-based."
+      "explain": "Ballpoint ink is viscous so it does not leak. Fountain-pen ink is thinner and water-based.",
+      "topic": "dye"
     },
     {
       "q": "Iron gall ink, used for centuries, is made from",
       "choices": [
         "Iron salts and tannins",
-        "Helium",
-        "Nylon",
-        "Table sugar only"
+        "Carbon soot and gum only",
+        "Indigo and oil",
+        "Lead white and resin"
       ],
       "answer": 0,
-      "explain": "Iron gall ink darkens as it oxidizes. It can slowly eat through paper."
+      "explain": "Iron gall ink darkens as it oxidizes. It can slowly eat through paper.",
+      "topic": "iron-salts-and-tannins"
     },
     {
       "q": "Carbon dating cannot date dinosaur fossils because",
       "choices": [
         "Carbon-14 decays away over tens of thousands of years",
         "Dinosaurs contained no carbon",
-        "Fossils are helium",
-        "Fossils are nylon"
+        "Fossils cannot be dated at all",
+        "Carbon-14 has a half-life of billions of years"
       ],
       "answer": 0,
-      "explain": "Carbon-14 is useful for younger organic material. Dinosaur fossils are far older and need other methods."
+      "explain": "Carbon-14 is useful for younger organic material. Dinosaur fossils are far older and need other methods.",
+      "topic": "carbon-14-decays-away-over-tens-of-thousands-of-"
     },
     {
       "q": "Potassium-argon dating is used for",
       "choices": [
         "Old rocks and volcanic layers",
         "Yesterday’s bread",
-        "Fresh fruit",
-        "Nylon socks"
+        "Fresh wood",
+        "Living bone"
       ],
       "answer": 0,
-      "explain": "Potassium-40 decays to argon-40 over long timescales, useful for geological ages."
+      "explain": "Potassium-40 decays to argon-40 over long timescales, useful for geological ages.",
+      "topic": "old-rocks-and-volcanic-layers"
     },
     {
       "q": "Uranium-lead dating is useful because",
       "choices": [
         "Uranium decays to lead over billions of years",
-        "Uranium is helium",
-        "Lead is a noble gas",
-        "Rocks contain nylon"
+        "Lead decays to uranium",
+        "Uranium decays in days",
+        "Rocks contain no uranium"
       ],
       "answer": 0,
-      "explain": "The uranium-lead clock is one of the methods used to date ancient rocks and meteorites."
+      "explain": "The uranium-lead clock is one of the methods used to date ancient rocks and meteorites.",
+      "topic": "nuclear"
     },
     {
       "q": "The age of Earth is about",
@@ -4520,403 +4882,440 @@ window.DAILY_CHALLENGE_DATA = {
         "100 years"
       ],
       "answer": 0,
-      "explain": "Radiometric dating of meteorites and Earth rocks gives an age near 4.54 billion years."
+      "explain": "Radiometric dating of meteorites and Earth rocks gives an age near 4.54 billion years.",
+      "topic": "4-5-billion-years"
     },
     {
       "q": "Meteorites helped date Earth because",
       "choices": [
         "They formed with the early solar system and are less altered",
-        "They are made of nylon",
-        "They are pure helium",
-        "They contain no uranium"
+        "They are younger than Earth rocks",
+        "They contain no radioactive elements",
+        "They formed in Earth’s oceans"
       ],
       "answer": 0,
-      "explain": "Many meteorites preserve early solar-system material, so their ages help date Earth’s formation."
+      "explain": "Many meteorites preserve early solar-system material, so their ages help date Earth’s formation.",
+      "topic": "they-formed-with-the-early-solar-system-and-are-"
     },
     {
       "q": "The iridium layer in some rocks is evidence for",
       "choices": [
         "An asteroid impact 66 million years ago",
-        "A nylon factory",
-        "A helium leak",
-        "A salt mine"
+        "A volcanic winter only",
+        "A nearby supernova only",
+        "A sudden ice age with no impact"
       ],
       "answer": 0,
-      "explain": "Iridium is rare in Earth’s crust but more common in some meteorites. The layer supports the impact hypothesis for the end-Cretaceous extinction."
+      "explain": "Iridium is rare in Earth’s crust but more common in some meteorites. The layer supports the impact hypothesis for the end-Cretaceous extinction.",
+      "topic": "an-asteroid-impact-66-million-years-ago"
     },
     {
       "q": "Luis and Walter Alvarez proposed that iridium evidence pointed to",
       "choices": [
         "An asteroid impact",
-        "A nylon spill",
-        "A helium burst",
-        "A salt flood only"
+        "A coal-mine fire",
+        "A salt flood",
+        "A magnetic reversal only"
       ],
       "answer": 0,
-      "explain": "The Alvarez team linked the iridium anomaly to an extraterrestrial impact."
+      "explain": "The Alvarez team linked the iridium anomaly to an extraterrestrial impact.",
+      "topic": "an-asteroid-impact"
     },
     {
       "q": "The Chicxulub crater is associated with",
       "choices": [
         "The end-Cretaceous impact",
-        "The invention of nylon",
-        "The discovery of helium",
-        "The first aspirin"
+        "The formation of the Moon",
+        "The last ice age",
+        "A historic volcanic eruption"
       ],
       "answer": 0,
-      "explain": "The buried crater in the Yucatan matches the timing of the iridium layer and the mass extinction."
+      "explain": "The buried crater in the Yucatan matches the timing of the iridium layer and the mass extinction.",
+      "topic": "the-end-cretaceous-impact"
     },
     {
       "q": "Tektites are glass formed by",
       "choices": [
         "Meteorite impacts",
-        "Nylon factories",
-        "Helium leaks",
-        "Soap making"
+        "Volcanic eruptions only",
+        "Lightning strikes",
+        "River abrasion"
       ],
       "answer": 0,
-      "explain": "Impact heat can melt rock into glass droplets called tektites."
+      "explain": "Impact heat can melt rock into glass droplets called tektites.",
+      "topic": "meteorite-impacts"
     },
     {
       "q": "Fulgurites are glassy tubes formed when",
       "choices": [
         "Lightning strikes sand or soil",
-        "Nylon melts",
-        "Helium freezes",
-        "Salt boils"
+        "Lava cools in air",
+        "Meteorites bury themselves",
+        "Groundwater deposits silica"
       ],
       "answer": 0,
-      "explain": "A lightning strike can fuse sand into a hollow glass tube."
+      "explain": "A lightning strike can fuse sand into a hollow glass tube.",
+      "topic": "lightning-strikes-sand-or-soil"
     },
     {
       "q": "Obsidian is",
       "choices": [
         "Volcanic glass",
-        "A noble gas",
-        "A type of nylon",
-        "Pure salt"
+        "Volcanic ash",
+        "Pumice foam",
+        "Basalt crystals"
       ],
       "answer": 0,
-      "explain": "Obsidian cools too quickly for crystals to grow, so it is a natural glass."
+      "explain": "Obsidian cools too quickly for crystals to grow, so it is a natural glass.",
+      "topic": "volcanic-glass"
     },
     {
       "q": "Pumice floats because it is",
       "choices": [
         "Full of gas bubbles",
-        "Made of helium metal",
-        "Lighter than air",
-        "A noble gas"
+        "Denser than granite",
+        "Made of ice",
+        "A metal foam"
       ],
       "answer": 0,
-      "explain": "Pumice is volcanic glass frothed with bubbles, so it can float on water."
+      "explain": "Pumice is volcanic glass frothed with bubbles, so it can float on water.",
+      "topic": "full-of-gas-bubbles"
     },
     {
       "q": "Basalt is a common",
       "choices": [
         "Volcanic rock",
-        "Noble gas",
-        "Type of nylon",
-        "Sugar"
+        "Sedimentary limestone",
+        "Metamorphic marble",
+        "Rock salt"
       ],
       "answer": 0,
-      "explain": "Basalt is a dark volcanic rock rich in iron and magnesium minerals."
+      "explain": "Basalt is a dark volcanic rock rich in iron and magnesium minerals.",
+      "topic": "volcanic-rock"
     },
     {
       "q": "Granite is rich in",
       "choices": [
         "Quartz and feldspar",
-        "Helium",
-        "Nylon",
-        "Table salt only"
+        "Calcite and gypsum",
+        "Halite and clay",
+        "Olivine only"
       ],
       "answer": 0,
-      "explain": "Granite is an igneous rock with visible crystals of quartz, feldspar, and mica."
+      "explain": "Granite is an igneous rock with visible crystals of quartz, feldspar, and mica.",
+      "topic": "quartz-and-feldspar"
     },
     {
       "q": "Mica splits into",
       "choices": [
         "Thin sheets",
-        "Helium bubbles",
-        "Nylon threads",
-        "Salt cubes only"
+        "Cubic crystals",
+        "Needle fibers",
+        "Glass beads"
       ],
       "answer": 0,
-      "explain": "Mica’s layered structure lets it peel into flexible sheets."
+      "explain": "Mica’s layered structure lets it peel into flexible sheets.",
+      "topic": "thin-sheets"
     },
     {
       "q": "Asbestos is hazardous because",
       "choices": [
         "Its fibers can scar lungs if inhaled",
-        "It is helium",
-        "It is edible sugar",
-        "It is table salt"
+        "It dissolves harmlessly in water",
+        "It is safe once woven",
+        "It burns into harmless ash"
       ],
       "answer": 0,
-      "explain": "Asbestos fibers are heat-resistant but dangerous when airborne. Old insulation may contain it."
+      "explain": "Asbestos fibers are heat-resistant but dangerous when airborne. Old insulation may contain it.",
+      "topic": "its-fibers-can-scar-lungs-if-inhaled"
     },
     {
       "q": "Silicosis is a lung disease caused by inhaling",
       "choices": [
         "Crystalline silica dust",
-        "Helium",
-        "Nylon vapor",
-        "Table salt mist only"
+        "Wood dust only",
+        "Flour dust only",
+        "Pollen only"
       ],
       "answer": 0,
-      "explain": "Cutting or grinding stone can release silica dust. Wet methods and masks reduce the risk."
+      "explain": "Cutting or grinding stone can release silica dust. Wet methods and masks reduce the risk.",
+      "topic": "crystalline-silica-dust"
     },
     {
       "q": "Black lung disease is associated with inhaling",
       "choices": [
         "Coal dust",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Chalk dust",
+        "Sawdust",
+        "Pollen"
       ],
       "answer": 0,
-      "explain": "Coal workers’ pneumoconiosis comes from long exposure to coal dust."
+      "explain": "Coal workers’ pneumoconiosis comes from long exposure to coal dust.",
+      "topic": "coal-dust"
     },
     {
       "q": "The Mad Hatter’s tremor was linked to",
       "choices": [
         "Mercury used in hat making",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Lead used in dyes",
+        "Arsenic used in felt",
+        "Chromium used in leather"
       ],
       "answer": 0,
-      "explain": "Mercury nitrate was used to treat fur for felt hats. Chronic mercury exposure caused neurological illness."
+      "explain": "Mercury nitrate was used to treat fur for felt hats. Chronic mercury exposure caused neurological illness.",
+      "topic": "mercury"
     },
     {
       "q": "Minamata disease was caused by",
       "choices": [
         "Methylmercury in seafood",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Lead in paint",
+        "Arsenic in rice",
+        "Cadmium in batteries"
       ],
       "answer": 0,
-      "explain": "Industrial mercury waste entered Minamata Bay and accumulated in fish. Methylmercury is especially toxic."
+      "explain": "Industrial mercury waste entered Minamata Bay and accumulated in fish. Methylmercury is especially toxic.",
+      "topic": "mercury"
     },
     {
       "q": "Lead pipes and lead solder were restricted because",
       "choices": [
         "Lead damages the nervous system, especially in children",
-        "Lead is helium",
-        "Lead is nylon",
-        "Lead is harmless salt"
+        "Lead improves water taste",
+        "Lead is harmless once dissolved",
+        "Lead only stains fixtures"
       ],
       "answer": 0,
-      "explain": "Lead exposure is a serious health hazard. Many countries restricted lead in plumbing and paint."
+      "explain": "Lead exposure is a serious health hazard. Many countries restricted lead in plumbing and paint.",
+      "topic": "lead-damages-the-nervous-system-especially-in-ch"
     },
     {
       "q": "Flint, Michigan’s water crisis involved",
       "choices": [
         "Lead leaching from pipes after a water-source change",
-        "Helium contamination",
-        "Nylon fibers",
-        "Too much table sugar"
+        "Too much fluoride",
+        "Chlorine shortage only",
+        "Harmless mineral scale"
       ],
       "answer": 0,
-      "explain": "Corrosive water released lead from old pipes. Corrosion control is part of safe drinking-water treatment."
+      "explain": "Corrosive water released lead from old pipes. Corrosion control is part of safe drinking-water treatment.",
+      "topic": "lead-leaching-from-pipes-after-a-water-source-ch"
     },
     {
       "q": "Arsenic in some well water is dangerous because",
       "choices": [
         "Chronic exposure raises cancer risk",
-        "It is helium",
-        "It is nylon",
-        "It is harmless salt"
+        "It only changes taste",
+        "It is removed by boiling",
+        "It is harmless below 1 gram"
       ],
       "answer": 0,
-      "explain": "Natural arsenic contaminates groundwater in several regions. Testing and treatment matter."
+      "explain": "Natural arsenic contaminates groundwater in several regions. Testing and treatment matter.",
+      "topic": "chronic-exposure-raises-cancer-risk"
     },
     {
       "q": "Nitrate in well water is a special concern for",
       "choices": [
         "Infants, because it can interfere with oxygen transport",
-        "Only goldfish",
-        "Only nylon",
-        "Only helium balloons"
+        "Only adults with healthy kidneys",
+        "Only plants",
+        "Only fish in the well"
       ],
       "answer": 0,
-      "explain": "High nitrate can cause methemoglobinemia in infants. Wells near farms are sometimes tested for nitrate."
+      "explain": "High nitrate can cause methemoglobinemia in infants. Wells near farms are sometimes tested for nitrate.",
+      "topic": "infants-because-it-can-interfere-with-oxygen-tra"
     },
     {
       "q": "Hard water is not usually a health hazard, but it can",
       "choices": [
         "Leave scale and reduce soap lather",
-        "Turn into helium",
-        "Become nylon",
-        "Remove all oxygen"
+        "Remove all oxygen",
+        "Make water unsafe to drink by itself",
+        "Turn pipes into gold"
       ],
       "answer": 0,
-      "explain": "Calcium and magnesium cause scale and soap scum. Softening trades those ions for sodium or potassium."
+      "explain": "Calcium and magnesium cause scale and soap scum. Softening trades those ions for sodium or potassium.",
+      "topic": "water-treatment"
     },
     {
       "q": "Distilled water tastes flat partly because",
       "choices": [
         "It lacks dissolved minerals",
-        "It is helium",
-        "It is nylon",
-        "It is pure salt"
+        "It contains extra salt",
+        "It is slightly radioactive",
+        "It is saturated with oxygen"
       ],
       "answer": 0,
-      "explain": "Minerals contribute to the taste of drinking water. Distilled water is nearly mineral-free."
+      "explain": "Minerals contribute to the taste of drinking water. Distilled water is nearly mineral-free.",
+      "topic": "water-treatment"
     },
     {
       "q": "Sparkling water fizzes because it contains dissolved",
       "choices": [
         "Carbon dioxide",
-        "Helium",
-        "Nylon",
-        "Table salt only"
+        "Oxygen",
+        "Nitrogen",
+        "Hydrogen"
       ],
       "answer": 0,
-      "explain": "CO2 under pressure stays dissolved and escapes as bubbles when the pressure drops."
+      "explain": "CO2 under pressure stays dissolved and escapes as bubbles when the pressure drops.",
+      "topic": "soda-foam"
     },
     {
       "q": "The bite of soda is partly carbonic acid, formed when",
       "choices": [
         "CO2 dissolves in water",
-        "Helium dissolves",
-        "Nylon dissolves",
-        "Salt freezes"
+        "Oxygen dissolves",
+        "Nitrogen freezes",
+        "Salt crystallizes"
       ],
       "answer": 0,
-      "explain": "Carbon dioxide and water form a small amount of carbonic acid, which tastes sharp."
+      "explain": "Carbon dioxide and water form a small amount of carbonic acid, which tastes sharp.",
+      "topic": "co2-dissolves-in-water"
     },
     {
       "q": "Ocean acidification happens because extra CO2",
       "choices": [
         "Forms carbonic acid and lowers pH",
-        "Turns seawater into helium",
-        "Creates nylon",
-        "Removes all salt"
+        "Raises pH",
+        "Removes all salt",
+        "Turns seawater into fresh water"
       ],
       "answer": 0,
-      "explain": "Dissolved CO2 increases acidity. That makes it harder for some marine organisms to build calcium carbonate shells."
+      "explain": "Dissolved CO2 increases acidity. That makes it harder for some marine organisms to build calcium carbonate shells.",
+      "topic": "forms-carbonic-acid-and-lowers-ph"
     },
     {
       "q": "Coral skeletons are made mostly of",
       "choices": [
         "Calcium carbonate",
-        "Nylon",
-        "Helium",
-        "Table salt"
+        "Silica",
+        "Calcium phosphate",
+        "Chitin only"
       ],
       "answer": 0,
-      "explain": "Corals build aragonite, a form of calcium carbonate. Acidic water makes that harder."
+      "explain": "Corals build aragonite, a form of calcium carbonate. Acidic water makes that harder.",
+      "topic": "calcium-carbonate"
     },
     {
       "q": "Bleaching coral is often a response to",
       "choices": [
         "Heat stress that expels symbiotic algae",
-        "Helium exposure",
-        "Nylon dust",
-        "Table salt only"
+        "Too much oxygen",
+        "Freshwater floods only",
+        "A lack of salt"
       ],
       "answer": 0,
-      "explain": "When corals expel their algae, they lose color and much of their food supply."
+      "explain": "When corals expel their algae, they lose color and much of their food supply.",
+      "topic": "heat-stress-that-expels-symbiotic-algae"
     },
     {
       "q": "The Great Barrier Reef is built by",
       "choices": [
         "Coral polyps and their calcium carbonate skeletons",
-        "Nylon fibers",
-        "Helium bubbles",
-        "Salt crystals only"
+        "Sponges made of silica only",
+        "Beds of kelp",
+        "Volcanic rock only"
       ],
       "answer": 0,
-      "explain": "Reefs are living structures. The hard skeleton is calcium carbonate."
+      "explain": "Reefs are living structures. The hard skeleton is calcium carbonate.",
+      "topic": "coral-polyps-and-their-calcium-carbonate-skeleto"
     },
     {
       "q": "Pearls form when an oyster coats an irritant with",
       "choices": [
         "Nacre, mostly calcium carbonate",
-        "Nylon",
-        "Helium",
-        "Table salt"
+        "Pure protein",
+        "Silica",
+        "Chitin only"
       ],
       "answer": 0,
-      "explain": "Nacre is layered calcium carbonate and protein. It gives pearls their luster."
+      "explain": "Nacre is layered calcium carbonate and protein. It gives pearls their luster.",
+      "topic": "nacre-mostly-calcium-carbonate"
     },
     {
       "q": "Mother-of-pearl is the same material as",
       "choices": [
         "Nacre",
-        "Nylon",
-        "Helium",
-        "Table salt"
+        "Enamel",
+        "Keratin",
+        "Chitin"
       ],
       "answer": 0,
-      "explain": "Mother-of-pearl is nacre lining some shells."
+      "explain": "Mother-of-pearl is nacre lining some shells.",
+      "topic": "nacre"
     },
     {
       "q": "Eggshell membranes and oyster shells both involve",
       "choices": [
         "Calcium carbonate",
-        "Helium",
-        "Nylon",
-        "Table salt"
+        "Silica",
+        "Calcium phosphate",
+        "Chitin only"
       ],
       "answer": 0,
-      "explain": "Many shells and eggshells are mineralized with calcium carbonate."
+      "explain": "Many shells and eggshells are mineralized with calcium carbonate.",
+      "topic": "calcium-carbonate"
     },
     {
       "q": "Kidney stones are often made of",
       "choices": [
         "Calcium oxalate",
-        "Helium",
-        "Nylon",
-        "Table salt only"
+        "Uric acid only",
+        "Calcium phosphate only",
+        "Cholesterol"
       ],
       "answer": 0,
-      "explain": "Calcium oxalate is a common kidney-stone mineral. Oxalate also occurs in some foods."
+      "explain": "Calcium oxalate is a common kidney-stone mineral. Oxalate also occurs in some foods.",
+      "topic": "calcium-oxalate"
     },
     {
       "q": "Spinach is rich in oxalate, which can",
       "choices": [
         "Bind calcium",
-        "Create helium",
-        "Form nylon",
-        "Turn into salt"
+        "Add iron",
+        "Destroy vitamin C",
+        "Raise blood sugar"
       ],
       "answer": 0,
-      "explain": "Oxalate can reduce calcium absorption and, in susceptible people, contribute to stones."
+      "explain": "Oxalate can reduce calcium absorption and, in susceptible people, contribute to stones.",
+      "topic": "bind-calcium"
     },
     {
       "q": "Gout involves crystals of",
       "choices": [
         "Uric acid salts",
-        "Helium",
-        "Nylon",
-        "Table sugar only"
+        "Calcium oxalate only",
+        "Cholesterol crystals",
+        "Sodium chloride"
       ],
       "answer": 0,
-      "explain": "Sodium urate crystals in joints cause gout. Uric acid is a breakdown product of purines."
+      "explain": "Sodium urate crystals in joints cause gout. Uric acid is a breakdown product of purines.",
+      "topic": "uric-acid-salts"
     },
     {
       "q": "Purines in the diet relate to gout because they",
       "choices": [
         "Break down to uric acid",
-        "Turn into helium",
-        "Become nylon",
-        "Become table salt"
+        "Turn into glucose",
+        "Become cholesterol",
+        "Form urea only"
       ],
       "answer": 0,
-      "explain": "Purines from food and from the body are metabolized to uric acid."
+      "explain": "Purines from food and from the body are metabolized to uric acid.",
+      "topic": "break-down-to-uric-acid"
     },
     {
       "q": "Caffeine is a purine alkaloid, which is one reason it is",
       "choices": [
         "Structurally related to the bases in DNA",
-        "A noble gas",
-        "A metal",
-        "A sugar"
+        "A simple sugar",
+        "A steroid",
+        "A fatty acid"
       ],
       "answer": 0,
-      "explain": "Caffeine’s ring system is a purine. DNA bases adenine and guanine are also purines."
+      "explain": "Caffeine’s ring system is a purine. DNA bases adenine and guanine are also purines.",
+      "topic": "caffeine"
     }
   ],
   "words": [
@@ -5079,7 +5478,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is a bitter stimulant also present in cacao and some soft drinks.",
         "The giveaway: it is the stimulant in coffee and tea. Formula C8H10N4O2."
       ],
-      "history": "Caffeine is a bitter alkaloid that plants make as a natural defense. Friedlieb Runge isolated it from coffee in 1819. Today it is one of the most widely used stimulants, and chemists study how its structure lets it block adenosine receptors in the nervous system."
+      "history": "Caffeine is a bitter alkaloid that plants make as a natural defense. Friedlieb Runge isolated it from coffee in 1819. Today it is one of the most widely used stimulants, and chemists study how its structure lets it block adenosine receptors in the nervous system.",
+      "topic": "caffeine",
+      "kind": "molecule"
     },
     {
       "id": "nitroglycerin",
@@ -5099,7 +5500,9 @@ window.DAILY_CHALLENGE_DATA = {
         "In medicine, under supervision, it is used to widen blood vessels.",
         "The giveaway: this is the active liquid in dynamite, and its name begins with nitro. Formula C3H5N3O9."
       ],
-      "history": "Ascanio Sobrero prepared nitroglycerin in 1847. The pure liquid was dangerously sensitive, so Alfred Nobel absorbed it into kieselguhr and patented dynamite. Nobel later used his fortune to fund the Nobel Prizes. In medicine, nitroglycerin is used under medical supervision to treat certain heart conditions. This page is about history, not about making or handling explosives."
+      "history": "Ascanio Sobrero prepared nitroglycerin in 1847. The pure liquid was dangerously sensitive, so Alfred Nobel absorbed it into kieselguhr and patented dynamite. Nobel later used his fortune to fund the Nobel Prizes. In medicine, nitroglycerin is used under medical supervision to treat certain heart conditions. This page is about history, not about making or handling explosives.",
+      "topic": "nitroglycerin",
+      "kind": "molecule"
     },
     {
       "id": "insulin",
@@ -5116,7 +5519,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is released when blood glucose rises and tells cells to take up sugar.",
         "The giveaway: people with diabetes use this hormone to manage blood sugar. Formula C257H383N65O77S6."
       ],
-      "history": "Insulin is a protein hormone made in the pancreas. Banting and Best prepared an active extract in 1921, and Collip improved the purification. The first human injection on January 11, 1922, had only a modest effect. A purified extract given on January 23, 1922, produced a clear success. Banting and Macleod received the 1923 Nobel Prize in Physiology or Medicine."
+      "history": "Insulin is a protein hormone made in the pancreas. Banting and Best prepared an active extract in 1921, and Collip improved the purification. The first human injection on January 11, 1922, had only a modest effect. A purified extract given on January 23, 1922, produced a clear success. Banting and Macleod received the 1923 Nobel Prize in Physiology or Medicine.",
+      "topic": "insulin",
+      "kind": "molecule"
     },
     {
       "id": "penicillin",
@@ -5133,7 +5538,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It kills many bacteria by blocking cell-wall synthesis, but it does not treat viral infections.",
         "The giveaway: the first widely used antibiotic, named for the mold Penicillium. Formula C16H18N2O4S."
       ],
-      "history": "On September 3, 1928, Alexander Fleming observed that a Penicillium mold inhibited Staphylococcus on a culture plate. He published the finding in 1929. During World War II, Florey, Chain, and colleagues turned penicillin into a usable medicine. Mass production made it available to treat bacterial infections that had often been deadly."
+      "history": "On September 3, 1928, Alexander Fleming observed that a Penicillium mold inhibited Staphylococcus on a culture plate. He published the finding in 1929. During World War II, Florey, Chain, and colleagues turned penicillin into a usable medicine. Mass production made it available to treat bacterial infections that had often been deadly.",
+      "topic": "penicillin",
+      "kind": "molecule"
     },
     {
       "id": "aspirin",
@@ -5152,7 +5559,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is used for pain, fever, and inflammation, and it is related to salicylates from willow bark.",
         "The giveaway: the common pain reliever whose trade name starts with A. Formula C9H8O4."
       ],
-      "history": "Salicylic acid from willow bark had long been used for pain, but it irritated the stomach. On August 10, 1897, Bayer chemists prepared pure, stable acetylsalicylic acid. Historians now describe the work as a team effort that included Felix Hoffmann and Arthur Eichengrün. Bayer trademarked the name Aspirin in 1899."
+      "history": "Salicylic acid from willow bark had long been used for pain, but it irritated the stomach. On August 10, 1897, Bayer chemists prepared pure, stable acetylsalicylic acid. Historians now describe the work as a team effort that included Felix Hoffmann and Arthur Eichengrün. Bayer trademarked the name Aspirin in 1899.",
+      "topic": "aspirin",
+      "kind": "molecule"
     },
     {
       "id": "dna",
@@ -5170,7 +5579,9 @@ window.DAILY_CHALLENGE_DATA = {
         "The two strands run antiparallel and pair A with T and G with C.",
         "The giveaway: the molecule that stores genetic information, abbreviated with three letters."
       ],
-      "history": "DNA carries the instructions for building and running living cells. Watson and Crick proposed the double helix in a Nature paper published on April 25, 1953. Their model depended on X-ray evidence, including Rosalind Franklin's photographs. Watson, Crick, and Maurice Wilkins shared the 1962 Nobel Prize in Physiology or Medicine."
+      "history": "DNA carries the instructions for building and running living cells. Watson and Crick proposed the double helix in a Nature paper published on April 25, 1953. Their model depended on X-ray evidence, including Rosalind Franklin's photographs. Watson, Crick, and Maurice Wilkins shared the 1962 Nobel Prize in Physiology or Medicine.",
+      "topic": "dna",
+      "kind": "molecule"
     },
     {
       "id": "vitamin-c",
@@ -5189,7 +5600,9 @@ window.DAILY_CHALLENGE_DATA = {
         "A shortage weakens collagen and causes scurvy.",
         "The giveaway: the vitamin in citrus that prevents scurvy. Formula C6H8O6."
       ],
-      "history": "Vitamin C, or ascorbic acid, is needed to make collagen and to support other body processes. A lack of it causes scurvy. Szent-Györgyi isolated the compound in the late 1920s, and later work showed that it was vitamin C. He received the 1937 Nobel Prize in Physiology or Medicine."
+      "history": "Vitamin C, or ascorbic acid, is needed to make collagen and to support other body processes. A lack of it causes scurvy. Szent-Györgyi isolated the compound in the late 1920s, and later work showed that it was vitamin C. He received the 1937 Nobel Prize in Physiology or Medicine.",
+      "topic": "vitamin-c",
+      "kind": "molecule"
     },
     {
       "id": "morphine",
@@ -5206,7 +5619,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Hospitals use it under strict control for severe pain.",
         "The giveaway: the classic opioid pain medicine from the opium poppy. Formula C17H19NO3."
       ],
-      "history": "Morphine was one of the first alkaloids isolated from a plant. Friedrich Sertürner reported its isolation from opium in the early 1800s. It remains an important pain medicine in hospitals, used only with medical supervision. This page discusses its history, not its preparation or misuse."
+      "history": "Morphine was one of the first alkaloids isolated from a plant. Friedrich Sertürner reported its isolation from opium in the early 1800s. It remains an important pain medicine in hospitals, used only with medical supervision. This page discusses its history, not its preparation or misuse.",
+      "topic": "morphine",
+      "kind": "molecule"
     },
     {
       "id": "cisplatin",
@@ -5225,7 +5640,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It binds DNA and is used in cancer treatment.",
         "The giveaway: the platinum medicine whose name starts with cis. Formula Pt(NH3)2Cl2."
       ],
-      "history": "Cisplatin is a square-planar platinum complex. Rosenberg found that it stopped bacterial cell division, and later work showed it could treat certain cancers. It became an important chemotherapy medicine. The cis arrangement of the ligands is essential to its activity."
+      "history": "Cisplatin is a square-planar platinum complex. Rosenberg found that it stopped bacterial cell division, and later work showed it could treat certain cancers. It became an important chemotherapy medicine. The cis arrangement of the ligands is essential to its activity.",
+      "topic": "cisplatin",
+      "kind": "molecule"
     },
     {
       "id": "nylon",
@@ -5245,7 +5662,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It was used for stockings, parachutes, and many fabrics.",
         "The giveaway: the first commercially successful fully synthetic fiber. Formula polyamide of adipic acid and hexamethylenediamine."
       ],
-      "history": "On February 28, 1935, Gerard Berchet in Wallace Carothers's DuPont group prepared nylon 6,6 from adipic acid and hexamethylenediamine. After cold drawing, the fiber was strong and elastic. DuPont introduced nylon products to the public in the late 1930s. Nylon showed that chemists could design useful polymers."
+      "history": "On February 28, 1935, Gerard Berchet in Wallace Carothers's DuPont group prepared nylon 6,6 from adipic acid and hexamethylenediamine. After cold drawing, the fiber was strong and elastic. DuPont introduced nylon products to the public in the late 1930s. Nylon showed that chemists could design useful polymers.",
+      "topic": "nylon",
+      "kind": "molecule"
     },
     {
       "id": "teflon",
@@ -5264,26 +5683,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It resists heat, chemicals, and sticking, so it is used in labware and some cookware.",
         "The giveaway: the slippery nonstick polymer whose trade name starts with T. Formula (C2F4)n."
       ],
-      "history": "On April 6, 1938, Roy Plunkett and Jack Rebok found that tetrafluoroethylene had polymerized into a white, waxy solid. The new polymer, PTFE, resisted heat, chemicals, and sticking. DuPont named it Teflon. It later became important in industry and in nonstick coatings."
-    },
-    {
-      "id": "oxygen",
-      "name": "Oxygen",
-      "aliases": [
-        "oxygen",
-        "o2",
-        "dioxygen",
-        "dephlogisticated air"
-      ],
-      "formula": "O2",
-      "hints": [
-        "Scheele prepared this gas before Priestley published, but Scheele’s account appeared later.",
-        "The stable form in air is diatomic.",
-        "Priestley collected it on August 1, 1774; Lavoisier named it from Greek roots meaning acid-former.",
-        "It is about 21 percent of air and is required for most combustion and for animal respiration.",
-        "The giveaway: the gas we breathe that makes up about one fifth of air. Formula O2."
-      ],
-      "history": "On August 1, 1774, Joseph Priestley heated mercuric oxide and collected a gas that made a candle burn brightly. He called it dephlogisticated air. Lavoisier recognized it as an element and named it oxygen. Oxygen is essential for respiration and combustion."
+      "history": "On April 6, 1938, Roy Plunkett and Jack Rebok found that tetrafluoroethylene had polymerized into a white, waxy solid. The new polymer, PTFE, resisted heat, chemicals, and sticking. DuPont named it Teflon. It later became important in industry and in nonstick coatings.",
+      "topic": "teflon",
+      "kind": "molecule"
     },
     {
       "id": "ozone",
@@ -5301,7 +5703,9 @@ window.DAILY_CHALLENGE_DATA = {
         "The Montreal Protocol targeted chemicals that destroy the stratospheric layer.",
         "The giveaway: the three-oxygen form of oxygen that shields Earth from UV. Formula O3."
       ],
-      "history": "Christian Friedrich Schönbein named ozone in 1839 after noticing a sharp odor during electrical experiments. Ozone is an allotrope of oxygen. Stratospheric ozone absorbs ultraviolet radiation. Ground-level ozone is a harmful air pollutant."
+      "history": "Christian Friedrich Schönbein named ozone in 1839 after noticing a sharp odor during electrical experiments. Ozone is an allotrope of oxygen. Stratospheric ozone absorbs ultraviolet radiation. Ground-level ozone is a harmful air pollutant.",
+      "topic": "ozone",
+      "kind": "molecule"
     },
     {
       "id": "ammonia",
@@ -5319,7 +5723,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is the starting point for many nitrogen fertilizers.",
         "The giveaway: the sharp-smelling gas used in fertilizers and some cleaners. Formula NH3."
       ],
-      "history": "Ammonia is NH3. On July 2, 1909, Haber and Le Rossignol showed BASF visitors a continuous synthesis of ammonia from nitrogen and hydrogen. Bosch developed the high-pressure industrial process. The Haber-Bosch process made nitrogen fertilizers widely available. Household ammonia is a chemical to use only as the label directs."
+      "history": "Ammonia is NH3. On July 2, 1909, Haber and Le Rossignol showed BASF visitors a continuous synthesis of ammonia from nitrogen and hydrogen. Bosch developed the high-pressure industrial process. The Haber-Bosch process made nitrogen fertilizers widely available. Household ammonia is a chemical to use only as the label directs.",
+      "topic": "ammonia",
+      "kind": "molecule"
     },
     {
       "id": "urea",
@@ -5330,13 +5736,15 @@ window.DAILY_CHALLENGE_DATA = {
       ],
       "formula": "CH4N2O",
       "hints": [
-        "Wohler’s 1828 letter joked that he could no longer hold his chemical water.",
+        "In an 1828 letter to Berzelius, Wöhler wrote that he could make this compound without a kidney of man or dog.",
         "It is a small diamide, molar mass 60 g/mol.",
         "The synthesis from ammonium cyanate showed an organic compound could be made without a kidney.",
         "It is a nitrogen fertilizer and a waste product in urine.",
         "The giveaway: the compound in urine that Wohler synthesized. Formula CH4N2O."
       ],
-      "history": "On February 22, 1828, Friedrich Wöhler wrote to Jöns Jacob Berzelius that he had made urea from ammonium cyanate. The result showed that an organic compound could be prepared outside a living body. Urea is now made in large amounts for fertilizer and other uses."
+      "history": "On February 22, 1828, Friedrich Wöhler wrote to Jöns Jacob Berzelius that he had made urea from ammonium cyanate. The result showed that an organic compound could be prepared outside a living body. Urea is now made in large amounts for fertilizer and other uses.",
+      "topic": "urea",
+      "kind": "molecule"
     },
     {
       "id": "benzene",
@@ -5354,94 +5762,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is an industrial starting material and a known health hazard.",
         "The giveaway: the simplest aromatic hydrocarbon, a six-carbon ring. Formula C6H6."
       ],
-      "history": "Michael Faraday isolated benzene in 1825 and announced it on June 16 of that year. He called it bicarburet of hydrogen. Later chemists named it benzene and worked out its ring structure. Benzene is an important industrial chemical and a known health hazard, so it is handled only with proper laboratory controls."
-    },
-    {
-      "id": "aluminum",
-      "name": "Aluminum",
-      "aliases": [
-        "aluminum",
-        "aluminium",
-        "al"
-      ],
-      "formula": "Al",
-      "hints": [
-        "Before an electrolytic process arrived in 1886, this metal was so costly to extract that it was treated almost like a precious metal.",
-        "It is element 13, symbol Al, a light metal that forms a protective oxide coat.",
-        "Hall produced it by electrolysis on February 23, 1886; Heroult developed a similar process.",
-        "It is used in cans, foil, and aircraft parts.",
-        "The giveaway: the light metal in drink cans and foil. Symbol Al."
-      ],
-      "history": "On February 23, 1886, Charles Martin Hall electrolyzed aluminum oxide dissolved in molten cryolite and obtained small beads of aluminum. Paul Héroult developed a similar process at about the same time. The Hall-Héroult process made aluminum affordable for everyday uses."
-    },
-    {
-      "id": "potassium",
-      "name": "Potassium",
-      "aliases": [
-        "potassium",
-        "kalium",
-        "k"
-      ],
-      "formula": "K",
-      "hints": [
-        "Davy’s cousin Edmund recalled that Davy danced when the first metallic globules appeared.",
-        "It is an alkali metal, symbol K, from kalium.",
-        "Davy isolated it by electrolysis on October 6, 1807.",
-        "Its ions are essential for nerves, and its compounds are used in fertilizers.",
-        "The giveaway: the alkali metal whose symbol is K. Symbol K."
-      ],
-      "history": "On October 6, 1807, Humphry Davy used electrolysis to isolate potassium from potash. It was the first metal isolated by electrolysis. Potassium ions are essential for nerve and muscle function. The pure metal is highly reactive and is not a student handling activity."
-    },
-    {
-      "id": "argon",
-      "name": "Argon",
-      "aliases": [
-        "argon",
-        "ar"
-      ],
-      "formula": "Ar",
-      "hints": [
-        "Rayleigh noticed that nitrogen from air was slightly denser than nitrogen from compounds.",
-        "It is a noble gas, symbol Ar, monatomic and nearly inert.",
-        "Rayleigh and Ramsay announced it on January 31, 1895.",
-        "It is almost 1 percent of dry air and is used as an inert atmosphere.",
-        "The giveaway: the noble gas whose name means inactive. Symbol Ar."
-      ],
-      "history": "Rayleigh noticed that nitrogen from air was slightly denser than nitrogen from compounds. Ramsay helped isolate the extra gas. On January 31, 1895, they announced argon to the Royal Society. Argon is about 0.9 percent of dry air and is chemically inert under ordinary conditions."
-    },
-    {
-      "id": "radium",
-      "name": "Radium",
-      "aliases": [
-        "radium",
-        "ra"
-      ],
-      "formula": "Ra",
-      "hints": [
-        "Curie’s notebooks remain radioactive because of contamination from this element.",
-        "It is an alkaline-earth metal, symbol Ra, below barium.",
-        "The Curies and Bemont announced it on December 26, 1898.",
-        "It was once painted on watch dials, a practice that poisoned workers.",
-        "The giveaway: the radioactive element the Curies named for its rays. Symbol Ra."
-      ],
-      "history": "On December 26, 1898, the Curies and Bémont announced radium, a strongly radioactive element from pitchblende. Marie Curie later isolated radium compounds. The discovery helped found radiochemistry. Radium is hazardous, and its early unregulated uses caused serious harm."
-    },
-    {
-      "id": "polonium",
-      "name": "Polonium",
-      "aliases": [
-        "polonium",
-        "po"
-      ],
-      "formula": "Po",
-      "hints": [
-        "The Curies proposed the name even though spectroscopy had not yet shown a new line.",
-        "It is a rare radioactive element, symbol Po.",
-        "Marie and Pierre Curie announced it on July 18, 1898.",
-        "It was named after Marie Curie’s homeland.",
-        "The giveaway: the element named after Poland. Symbol Po."
-      ],
-      "history": "On July 18, 1898, Marie and Pierre Curie announced a new radioactive substance from pitchblende and proposed the name polonium. The discovery showed that radioactivity could reveal elements present in tiny amounts. Polonium is extremely hazardous."
+      "history": "Michael Faraday isolated benzene in 1825 and announced it on June 16 of that year. He called it bicarburet of hydrogen. Later chemists named it benzene and worked out its ring structure. Benzene is an important industrial chemical and a known health hazard, so it is handled only with proper laboratory controls.",
+      "topic": "benzene",
+      "kind": "molecule"
     },
     {
       "id": "graphene",
@@ -5458,7 +5781,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It conducts electricity well and is one atom thick.",
         "The giveaway: a single layer of the carbon sheets found in pencil lead. Symbol C."
       ],
-      "history": "Graphene is a two-dimensional sheet of carbon. On October 22, 2004, Novoselov, Geim, and colleagues published measurements of atomically thin carbon films in Science. The work showed that a single layer could be isolated and studied. Geim and Novoselov received the 2010 Nobel Prize in Physics."
+      "history": "Graphene is a two-dimensional sheet of carbon. On October 22, 2004, Novoselov, Geim, and colleagues published measurements of atomically thin carbon films in Science. The work showed that a single layer could be isolated and studied. Geim and Novoselov received the 2010 Nobel Prize in Physics.",
+      "topic": "graphene",
+      "kind": "molecule"
     },
     {
       "id": "buckyball",
@@ -5479,7 +5804,9 @@ window.DAILY_CHALLENGE_DATA = {
         "The shape matches a soccer ball, with pentagons and hexagons.",
         "The giveaway: the soccer-ball carbon molecule named after Buckminster Fuller. Formula C60."
       ],
-      "history": "In September 1985, Kroto, Curl, Smalley, and students observed a stable cluster of 60 carbon atoms. They proposed a soccer-ball structure and named it buckminsterfullerene. The paper appeared in Nature on November 14, 1985. Curl, Kroto, and Smalley shared the 1996 Nobel Prize in Chemistry."
+      "history": "In September 1985, Kroto, Curl, Smalley, and students observed a stable cluster of 60 carbon atoms. They proposed a soccer-ball structure and named it buckminsterfullerene. The paper appeared in Nature on November 14, 1985. Curl, Kroto, and Smalley shared the 1996 Nobel Prize in Chemistry.",
+      "topic": "buckyball",
+      "kind": "molecule"
     },
     {
       "id": "bakelite",
@@ -5497,7 +5824,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Once cured, it does not melt again when heated.",
         "The giveaway: the first fully synthetic plastic, named after Baekeland. Formula phenol-formaldehyde polymer."
       ],
-      "history": "Leo Baekeland developed a heat-and-pressure process for making a hard phenol-formaldehyde resin. The U.S. patent was granted on December 7, 1909. Bakelite became widely used as an electrical insulator and in molded household objects."
+      "history": "Leo Baekeland developed a heat-and-pressure process for making a hard phenol-formaldehyde resin. The U.S. patent was granted on December 7, 1909. Bakelite became widely used as an electrical insulator and in molded household objects.",
+      "topic": "bakelite",
+      "kind": "molecule"
     },
     {
       "id": "mauveine",
@@ -5516,7 +5845,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Queen Victoria’s mauve clothing helped make the color fashionable.",
         "The giveaway: the purple dye that launched the synthetic dye industry. Formula C26H23N4+."
       ],
-      "history": "In 1856, the young chemist William Henry Perkin oxidized aniline and obtained a purple dye. He patented mauveine on August 26, 1856. The discovery launched the synthetic dye industry and showed that coal tar could become valuable chemicals."
+      "history": "In 1856, the young chemist William Henry Perkin oxidized aniline and obtained a purple dye. He patented mauveine on August 26, 1856. The discovery launched the synthetic dye industry and showed that coal tar could become valuable chemicals.",
+      "topic": "mauveine",
+      "kind": "molecule"
     },
     {
       "id": "ether",
@@ -5535,24 +5866,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It was one of the first surgical anesthetics.",
         "The giveaway: the historical anesthetic whose common name is ether. Formula C4H10O."
       ],
-      "history": "On October 16, 1846, dentist William T. G. Morton demonstrated ether anesthesia during surgery by John Collins Warren at Massachusetts General Hospital. The event helped start modern surgical anesthesia. Diethyl ether is flammable and is used today only with proper laboratory controls."
-    },
-    {
-      "id": "helium",
-      "name": "Helium",
-      "aliases": [
-        "helium",
-        "he"
-      ],
-      "formula": "He",
-      "hints": [
-        "Its spectrum was recognized in sunlight in 1868, before the gas was isolated on Earth.",
-        "It is a noble gas, symbol He, monatomic and nonflammable.",
-        "Ramsay isolated it on Earth in 1895 from a uranium mineral.",
-        "It is used in balloons because it is less dense than air and does not burn.",
-        "The giveaway: the light gas in party balloons, named for the Sun. Symbol He."
-      ],
-      "history": "Helium was first noticed in the solar spectrum in 1868. William Ramsay isolated helium on Earth in 1895. It is a noble gas, chemically inert, and much less dense than air. Liquid helium is also important in low-temperature science."
+      "history": "On October 16, 1846, dentist William T. G. Morton demonstrated ether anesthesia during surgery by John Collins Warren at Massachusetts General Hospital. The event helped start modern surgical anesthesia. Diethyl ether is flammable and is used today only with proper laboratory controls.",
+      "topic": "ether",
+      "kind": "molecule"
     },
     {
       "id": "salt",
@@ -5572,7 +5888,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It seasons food and was long used to preserve it.",
         "The giveaway: table salt. Formula NaCl."
       ],
-      "history": "Sodium chloride has been used for food preservation and seasoning for thousands of years. It is an ionic crystal of Na+ and Cl− ions. Electrolysis of molten or dissolved salt is an industrial route to chlorine, sodium hydroxide, and related chemicals."
+      "history": "Sodium chloride has been used for food preservation and seasoning for thousands of years. It is an ionic crystal of Na+ and Cl− ions. Electrolysis of molten or dissolved salt is an industrial route to chlorine, sodium hydroxide, and related chemicals.",
+      "topic": "salt",
+      "kind": "molecule"
     },
     {
       "id": "glucose",
@@ -5591,7 +5909,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is the main sugar measured in a blood-sugar test.",
         "The giveaway: blood sugar, formula C6H12O6."
       ],
-      "history": "Glucose is a central molecule in metabolism. Plants produce it in photosynthesis, and animals obtain it from food or from stored glycogen. Emil Fischer worked out the stereochemistry of glucose and related sugars, work recognized by the 1902 Nobel Prize in Chemistry."
+      "history": "Glucose is a central molecule in metabolism. Plants produce it in photosynthesis, and animals obtain it from food or from stored glycogen. Emil Fischer worked out the stereochemistry of glucose and related sugars, work recognized by the 1902 Nobel Prize in Chemistry.",
+      "topic": "glucose",
+      "kind": "molecule"
     },
     {
       "id": "sucrose",
@@ -5610,7 +5930,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Digestion splits it into glucose and fructose.",
         "The giveaway: table sugar. Formula C12H22O11."
       ],
-      "history": "Sucrose is the common table sugar. It is extracted from sugar cane or sugar beets and purified by crystallization. Chemically it is a disaccharide of glucose and fructose. Digestion splits it into those two simple sugars."
+      "history": "Sucrose is the common table sugar. It is extracted from sugar cane or sugar beets and purified by crystallization. Chemically it is a disaccharide of glucose and fructose. Digestion splits it into those two simple sugars.",
+      "topic": "sucrose",
+      "kind": "molecule"
     },
     {
       "id": "carbon-dioxide",
@@ -5628,7 +5950,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Solid form is dry ice, which sublimes.",
         "The giveaway: the gas we exhale and plants take in. Formula CO2."
       ],
-      "history": "Carbon dioxide was studied by Joseph Black in the 1750s, who called it fixed air. It is a product of respiration and combustion. Dry ice is solid CO2. Rising atmospheric carbon dioxide is a major driver of modern climate change."
+      "history": "Carbon dioxide was studied by Joseph Black in the 1750s, who called it fixed air. It is a product of respiration and combustion. Dry ice is solid CO2. Rising atmospheric carbon dioxide is a major driver of modern climate change.",
+      "topic": "carbon-dioxide",
+      "kind": "molecule"
     },
     {
       "id": "water",
@@ -5646,7 +5970,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It covers most of Earth’s surface and is essential for life.",
         "The giveaway: the familiar liquid with formula H2O."
       ],
-      "history": "Water was long thought to be an element. In the late 1700s, Cavendish and Lavoisier showed that it is a compound of hydrogen and oxygen. Its polarity and hydrogen bonding explain many of its unusual properties, including why ice floats."
+      "history": "Water was long thought to be an element. In the late 1700s, Cavendish and Lavoisier showed that it is a compound of hydrogen and oxygen. Its polarity and hydrogen bonding explain many of its unusual properties, including why ice floats.",
+      "topic": "water",
+      "kind": "molecule"
     },
     {
       "id": "peroxide",
@@ -5664,7 +5990,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Dilute solutions are used as mild antiseptics; concentrated solutions are corrosive.",
         "The giveaway: the bubbling antiseptic sold in brown bottles. Formula H2O2."
       ],
-      "history": "Louis Jacques Thénard discovered hydrogen peroxide in 1818. It is a reactive oxidizer. Dilute solutions are used for cleaning and disinfection. Concentrated peroxide is hazardous and is not a student experiment."
+      "history": "Louis Jacques Thénard discovered hydrogen peroxide in 1818. It is a reactive oxidizer. Dilute solutions are used for cleaning and disinfection. Concentrated peroxide is hazardous and is not a student experiment.",
+      "topic": "peroxide",
+      "kind": "molecule"
     },
     {
       "id": "acetic-acid",
@@ -5683,7 +6011,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It gives vinegar its sour taste.",
         "The giveaway: the acid in vinegar. Formula CH3COOH."
       ],
-      "history": "Acetic acid has been known for centuries as the acid in vinegar, formed when ethanol is oxidized by bacteria. Pure acetic acid is a corrosive laboratory chemical. Household vinegar is dilute and much safer, but it is still an acid."
+      "history": "Acetic acid has been known for centuries as the acid in vinegar, formed when ethanol is oxidized by bacteria. Pure acetic acid is a corrosive laboratory chemical. Household vinegar is dilute and much safer, but it is still an acid.",
+      "topic": "acetic-acid",
+      "kind": "molecule"
     },
     {
       "id": "citric-acid",
@@ -5700,7 +6030,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It gives lemons, limes, and oranges their tart taste.",
         "The giveaway: the acid named after citrus fruit. Formula C6H8O7."
       ],
-      "history": "Citric acid occurs naturally in citrus fruits. Carl Wilhelm Scheele crystallized it from lemon juice in 1784. Today much commercial citric acid is made by fermentation. It is widely used in food and cleaning products."
+      "history": "Citric acid occurs naturally in citrus fruits. Carl Wilhelm Scheele crystallized it from lemon juice in 1784. Today much commercial citric acid is made by fermentation. It is widely used in food and cleaning products.",
+      "topic": "citric-acid",
+      "kind": "molecule"
     },
     {
       "id": "adrenaline",
@@ -5718,7 +6050,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Emergency medicine uses it for severe allergic reactions.",
         "The giveaway: the fight-or-flight hormone. Formula C9H13NO3."
       ],
-      "history": "Adrenaline, also called epinephrine, was isolated from adrenal gland extracts around the turn of the twentieth century. Jokichi Takamine and others helped purify it. It is both a hormone and a medicine used in emergencies under professional care."
+      "history": "Adrenaline, also called epinephrine, was isolated from adrenal gland extracts around the turn of the twentieth century. Jokichi Takamine and others helped purify it. It is both a hormone and a medicine used in emergencies under professional care.",
+      "topic": "adrenaline",
+      "kind": "molecule"
     },
     {
       "id": "dopamine",
@@ -5734,7 +6068,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It helps carry signals involved in movement and motivation.",
         "The giveaway: the brain messenger whose name starts with D. Formula C8H11NO2."
       ],
-      "history": "Dopamine is a catecholamine neurotransmitter. Researchers including Arvid Carlsson showed its role in the brain, work recognized by the 2000 Nobel Prize in Physiology or Medicine. Dopamine signaling is important in movement and motivation."
+      "history": "Dopamine is a catecholamine neurotransmitter. Researchers including Arvid Carlsson showed its role in the brain, work recognized by the 2000 Nobel Prize in Physiology or Medicine. Dopamine signaling is important in movement and motivation.",
+      "topic": "dopamine",
+      "kind": "molecule"
     },
     {
       "id": "chlorophyll",
@@ -5751,7 +6087,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It lets plants capture light for photosynthesis.",
         "The giveaway: the green pigment in leaves. Formula C55H72MgN4O5."
       ],
-      "history": "Chlorophyll is the green pigment of photosynthesis. Richard Willstätter studied its structure, and later work confirmed the magnesium center and the long side chain. Without chlorophyll, plants could not capture sunlight to make sugars."
+      "history": "Chlorophyll is the green pigment of photosynthesis. Richard Willstätter studied its structure, and later work confirmed the magnesium center and the long side chain. Without chlorophyll, plants could not capture sunlight to make sugars.",
+      "topic": "chlorophyll",
+      "kind": "molecule"
     },
     {
       "id": "hemoglobin",
@@ -5769,7 +6107,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Carbon monoxide binds it even more strongly than oxygen.",
         "The giveaway: the oxygen-carrying protein that makes blood red. Formula protein with heme groups."
       ],
-      "history": "Hemoglobin is the oxygen-carrying protein of red blood cells. Its structure was solved by Max Perutz, work recognized by the 1962 Nobel Prize in Chemistry. Each hemoglobin molecule can bind four oxygen molecules at its heme groups."
+      "history": "Hemoglobin is the oxygen-carrying protein of red blood cells. Its structure was solved by Max Perutz, work recognized by the 1962 Nobel Prize in Chemistry. Each hemoglobin molecule can bind four oxygen molecules at its heme groups.",
+      "topic": "hemoglobin",
+      "kind": "molecule"
     },
     {
       "id": "quinine",
@@ -5785,7 +6125,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Small amounts flavor tonic water.",
         "The giveaway: the bitter antimalarial from cinchona bark. Formula C20H24N2O2."
       ],
-      "history": "Quinine is an alkaloid from cinchona bark and was long used against malaria. Its synthesis was a major goal of nineteenth-century organic chemistry. Perkin's attempt to make quinine led instead to the dye mauveine. Modern malaria treatment uses other medicines as well."
+      "history": "Quinine is an alkaloid from cinchona bark and was long used against malaria. Its synthesis was a major goal of nineteenth-century organic chemistry. Perkin's attempt to make quinine led instead to the dye mauveine. Modern malaria treatment uses other medicines as well.",
+      "topic": "quinine",
+      "kind": "molecule"
     },
     {
       "id": "menthol",
@@ -5802,7 +6144,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is used in some candies, toothpastes, and topical products.",
         "The giveaway: the cooling compound in peppermint. Formula C10H20O."
       ],
-      "history": "Menthol is a terpene alcohol from mint oils. It has been used for its cooling sensation and aroma. Chemists can also synthesize menthol. It is a flavor and fragrance compound, not a medicine by itself in classroom discussion."
+      "history": "Menthol is a terpene alcohol from mint oils. It has been used for its cooling sensation and aroma. Chemists can also synthesize menthol. It is a flavor and fragrance compound, not a medicine by itself in classroom discussion.",
+      "topic": "menthol",
+      "kind": "molecule"
     },
     {
       "id": "vanillin",
@@ -5820,7 +6164,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Natural vanilla extract also contains many other aroma compounds.",
         "The giveaway: the main flavor molecule of vanilla. Formula C8H8O3."
       ],
-      "history": "Vanillin is the principal flavor compound of vanilla. It was isolated in the nineteenth century and later synthesized. Much of the vanillin used in food flavoring today is manufactured, while natural vanilla extract contains many aroma compounds."
+      "history": "Vanillin is the principal flavor compound of vanilla. It was isolated in the nineteenth century and later synthesized. Much of the vanillin used in food flavoring today is manufactured, while natural vanilla extract contains many aroma compounds.",
+      "topic": "vanillin",
+      "kind": "molecule"
     },
     {
       "id": "methane",
@@ -5839,7 +6185,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is the main component of natural gas.",
         "The giveaway: the main gas in natural gas. Formula CH4."
       ],
-      "history": "Methane is the simplest alkane. It is the main component of natural gas and a potent greenhouse gas. Alessandro Volta collected flammable marsh gas in the 1770s. Complete combustion of methane produces carbon dioxide and water."
+      "history": "Methane is the simplest alkane. It is the main component of natural gas and a potent greenhouse gas. Alessandro Volta collected flammable marsh gas in the 1770s. Complete combustion of methane produces carbon dioxide and water.",
+      "topic": "methane",
+      "kind": "molecule"
     },
     {
       "id": "ethanol",
@@ -5859,7 +6207,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is the alcohol in alcoholic drinks. This page is about chemistry, not drinking.",
         "The giveaway: the alcohol in beverages, formula C2H5OH."
       ],
-      "history": "Ethanol has been made by fermentation for thousands of years. It is a two-carbon alcohol used as a solvent, a fuel additive, and the alcohol in beverages. This page is about its chemistry, not about drinking. Methanol is a different, more toxic alcohol."
+      "history": "Ethanol has been made by fermentation for thousands of years. It is a two-carbon alcohol used as a solvent, a fuel additive, and the alcohol in beverages. This page is about its chemistry, not about drinking. Methanol is a different, more toxic alcohol.",
+      "topic": "ethanol",
+      "kind": "molecule"
     },
     {
       "id": "sulfuric-acid",
@@ -5878,7 +6228,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is one of the most widely produced industrial chemicals.",
         "The giveaway: the strong acid in car batteries, formula H2SO4."
       ],
-      "history": "Sulfuric acid has been made for centuries and is a foundation of the chemical industry. The contact process is the modern industrial route. Concentrated sulfuric acid is highly corrosive. Students encounter it only with teacher supervision and proper safety equipment."
+      "history": "Sulfuric acid has been made for centuries and is a foundation of the chemical industry. The contact process is the modern industrial route. Concentrated sulfuric acid is highly corrosive. Students encounter it only with teacher supervision and proper safety equipment.",
+      "topic": "sulfuric-acid",
+      "kind": "molecule"
     },
     {
       "id": "baking-soda",
@@ -5898,7 +6250,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is not the same as washing soda, Na2CO3.",
         "The giveaway: baking soda. Formula NaHCO3."
       ],
-      "history": "Sodium bicarbonate, or baking soda, is a mild base. In baking, it reacts with acids to release carbon dioxide. It is also used in some antacids and fire extinguishers. The Solvay process and related industrial methods produce sodium carbonate and bicarbonate on a large scale."
+      "history": "Sodium bicarbonate, or baking soda, is a mild base. In baking, it reacts with acids to release carbon dioxide. It is also used in some antacids and fire extinguishers. The Solvay process and related industrial methods produce sodium carbonate and bicarbonate on a large scale.",
+      "topic": "baking-soda",
+      "kind": "molecule"
     },
     {
       "id": "limestone",
@@ -5919,7 +6273,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Eggshells and seashells are rich in the same compound.",
         "The giveaway: the main compound in limestone, chalk, and marble. Formula CaCO3."
       ],
-      "history": "Calcium carbonate is a major mineral in limestone, chalk, and marble. It forms in shells and in many sedimentary rocks. Acids dissolve it and release carbon dioxide. It is also used in agriculture and in some antacids."
+      "history": "Calcium carbonate is a major mineral in limestone, chalk, and marble. It forms in shells and in many sedimentary rocks. Acids dissolve it and release carbon dioxide. It is also used in agriculture and in some antacids.",
+      "topic": "limestone",
+      "kind": "molecule"
     },
     {
       "id": "rust",
@@ -5940,7 +6296,9 @@ window.DAILY_CHALLENGE_DATA = {
         "The flaky coating on old iron is this material.",
         "The giveaway: rust. Formula Fe2O3."
       ],
-      "history": "Rust is a hydrated iron oxide formed when iron reacts with oxygen and water. A simplified classroom formula is Fe2O3. Corrosion costs society a great deal, and chemists study coatings and alloys that slow it down."
+      "history": "Rust is a hydrated iron oxide formed when iron reacts with oxygen and water. A simplified classroom formula is Fe2O3. Corrosion costs society a great deal, and chemists study coatings and alloys that slow it down.",
+      "topic": "rust",
+      "kind": "molecule"
     },
     {
       "id": "polyethylene",
@@ -5959,7 +6317,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is used in bags, bottles, and packaging films.",
         "The giveaway: the most common plastic, also called polythene. Formula (C2H4)n."
       ],
-      "history": "On March 27, 1933, Reginald Gibson and Eric Fawcett at ICI found a waxy solid after a high-pressure reaction involving ethylene. The solid was polyethylene. Later work showed that a trace of oxygen helped start the polymerization. Polyethylene became the world's most widely used plastic."
+      "history": "On March 27, 1933, Reginald Gibson and Eric Fawcett at ICI found a waxy solid after a high-pressure reaction involving ethylene. The solid was polyethylene. Later work showed that a trace of oxygen helped start the polymerization. Polyethylene became the world's most widely used plastic.",
+      "topic": "polyethylene",
+      "kind": "molecule"
     },
     {
       "id": "kevlar",
@@ -5978,7 +6338,9 @@ window.DAILY_CHALLENGE_DATA = {
         "It is used in some protective vests and cables.",
         "The giveaway: the strong fiber invented by Kwolek. Formula aramid polymer."
       ],
-      "history": "In 1965, Stephanie Kwolek at DuPont prepared a cloudy polymer solution that spun into exceptionally strong fibers. The material became Kevlar, an aramid fiber used in protective equipment and other high-strength products. Commercial production began in 1971."
+      "history": "In 1965, Stephanie Kwolek at DuPont prepared a cloudy polymer solution that spun into exceptionally strong fibers. The material became Kevlar, an aramid fiber used in protective equipment and other high-strength products. Commercial production began in 1971.",
+      "topic": "kevlar",
+      "kind": "molecule"
     },
     {
       "id": "atp",
@@ -5996,7 +6358,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Cells make it during respiration and photosynthesis.",
         "The giveaway: the cell’s short-term energy carrier, abbreviated ATP. Formula C10H16N5O13P3."
       ],
-      "history": "ATP, adenosine triphosphate, stores and transfers energy in cells. Fritz Lipmann and others established its role as an energy currency. Cells make ATP during respiration and photosynthesis and spend it to power chemical work."
+      "history": "ATP, adenosine triphosphate, stores and transfers energy in cells. Fritz Lipmann and others established its role as an energy currency. Cells make ATP during respiration and photosynthesis and spend it to power chemical work.",
+      "topic": "atp",
+      "kind": "molecule"
     },
     {
       "id": "rna",
@@ -6013,7 +6377,9 @@ window.DAILY_CHALLENGE_DATA = {
         "Some viruses use it as their genetic material.",
         "The giveaway: the nucleic acid abbreviated RNA."
       ],
-      "history": "RNA is a nucleic acid that carries and helps express genetic information. Messenger RNA, transfer RNA, and ribosomal RNA each have a role in protein synthesis. Some viruses use RNA as their genetic material."
+      "history": "RNA is a nucleic acid that carries and helps express genetic information. Messenger RNA, transfer RNA, and ribosomal RNA each have a role in protein synthesis. Some viruses use RNA as their genetic material.",
+      "topic": "rna",
+      "kind": "molecule"
     },
     {
       "id": "cholesterol",
@@ -6030,7 +6396,9 @@ window.DAILY_CHALLENGE_DATA = {
         "High blood levels are linked to heart disease.",
         "The giveaway: the sterol whose name starts with C. Formula C27H46O."
       ],
-      "history": "Cholesterol is a sterol lipid. It helps keep animal cell membranes stable and is a starting material for steroid hormones and bile acids. Konrad Bloch and Feodor Lynen shared the 1964 Nobel Prize in Physiology or Medicine for work on cholesterol and fatty acid metabolism."
+      "history": "Cholesterol is a sterol lipid. It helps keep animal cell membranes stable and is a starting material for steroid hormones and bile acids. Konrad Bloch and Feodor Lynen shared the 1964 Nobel Prize in Physiology or Medicine for work on cholesterol and fatty acid metabolism.",
+      "topic": "cholesterol",
+      "kind": "molecule"
     },
     {
       "id": "lactic-acid",
@@ -6048,288 +6416,291 @@ window.DAILY_CHALLENGE_DATA = {
         "Bacteria produce it when milk ferments into yogurt.",
         "The giveaway: the acid in sour milk, named from the Latin for milk. Formula C3H6O3."
       ],
-      "history": "Lactic acid is produced by fermentation and by muscles during intense activity. Carl Wilhelm Scheele isolated it from sour milk in 1780. It is used in food, and its polymer, polylactic acid, is a biodegradable plastic."
-    },
-    {
-      "id": "electron",
-      "name": "Electron",
-      "aliases": [
-        "electron",
-        "corpuscle",
-        "electrons"
-      ],
-      "formula": "e−",
-      "hints": [
-        "Thomson called the particles corpuscles; other scientists soon used a different name.",
-        "It has a negative charge and far less mass than a proton.",
-        "Thomson announced the discovery on April 30, 1897.",
-        "It occupies the space around the nucleus.",
-        "The giveaway: the negative particle in every atom."
-      ],
-      "history": "On April 30, 1897, J. J. Thomson announced evidence that cathode rays were streams of negatively charged particles much lighter than atoms. He called them corpuscles. The particles became known as electrons. Thomson received the 1906 Nobel Prize in Physics."
-    },
-    {
-      "id": "neutron",
-      "name": "Neutron",
-      "aliases": [
-        "neutron",
-        "neutrons"
-      ],
-      "formula": "n",
-      "hints": [
-        "Chadwick’s first Nature letter was titled as a possible existence, not a final claim.",
-        "It has no electric charge and about the mass of a proton.",
-        "The Nature letter appeared on February 27, 1932.",
-        "It sits in the nucleus with protons and explains isotopes.",
-        "The giveaway: the neutral particle in the nucleus."
-      ],
-      "history": "On February 27, 1932, James Chadwick published a Nature letter, Possible Existence of a Neutron. He showed that the penetrating radiation from beryllium was best explained by a neutral particle with about the mass of a proton. Chadwick received the 1935 Nobel Prize in Physics."
-    },
-    {
-      "id": "x-rays",
-      "name": "X-rays",
-      "aliases": [
-        "x-rays",
-        "x rays",
-        "xrays",
-        "roentgen rays",
-        "rontgen rays"
-      ],
-      "formula": "electromagnetic radiation",
-      "hints": [
-        "Rontgen said there was no dramatic history, only an observation he investigated.",
-        "They are high-energy electromagnetic radiation.",
-        "He discovered them on November 8, 1895.",
-        "They pass through soft tissue and leave bone shadows on a plate.",
-        "The giveaway: the rays used to image bones."
-      ],
-      "history": "On November 8, 1895, Wilhelm Röntgen discovered X-rays in Würzburg. He soon made an image of the bones in his wife's hand. X-rays transformed medicine and later helped scientists study crystal structures. Röntgen received the first Nobel Prize in Physics in 1901."
-    },
-    {
-      "id": "radioactivity",
-      "name": "Radioactivity",
-      "aliases": [
-        "radioactivity",
-        "uranium rays",
-        "becquerel rays",
-        "radioactive decay"
-      ],
-      "formula": "nuclear radiation",
-      "hints": [
-        "Becquerel expected weak images and instead found strongly fogged plates.",
-        "It is spontaneous radiation from unstable nuclei.",
-        "He developed the plates on March 1, 1896.",
-        "Marie Curie later named the phenomenon and found radium.",
-        "The giveaway: the nuclear radiation Becquerel found in uranium salts."
-      ],
-      "history": "On March 1, 1896, Henri Becquerel found that uranium salts fogged photographic plates even without sunlight. He reported the result the next day. The discovery of radioactivity opened nuclear physics and nuclear chemistry. Becquerel shared the 1903 Nobel Prize in Physics with Marie and Pierre Curie."
-    },
-    {
-      "id": "superconductivity",
-      "name": "Superconductivity",
-      "aliases": [
-        "superconductivity",
-        "superconductor",
-        "mercury",
-        "supraconductivity"
-      ],
-      "formula": "Hg",
-      "hints": [
-        "Onnes wrote in his notebook that mercury’s resistance was practically zero.",
-        "The first material shown to do this was mercury, cooled with liquid helium.",
-        "The observation was made on April 8, 1911.",
-        "In this state a material carries current with essentially no resistance.",
-        "The giveaway: zero electrical resistance at very low temperature."
-      ],
-      "history": "On April 8, 1911, Heike Kamerlingh Onnes and his Leiden team found that mercury lost its electrical resistance at liquid-helium temperatures. He called the new state superconductivity. Onnes received the 1913 Nobel Prize in Physics. Superconductors are now used in MRI magnets and other technologies."
-    },
-    {
-      "id": "uranium",
-      "name": "Uranium",
-      "aliases": [
-        "uranium",
-        "u",
-        "chicago pile",
-        "cp-1",
-        "nuclear chain reaction"
-      ],
-      "formula": "U",
-      "hints": [
-        "It was named in 1789, shortly after the planet Uranus was discovered.",
-        "It is a heavy radioactive metal, symbol U.",
-        "Chicago Pile-1 used it on December 2, 1942, for the first controlled chain reaction.",
-        "Some of its nuclei can fission when struck by neutrons.",
-        "The giveaway: the heavy metal used as nuclear-reactor fuel. Symbol U."
-      ],
-      "history": "Uranium is a heavy radioactive metal. On December 2, 1942, Chicago Pile-1, led by Enrico Fermi, achieved the first controlled, self-sustaining nuclear chain reaction. The experiment showed that fission could be controlled. It began the era of nuclear reactors. This page is about the history of the science, not about building reactors or weapons."
-    },
-    {
-      "id": "vant-hoff",
-      "name": "Jacobus van 't Hoff",
-      "aliases": [
-        "van't hoff",
-        "vant hoff",
-        "van t hoff",
-        "jacobus van't hoff",
-        "jacobus henricus van't hoff",
-        "first nobel prize in chemistry"
-      ],
-      "formula": "Nobel Prize in Chemistry, 1901",
-      "hints": [
-        "He proposed the tetrahedral carbon atom, a foundation of stereochemistry.",
-        "He also related osmotic pressure to gas pressure.",
-        "He received the first Nobel Prize in Chemistry on December 10, 1901.",
-        "The prize cited chemical dynamics and osmotic pressure.",
-        "The giveaway: the first chemistry Nobel laureate, van ’t Hoff."
-      ],
-      "history": "On December 10, 1901, the first Nobel Prizes were awarded. Jacobus Henricus van 't Hoff received the Nobel Prize in Chemistry for his discoveries of the laws of chemical dynamics and osmotic pressure. The ceremony is held each year on December 10, the anniversary of Alfred Nobel's death."
+      "history": "Lactic acid is produced by fermentation and by muscles during intense activity. Carl Wilhelm Scheele isolated it from sour milk in 1780. It is used in food, and its polymer, polylactic acid, is a biodegradable plastic.",
+      "topic": "lactic-acid",
+      "kind": "molecule"
     }
   ],
   "pinned": {
     "01-23": {
       "year": 1922,
+      "event": "A purified insulin extract produced the first clearly successful treatment of a patient with diabetes.",
+      "format": "molecule",
       "moleculeId": "insulin",
-      "event": "A purified insulin extract produced the first clearly successful treatment of a patient with diabetes."
+      "topic": "insulin"
     },
     "01-31": {
       "year": 1895,
+      "event": "Lord Rayleigh and William Ramsay announced argon, a new noble gas in air.",
+      "format": "element",
       "moleculeId": "argon",
-      "event": "Lord Rayleigh and William Ramsay announced argon, a new noble gas in air."
+      "topic": "argon"
     },
     "02-22": {
       "year": 1828,
+      "event": "Friedrich Wöhler wrote that he had made urea without a living kidney.",
+      "format": "molecule",
       "moleculeId": "urea",
-      "event": "Friedrich Wöhler wrote that he had made urea without a living kidney."
+      "topic": "urea"
     },
     "02-23": {
       "year": 1886,
+      "event": "Charles Martin Hall produced aluminum by electrolysis of alumina in molten cryolite.",
+      "format": "element",
       "moleculeId": "aluminum",
-      "event": "Charles Martin Hall produced aluminum by electrolysis of alumina in molten cryolite."
+      "topic": "aluminum"
     },
     "02-27": {
       "year": 1932,
-      "moleculeId": "neutron",
-      "event": "James Chadwick published evidence for the neutron in Nature."
+      "event": "James Chadwick published evidence for the neutron in Nature.",
+      "format": "trivia",
+      "trivia": {
+        "q": "On this day in 1932, whose Nature letter presented evidence for the neutron?",
+        "choices": [
+          "James Chadwick",
+          "J. J. Thomson",
+          "Ernest Rutherford",
+          "Niels Bohr"
+        ],
+        "answer": 0,
+        "explain": "Chadwick’s 1932 letter described a neutral nuclear particle. The neutron explained isotopes and later made fission easier to understand.",
+        "topic": "neutron"
+      },
+      "topic": "neutron"
     },
     "02-28": {
       "year": 1935,
+      "event": "DuPont chemists prepared nylon 6,6, the first commercially successful fully synthetic fiber.",
+      "format": "molecule",
       "moleculeId": "nylon",
-      "event": "DuPont chemists prepared nylon 6,6, the first commercially successful fully synthetic fiber."
+      "topic": "nylon"
     },
     "03-01": {
       "year": 1896,
-      "moleculeId": "radioactivity",
-      "event": "Henri Becquerel found that uranium salts fogged photographic plates without sunlight."
+      "event": "Henri Becquerel found that uranium salts fogged photographic plates without sunlight.",
+      "format": "trivia",
+      "trivia": {
+        "q": "On this day in 1896, what did Henri Becquerel find uranium salts had done to photographic plates stored in the dark?",
+        "choices": [
+          "Fogged them without sunlight",
+          "Turned them bright blue",
+          "Melted the emulsion",
+          "Left them completely unchanged"
+        ],
+        "answer": 0,
+        "explain": "Becquerel expected a sunlight effect and instead found that uranium salts fogged plates in the dark. That was the discovery of radioactivity.",
+        "topic": "radioactivity"
+      },
+      "topic": "radioactivity"
     },
     "03-27": {
       "year": 1933,
+      "event": "ICI chemists found the waxy solid that became polyethylene.",
+      "format": "molecule",
       "moleculeId": "polyethylene",
-      "event": "ICI chemists found the waxy solid that became polyethylene."
+      "topic": "polyethylene"
     },
     "04-06": {
       "year": 1938,
+      "event": "Roy Plunkett discovered polytetrafluoroethylene, later named Teflon.",
+      "format": "molecule",
       "moleculeId": "teflon",
-      "event": "Roy Plunkett discovered polytetrafluoroethylene, later named Teflon."
+      "topic": "teflon"
     },
     "04-08": {
       "year": 1911,
-      "moleculeId": "superconductivity",
-      "event": "Heike Kamerlingh Onnes discovered superconductivity in mercury."
+      "event": "Heike Kamerlingh Onnes discovered superconductivity in mercury.",
+      "format": "trivia",
+      "trivia": {
+        "q": "On this day in 1911, what did Heike Kamerlingh Onnes observe in mercury cooled with liquid helium?",
+        "choices": [
+          "Its electrical resistance fell essentially to zero",
+          "It became a gas",
+          "It turned into gold",
+          "It lost all mass"
+        ],
+        "answer": 0,
+        "explain": "Onnes found that mercury’s resistance dropped to essentially zero at very low temperature. That state is superconductivity.",
+        "topic": "superconductivity"
+      },
+      "topic": "superconductivity"
     },
     "04-25": {
       "year": 1953,
+      "event": "Watson and Crick published the DNA double-helix model in Nature.",
+      "format": "molecule",
       "moleculeId": "dna",
-      "event": "Watson and Crick published the DNA double-helix model in Nature."
+      "topic": "dna"
     },
     "04-30": {
       "year": 1897,
-      "moleculeId": "electron",
-      "event": "J. J. Thomson announced the discovery of the electron."
+      "event": "J. J. Thomson announced the discovery of the electron.",
+      "format": "trivia",
+      "trivia": {
+        "q": "On this day in 1897, which particle did J. J. Thomson announce evidence for?",
+        "choices": [
+          "The electron",
+          "The proton",
+          "The neutron",
+          "The photon"
+        ],
+        "answer": 0,
+        "explain": "Thomson showed that cathode rays were streams of light negative particles, later called electrons.",
+        "topic": "electron"
+      },
+      "topic": "electron"
     },
     "05-07": {
       "year": 1867,
+      "event": "Alfred Nobel received an English patent for dynamite.",
+      "format": "molecule",
       "moleculeId": "nitroglycerin",
-      "event": "Alfred Nobel received an English patent for dynamite."
+      "topic": "nitroglycerin"
     },
     "06-16": {
       "year": 1825,
+      "event": "Michael Faraday announced his isolation of benzene.",
+      "format": "molecule",
       "moleculeId": "benzene",
-      "event": "Michael Faraday announced his isolation of benzene."
+      "topic": "benzene"
     },
     "07-02": {
       "year": 1909,
+      "event": "Fritz Haber and Robert Le Rossignol demonstrated a practical ammonia synthesis.",
+      "format": "molecule",
       "moleculeId": "ammonia",
-      "event": "Fritz Haber and Robert Le Rossignol demonstrated a practical ammonia synthesis."
+      "topic": "ammonia"
     },
     "07-18": {
       "year": 1898,
+      "event": "Marie and Pierre Curie announced polonium.",
+      "format": "element",
       "moleculeId": "polonium",
-      "event": "Marie and Pierre Curie announced polonium."
+      "topic": "polonium"
     },
     "08-01": {
       "year": 1774,
+      "event": "Joseph Priestley prepared oxygen by heating mercuric oxide.",
+      "format": "element",
       "moleculeId": "oxygen",
-      "event": "Joseph Priestley prepared oxygen by heating mercuric oxide."
+      "topic": "oxygen"
     },
     "08-10": {
       "year": 1897,
+      "event": "Bayer chemists prepared pure, stable acetylsalicylic acid.",
+      "format": "molecule",
       "moleculeId": "aspirin",
-      "event": "Bayer chemists prepared pure, stable acetylsalicylic acid."
+      "topic": "aspirin"
     },
     "08-26": {
       "year": 1856,
+      "event": "William Henry Perkin patented the purple dye mauveine.",
+      "format": "molecule",
       "moleculeId": "mauveine",
-      "event": "William Henry Perkin patented the purple dye mauveine."
+      "topic": "mauveine"
     },
     "09-03": {
       "year": 1928,
+      "event": "Alexander Fleming observed the antibacterial effect of a Penicillium mold.",
+      "format": "molecule",
       "moleculeId": "penicillin",
-      "event": "Alexander Fleming observed the antibacterial effect of a Penicillium mold."
+      "topic": "penicillin"
     },
     "10-06": {
       "year": 1807,
+      "event": "Humphry Davy isolated potassium by electrolysis.",
+      "format": "element",
       "moleculeId": "potassium",
-      "event": "Humphry Davy isolated potassium by electrolysis."
+      "topic": "potassium"
     },
     "10-16": {
       "year": 1846,
+      "event": "William Morton demonstrated ether anesthesia at Massachusetts General Hospital.",
+      "format": "molecule",
       "moleculeId": "ether",
-      "event": "William Morton demonstrated ether anesthesia at Massachusetts General Hospital."
+      "topic": "ether"
     },
     "10-22": {
       "year": 2004,
+      "event": "Novoselov, Geim, and colleagues published the isolation of graphene films in Science.",
+      "format": "molecule",
       "moleculeId": "graphene",
-      "event": "Novoselov, Geim, and colleagues published the isolation of graphene films in Science."
+      "topic": "graphene"
     },
     "11-08": {
       "year": 1895,
-      "moleculeId": "x-rays",
-      "event": "Wilhelm Röntgen discovered X-rays."
+      "event": "Wilhelm Röntgen discovered X-rays.",
+      "format": "trivia",
+      "trivia": {
+        "q": "On this day in 1895, what penetrating radiation did Wilhelm Röntgen discover?",
+        "choices": [
+          "X-rays",
+          "Alpha particles",
+          "Radio waves",
+          "Neutrons"
+        ],
+        "answer": 0,
+        "explain": "Röntgen found X-rays in 1895 and soon used them to image the bones of a hand.",
+        "topic": "x-rays"
+      },
+      "topic": "x-rays"
     },
     "11-14": {
       "year": 1985,
+      "event": "The buckminsterfullerene discovery paper appeared in Nature.",
+      "format": "molecule",
       "moleculeId": "buckyball",
-      "event": "The buckminsterfullerene discovery paper appeared in Nature."
+      "topic": "buckyball"
     },
     "12-02": {
       "year": 1942,
-      "moleculeId": "uranium",
-      "event": "Chicago Pile-1 achieved the first controlled nuclear chain reaction."
+      "event": "Chicago Pile-1 achieved the first controlled nuclear chain reaction.",
+      "format": "trivia",
+      "trivia": {
+        "q": "On this day in 1942, what did Chicago Pile-1 achieve?",
+        "choices": [
+          "The first controlled nuclear chain reaction",
+          "The first atomic bomb test",
+          "The discovery of the neutron",
+          "The first isolation of radium"
+        ],
+        "answer": 0,
+        "explain": "Fermi’s team built Chicago Pile-1 and showed that a fission chain reaction could be controlled.",
+        "topic": "nuclear"
+      },
+      "topic": "nuclear"
     },
     "12-07": {
       "year": 1909,
+      "event": "Leo Baekeland received the U.S. patent for Bakelite.",
+      "format": "molecule",
       "moleculeId": "bakelite",
-      "event": "Leo Baekeland received the U.S. patent for Bakelite."
+      "topic": "bakelite"
     },
     "12-10": {
       "year": 1901,
-      "moleculeId": "vant-hoff",
-      "event": "The first Nobel Prizes were awarded, including the chemistry prize to van 't Hoff."
+      "event": "The first Nobel Prizes were awarded, including the chemistry prize to van 't Hoff.",
+      "format": "trivia",
+      "trivia": {
+        "q": "On this day in 1901, who received the first Nobel Prize in Chemistry?",
+        "choices": [
+          "Jacobus van 't Hoff",
+          "Marie Curie",
+          "Svante Arrhenius",
+          "Emil Fischer"
+        ],
+        "answer": 0,
+        "explain": "Van ’t Hoff received the 1901 chemistry prize for chemical dynamics and osmotic pressure. He had also proposed the tetrahedral carbon atom.",
+        "topic": "nobel"
+      },
+      "topic": "nobel"
     },
     "12-26": {
       "year": 1898,
+      "event": "Marie Curie, Pierre Curie, and Gustave Bémont announced radium.",
+      "format": "element",
       "moleculeId": "radium",
-      "event": "Marie Curie, Pierre Curie, and Gustave Bémont announced radium."
+      "topic": "radium"
     }
   },
   "wordNotes": {
@@ -6474,5 +6845,166 @@ window.DAILY_CHALLENGE_DATA = {
     "FIELD": "A magnetic field surrounds a moving charge. Faraday’s field idea changed physics.",
     "MOTOR": "An electric motor turns electrical energy into motion using magnetic forces.",
     "VENUS": "Venus is wrapped in sulfuric-acid clouds, and its surface is hot enough to melt lead."
-  }
+  },
+  "elements": [
+    {
+      "id": "oxygen",
+      "name": "Oxygen",
+      "aliases": [
+        "oxygen",
+        "o2",
+        "dioxygen",
+        "dephlogisticated air"
+      ],
+      "formula": "O2",
+      "hints": [
+        "Scheele prepared this gas before Priestley published, but Scheele’s account appeared later.",
+        "The stable form in air is diatomic.",
+        "Priestley collected it on August 1, 1774; Lavoisier named it from Greek roots meaning acid-former.",
+        "It is about 21 percent of air and is required for most combustion and for animal respiration.",
+        "The giveaway: the gas we breathe that makes up about one fifth of air. Formula O2."
+      ],
+      "history": "On August 1, 1774, Joseph Priestley heated mercuric oxide and collected a gas that made a candle burn brightly. He called it dephlogisticated air. Lavoisier recognized it as an element and named it oxygen. Oxygen is essential for respiration and combustion.",
+      "topic": "oxygen",
+      "kind": "element"
+    },
+    {
+      "id": "aluminum",
+      "name": "Aluminum",
+      "aliases": [
+        "aluminum",
+        "aluminium",
+        "al"
+      ],
+      "formula": "Al",
+      "hints": [
+        "Before an electrolytic process arrived in 1886, this metal was so costly to extract that it was treated almost like a precious metal.",
+        "It is element 13, symbol Al, a light metal that forms a protective oxide coat.",
+        "Hall produced it by electrolysis on February 23, 1886; Heroult developed a similar process.",
+        "It is used in cans, foil, and aircraft parts.",
+        "The giveaway: the light metal in drink cans and foil. Symbol Al."
+      ],
+      "history": "On February 23, 1886, Charles Martin Hall electrolyzed aluminum oxide dissolved in molten cryolite and obtained small beads of aluminum. Paul Héroult developed a similar process at about the same time. The Hall-Héroult process made aluminum affordable for everyday uses.",
+      "topic": "aluminum",
+      "kind": "element"
+    },
+    {
+      "id": "potassium",
+      "name": "Potassium",
+      "aliases": [
+        "potassium",
+        "kalium",
+        "k"
+      ],
+      "formula": "K",
+      "hints": [
+        "Davy’s cousin Edmund recalled that Davy danced when the first metallic globules appeared.",
+        "It is an alkali metal, symbol K, from kalium.",
+        "Davy isolated it by electrolysis on October 6, 1807.",
+        "Its ions are essential for nerves, and its compounds are used in fertilizers.",
+        "The giveaway: the alkali metal whose symbol is K. Symbol K."
+      ],
+      "history": "On October 6, 1807, Humphry Davy used electrolysis to isolate potassium from potash. It was the first metal isolated by electrolysis. Potassium ions are essential for nerve and muscle function. The pure metal is highly reactive and is not a student handling activity.",
+      "topic": "potassium",
+      "kind": "element"
+    },
+    {
+      "id": "argon",
+      "name": "Argon",
+      "aliases": [
+        "argon",
+        "ar"
+      ],
+      "formula": "Ar",
+      "hints": [
+        "Rayleigh noticed that nitrogen from air was slightly denser than nitrogen from compounds.",
+        "It is a noble gas, symbol Ar, monatomic and nearly inert.",
+        "Rayleigh and Ramsay announced it on January 31, 1895.",
+        "It is almost 1 percent of dry air and is used as an inert atmosphere.",
+        "The giveaway: the noble gas whose name means inactive. Symbol Ar."
+      ],
+      "history": "Rayleigh noticed that nitrogen from air was slightly denser than nitrogen from compounds. Ramsay helped isolate the extra gas. On January 31, 1895, they announced argon to the Royal Society. Argon is about 0.9 percent of dry air and is chemically inert under ordinary conditions.",
+      "topic": "argon",
+      "kind": "element"
+    },
+    {
+      "id": "radium",
+      "name": "Radium",
+      "aliases": [
+        "radium",
+        "ra"
+      ],
+      "formula": "Ra",
+      "hints": [
+        "Curie’s notebooks remain radioactive because of contamination from this element.",
+        "It is an alkaline-earth metal, symbol Ra, below barium.",
+        "The Curies and Bemont announced it on December 26, 1898.",
+        "It was once painted on watch dials, a practice that poisoned workers.",
+        "The giveaway: the radioactive element the Curies named for its rays. Symbol Ra."
+      ],
+      "history": "On December 26, 1898, the Curies and Bémont announced radium, a strongly radioactive element from pitchblende. Marie Curie later isolated radium compounds. The discovery helped found radiochemistry. Radium is hazardous, and its early unregulated uses caused serious harm.",
+      "topic": "radium",
+      "kind": "element"
+    },
+    {
+      "id": "polonium",
+      "name": "Polonium",
+      "aliases": [
+        "polonium",
+        "po"
+      ],
+      "formula": "Po",
+      "hints": [
+        "The Curies proposed the name even though spectroscopy had not yet shown a new line.",
+        "It is a rare radioactive element, symbol Po.",
+        "Marie and Pierre Curie announced it on July 18, 1898.",
+        "It was named after Marie Curie’s homeland.",
+        "The giveaway: the element named after Poland. Symbol Po."
+      ],
+      "history": "On July 18, 1898, Marie and Pierre Curie announced a new radioactive substance from pitchblende and proposed the name polonium. The discovery showed that radioactivity could reveal elements present in tiny amounts. Polonium is extremely hazardous.",
+      "topic": "polonium",
+      "kind": "element"
+    },
+    {
+      "id": "helium",
+      "name": "Helium",
+      "aliases": [
+        "helium",
+        "he"
+      ],
+      "formula": "He",
+      "hints": [
+        "Its spectrum was recognized in sunlight in 1868, before the gas was isolated on Earth.",
+        "It is a noble gas, symbol He, monatomic and nonflammable.",
+        "Ramsay isolated it on Earth in 1895 from a uranium mineral.",
+        "It is used in balloons because it is less dense than air and does not burn.",
+        "The giveaway: the light gas in party balloons, named for the Sun. Symbol He."
+      ],
+      "history": "Helium was first noticed in the solar spectrum in 1868. William Ramsay isolated helium on Earth in 1895. It is a noble gas, chemically inert, and much less dense than air. Liquid helium is also important in low-temperature science.",
+      "topic": "helium",
+      "kind": "element"
+    },
+    {
+      "id": "uranium",
+      "name": "Uranium",
+      "aliases": [
+        "uranium",
+        "u",
+        "chicago pile",
+        "cp-1",
+        "nuclear chain reaction"
+      ],
+      "formula": "U",
+      "hints": [
+        "It was named in 1789, shortly after the planet Uranus was discovered.",
+        "It is a heavy radioactive metal, symbol U.",
+        "Chicago Pile-1 used it on December 2, 1942, for the first controlled chain reaction.",
+        "Some of its nuclei can fission when struck by neutrons.",
+        "The giveaway: the heavy metal used as nuclear-reactor fuel. Symbol U."
+      ],
+      "history": "Uranium is a heavy radioactive metal. On December 2, 1942, Chicago Pile-1, led by Enrico Fermi, achieved the first controlled, self-sustaining nuclear chain reaction. The experiment showed that fission could be controlled. It began the era of nuclear reactors. This page is about the history of the science, not about building reactors or weapons.",
+      "topic": "uranium",
+      "kind": "element"
+    }
+  ]
 };
