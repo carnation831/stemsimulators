@@ -365,6 +365,8 @@
     } else {
       html += '<p class="explain">Solved in ' + guesses.length + (guesses.length === 1 ? " try." : " tries.") + "</p>";
     }
+    var note = DATA.wordNotes && DATA.wordNotes[answer];
+    if (note) html += '<p class="explain">' + chemHtml(note) + "</p>";
     els.stage.innerHTML = html;
     if (!dayState.done) bindWordle();
   }
