@@ -60,7 +60,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Tungsten melts near 3422 °C, the highest melting point of any metal.",
       "topic": "records/extremes",
-      "subject": "records/extremes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -74,7 +74,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Bromine is a reddish-brown liquid nonmetal. Mercury is the metal that is liquid at room temperature.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -88,7 +88,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Gallium melts at about 30 °C, just above room temperature, so body heat can melt it.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -102,7 +102,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Tungsten's symbol W comes from wolfram. The English name refers to a heavy stone.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -116,7 +116,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Sodium's symbol Na comes from natrium, an old name related to natron.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -146,7 +146,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Aurum is Latin for gold. Argentum is silver.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -160,7 +160,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Plumbum is Latin for lead. The word plumbing shares that root.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -174,7 +174,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Hydrargyrum means liquid silver, a name for mercury.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -188,8 +188,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Hydrogen means water-former, because burning hydrogen produces water.",
       "topic": "history/chemists",
-      "subject": "water",
+      "subject": "hydrogen",
       "subjects": [
+        "hydrogen",
         "water"
       ]
     },
@@ -268,7 +269,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "An electric discharge excites neon atoms, which emit the familiar red-orange light.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -282,7 +283,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Neon comes from neos, meaning new.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -296,7 +297,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Xenon means stranger. It is a rare noble gas in air.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -342,7 +343,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Curie shared the 1903 physics prize and won the 1911 chemistry prize.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -356,7 +357,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Marie Curie won physics in 1903 and chemistry in 1911. Pauling later won chemistry and peace.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -370,7 +371,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Van 't Hoff received the 1901 chemistry prize for chemical dynamics and osmotic pressure.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -451,7 +452,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "biology/medicine",
       "subject": "aspirin",
       "subjects": [
-        "aspirin"
+        "aspirin",
+        "salicylic-acid"
       ]
     },
     {
@@ -564,6 +566,7 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "citric-acid",
       "subjects": [
         "citric-acid",
+        "chlorine",
         "oxygen"
       ]
     },
@@ -598,7 +601,8 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "hemoglobin",
       "subjects": [
         "hemoglobin",
-        "oxygen"
+        "oxygen",
+        "heme"
       ]
     },
     {
@@ -612,8 +616,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Carbon monoxide binds tightly to hemoglobin and blocks oxygen transport.",
       "topic": "biology/medicine",
-      "subject": "hemoglobin",
+      "subject": "carbon-monoxide",
       "subjects": [
+        "carbon-monoxide",
         "hemoglobin",
         "oxygen"
       ]
@@ -645,7 +650,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Fluoride helps enamel resist acid attack. It is used in small, regulated amounts.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
+      "subject": "",
       "subjects": []
     },
     {
@@ -659,7 +664,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Petrichor is the earthy smell after rain, linked to plant oils and soil compounds such as geosmin.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -673,8 +678,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Capsaicin activates heat and pain receptors. It is not the same as the cooling compound menthol.",
       "topic": "food",
-      "subject": "menthol",
+      "subject": "capsaicin",
       "subjects": [
+        "capsaicin",
         "menthol"
       ]
     },
@@ -721,7 +727,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Copper weathers to a green patina. The statue's skin is copper, not iron.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -735,8 +741,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "They are allotropes of carbon. Diamond is a 3D network; graphite is stacked sheets.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "graphite",
+      "subjects": [
+        "graphite"
+      ]
     },
     {
       "q": "The 2010 physics Nobel recognized measurements on a carbon material only one atom thick. That material is",
@@ -848,7 +856,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "materials/inventions",
       "subject": "bakelite",
       "subjects": [
-        "bakelite"
+        "bakelite",
+        "phenol"
       ]
     },
     {
@@ -862,7 +871,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Vulcanization with sulfur made rubber less sticky in heat and less brittle in cold.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -876,7 +885,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "A silicone bounce material from substitute-rubber research later became the toy Silly Putty.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -906,8 +915,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Helium is much less dense than air. It is also nonflammable, unlike hydrogen.",
       "topic": "elements & periodic table",
-      "subject": "helium",
+      "subject": "hydrogen",
       "subjects": [
+        "hydrogen",
         "helium"
       ]
     },
@@ -922,8 +932,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The Hindenburg used hydrogen. Helium is nonflammable but was not available to Germany in the same way.",
       "topic": "elements & periodic table",
-      "subject": "helium",
+      "subject": "hydrogen",
       "subjects": [
+        "hydrogen",
         "helium"
       ]
     },
@@ -938,7 +949,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Excited sodium atoms emit a strong yellow light, the same yellow seen in a sodium flame test.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "everyday/kitchen chemistry",
+      "subject": "",
       "subjects": []
     },
     {
@@ -968,7 +979,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Many copper salts give a blue-green flame test.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "everyday/kitchen chemistry",
+      "subject": "",
       "subjects": []
     },
     {
@@ -982,7 +993,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Litmus is extracted from lichens. It is red in acid and blue in base.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -996,7 +1007,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Phenolphthalein turns pink in basic solution and is colorless in acid.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1010,7 +1021,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Sorensen proposed pH in 1909 while working at the Carlsberg Laboratory.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1024,8 +1035,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Each pH unit is a factor of 10. From 5 to 3 is two steps, so 100 times.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "hydrogen",
+      "subjects": [
+        "hydrogen"
+      ]
     },
     {
       "q": "Hard water leaves scale because it contains",
@@ -1057,7 +1070,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "everyday/kitchen chemistry",
       "subject": "water",
       "subjects": [
-        "water"
+        "water",
+        "soap"
       ]
     },
     {
@@ -1071,8 +1085,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The Solvay process makes sodium carbonate, also called soda ash, from salt, limestone, and ammonia.",
       "topic": "minerals/biominerals",
-      "subject": "limestone",
+      "subject": "sodium-carbonate",
       "subjects": [
+        "sodium-carbonate",
         "limestone",
         "ammonia",
         "salt"
@@ -1089,8 +1104,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Haber and Bosch developed industrial ammonia from nitrogen and hydrogen. Ammonia is a key fertilizer ingredient.",
       "topic": "history/chemists",
-      "subject": "ammonia",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
+        "hydrogen",
         "ammonia"
       ]
     },
@@ -1105,8 +1122,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Haber was recognized for ammonia synthesis from nitrogen and hydrogen. Carl Bosch later shared the 1931 prize for high-pressure methods.",
       "topic": "history/chemists",
-      "subject": "ammonia",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
+        "hydrogen",
         "ammonia"
       ]
     },
@@ -1137,7 +1156,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Boisbaudran discovered gallium. Its properties closely matched Mendeleev's prediction.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1151,7 +1170,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Mendeleev's 1869 table arranged elements by properties and left spaces for undiscovered elements.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1165,7 +1184,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Newlands noticed repeating properties every eighth element. Critics laughed, but the pattern pointed toward periodicity.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1179,7 +1198,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Lavoisier's careful weighing helped overturn phlogiston and establish conservation of mass.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1241,8 +1260,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Cavendish studied hydrogen and showed that burning it produced water.",
       "topic": "history/chemists",
-      "subject": "water",
+      "subject": "hydrogen",
       "subjects": [
+        "hydrogen",
         "water"
       ]
     },
@@ -1321,7 +1341,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Thomson showed cathode rays were streams of light negative particles, later called electrons.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1335,7 +1355,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Most alpha particles passed through foil, but some bounced back, pointing to a tiny dense nucleus.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1349,7 +1369,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Chadwick showed that beryllium radiation included a neutral particle with about the mass of a proton.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1363,7 +1383,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Bohr proposed that electrons occupy allowed orbits or energy levels.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1377,7 +1397,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Millikan’s oil-drop experiment measured the electron’s charge.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1424,7 +1444,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Rontgen found X-rays in 1895 and soon imaged the bones of a hand.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1438,7 +1458,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Rontgen received the first physics Nobel for discovering X-rays.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1452,7 +1472,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Chadwick published evidence for the neutron in 1932 and won the 1935 physics Nobel.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1466,7 +1486,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Rutherford’s Nobel was in chemistry, for work on radioactivity and elements.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1480,7 +1500,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Soddy received the 1921 chemistry prize. Isotopes are atoms of one element with different neutron counts.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1494,7 +1514,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Aston won the 1922 chemistry prize for the mass spectrograph and isotope studies.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1508,8 +1528,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Deuterium is hydrogen-2, a heavy isotope of hydrogen.",
       "topic": "nuclear",
-      "subject": "nuclear",
-      "subjects": []
+      "subject": "hydrogen",
+      "subjects": [
+        "hydrogen"
+      ]
     },
     {
       "q": "Irene and Frederic Joliot-Curie won the 1935 chemistry Nobel for",
@@ -1522,7 +1544,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "They produced radioactive isotopes by nuclear reactions.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1536,7 +1558,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Pauling’s bonding work included electronegativity and resonance ideas. He later won the Nobel Peace Prize.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1550,8 +1572,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Hodgkin won the 1964 chemistry Nobel. She later also determined the structure of insulin.",
       "topic": "nuclear",
-      "subject": "penicillin",
+      "subject": "cyanocobalamin",
       "subjects": [
+        "cyanocobalamin",
         "penicillin",
         "insulin"
       ]
@@ -1600,7 +1623,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Carbon-14 dating uses the decay of carbon-14 to estimate the age of once-living material.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1614,7 +1637,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Chromatography separates mixtures. Martin and Synge developed partition chromatography.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1628,7 +1651,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Staudinger argued that polymers are macromolecules, not loose aggregates.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1642,8 +1665,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Their catalysts made new kinds of polyethylene and polypropylene possible.",
       "topic": "materials/inventions",
-      "subject": "polyethylene",
+      "subject": "polypropylene",
       "subjects": [
+        "polypropylene",
         "polyethylene"
       ]
     },
@@ -1658,7 +1682,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Flory explained how long polymer chains behave in solution and in bulk.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1688,7 +1712,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Heeger, MacDiarmid, and Shirakawa showed that some plastics can conduct electricity.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1702,7 +1726,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Heck, Negishi, and Suzuki developed coupling reactions widely used to build complex molecules.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1716,7 +1740,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Goodenough, Whittingham, and Yoshino were recognized for lithium-ion batteries.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1730,7 +1754,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Emmanuelle Charpentier and Jennifer Doudna shared the prize for CRISPR-Cas9 gene editing.",
       "topic": "biology/medicine",
-      "subject": "biology/medicine",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1744,8 +1768,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Crutzen, Molina, and Rowland explained ozone chemistry, including the role of CFCs.",
       "topic": "environment/atmosphere",
-      "subject": "ozone",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
         "ozone"
       ]
     },
@@ -1776,7 +1801,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Carson’s 1962 book helped launch modern environmental awareness of chemicals such as DDT.",
       "topic": "environment/atmosphere",
-      "subject": "environment/atmosphere",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1790,7 +1815,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "DDT helped control insect-borne disease but persisted in food chains. Carson’s book focused public attention on that harm.",
       "topic": "environment/atmosphere",
-      "subject": "environment/atmosphere",
+      "subject": "",
       "subjects": []
     },
     {
@@ -1969,7 +1994,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Zinc coatings protect steel. Zinc can also corrode preferentially and shield the iron.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2065,7 +2090,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "minerals/biominerals",
       "subject": "calcium-compounds",
       "subjects": [
-        "calcium-compounds"
+        "calcium-compounds",
+        "silica"
       ]
     },
     {
@@ -2079,8 +2105,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Optical fibers are usually made of highly pure silica glass.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
-      "subjects": []
+      "subject": "silica",
+      "subjects": [
+        "silica"
+      ]
     },
     {
       "q": "Sapphire watch crystals are often made of",
@@ -2109,8 +2137,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Quartz is SiO2. It is hard, common, and the main ingredient of many sands.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
-      "subjects": []
+      "subject": "silica",
+      "subjects": [
+        "silica"
+      ]
     },
     {
       "q": "Acid rain slowly dissolves marble statues because marble is mostly",
@@ -2188,8 +2218,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Heating gypsum drives off some water and leaves plaster of Paris, which hardens again when water returns.",
       "topic": "minerals/biominerals",
-      "subject": "water",
+      "subject": "calcium-sulfate",
       "subjects": [
+        "calcium-sulfate",
         "water"
       ]
     },
@@ -2204,8 +2235,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Heating gypsum drives off some water. Adding water back lets the plaster set.",
       "topic": "minerals/biominerals",
-      "subject": "water",
+      "subject": "calcium-sulfate",
       "subjects": [
+        "calcium-sulfate",
         "water"
       ]
     },
@@ -2223,7 +2255,8 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "limestone",
       "subjects": [
         "limestone",
-        "carbon-dioxide"
+        "carbon-dioxide",
+        "calcium-oxide"
       ]
     },
     {
@@ -2237,8 +2270,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Calcium oxide reacts with water to form calcium hydroxide, slaked lime.",
       "topic": "history/chemists",
-      "subject": "water",
+      "subject": "calcium-hydroxide",
       "subjects": [
+        "calcium-hydroxide",
+        "calcium-oxide",
         "water"
       ]
     },
@@ -2269,7 +2304,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Roman concrete used volcanic ash and lime. Some harbor structures have lasted for centuries.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2283,7 +2318,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Joseph Aspdin patented Portland cement in 1824. The name compares the set cement to Portland stone.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2297,8 +2332,12 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Saponification turns fats and a base into soap and glycerol. Lye is caustic and not a student experiment.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "everyday/kitchen chemistry",
-      "subjects": []
+      "subject": "glycerol",
+      "subjects": [
+        "glycerol",
+        "soap",
+        "sodium-hydroxide"
+      ]
     },
     {
       "q": "Glycerol, a byproduct of soap making, is also called",
@@ -2311,9 +2350,11 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Glycerol is a sweet, viscous alcohol used in foods, cosmetics, and other products.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "ethanol",
+      "subject": "glycerol",
       "subjects": [
-        "ethanol"
+        "glycerol",
+        "ethanol",
+        "soap"
       ]
     },
     {
@@ -2329,7 +2370,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "everyday/kitchen chemistry",
       "subject": "water",
       "subjects": [
-        "water"
+        "water",
+        "soap"
       ]
     },
     {
@@ -2345,7 +2387,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "everyday/kitchen chemistry",
       "subject": "water",
       "subjects": [
-        "water"
+        "water",
+        "soap"
       ]
     },
     {
@@ -2375,8 +2418,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Dry air is about 78% nitrogen, 21% oxygen, and almost 1% argon.",
       "topic": "elements & periodic table",
-      "subject": "oxygen",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
         "oxygen",
         "argon"
       ]
@@ -2392,8 +2436,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Air nitrogen was denser because air contains almost 1% argon. Rayleigh and Ramsay announced argon in 1895.",
       "topic": "elements & periodic table",
-      "subject": "argon",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
         "argon"
       ]
     },
@@ -2424,8 +2469,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Nitrogen dissolved under pressure can form bubbles if a diver surfaces too fast.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "nitrogen",
+      "subjects": [
+        "nitrogen"
+      ]
     },
     {
       "q": "Helium is used in some deep-diving gas mixes because it",
@@ -2438,8 +2485,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Helium mixes reduce nitrogen narcosis. Divers still need careful training and equipment.",
       "topic": "elements & periodic table",
-      "subject": "helium",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
         "helium"
       ]
     },
@@ -2454,8 +2502,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Liquid nitrogen boils at about -196 °C. It is a laboratory coolant, handled with training.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "nitrogen",
+      "subjects": [
+        "nitrogen"
+      ]
     },
     {
       "q": "Why can no ordinary sample reach absolute zero exactly?",
@@ -2468,7 +2518,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Absolute zero is 0 K, about -273 °C. It is a lower limit that experiments can approach but not reach exactly.",
       "topic": "records/extremes",
-      "subject": "records/extremes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2482,7 +2532,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "-40 °C equals -40 °F. That is a handy conversion check.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2512,8 +2562,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The open hydrogen-bonded structure of ice makes it less dense than liquid water.",
       "topic": "history/chemists",
-      "subject": "water",
+      "subject": "hydrogen",
       "subjects": [
+        "hydrogen",
         "water"
       ]
     },
@@ -2528,8 +2579,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Heavy water is D2O. Deuterium is a heavier isotope of hydrogen.",
       "topic": "nuclear",
-      "subject": "water",
+      "subject": "hydrogen",
       "subjects": [
+        "hydrogen",
         "water"
       ]
     },
@@ -2544,7 +2596,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "After death, carbon-14 decays. Measuring what remains helps estimate age.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2558,7 +2610,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Carbon-14 decays with a half-life of about 5,730 years, useful for dating once-living material but not dinosaur fossils.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2588,7 +2640,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "A common beta particle is an electron emitted when a neutron in the nucleus changes into a proton.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2618,7 +2670,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Alpha particles are stopped easily. They are dangerous mainly if the source is inhaled or swallowed.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2632,7 +2684,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Dense materials such as lead absorb X-rays and gamma rays better than light materials.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2646,7 +2698,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Henri Becquerel discovered radioactivity in 1896. One becquerel is one nuclear decay per second.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2660,7 +2712,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The curie measured radioactivity. The SI unit is now the becquerel.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2690,8 +2742,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "In the Sun, hydrogen nuclei fuse and release energy.",
       "topic": "nuclear",
-      "subject": "nuclear",
-      "subjects": []
+      "subject": "hydrogen",
+      "subjects": [
+        "hydrogen"
+      ]
     },
     {
       "q": "Nuclear fission splits",
@@ -2784,7 +2838,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Element 106 was named seaborgium. Naming an element for a living person was rare.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2798,7 +2852,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The lanthanides and actinides are the f-block elements, often shown in two rows below the table.",
       "topic": "elements & periodic table",
-      "subject": "elements & periodic table",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2812,7 +2866,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Many rare earths are more abundant than silver. They were called rare because pure samples were hard to separate.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2826,7 +2880,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Cerium was named after Ceres, discovered a few years earlier.",
       "topic": "space/astronomy",
-      "subject": "space/astronomy",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2840,7 +2894,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Klaproth named titanium after the Titans. The metal is strong and corrosion-resistant.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2854,7 +2908,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Vanadium’s colorful compounds inspired a name linked to Vanadis.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2868,7 +2922,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Miners blamed kobolds when cobalt ores failed to yield the expected metal. The name stuck.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2882,7 +2936,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Kupfernickel meant a copper-like ore that did not yield copper. Nickel was later isolated from such ores.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2896,7 +2950,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Some cobalt ores contain arsenic. Historical mining hazards are one reason the ore had a bad reputation.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2910,7 +2964,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Arsenic compounds appeared in old pigments and poisons. They are toxic, which is why those uses were abandoned.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2924,7 +2978,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Scheele’s green was a copper arsenite pigment. It was later abandoned because arsenic is toxic.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2938,7 +2992,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Lead carbonate pigments were widely used. Lead toxicity led to bans in household paint.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2952,8 +3006,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "TiO2 is a bright white pigment in paints, paper, and many other products.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
-      "subjects": []
+      "subject": "titanium-dioxide",
+      "subjects": [
+        "titanium-dioxide"
+      ]
     },
     {
       "q": "Carbon black is used to",
@@ -2966,7 +3022,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Carbon black strengthens tires and is a common black pigment.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -2980,8 +3036,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Prussian blue is an iron cyanide pigment, discovered in the early 1700s.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
-      "subjects": []
+      "subject": "prussian-blue",
+      "subjects": [
+        "prussian-blue"
+      ]
     },
     {
       "q": "Indigo dye was once so valuable that it was called",
@@ -2994,8 +3052,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Natural indigo was a major trade dye. Synthetic indigo later made blue jeans inexpensive to dye.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
-      "subjects": []
+      "subject": "indigo",
+      "subjects": [
+        "indigo"
+      ]
     },
     {
       "q": "Mauveine launched the synthetic dye industry after Perkin",
@@ -3011,7 +3071,8 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "mauveine",
       "subjects": [
         "mauveine",
-        "quinine"
+        "quinine",
+        "aniline"
       ]
     },
     {
@@ -3025,8 +3086,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Coal tar supplied aniline and other starting materials for the synthetic dye industry.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
-      "subjects": []
+      "subject": "aniline",
+      "subjects": [
+        "aniline"
+      ]
     },
     {
       "q": "The first synthetic plastic, Bakelite, was made from",
@@ -3041,7 +3104,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "materials/inventions",
       "subject": "bakelite",
       "subjects": [
-        "bakelite"
+        "bakelite",
+        "phenol"
       ]
     },
     {
@@ -3055,8 +3119,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Celluloid used cellulose nitrate and camphor. It was useful but flammable.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
-      "subjects": []
+      "subject": "cellulose",
+      "subjects": [
+        "cellulose"
+      ]
     },
     {
       "q": "Rayon is a fiber made from",
@@ -3069,8 +3135,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Rayon is manufactured from cellulose, often from wood pulp.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "cellulose",
+      "subjects": [
+        "cellulose"
+      ]
     },
     {
       "q": "Nylon 6,6 is made by joining a diacid and a diamine, so the chain is held together by",
@@ -3099,8 +3167,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Polyesters contain repeating ester groups. PET is a common polyester in bottles and fibers.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
-      "subjects": []
+      "subject": "pet",
+      "subjects": [
+        "pet"
+      ]
     },
     {
       "q": "PET plastic bottles are made of",
@@ -3113,8 +3183,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "PET is a polyester. Recycling codes help sort it from other plastics.",
       "topic": "materials/inventions",
-      "subject": "polyethylene",
+      "subject": "pet",
       "subjects": [
+        "pet",
         "polyethylene"
       ]
     },
@@ -3129,8 +3200,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "PVC is polyvinyl chloride, made from vinyl chloride. It is widely used in pipes.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
-      "subjects": []
+      "subject": "pvc",
+      "subjects": [
+        "pvc"
+      ]
     },
     {
       "q": "The recycling number 1 is commonly",
@@ -3143,8 +3216,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Resin code 1 is PET, used in many drink bottles.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "pet",
+      "subjects": [
+        "pet"
+      ]
     },
     {
       "q": "Teflon’s unusual chemical stubbornness comes from a carbon chain wrapped in",
@@ -3205,7 +3280,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Cyanoacrylate adhesives polymerize quickly, often with traces of moisture.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3219,7 +3294,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Two-part epoxies cure by a chemical reaction between resin and hardener.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3233,7 +3308,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Sulfur links polymer chains, so the rubber keeps its shape better.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3247,7 +3322,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Hevea latex is the classic source of natural rubber.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3261,7 +3336,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Charles Goodyear pursued vulcanization in the nineteenth century. The tire company was named later in his honor.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3275,7 +3350,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Macintosh cloth used rubber to waterproof fabric. The raincoat name comes from him.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3289,7 +3364,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "They found cesium and rubidium by spectral lines in 1860 and 1861.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3303,7 +3378,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Cesium was named for the blue lines in its spectrum.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3317,7 +3392,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Rubidium was named for its red spectral lines.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3331,7 +3406,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Bunsen improved a gas burner that gave a hot, clean flame for laboratory work.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "everyday/kitchen chemistry",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3345,7 +3420,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "A properly adjusted blue flame is much hotter than a yellow, sooty flame.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "everyday/kitchen chemistry",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3359,7 +3434,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "A yellow flame often contains glowing soot from incomplete burning.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "everyday/kitchen chemistry",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3391,8 +3466,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Limited oxygen can leave carbon monoxide instead of only carbon dioxide. CO is toxic.",
       "topic": "elements & periodic table",
-      "subject": "carbon-dioxide",
+      "subject": "carbon-monoxide",
       "subjects": [
+        "carbon-monoxide",
         "carbon-dioxide",
         "oxygen"
       ]
@@ -3408,8 +3484,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Catalysts speed reactions that oxidize CO and hydrocarbons and reduce nitrogen oxides.",
       "topic": "history/chemists",
-      "subject": "water",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
         "water",
         "carbon-dioxide"
       ]
@@ -3425,7 +3502,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Tetraethyllead raised octane but released toxic lead and damaged catalysts.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3439,7 +3516,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Higher octane fuels resist premature ignition, or knock, in an engine.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3453,8 +3530,11 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Ethylene glycol lowers the freezing point of coolant. It is toxic if swallowed.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "everyday/kitchen chemistry",
-      "subjects": []
+      "subject": "ethylene-glycol",
+      "subjects": [
+        "ethylene-glycol",
+        "ethylene"
+      ]
     },
     {
       "q": "Road salt melts ice mainly by",
@@ -3484,7 +3564,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "CaCl2 is deliquescent and releases heat when it dissolves, which helps melt ice.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3498,8 +3578,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Silica gel is a drying agent. The packets say “do not eat” because they are not food.",
       "topic": "food",
-      "subject": "food",
-      "subjects": []
+      "subject": "silica",
+      "subjects": [
+        "silica"
+      ]
     },
     {
       "q": "Activated charcoal is used in some filters because it",
@@ -3512,7 +3594,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Activated carbon has a huge surface area. Molecules stick to that surface.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3526,8 +3608,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Chlorine and related compounds disinfect drinking water. Doses are carefully controlled.",
       "topic": "history/chemists",
-      "subject": "water",
+      "subject": "chlorine",
       "subjects": [
+        "chlorine",
         "water"
       ]
     },
@@ -3607,8 +3690,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Ammonia is a starting material for nitrogen fertilizers.",
       "topic": "history/chemists",
-      "subject": "ammonia",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
         "ammonia"
       ]
     },
@@ -3639,7 +3723,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Immerwahr earned a chemistry doctorate in 1900. Her story is part of the history of women in chemistry.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3653,7 +3737,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Meitner and Otto Frisch explained fission after Hahn and Strassmann’s experiments. Hahn received the 1944 chemistry Nobel.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3667,7 +3751,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Meitnerium honors Lise Meitner, whose fission insight was long under-recognized.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3681,7 +3765,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Noddack proposed nuclear breakup years before fission was confirmed. Her suggestion was largely ignored at the time.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3695,7 +3779,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Seaborg shared the 1951 chemistry Nobel with Edwin McMillan for transuranium elements.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3709,7 +3793,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The wartime project built the first nuclear weapons. The science grew from fission research.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3723,7 +3807,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "J. Robert Oppenheimer directed Los Alamos during the Manhattan Project.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3785,7 +3869,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Physicians quickly used X-rays to see fractures. Early workers did not yet know the radiation risks.",
       "topic": "nuclear",
-      "subject": "nuclear",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3850,6 +3934,7 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "dna",
       "subjects": [
         "dna",
+        "ribose",
         "oxygen",
         "rna"
       ]
@@ -3882,7 +3967,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Each codon is three bases and usually specifies one amino acid.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3945,7 +4030,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Shimomura, Chalfie, and Tsien shared the 2008 chemistry prize for GFP.",
       "topic": "biology/medicine",
-      "subject": "biology/medicine",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3959,7 +4044,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Dubochet, Frank, and Henderson were honored for cryo-EM, which images biomolecules in frozen samples.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3973,7 +4058,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Dan Shechtman observed quasicrystals. Their diffraction patterns were unexpected.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -3987,8 +4072,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Silica aerogel is mostly air trapped in a solid network, so it is extraordinarily light.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "silica",
+      "subjects": [
+        "silica"
+      ]
     },
     {
       "q": "Graphite conducts electricity because",
@@ -4001,8 +4088,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Graphite’s layered carbon structure lets electrons travel along the sheets.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "graphite",
+      "subjects": [
+        "graphite"
+      ]
     },
     {
       "q": "Diamond does not conduct electricity like a metal because",
@@ -4015,7 +4104,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Diamond’s electrons are tied up in the carbon network, so it is an electrical insulator.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4029,7 +4118,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Purified silicon is the base of most semiconductor electronics.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4043,7 +4132,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Bardeen, Brattain, and Shockley shared the 1956 physics Nobel for the transistor.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4057,7 +4146,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Light-emitting diodes convert electrical energy into light. Blue LEDs completed the set needed for white LED lighting.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4071,7 +4160,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Akasaki, Amano, and Nakamura were honored for efficient blue LEDs.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4101,7 +4190,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Strontium salts often give red fireworks. Other metals give other colors.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4115,7 +4204,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Barium salts are a classic source of green in fireworks.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4129,7 +4218,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Sodium’s strong yellow emission is hard to hide in a flame or firework.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "everyday/kitchen chemistry",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4143,7 +4232,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Copper is a classic source of blue in fireworks. Blue is one of the harder colors to make cleanly.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4157,8 +4246,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Traditional black powder is potassium nitrate, charcoal, and sulfur. This is history, not a recipe to try.",
       "topic": "elements & periodic table",
-      "subject": "potassium",
+      "subject": "potassium-nitrate",
       "subjects": [
+        "potassium-nitrate",
         "potassium"
       ]
     },
@@ -4173,8 +4263,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Saltpeter is KNO3. It supplied oxygen for early gunpowder and was also used in curing meat.",
       "topic": "elements & periodic table",
-      "subject": "potassium",
+      "subject": "potassium-nitrate",
       "subjects": [
+        "potassium-nitrate",
         "potassium",
         "oxygen"
       ]
@@ -4208,7 +4299,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "everyday/kitchen chemistry",
       "subject": "baking-soda",
       "subjects": [
-        "baking-soda"
+        "baking-soda",
+        "sodium-carbonate"
       ]
     },
     {
@@ -4238,8 +4330,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Epsom salt is magnesium sulfate. It was found in mineral springs at Epsom.",
       "topic": "minerals/biominerals",
-      "subject": "salt",
+      "subject": "magnesium-sulfate",
       "subjects": [
+        "magnesium-sulfate",
         "salt"
       ]
     },
@@ -4257,7 +4350,8 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "limestone",
       "subjects": [
         "limestone",
-        "calcium-compounds"
+        "calcium-compounds",
+        "calcium-sulfate"
       ]
     },
     {
@@ -4287,8 +4381,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Pyrite is FeS2. Its brassy color fooled many prospectors.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
-      "subjects": []
+      "subject": "pyrite",
+      "subjects": [
+        "pyrite"
+      ]
     },
     {
       "q": "The ore hematite is an important source of",
@@ -4303,7 +4399,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "minerals/biominerals",
       "subject": "rust",
       "subjects": [
-        "rust"
+        "rust",
+        "hematite"
       ]
     },
     {
@@ -4333,7 +4430,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Cinnabar is mercury sulfide. It was used as a red pigment and as a mercury ore.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4347,7 +4444,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Vermilion is mercury sulfide. Historical use declined because mercury compounds are toxic.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4361,7 +4458,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Malachite is a green copper carbonate mineral, used as a pigment and ornament.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4375,7 +4472,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Azurite is a blue copper carbonate mineral, related to malachite.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4389,7 +4486,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Ultramarine came from lapis lazuli and was once extremely expensive.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4403,7 +4500,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Phoenician dyers extracted Tyrian purple from murex snails. The dye was rare and costly.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4417,7 +4514,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Cochineal dye is made from scale insects. It was a major red dye in the colonial trade.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4431,7 +4528,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Natural ultramarine came from lapis lazuli. Synthetic ultramarine later made the blue affordable.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4477,8 +4574,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Titan has a thick nitrogen atmosphere with methane clouds and lakes.",
       "topic": "environment/atmosphere",
-      "subject": "methane",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
         "methane"
       ]
     },
@@ -4493,8 +4591,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The gas giants are mostly hydrogen and helium.",
       "topic": "space/astronomy",
-      "subject": "helium",
+      "subject": "hydrogen",
       "subjects": [
+        "hydrogen",
         "helium"
       ]
     },
@@ -4509,8 +4608,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Hydrogen makes up most of the ordinary matter in stars and interstellar gas.",
       "topic": "space/astronomy",
-      "subject": "space/astronomy",
-      "subjects": []
+      "subject": "hydrogen",
+      "subjects": [
+        "hydrogen"
+      ]
     },
     {
       "q": "The most abundant element in Earth’s crust is",
@@ -4555,7 +4656,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Most body calcium is in bones and teeth. Iron is vital but present in smaller amounts.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4617,8 +4718,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Gastric juice contains hydrochloric acid, which helps digest food and kill microbes.",
       "topic": "food",
-      "subject": "food",
-      "subjects": []
+      "subject": "hydrochloric-acid",
+      "subjects": [
+        "hydrochloric-acid"
+      ]
     },
     {
       "q": "Antacids often contain",
@@ -4647,8 +4750,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Magnesium hydroxide is a mild base used in some antacids and laxatives.",
       "topic": "food",
-      "subject": "food",
-      "subjects": []
+      "subject": "magnesium-oxide",
+      "subjects": [
+        "magnesium-oxide"
+      ]
     },
     {
       "q": "Aspirin can irritate the stomach partly because it is",
@@ -4677,8 +4782,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Chocolate contains theobromine, a bitter methylxanthine related to caffeine.",
       "topic": "food",
-      "subject": "caffeine",
+      "subject": "theobromine",
       "subjects": [
+        "theobromine",
         "caffeine"
       ]
     },
@@ -4757,8 +4863,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Dogs metabolize theobromine slowly. Chocolate is a veterinary hazard, not a treat.",
       "topic": "food",
-      "subject": "food",
-      "subjects": []
+      "subject": "theobromine",
+      "subjects": [
+        "theobromine"
+      ]
     },
     {
       "q": "Nutmeg contains myristicin and is unsafe",
@@ -4771,7 +4879,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "A normal cooking pinch is not the issue. Large amounts of nutmeg can be toxic.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4785,7 +4893,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Amygdalin in apple seeds can release cyanide. Swallowing a few whole seeds is different from eating a cup of crushed seeds.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4799,7 +4907,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Some cassava releases cyanide unless it is soaked, fermented, or cooked correctly.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4813,7 +4921,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Tetrodotoxin can cause paralysis. Only licensed preparation makes fugu legal in some places.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4827,7 +4935,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Clostridium botulinum can grow in improperly canned food. The toxin is among the most potent known.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4857,7 +4965,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Fleming was not a tidy bacteriologist. The contaminated plate still needed his attention to become a discovery.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4935,7 +5043,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Banting was a surgeon who proposed the pancreas experiment. Best was a student assistant.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -4949,7 +5057,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Banting publicly shared his share with Best after the Nobel committee named Macleod instead.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5028,7 +5136,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Lind compared treatments and found oranges and lemons helped. The Royal Navy later adopted citrus.",
       "topic": "biology/medicine",
-      "subject": "biology/medicine",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5058,7 +5166,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Vitamin D helps the body use calcium. Sunlight and diet both contribute vitamin D.",
       "topic": "biology/medicine",
-      "subject": "biology/medicine",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5072,7 +5180,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "UV light starts the skin’s vitamin D pathway. Sunscreen and indoor life can reduce that production.",
       "topic": "biology/medicine",
-      "subject": "biology/medicine",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5086,8 +5194,11 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Vitamin A is needed for the light-sensing pigment in the eye. Carrots supply beta-carotene, which the body can convert.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
-      "subjects": []
+      "subject": "beta-carotene",
+      "subjects": [
+        "beta-carotene",
+        "retinol"
+      ]
     },
     {
       "q": "Carrots are linked to vitamin A because they contain",
@@ -5100,8 +5211,11 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Beta-carotene is an orange pigment the body can turn into vitamin A.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
-      "subjects": []
+      "subject": "beta-carotene",
+      "subjects": [
+        "beta-carotene",
+        "retinol"
+      ]
     },
     {
       "q": "The orange color of carrots, and of autumn leaves after chlorophyll fades, involves",
@@ -5146,7 +5260,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Anthocyanins are red-purple pigments. Sugar trapped in leaves can increase their production in fall.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5160,7 +5274,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Many plant pigments change color with pH. Red cabbage juice is a classroom indicator for that reason.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5174,7 +5288,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Anthocyanins in red cabbage shift color across the pH range, from red toward green and yellow.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5188,7 +5302,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Curcumin, the yellow pigment in turmeric, changes color in alkaline conditions.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5202,7 +5316,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Curcumin is the main yellow pigment in turmeric.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5216,7 +5330,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Crocin is a carotenoid pigment in saffron. Each flower yields only a few stigmas.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5230,8 +5344,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Indigo is applied in a reduced form and turns blue when it oxidizes in air.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
-      "subjects": []
+      "subject": "indigo",
+      "subjects": [
+        "indigo"
+      ]
     },
     {
       "q": "Denim’s blue fades because indigo",
@@ -5244,8 +5360,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Indigo does not bond as deeply as some dyes, so abrasion fades jeans.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
-      "subjects": []
+      "subject": "indigo",
+      "subjects": [
+        "indigo"
+      ]
     },
     {
       "q": "Perkin left college to manufacture mauveine when he was about",
@@ -5291,7 +5409,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The Society of Chemical Industry’s Perkin Medal honors applied chemistry.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5305,7 +5423,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Coal-tar chemistry launched synthetic dyes, drugs, and other industries.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5335,8 +5453,11 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Air is about 78% nitrogen. The industrial challenge was making that unreactive gas combine with hydrogen.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "nitrogen",
+      "subjects": [
+        "nitrogen",
+        "hydrogen"
+      ]
     },
     {
       "q": "Nitrogen gas is unreactive partly because of its",
@@ -5349,8 +5470,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The N≡N triple bond is very strong, so nitrogen fixation needs energy, catalysts, or lightning.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "nitrogen",
+      "subjects": [
+        "nitrogen"
+      ]
     },
     {
       "q": "Lightning can fix nitrogen by",
@@ -5363,8 +5486,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Lightning provides enough energy to combine nitrogen and oxygen. Rain then carries nitrates to soil.",
       "topic": "elements & periodic table",
-      "subject": "oxygen",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
         "oxygen"
       ]
     },
@@ -5379,8 +5503,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Rhizobia in root nodules convert nitrogen gas into ammonia the plant can use.",
       "topic": "biology/medicine",
-      "subject": "ammonia",
+      "subject": "nitrogen",
       "subjects": [
+        "nitrogen",
         "ammonia"
       ]
     },
@@ -5395,8 +5520,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Legumes enrich soil nitrogen through symbiotic bacteria.",
       "topic": "biology/medicine",
-      "subject": "biology/medicine",
-      "subjects": []
+      "subject": "nitrogen",
+      "subjects": [
+        "nitrogen"
+      ]
     },
     {
       "q": "Fritz Haber’s ammonia catalyst work used high pressure, which Carl Bosch",
@@ -5444,6 +5571,7 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "ammonia",
       "subjects": [
         "ammonia",
+        "bleach",
         "water"
       ]
     },
@@ -5460,7 +5588,8 @@ window.DAILY_CHALLENGE_DATA = {
       "topic": "everyday/kitchen chemistry",
       "subject": "ammonia",
       "subjects": [
-        "ammonia"
+        "ammonia",
+        "bleach"
       ]
     },
     {
@@ -5474,8 +5603,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Household bleach is typically sodium hypochlorite in water.",
       "topic": "everyday/kitchen chemistry",
-      "subject": "water",
+      "subject": "bleach",
       "subjects": [
+        "bleach",
+        "chlorine",
         "water"
       ]
     },
@@ -5493,6 +5624,7 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "peroxide",
       "subjects": [
         "peroxide",
+        "hydrogen",
         "oxygen",
         "water"
       ]
@@ -5511,6 +5643,7 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "peroxide",
       "subjects": [
         "peroxide",
+        "hydrogen",
         "oxygen"
       ]
     },
@@ -5545,6 +5678,7 @@ window.DAILY_CHALLENGE_DATA = {
       "subjects": [
         "peroxide",
         "potassium",
+        "hydrogen",
         "oxygen"
       ]
     },
@@ -5607,7 +5741,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Heated sugar becomes a syrup that spins into glass-like threads.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5621,7 +5755,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Caramelization is the browning of heated sugar, distinct from the Maillard reaction with amino acids.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5635,7 +5769,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Maillard browning creates the flavor of toast, seared meat, and roasted coffee.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5649,7 +5783,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Green coffee is mild. Roasting builds the familiar aroma through browning chemistry.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5679,7 +5813,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Instant coffee is dehydrated brewed coffee, sometimes freeze-dried.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5725,8 +5859,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Worker bees reduce nectar’s water content and convert sucrose into glucose and fructose.",
       "topic": "food",
-      "subject": "glucose",
+      "subject": "fructose",
       "subjects": [
+        "fructose",
         "glucose",
         "sucrose",
         "water"
@@ -5775,8 +5910,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Fruit sweetness comes from those sugars. Ripening also breaks down starches and acids.",
       "topic": "food",
-      "subject": "glucose",
+      "subject": "fructose",
       "subjects": [
+        "fructose",
         "glucose",
         "sucrose"
       ]
@@ -5792,8 +5928,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Ripening enzymes convert banana starch into sugars.",
       "topic": "food",
-      "subject": "food",
-      "subjects": []
+      "subject": "starch",
+      "subjects": [
+        "starch"
+      ]
     },
     {
       "q": "Onions make cooks cry because cutting them releases",
@@ -5806,7 +5944,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Damaged onion cells release enzymes that produce syn-propanethial-S-oxide, which irritates eyes.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5820,7 +5958,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Cold slows the enzymes. The effect is partial, not a complete cure.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5834,7 +5972,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The enzyme alliinase converts alliin into allicin, a reactive sulfur compound.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5848,7 +5986,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Cooking changes garlic chemistry. Raw garlic is sharper because the enzyme is still active.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5862,7 +6000,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Crushing mustard seeds lets enzymes form pungent isothiocyanates. Vinegar can slow that reaction.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5876,8 +6014,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "That volatile irritant rises into the nasal passages. Capsaicin from chilies acts more on the tongue.",
       "topic": "food",
-      "subject": "food",
-      "subjects": []
+      "subject": "capsaicin",
+      "subjects": [
+        "capsaicin"
+      ]
     },
     {
       "q": "Capsaicin is measured on the Scoville scale, which originally relied on",
@@ -5890,8 +6030,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Wilbur Scoville’s 1912 test diluted extract until tasters could no longer detect heat. Modern labs often use HPLC.",
       "topic": "food",
-      "subject": "food",
-      "subjects": []
+      "subject": "capsaicin",
+      "subjects": [
+        "capsaicin"
+      ]
     },
     {
       "q": "Pure capsaicin rates about",
@@ -5904,8 +6046,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Pure capsaicin is far hotter than any whole pepper. Pepper sprays use related chemistry and are not toys.",
       "topic": "food",
-      "subject": "food",
-      "subjects": []
+      "subject": "capsaicin",
+      "subjects": [
+        "capsaicin"
+      ]
     },
     {
       "q": "Milk helps after a chili burn better than water because",
@@ -5918,8 +6062,9 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Capsaicin dissolves poorly in water. Milk proteins and fat help remove it.",
       "topic": "food",
-      "subject": "water",
+      "subject": "capsaicin",
       "subjects": [
+        "capsaicin",
         "water"
       ]
     },
@@ -5951,7 +6096,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Camphor comes from the camphor tree and related sources. It has a strong smell and is not for eating.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5965,7 +6110,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Eucalyptol, also called cineole, is the main aroma compound in many eucalyptus oils.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -5979,8 +6124,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Limonene is a terpene that gives lemons and oranges much of their peel aroma.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "limonene",
+      "subjects": [
+        "limonene"
+      ]
     },
     {
       "q": "Pine cleaner smells like pine partly because of",
@@ -5993,7 +6140,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Pinene is a terpene in pine resin and many pine-scented products.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6023,8 +6170,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Lignin and cellulose are the main structural materials in wood.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
-      "subjects": []
+      "subject": "cellulose",
+      "subjects": [
+        "cellulose"
+      ]
     },
     {
       "q": "Paper is mostly",
@@ -6037,8 +6186,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Paper is a mat of cellulose fibers, usually from wood pulp.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
-      "subjects": []
+      "subject": "cellulose",
+      "subjects": [
+        "cellulose"
+      ]
     },
     {
       "q": "Parchment was made from",
@@ -6051,7 +6202,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Parchment is prepared animal skin, not paper. It was a major writing material before cheap paper.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6065,7 +6216,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Papyrus sheets were made from the pith of the papyrus plant.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6095,7 +6246,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Iron gall ink darkens as it oxidizes. It can slowly eat through paper.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6109,7 +6260,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Carbon-14 is useful for younger organic material. Dinosaur fossils are far older and need other methods.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6156,7 +6307,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Radiometric dating of meteorites and Earth rocks gives an age near 4.54 billion years.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6170,7 +6321,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Many meteorites preserve early solar-system material, so their ages help date Earth’s formation.",
       "topic": "space/astronomy",
-      "subject": "space/astronomy",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6184,7 +6335,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Iridium is rare in Earth’s crust but more common in some meteorites. The layer supports the impact hypothesis for the end-Cretaceous extinction.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6198,7 +6349,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The Alvarez team linked the iridium anomaly to an extraterrestrial impact.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6212,7 +6363,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "The buried crater in the Yucatan matches the timing of the iridium layer and the mass extinction.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6226,7 +6377,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Impact heat can melt rock into glass droplets called tektites.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6240,7 +6391,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "A lightning strike can fuse sand into a hollow glass tube.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6254,7 +6405,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Obsidian cools too quickly for an ordered crystal structure, so it is volcanic glass.",
       "topic": "materials/inventions",
-      "subject": "materials/inventions",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6284,7 +6435,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Basalt is a dark volcanic rock rich in iron and magnesium minerals. It is common in oceanic crust.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6298,8 +6449,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Granite is an igneous rock with visible crystals of quartz, feldspar, and mica.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
-      "subjects": []
+      "subject": "silica",
+      "subjects": [
+        "silica"
+      ]
     },
     {
       "q": "Mica splits into",
@@ -6312,7 +6465,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Mica’s layered structure lets it peel into flexible sheets.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6326,7 +6479,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Asbestos fibers are heat-resistant but dangerous when airborne. Old insulation may contain it.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6340,8 +6493,10 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Cutting or grinding stone can release silica dust. Wet methods and masks reduce the risk.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
-      "subjects": []
+      "subject": "silica",
+      "subjects": [
+        "silica"
+      ]
     },
     {
       "q": "Black lung disease is associated with inhaling",
@@ -6354,7 +6509,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Coal workers’ pneumoconiosis comes from long exposure to coal dust.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6368,7 +6523,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Mercury nitrate was used to treat fur for felt hats. Chronic mercury exposure caused neurological illness.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6382,7 +6537,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Industrial mercury waste entered Minamata Bay and accumulated in fish. Methylmercury is especially toxic.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6396,7 +6551,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Lead exposure is a serious health hazard. Many countries restricted lead in plumbing and paint.",
       "topic": "pigments/dyes",
-      "subject": "pigments/dyes",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6462,7 +6617,8 @@ window.DAILY_CHALLENGE_DATA = {
       "subject": "potassium",
       "subjects": [
         "potassium",
-        "water"
+        "water",
+        "soap"
       ]
     },
     {
@@ -6560,7 +6716,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "When corals expel their algae, they lose color and much of their food supply.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6638,7 +6794,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Calcium oxalate is a common kidney-stone mineral. Oxalate also occurs in some foods.",
       "topic": "minerals/biominerals",
-      "subject": "minerals/biominerals",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6652,7 +6808,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Oxalate can reduce calcium absorption and, in susceptible people, contribute to stones.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6666,7 +6822,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Sodium urate crystals in joints cause gout. Uric acid is a breakdown product of purines.",
       "topic": "history/chemists",
-      "subject": "history/chemists",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6680,7 +6836,7 @@ window.DAILY_CHALLENGE_DATA = {
       "answer": 0,
       "explain": "Purines from food and from the body are metabolized to uric acid.",
       "topic": "food",
-      "subject": "food",
+      "subject": "",
       "subjects": []
     },
     {
@@ -6707,7 +6863,6 @@ window.DAILY_CHALLENGE_DATA = {
     "ACIDS",
     "BASES",
     "SALTS",
-    "MOLAR",
     "MOLES",
     "BONDS",
     "ORBIT",
@@ -6732,9 +6887,7 @@ window.DAILY_CHALLENGE_DATA = {
     "QUARK",
     "REDOX",
     "SOLAR",
-    "COMET",
     "LUNAR",
-    "FORCE",
     "GLASS",
     "STEEL",
     "BRASS",
@@ -6746,103 +6899,90 @@ window.DAILY_CHALLENGE_DATA = {
     "AMINO",
     "ESTER",
     "ETHER",
-    "AMINE",
-    "ALKYL",
     "VINYL",
     "POLAR",
     "ANION",
-    "YIELD",
     "FLASK",
     "PIPET",
     "PROBE",
-    "TRACE",
     "GRAPH",
-    "CURVE",
-    "SLOPE",
     "RATIO",
-    "UNITS",
     "GRAMS",
-    "LITRE",
-    "SCALE",
     "DENSE",
-    "RIGID",
-    "SOLVE",
-    "BLEND",
-    "CRUDE",
     "WATER",
     "STEAM",
-    "FROST",
-    "CLOUD",
-    "EARTH",
     "CRUST",
     "MAGMA",
-    "PLANT",
-    "ROOTS",
-    "SEEDS",
-    "CELLS",
-    "GENES",
-    "VIRUS",
-    "HEART",
     "BLOOD",
     "BONES",
-    "NERVE",
-    "BRAIN",
-    "LUNGS",
-    "STARS",
-    "WAVES",
-    "SOUND",
-    "PITCH",
-    "TONES",
-    "FOCUS",
     "FUELS",
-    "COALS",
-    "ALDOL",
-    "THIOL",
-    "AMIDE",
-    "IMINE",
-    "OXIME",
-    "ETHYL",
-    "BUTYL",
-    "NITRO",
-    "LEVEL",
-    "PHOTO",
-    "FERMI",
     "CURIE",
     "NOBEL",
-    "HERTZ",
     "JOULE",
-    "TESLA",
-    "GAUSS",
-    "WEBER",
-    "HENRY",
-    "FARAD",
-    "LITER",
-    "METER",
-    "POWER",
     "NOBLE",
-    "GROUP",
     "ALPHA",
     "GAMMA",
     "BURET",
-    "APRON",
-    "GLOVE",
-    "SPORE",
     "ALGAE",
     "FUNGI",
     "YEAST",
     "TOXIN",
-    "VENOM",
-    "ROCKS",
-    "SMOKE",
-    "STORM",
     "CORAL",
-    "TOOTH",
     "LIVER",
-    "BOSON",
-    "GLUON",
-    "FIELD",
-    "MOTOR",
-    "VENUS"
+    "EPOXY",
+    "DECAY",
+    "BRINE",
+    "DIOLS",
+    "TRIOL",
+    "FUMES",
+    "AMBER",
+    "CHALK",
+    "WAXES",
+    "WELDS",
+    "FOAMS",
+    "BORAX",
+    "ALUMS",
+    "IRONS",
+    "FLINT",
+    "SHALE",
+    "SLATE",
+    "CELLS",
+    "GENES",
+    "VIRUS",
+    "HELIX",
+    "CARBS",
+    "GERMS",
+    "MOLDS",
+    "TOXIC",
+    "STEMS",
+    "COMET",
+    "STARS",
+    "MOONS",
+    "SPACE",
+    "EARTH",
+    "OCEAN",
+    "CLOUD",
+    "FROST",
+    "GEODE",
+    "PEARL",
+    "TIDES",
+    "STONE",
+    "SANDS",
+    "SOILS",
+    "AGATE",
+    "QUAKE",
+    "FAULT",
+    "CLIFF",
+    "LAKES",
+    "FLAME",
+    "SPARK",
+    "TORCH",
+    "BOILS",
+    "METER",
+    "LITER",
+    "BOYLE",
+    "RINSE",
+    "REACT"
   ],
   "molecules": [
     {
@@ -8037,6 +8177,2250 @@ window.DAILY_CHALLENGE_DATA = {
       "subjects": [
         "lactic-acid"
       ]
+    },
+    {
+      "id": "fructose",
+      "name": "Fructose",
+      "aliases": [
+        "fruit sugar",
+        "levulose"
+      ],
+      "formula": "C6H12O6",
+      "hints": [
+        "A French chemist named this sugar levulose because its solutions rotate polarized light to the left.",
+        "It is a ketohexose, a six-carbon sugar with a ketone group, molar mass 180 g/mol.",
+        "It was studied in the nineteenth century as a distinct sugar from grape sugar.",
+        "It is sweeter than table sugar and is abundant in many fruits and in honey.",
+        "The giveaway: fruit sugar. Formula C6H12O6."
+      ],
+      "history": "Fructose is a monosaccharide found in fruit and honey. It has the same formula as glucose but a different structure.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "fructose",
+      "subjects": [
+        "fructose"
+      ],
+      "category": "sugars"
+    },
+    {
+      "id": "lactose",
+      "name": "Lactose",
+      "aliases": [
+        "milk sugar"
+      ],
+      "formula": "C12H22O11",
+      "hints": [
+        "Some adults lose much of the enzyme that splits this sugar, which is why dairy can cause discomfort.",
+        "It is a disaccharide of galactose and glucose, molar mass about 342 g/mol.",
+        "It was recognized as the characteristic sugar of milk.",
+        "It is less sweet than table sugar and is the main carbohydrate in milk.",
+        "The giveaway: milk sugar. Formula C12H22O11."
+      ],
+      "history": "Lactose is the disaccharide in milk. The enzyme lactase splits it into galactose and glucose.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "lactose",
+      "subjects": [
+        "lactose"
+      ],
+      "category": "sugars"
+    },
+    {
+      "id": "maltose",
+      "name": "Maltose",
+      "aliases": [
+        "malt sugar"
+      ],
+      "formula": "C12H22O11",
+      "hints": [
+        "Sprouting grain produces this sugar as starch is broken down.",
+        "It is a disaccharide of two glucose units, molar mass about 342 g/mol.",
+        "Brewers and maltsters have long worked with the sugar of malt.",
+        "It forms when starch is partially digested or when grain is malted.",
+        "The giveaway: malt sugar. Formula C12H22O11."
+      ],
+      "history": "Maltose is two glucose units linked together. It appears when starch is broken down, including during malting.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "maltose",
+      "subjects": [
+        "maltose"
+      ],
+      "category": "sugars"
+    },
+    {
+      "id": "galactose",
+      "name": "Galactose",
+      "aliases": [
+        "brain sugar"
+      ],
+      "formula": "C6H12O6",
+      "hints": [
+        "This sugar is a C-4 epimer of glucose: only one stereocenter differs.",
+        "It is an aldohexose, molar mass 180 g/mol.",
+        "It was identified as a component of milk sugar.",
+        "The body combines it with glucose to make the sugar in milk.",
+        "The giveaway: the sugar paired with glucose in lactose. Formula C6H12O6."
+      ],
+      "history": "Galactose is a monosaccharide. Joined with glucose, it forms lactose.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "galactose",
+      "subjects": [
+        "galactose"
+      ],
+      "category": "sugars"
+    },
+    {
+      "id": "ribose",
+      "name": "Ribose",
+      "aliases": [
+        "d-ribose"
+      ],
+      "formula": "C5H10O5",
+      "hints": [
+        "Removing one oxygen from this sugar gives the sugar used in DNA.",
+        "It is an aldopentose, a five-carbon sugar, molar mass 150 g/mol.",
+        "It was identified as the sugar in a nucleic acid that is not DNA.",
+        "It is part of ATP and of the nucleic acid that carries genetic messages.",
+        "The giveaway: the sugar in RNA. Formula C5H10O5."
+      ],
+      "history": "Ribose is the sugar in RNA and in ATP. DNA uses deoxyribose, which lacks one oxygen.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "ribose",
+      "subjects": [
+        "ribose"
+      ],
+      "category": "sugars"
+    },
+    {
+      "id": "formic-acid",
+      "name": "Formic acid",
+      "aliases": [
+        "methanoic acid"
+      ],
+      "formula": "HCOOH",
+      "hints": [
+        "The name of this acid comes from the Latin word for ant.",
+        "It is the simplest carboxylic acid, molar mass 46 g/mol.",
+        "It was obtained historically by distilling ants.",
+        "Some ants and nettles use it as an irritant.",
+        "The giveaway: the acid named after ants. Formula HCOOH."
+      ],
+      "history": "Formic acid is methanoic acid. Its name comes from formica, Latin for ant.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "formic-acid",
+      "subjects": [
+        "formic-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "nitric-acid",
+      "name": "Nitric acid",
+      "aliases": [
+        "aqua fortis"
+      ],
+      "formula": "HNO3",
+      "hints": [
+        "Alchemists called this corrosive liquid aqua fortis, strong water.",
+        "It is a strong monoprotic acid and a strong oxidizer, molar mass 63 g/mol.",
+        "It was prepared from saltpeter centuries before modern industrial plants.",
+        "It is used to make fertilizers and many nitrogen compounds. Handle only with training.",
+        "The giveaway: the strong acid with formula HNO3."
+      ],
+      "history": "Nitric acid is HNO3. Older writers called it aqua fortis. It is a strong acid and oxidizer.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "nitric-acid",
+      "subjects": [
+        "nitric-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "hydrochloric-acid",
+      "name": "Hydrochloric acid",
+      "aliases": [
+        "muriatic acid"
+      ],
+      "formula": "HCl",
+      "hints": [
+        "The stomach uses this acid to help digest food and to kill many microbes.",
+        "It is a strong acid, the water solution of hydrogen chloride.",
+        "Older names include muriatic acid and spirits of salt.",
+        "It is also an industrial acid, handled only with proper training.",
+        "The giveaway: stomach acid, formula HCl."
+      ],
+      "history": "Hydrochloric acid is HCl dissolved in water. Gastric juice contains this acid.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "hydrochloric-acid",
+      "subjects": [
+        "hydrochloric-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "phosphoric-acid",
+      "name": "Phosphoric acid",
+      "aliases": [
+        "orthophosphoric acid"
+      ],
+      "formula": "H3PO4",
+      "hints": [
+        "A sharp taste in many cola drinks comes from this acid, not from citric acid alone.",
+        "It is a triprotic acid, molar mass 98 g/mol.",
+        "It is made industrially from phosphate rock.",
+        "It is used in fertilizers and as a food acid.",
+        "The giveaway: the acid in many colas. Formula H3PO4."
+      ],
+      "history": "Phosphoric acid is H3PO4. It is used in fertilizers and gives many cola drinks their sharp taste.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "phosphoric-acid",
+      "subjects": [
+        "phosphoric-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "oxalic-acid",
+      "name": "Oxalic acid",
+      "aliases": [
+        "ethanedioic acid"
+      ],
+      "formula": "C2H2O4",
+      "hints": [
+        "This acid can bind calcium, which is one reason some leafy foods affect mineral absorption.",
+        "It is the simplest dicarboxylic acid, molar mass 90 g/mol.",
+        "Scheele studied it in the eighteenth century.",
+        "It occurs in spinach, rhubarb, and some other plants.",
+        "The giveaway: the acid abundant in rhubarb and spinach. Formula C2H2O4."
+      ],
+      "history": "Oxalic acid is a dicarboxylic acid found in plants such as spinach and rhubarb. It can bind calcium.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "oxalic-acid",
+      "subjects": [
+        "oxalic-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "tartaric-acid",
+      "name": "Tartaric acid",
+      "aliases": [
+        "racemic acid"
+      ],
+      "formula": "C4H6O6",
+      "hints": [
+        "Pasteur separated mirror-image crystals of a salt of this acid, a founding experiment in stereochemistry.",
+        "It is a dicarboxylic acid with two hydroxyl groups, molar mass 150 g/mol.",
+        "It crystallizes from wine as tartar.",
+        "It gives grapes and wine a tart taste and is used in baking powder.",
+        "The giveaway: the acid of wine tartar. Formula C4H6O6."
+      ],
+      "history": "Tartaric acid occurs in grapes. Pasteur’s work with its crystals helped establish molecular handedness.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "tartaric-acid",
+      "subjects": [
+        "tartaric-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "malic-acid",
+      "name": "Malic acid",
+      "aliases": [
+        "apple acid"
+      ],
+      "formula": "C4H6O5",
+      "hints": [
+        "The name of this acid comes from the Latin word for apple.",
+        "It is a dicarboxylic acid with one hydroxyl group, molar mass 134 g/mol.",
+        "Scheele isolated it from apple juice.",
+        "It contributes the tart taste of apples and some other fruits.",
+        "The giveaway: the acid named from apples. Formula C4H6O5."
+      ],
+      "history": "Malic acid is a fruit acid. Its name comes from malum, Latin for apple.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "malic-acid",
+      "subjects": [
+        "malic-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "benzoic-acid",
+      "name": "Benzoic acid",
+      "aliases": [
+        "benzene carboxylic acid"
+      ],
+      "formula": "C7H6O2",
+      "hints": [
+        "A sodium salt of this acid is a common food preservative.",
+        "It is an aromatic carboxylic acid, molar mass 122 g/mol.",
+        "It was obtained historically from gum benzoin.",
+        "It helps keep some acidic foods from spoiling.",
+        "The giveaway: the preservative acid from gum benzoin. Formula C7H6O2."
+      ],
+      "history": "Benzoic acid occurs in gum benzoin. Its salts are used as food preservatives.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "benzoic-acid",
+      "subjects": [
+        "benzoic-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "sodium-hydroxide",
+      "name": "Sodium hydroxide",
+      "aliases": [
+        "lye",
+        "caustic soda"
+      ],
+      "formula": "NaOH",
+      "hints": [
+        "Traditional soap making depends on this strong base reacting with fats.",
+        "It is an ionic hydroxide, molar mass 40 g/mol.",
+        "Older names include caustic soda and lye.",
+        "It is a corrosive industrial base. It is not a student chemical to handle casually.",
+        "The giveaway: lye, formula NaOH."
+      ],
+      "history": "Sodium hydroxide is a strong base also called lye. Soap makers use it to saponify fats.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "sodium-hydroxide",
+      "subjects": [
+        "sodium-hydroxide"
+      ],
+      "category": "bases"
+    },
+    {
+      "id": "calcium-hydroxide",
+      "name": "Calcium hydroxide",
+      "aliases": [
+        "slaked lime"
+      ],
+      "formula": "Ca(OH)2",
+      "hints": [
+        "Adding water to quicklime produces this base, which builders have used for centuries.",
+        "It is an ionic hydroxide, molar mass 74 g/mol.",
+        "It is also called slaked lime or hydrated lime.",
+        "Limewater is a dilute solution of this compound and turns cloudy with carbon dioxide.",
+        "The giveaway: slaked lime. Formula Ca(OH)2."
+      ],
+      "history": "Calcium hydroxide is slaked lime. It forms when calcium oxide reacts with water.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "calcium-hydroxide",
+      "subjects": [
+        "calcium-hydroxide"
+      ],
+      "category": "bases"
+    },
+    {
+      "id": "potassium-nitrate",
+      "name": "Potassium nitrate",
+      "aliases": [
+        "saltpeter",
+        "nitre"
+      ],
+      "formula": "KNO3",
+      "hints": [
+        "Older writers called this salt saltpeter or nitre.",
+        "It is an ionic nitrate, molar mass 101 g/mol.",
+        "It was collected from soils and stables and later made industrially.",
+        "It supplied oxygen in early gunpowder and was also used to cure meat.",
+        "The giveaway: saltpeter. Formula KNO3."
+      ],
+      "history": "Potassium nitrate is saltpeter. It was a gunpowder ingredient and a meat-curing salt. This page treats that history only.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "potassium-nitrate",
+      "subjects": [
+        "potassium-nitrate"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "sodium-carbonate",
+      "name": "Sodium carbonate",
+      "aliases": [
+        "washing soda",
+        "soda ash"
+      ],
+      "formula": "Na2CO3",
+      "hints": [
+        "The Solvay process is an industrial route to this alkali.",
+        "It is an ionic carbonate, more alkaline than baking soda, molar mass 106 g/mol.",
+        "It was long obtained from plant ash and later made from salt.",
+        "It is used in glassmaking and as washing soda.",
+        "The giveaway: washing soda. Formula Na2CO3."
+      ],
+      "history": "Sodium carbonate is washing soda or soda ash. It is used in glassmaking and cleaning.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "sodium-carbonate",
+      "subjects": [
+        "sodium-carbonate"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "magnesium-sulfate",
+      "name": "Magnesium sulfate",
+      "aliases": [
+        "epsom salt"
+      ],
+      "formula": "MgSO4",
+      "hints": [
+        "This salt is named for a town in England where it was found in mineral springs.",
+        "It is an ionic sulfate, often sold as a hydrate.",
+        "It was identified in the waters at Epsom.",
+        "It is sold as Epsom salt.",
+        "The giveaway: Epsom salt. Formula MgSO4."
+      ],
+      "history": "Magnesium sulfate is Epsom salt, named for the town of Epsom.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "magnesium-sulfate",
+      "subjects": [
+        "magnesium-sulfate"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "calcium-sulfate",
+      "name": "Calcium sulfate",
+      "aliases": [
+        "gypsum"
+      ],
+      "formula": "CaSO4",
+      "hints": [
+        "Heating the dihydrate of this mineral drives off water and gives plaster of Paris.",
+        "It is an ionic sulfate. The common mineral form is a dihydrate.",
+        "The mineral gypsum has been used in plaster for centuries.",
+        "Drywall and plaster are made from this mineral.",
+        "The giveaway: gypsum. Formula CaSO4."
+      ],
+      "history": "Calcium sulfate occurs as gypsum. Heating gypsum gives plaster of Paris.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "calcium-sulfate",
+      "subjects": [
+        "calcium-sulfate"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "ammonium-chloride",
+      "name": "Ammonium chloride",
+      "aliases": [
+        "sal ammoniac"
+      ],
+      "formula": "NH4Cl",
+      "hints": [
+        "Older chemists called this salt sal ammoniac.",
+        "It is an ionic salt of ammonium and chloride, molar mass 53.5 g/mol.",
+        "It was known from volcanic deposits and from heated animal materials.",
+        "It is used in some dry cells and as a flux.",
+        "The giveaway: sal ammoniac. Formula NH4Cl."
+      ],
+      "history": "Ammonium chloride was called sal ammoniac. It is the salt of ammonia and hydrochloric acid.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "ammonium-chloride",
+      "subjects": [
+        "ammonium-chloride"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "potassium-chloride",
+      "name": "Potassium chloride",
+      "aliases": [
+        "sylvite"
+      ],
+      "formula": "KCl",
+      "hints": [
+        "Some salt substitutes use this compound instead of sodium chloride.",
+        "It is an ionic chloride, molar mass 74.5 g/mol.",
+        "The mineral form is called sylvite.",
+        "It is also a potassium fertilizer.",
+        "The giveaway: the potassium salt used in some salt substitutes. Formula KCl."
+      ],
+      "history": "Potassium chloride is an ionic salt. It is used in fertilizers and in some salt substitutes.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "potassium-chloride",
+      "subjects": [
+        "potassium-chloride"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "nitrogen",
+      "name": "Nitrogen",
+      "aliases": [
+        "azote"
+      ],
+      "formula": "N2",
+      "hints": [
+        "Lavoisier’s circle called this gas azote, meaning lifeless, because it does not support ordinary burning.",
+        "The stable form is diatomic, with a strong triple bond.",
+        "Rutherford and Scheele both studied the part of air that remained after oxygen was removed.",
+        "It makes up about 78 percent of dry air.",
+        "The giveaway: the main gas in air. Formula N2."
+      ],
+      "history": "Nitrogen is about 78 percent of dry air. The N≡N triple bond makes the gas relatively unreactive.",
+      "topic": "environment/atmosphere",
+      "kind": "molecule",
+      "subject": "nitrogen",
+      "subjects": [
+        "nitrogen"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "hydrogen",
+      "name": "Hydrogen",
+      "aliases": [
+        "inflammable air"
+      ],
+      "formula": "H2",
+      "hints": [
+        "Cavendish called this gas inflammable air.",
+        "It is the lightest diatomic gas.",
+        "Burning it produces water, which helped show that water is a compound.",
+        "It is used to make ammonia and was used in some early airships.",
+        "The giveaway: the lightest gas, formula H2."
+      ],
+      "history": "Hydrogen is H2. Cavendish studied it as inflammable air. Burning hydrogen produces water.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "hydrogen",
+      "subjects": [
+        "hydrogen"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "chlorine",
+      "name": "Chlorine",
+      "aliases": [
+        "oxymuriatic acid"
+      ],
+      "formula": "Cl2",
+      "hints": [
+        "Davy argued that this greenish gas was an element, not a compound of oxygen.",
+        "It is a diatomic halogen, a dense yellow-green gas.",
+        "Scheele prepared it in 1774.",
+        "It is used to disinfect drinking water, in carefully controlled amounts.",
+        "The giveaway: the disinfectant gas in many water systems. Formula Cl2."
+      ],
+      "history": "Chlorine is Cl2. Scheele prepared it, and Davy named it and argued it was an element.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "chlorine",
+      "subjects": [
+        "chlorine"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "carbon-monoxide",
+      "name": "Carbon monoxide",
+      "aliases": [
+        "carbonic oxide"
+      ],
+      "formula": "CO",
+      "hints": [
+        "This gas binds to hemoglobin more strongly than oxygen does.",
+        "It is a diatomic oxide of carbon, with a triple bond.",
+        "It forms when carbon burns with too little oxygen.",
+        "It is a colorless, toxic product of incomplete combustion.",
+        "The giveaway: the toxic gas from incomplete burning. Formula CO."
+      ],
+      "history": "Carbon monoxide is CO. It forms during incomplete combustion and binds strongly to hemoglobin.",
+      "topic": "environment/atmosphere",
+      "kind": "molecule",
+      "subject": "carbon-monoxide",
+      "subjects": [
+        "carbon-monoxide"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "nitrous-oxide",
+      "name": "Nitrous oxide",
+      "aliases": [
+        "laughing gas"
+      ],
+      "formula": "N2O",
+      "hints": [
+        "Humphry Davy described the strange effects of breathing this gas, which later earned it a nickname.",
+        "It is a linear triatomic oxide of nitrogen.",
+        "Priestley prepared it, and Davy studied it around 1800.",
+        "It is used in medicine as an anesthetic and analgesic, under professional supervision.",
+        "The giveaway: laughing gas. Formula N2O."
+      ],
+      "history": "Nitrous oxide is N2O, sometimes called laughing gas. It is used in medicine under supervision.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "nitrous-oxide",
+      "subjects": [
+        "nitrous-oxide"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "sulfur-dioxide",
+      "name": "Sulfur dioxide",
+      "aliases": [
+        "sulfurous gas"
+      ],
+      "formula": "SO2",
+      "hints": [
+        "This sharp gas is a major cause of acid rain when it enters the air from burning sulfur-rich fuel.",
+        "It is a bent triatomic oxide of sulfur.",
+        "It has long been known from burning sulfur and from volcanoes.",
+        "It is also used in some food preservation and in making sulfuric acid.",
+        "The giveaway: the acid-rain gas from burning sulfur. Formula SO2."
+      ],
+      "history": "Sulfur dioxide is SO2. It comes from volcanoes and from burning sulfur-containing fuels, and it contributes to acid rain.",
+      "topic": "environment/atmosphere",
+      "kind": "molecule",
+      "subject": "sulfur-dioxide",
+      "subjects": [
+        "sulfur-dioxide"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "hydrogen-sulfide",
+      "name": "Hydrogen sulfide",
+      "aliases": [
+        "sulfuretted hydrogen"
+      ],
+      "formula": "H2S",
+      "hints": [
+        "Rotten eggs and some volcanic gases owe their smell to this compound.",
+        "It is a bent molecule, the sulfur analog of water.",
+        "Chemists once called it sulfuretted hydrogen.",
+        "It is toxic, and its rotten-egg odor is a warning at low levels.",
+        "The giveaway: the rotten-egg gas. Formula H2S."
+      ],
+      "history": "Hydrogen sulfide is H2S. It smells like rotten eggs and is toxic.",
+      "topic": "environment/atmosphere",
+      "kind": "molecule",
+      "subject": "hydrogen-sulfide",
+      "subjects": [
+        "hydrogen-sulfide"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "acetone",
+      "name": "Acetone",
+      "aliases": [
+        "propanone"
+      ],
+      "formula": "C3H6O",
+      "hints": [
+        "The body can produce this ketone when it breaks down fat for fuel.",
+        "It is the simplest ketone, molar mass 58 g/mol.",
+        "It was obtained historically by heating acetates.",
+        "It is a common solvent, including in some nail-polish removers.",
+        "The giveaway: the solvent in many nail-polish removers. Formula C3H6O."
+      ],
+      "history": "Acetone is propanone, the simplest ketone. It is a common solvent and can be produced in the body.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "acetone",
+      "subjects": [
+        "acetone"
+      ],
+      "category": "solvents"
+    },
+    {
+      "id": "methanol",
+      "name": "Methanol",
+      "aliases": [
+        "wood alcohol",
+        "methyl alcohol"
+      ],
+      "formula": "CH3OH",
+      "hints": [
+        "Older names for this alcohol include wood alcohol, from an early way of making it.",
+        "It is the simplest alcohol, molar mass 32 g/mol.",
+        "It was obtained by destructive distillation of wood.",
+        "It is toxic and is used as a solvent and industrial feedstock.",
+        "The giveaway: wood alcohol. Formula CH3OH."
+      ],
+      "history": "Methanol is the simplest alcohol, historically called wood alcohol. It is toxic.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "methanol",
+      "subjects": [
+        "methanol"
+      ],
+      "category": "solvents"
+    },
+    {
+      "id": "ethylene",
+      "name": "Ethylene",
+      "aliases": [
+        "ethene"
+      ],
+      "formula": "C2H4",
+      "hints": [
+        "This gas is a plant hormone that helps fruit ripen.",
+        "It is the simplest alkene, with a carbon-carbon double bond.",
+        "It became a major industrial feedstock in the twentieth century.",
+        "It is the monomer used to make polyethylene.",
+        "The giveaway: the monomer of polyethylene. Formula C2H4."
+      ],
+      "history": "Ethylene, or ethene, is C2H4. Plants use it as a ripening hormone, and industry polymerizes it to polyethylene.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "ethylene",
+      "subjects": [
+        "ethylene"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "acetylene",
+      "name": "Acetylene",
+      "aliases": [
+        "ethyne"
+      ],
+      "formula": "C2H2",
+      "hints": [
+        "This gas burns with oxygen in a torch hot enough to cut steel.",
+        "It is the simplest alkyne, with a carbon-carbon triple bond.",
+        "It was prepared from calcium carbide and water.",
+        "Oxyacetylene torches are used in welding, by trained operators.",
+        "The giveaway: the welding-torch gas. Formula C2H2."
+      ],
+      "history": "Acetylene is ethyne, C2H2. An oxygen-acetylene flame is hot enough for welding.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "acetylene",
+      "subjects": [
+        "acetylene"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "propane",
+      "name": "Propane",
+      "aliases": [
+        "dimethylmethane"
+      ],
+      "formula": "C3H8",
+      "hints": [
+        "This fuel is stored as a liquid under modest pressure in familiar outdoor tanks.",
+        "It is a three-carbon alkane.",
+        "It is separated from natural gas and petroleum.",
+        "It fuels many grills and some heating systems.",
+        "The giveaway: the grill fuel in portable tanks. Formula C3H8."
+      ],
+      "history": "Propane is C3H8. It is stored under pressure and used as a fuel.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "propane",
+      "subjects": [
+        "propane"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "butane",
+      "name": "Butane",
+      "aliases": [
+        "n-butane"
+      ],
+      "formula": "C4H10",
+      "hints": [
+        "This fuel is common in small pocket lighters.",
+        "It is a four-carbon alkane.",
+        "It is separated from petroleum gases.",
+        "It is used as a lighter fuel and in some portable stoves.",
+        "The giveaway: a common lighter fuel. Formula C4H10."
+      ],
+      "history": "Butane is C4H10. It is a common fuel in pocket lighters.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "butane",
+      "subjects": [
+        "butane"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "toluene",
+      "name": "Toluene",
+      "aliases": [
+        "methylbenzene"
+      ],
+      "formula": "C7H8",
+      "hints": [
+        "The name of this solvent comes from tolu balsam, a tree resin.",
+        "It is an aromatic hydrocarbon, a methyl-substituted benzene ring.",
+        "It was obtained from balsam and later from coal tar and petroleum.",
+        "It is an industrial solvent and a starting material for other chemicals.",
+        "The giveaway: methylbenzene. Formula C7H8."
+      ],
+      "history": "Toluene is methylbenzene. Its name comes from tolu balsam.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "toluene",
+      "subjects": [
+        "toluene"
+      ],
+      "category": "solvents"
+    },
+    {
+      "id": "phenol",
+      "name": "Phenol",
+      "aliases": [
+        "carbolic acid"
+      ],
+      "formula": "C6H6O",
+      "hints": [
+        "Lister used this compound as an antiseptic in nineteenth-century surgery.",
+        "It is an aromatic alcohol, a benzene ring with a hydroxyl group.",
+        "It was obtained from coal tar and called carbolic acid.",
+        "It is a starting material for Bakelite and other resins.",
+        "The giveaway: carbolic acid. Formula C6H6O."
+      ],
+      "history": "Phenol was called carbolic acid. Lister used it as an antiseptic, and Baekeland used it to make Bakelite.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "phenol",
+      "subjects": [
+        "phenol"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "glycerol",
+      "name": "Glycerol",
+      "aliases": [
+        "glycerin",
+        "glycerine"
+      ],
+      "formula": "C3H8O3",
+      "hints": [
+        "Soap making produces this sweet, viscous alcohol as a byproduct.",
+        "It is a three-carbon triol, molar mass 92 g/mol.",
+        "Scheele obtained it from fats in the eighteenth century.",
+        "It is used in foods, cosmetics, and some medicines.",
+        "The giveaway: glycerin. Formula C3H8O3."
+      ],
+      "history": "Glycerol, or glycerin, is a triol released when fats are saponified. Scheele isolated it from fats.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "glycerol",
+      "subjects": [
+        "glycerol"
+      ],
+      "category": "solvents"
+    },
+    {
+      "id": "ethylene-glycol",
+      "name": "Ethylene glycol",
+      "aliases": [
+        "ethane-1,2-diol"
+      ],
+      "formula": "C2H6O2",
+      "hints": [
+        "This diol lowers the freezing point of water and is the main ingredient in many antifreezes.",
+        "It is a two-carbon diol, molar mass 62 g/mol.",
+        "It became widely used as automobile antifreeze in the twentieth century.",
+        "It is toxic if swallowed.",
+        "The giveaway: the main chemical in many antifreezes. Formula C2H6O2."
+      ],
+      "history": "Ethylene glycol is a diol used in many antifreezes. It is toxic if swallowed.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "ethylene-glycol",
+      "subjects": [
+        "ethylene-glycol"
+      ],
+      "category": "solvents"
+    },
+    {
+      "id": "capsaicin",
+      "name": "Capsaicin",
+      "aliases": [
+        "8-methyl-n-vanillyl-6-nonenamide"
+      ],
+      "formula": "C18H27NO3",
+      "hints": [
+        "This compound activates heat and pain receptors, so food can feel hot without being hot.",
+        "It is a vanilloid amide, molar mass about 305 g/mol.",
+        "It was isolated from chili peppers in the nineteenth century.",
+        "It is the main heat compound in chili peppers.",
+        "The giveaway: the heat compound in chili peppers. Formula C18H27NO3."
+      ],
+      "history": "Capsaicin is the main pungent compound in chili peppers. It activates heat-sensitive receptors.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "capsaicin",
+      "subjects": [
+        "capsaicin"
+      ],
+      "category": "food-compounds"
+    },
+    {
+      "id": "piperine",
+      "name": "Piperine",
+      "aliases": [
+        "1-piperoylpiperidine"
+      ],
+      "formula": "C17H19NO3",
+      "hints": [
+        "The pungency of black pepper comes mainly from this alkaloid, not from capsaicin.",
+        "It is a piperidine amide, molar mass about 285 g/mol.",
+        "It was isolated from pepper in the nineteenth century.",
+        "It is the main sharp compound in black pepper.",
+        "The giveaway: the pungent compound in black pepper. Formula C17H19NO3."
+      ],
+      "history": "Piperine is the main pungent alkaloid in black pepper.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "piperine",
+      "subjects": [
+        "piperine"
+      ],
+      "category": "food-compounds"
+    },
+    {
+      "id": "cinnamaldehyde",
+      "name": "Cinnamaldehyde",
+      "aliases": [
+        "cinnamic aldehyde"
+      ],
+      "formula": "C9H8O",
+      "hints": [
+        "The familiar smell of cinnamon bark is due mainly to this aldehyde.",
+        "It is an aromatic aldehyde with a carbon-carbon double bond, molar mass 132 g/mol.",
+        "It was isolated from cinnamon oil in the nineteenth century.",
+        "It is the principal flavor compound of cinnamon.",
+        "The giveaway: the main flavor compound of cinnamon. Formula C9H8O."
+      ],
+      "history": "Cinnamaldehyde is the principal flavor compound of cinnamon.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "cinnamaldehyde",
+      "subjects": [
+        "cinnamaldehyde"
+      ],
+      "category": "food-compounds"
+    },
+    {
+      "id": "eugenol",
+      "name": "Eugenol",
+      "aliases": [
+        "4-allyl-2-methoxyphenol"
+      ],
+      "formula": "C10H12O2",
+      "hints": [
+        "Cloves owe much of their smell to this phenol.",
+        "It is a methoxyphenol with an allyl side chain, molar mass 164 g/mol.",
+        "It was isolated from clove oil.",
+        "It is the main aroma compound of cloves and has been used in dentistry.",
+        "The giveaway: the main aroma compound of cloves. Formula C10H12O2."
+      ],
+      "history": "Eugenol is the main aroma compound of cloves.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "eugenol",
+      "subjects": [
+        "eugenol"
+      ],
+      "category": "food-compounds"
+    },
+    {
+      "id": "limonene",
+      "name": "Limonene",
+      "aliases": [
+        "d-limonene"
+      ],
+      "formula": "C10H16",
+      "hints": [
+        "The smell of citrus peel is due largely to this terpene.",
+        "It is a cyclic monoterpene, molar mass 136 g/mol.",
+        "It is abundant in the oil glands of orange and lemon peel.",
+        "It is used as a fragrance and solvent derived from citrus.",
+        "The giveaway: the main aroma compound of citrus peel. Formula C10H16."
+      ],
+      "history": "Limonene is a terpene abundant in citrus peel oil.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "limonene",
+      "subjects": [
+        "limonene"
+      ],
+      "category": "food-compounds"
+    },
+    {
+      "id": "theobromine",
+      "name": "Theobromine",
+      "aliases": [
+        "3,7-dimethylxanthine"
+      ],
+      "formula": "C7H8N4O2",
+      "hints": [
+        "Dogs metabolize this caffeine relative slowly, which is why chocolate is dangerous for them.",
+        "It is a methylxanthine, a purine alkaloid, molar mass 180 g/mol.",
+        "It was isolated from cacao in the nineteenth century.",
+        "It is the bitter stimulant alkaloid in chocolate.",
+        "The giveaway: the caffeine relative in chocolate. Formula C7H8N4O2."
+      ],
+      "history": "Theobromine is a methylxanthine in cacao and chocolate. It is related to caffeine.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "theobromine",
+      "subjects": [
+        "theobromine"
+      ],
+      "category": "food-compounds"
+    },
+    {
+      "id": "acetaminophen",
+      "name": "Acetaminophen",
+      "aliases": [
+        "paracetamol",
+        "APAP"
+      ],
+      "formula": "C8H9NO2",
+      "hints": [
+        "This pain and fever medicine is an aniline derivative, not a salicylate.",
+        "It is a para-substituted phenol with an amide, molar mass 151 g/mol.",
+        "It came into wide medical use in the twentieth century.",
+        "It is sold as acetaminophen or paracetamol. Follow the labeled dose.",
+        "The giveaway: the common pain reliever also called paracetamol. Formula C8H9NO2."
+      ],
+      "history": "Acetaminophen, also called paracetamol, is a common pain and fever medicine. It is not a salicylate.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "acetaminophen",
+      "subjects": [
+        "acetaminophen"
+      ],
+      "category": "drugs"
+    },
+    {
+      "id": "ibuprofen",
+      "name": "Ibuprofen",
+      "aliases": [
+        "isobutylphenyl propionic acid"
+      ],
+      "formula": "C13H18O2",
+      "hints": [
+        "This medicine was developed as an alternative to older anti-inflammatory drugs.",
+        "It is a propionic-acid derivative with an aromatic ring, molar mass 206 g/mol.",
+        "It was patented in the 1960s and later sold widely.",
+        "It reduces pain, fever, and inflammation. Follow the labeled dose.",
+        "The giveaway: a common anti-inflammatory pain reliever. Formula C13H18O2."
+      ],
+      "history": "Ibuprofen is a nonsteroidal anti-inflammatory medicine developed in the 1960s.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "ibuprofen",
+      "subjects": [
+        "ibuprofen"
+      ],
+      "category": "drugs"
+    },
+    {
+      "id": "glycine",
+      "name": "Glycine",
+      "aliases": [
+        "aminoacetic acid"
+      ],
+      "formula": "C2H5NO2",
+      "hints": [
+        "This is the simplest amino acid: its side chain is only a hydrogen atom.",
+        "It has an amino group and a carboxyl group, molar mass 75 g/mol.",
+        "It was isolated from gelatin in the nineteenth century.",
+        "It is one of the twenty amino acids used to build proteins.",
+        "The giveaway: the simplest amino acid. Formula C2H5NO2."
+      ],
+      "history": "Glycine is the simplest amino acid. Its side chain is a hydrogen atom.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "glycine",
+      "subjects": [
+        "glycine"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "alanine",
+      "name": "Alanine",
+      "aliases": [
+        "2-aminopropanoic acid"
+      ],
+      "formula": "C3H7NO2",
+      "hints": [
+        "This amino acid has a methyl side chain and is one of the common building blocks of proteins.",
+        "It is an alpha-amino acid, molar mass 89 g/mol.",
+        "It was synthesized in the nineteenth century before it was found in proteins.",
+        "It is one of the twenty standard amino acids.",
+        "The giveaway: the amino acid with a methyl side chain. Formula C3H7NO2."
+      ],
+      "history": "Alanine is a standard amino acid with a methyl side chain.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "alanine",
+      "subjects": [
+        "alanine"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "retinol",
+      "name": "Retinol",
+      "aliases": [
+        "vitamin A"
+      ],
+      "formula": "C20H30O",
+      "hints": [
+        "A shortage of this vitamin can cause night blindness.",
+        "It is a diterpene alcohol, molar mass about 286 g/mol.",
+        "It was recognized as a fat-soluble vitamin in the early twentieth century.",
+        "The body can make it from beta-carotene.",
+        "The giveaway: vitamin A. Formula C20H30O."
+      ],
+      "history": "Retinol is vitamin A. A shortage can cause night blindness. Beta-carotene can be converted to vitamin A.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "retinol",
+      "subjects": [
+        "retinol"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "serotonin",
+      "name": "Serotonin",
+      "aliases": [
+        "5-hydroxytryptamine",
+        "5-HT"
+      ],
+      "formula": "C10H12N2O",
+      "hints": [
+        "This messenger is made from the amino acid tryptophan.",
+        "It is an indole amine, molar mass 176 g/mol.",
+        "It was isolated from serum in the twentieth century.",
+        "It helps carry signals in the nervous system and in the gut.",
+        "The giveaway: the nerve messenger made from tryptophan. Formula C10H12N2O."
+      ],
+      "history": "Serotonin is a messenger molecule made from tryptophan. It acts in the nervous system and the gut.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "serotonin",
+      "subjects": [
+        "serotonin"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "histamine",
+      "name": "Histamine",
+      "aliases": [
+        "2-(1H-imidazol-4-yl)ethanamine"
+      ],
+      "formula": "C5H9N3",
+      "hints": [
+        "This compound is released in allergic reactions and helps cause itching and swelling.",
+        "It is an imidazole amine, molar mass 111 g/mol.",
+        "It was identified as a tissue amine in the early twentieth century.",
+        "Antihistamine medicines block its receptors.",
+        "The giveaway: the allergy messenger blocked by antihistamines. Formula C5H9N3."
+      ],
+      "history": "Histamine is released in allergic reactions. Antihistamines block its receptors.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "histamine",
+      "subjects": [
+        "histamine"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "indigo",
+      "name": "Indigo",
+      "aliases": [
+        "indigotin"
+      ],
+      "formula": "C16H10N2O2",
+      "hints": [
+        "Cloth dyed with this compound is applied in a reduced form and turns blue only after it meets air.",
+        "It is a planar indigoid dye with two carbonyl groups.",
+        "It was obtained for centuries from plants, then synthesized industrially.",
+        "It is the classic blue dye of denim.",
+        "The giveaway: the blue dye of jeans. Formula C16H10N2O2."
+      ],
+      "history": "Indigo is a blue dye long obtained from plants and later synthesized. Denim is dyed with indigo.",
+      "topic": "pigments/dyes",
+      "kind": "molecule",
+      "subject": "indigo",
+      "subjects": [
+        "indigo"
+      ],
+      "category": "dyes"
+    },
+    {
+      "id": "beta-carotene",
+      "name": "Beta-carotene",
+      "aliases": [
+        "provitamin A"
+      ],
+      "formula": "C40H56",
+      "hints": [
+        "The body can split this orange pigment and convert it into vitamin A.",
+        "It is a tetraterpene hydrocarbon, molar mass about 537 g/mol.",
+        "It was isolated from carrots, which is how it got its name.",
+        "It gives carrots and sweet potatoes much of their orange color.",
+        "The giveaway: the orange pigment in carrots. Formula C40H56."
+      ],
+      "history": "Beta-carotene is the orange pigment in carrots. The body can convert it into vitamin A.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "beta-carotene",
+      "subjects": [
+        "beta-carotene"
+      ],
+      "category": "food-compounds"
+    },
+    {
+      "id": "polystyrene",
+      "name": "Polystyrene",
+      "aliases": [
+        "PS"
+      ],
+      "formula": "(C8H8)n",
+      "hints": [
+        "A foamed form of this plastic is widely used in disposable cups and packing.",
+        "It is a polymer of styrene, an aromatic vinyl monomer.",
+        "It was commercialized in the twentieth century.",
+        "It is used in clear cases and, as a foam, in cups and packing.",
+        "The giveaway: the plastic in many foam cups. Formula (C8H8)n."
+      ],
+      "history": "Polystyrene is a polymer of styrene. Foamed polystyrene is used in cups and packing.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "polystyrene",
+      "subjects": [
+        "polystyrene"
+      ],
+      "category": "polymers"
+    },
+    {
+      "id": "pvc",
+      "name": "PVC",
+      "aliases": [
+        "polyvinyl chloride"
+      ],
+      "formula": "(C2H3Cl)n",
+      "hints": [
+        "Many white plumbing pipes are made from this chlorine-containing polymer.",
+        "It is a polymer of vinyl chloride.",
+        "It became a major commercial plastic in the twentieth century.",
+        "It is used in pipes, flooring, and cable insulation.",
+        "The giveaway: polyvinyl chloride. Formula (C2H3Cl)n."
+      ],
+      "history": "PVC is polyvinyl chloride. It is widely used in pipes and other building products.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "pvc",
+      "subjects": [
+        "pvc"
+      ],
+      "category": "polymers"
+    },
+    {
+      "id": "pet",
+      "name": "PET",
+      "aliases": [
+        "polyethylene terephthalate"
+      ],
+      "formula": "(C10H8O4)n",
+      "hints": [
+        "Most clear drink bottles are made from this polyester.",
+        "It is a polyester of terephthalic acid and ethylene glycol.",
+        "It was developed in the twentieth century and later used for bottles.",
+        "Recycling code 1 marks this plastic.",
+        "The giveaway: the polyester in many drink bottles. Formula (C10H8O4)n."
+      ],
+      "history": "PET is polyethylene terephthalate, the polyester used in many drink bottles.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "pet",
+      "subjects": [
+        "pet"
+      ],
+      "category": "polymers"
+    },
+    {
+      "id": "polypropylene",
+      "name": "Polypropylene",
+      "aliases": [
+        "PP"
+      ],
+      "formula": "(C3H6)n",
+      "hints": [
+        "Giulio Natta’s catalyst work made this polymer practical to manufacture.",
+        "It is a polymer of propylene, a three-carbon alkene.",
+        "It was commercialized after the Ziegler-Natta catalyst discoveries.",
+        "It is used in yogurt tubs, ropes, and many molded parts.",
+        "The giveaway: the plastic marked PP. Formula (C3H6)n."
+      ],
+      "history": "Polypropylene is a polymer of propylene. Natta’s work helped make its manufacture practical.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "polypropylene",
+      "subjects": [
+        "polypropylene"
+      ],
+      "category": "polymers"
+    },
+    {
+      "id": "pmma",
+      "name": "PMMA",
+      "aliases": [
+        "poly(methyl methacrylate)",
+        "acrylic glass"
+      ],
+      "formula": "(C5H8O2)n",
+      "hints": [
+        "This clear plastic is often used where glass would be heavier or easier to shatter.",
+        "It is a polymer of methyl methacrylate.",
+        "It was commercialized in the 1930s under names such as Plexiglas.",
+        "It is used in signs, aquariums, and some lenses.",
+        "The giveaway: acrylic glass. Formula (C5H8O2)n."
+      ],
+      "history": "PMMA is poly(methyl methacrylate), a clear plastic often called acrylic glass.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "pmma",
+      "subjects": [
+        "pmma"
+      ],
+      "category": "polymers"
+    },
+    {
+      "id": "silica",
+      "name": "Silica",
+      "aliases": [
+        "silicon dioxide",
+        "quartz"
+      ],
+      "formula": "SiO2",
+      "hints": [
+        "Most ordinary glass is made by melting sand rich in this oxide.",
+        "It is a network solid of silicon and oxygen, not a small molecule.",
+        "Quartz is a crystalline form of this compound.",
+        "It is the main compound in many sands.",
+        "The giveaway: silicon dioxide. Formula SiO2."
+      ],
+      "history": "Silica is silicon dioxide. Quartz and many sands are forms of SiO2, and ordinary glass is made mostly from it.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "silica",
+      "subjects": [
+        "silica"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "pyrite",
+      "name": "Pyrite",
+      "aliases": [
+        "fool's gold",
+        "iron pyrite"
+      ],
+      "formula": "FeS2",
+      "hints": [
+        "Prospectors called this mineral fool’s gold because its metallic yellow look is misleading.",
+        "It is iron sulfide, with iron and sulfur in a crystal lattice.",
+        "It is one of the most common sulfide minerals.",
+        "It is not gold, though it can contain small amounts of other metals.",
+        "The giveaway: fool’s gold. Formula FeS2."
+      ],
+      "history": "Pyrite is iron sulfide, FeS2. Its brassy color earned it the nickname fool’s gold.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "pyrite",
+      "subjects": [
+        "pyrite"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "hematite",
+      "name": "Hematite",
+      "aliases": [
+        "iron(III) oxide"
+      ],
+      "formula": "Fe2O3",
+      "hints": [
+        "The red color of rust and of many soils comes from this iron oxide.",
+        "It is iron(III) oxide, a network solid.",
+        "It is one of the main ores used to produce iron.",
+        "Its name refers to its blood-red streak.",
+        "The giveaway: the main red iron ore. Formula Fe2O3."
+      ],
+      "history": "Hematite is iron(III) oxide, Fe2O3. It is a major iron ore and the main compound in rust.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "hematite",
+      "subjects": [
+        "hematite"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "titanium-dioxide",
+      "name": "Titanium dioxide",
+      "aliases": [
+        "titania"
+      ],
+      "formula": "TiO2",
+      "hints": [
+        "This white solid is the pigment that makes many paints, papers, and sunscreens opaque.",
+        "It is an oxide of titanium, a network solid.",
+        "It replaced many older white pigments in the twentieth century.",
+        "It is the common white pigment in paint.",
+        "The giveaway: the white pigment in many paints. Formula TiO2."
+      ],
+      "history": "Titanium dioxide is a bright white pigment used in paints, paper, and many other products.",
+      "topic": "pigments/dyes",
+      "kind": "molecule",
+      "subject": "titanium-dioxide",
+      "subjects": [
+        "titanium-dioxide"
+      ],
+      "category": "pigments"
+    },
+    {
+      "id": "cellulose",
+      "name": "Cellulose",
+      "aliases": [
+        "plant fiber"
+      ],
+      "formula": "(C6H10O5)n",
+      "hints": [
+        "Paper, cotton, and wood are rich in this polymer of glucose.",
+        "It is a polysaccharide of beta-glucose units.",
+        "It is the main structural polymer in plant cell walls.",
+        "Paper is mostly fibers of this polymer.",
+        "The giveaway: the main polymer in cotton and paper. Formula (C6H10O5)n."
+      ],
+      "history": "Cellulose is a polymer of glucose and the main structural material in plant cell walls. Paper is mostly cellulose.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "cellulose",
+      "subjects": [
+        "cellulose"
+      ],
+      "category": "polymers"
+    },
+    {
+      "id": "starch",
+      "name": "Starch",
+      "aliases": [
+        "amylum"
+      ],
+      "formula": "(C6H10O5)n",
+      "hints": [
+        "Plants store energy in this polymer, which iodine turns blue-black.",
+        "It is a polysaccharide of alpha-glucose units.",
+        "It is the main storage carbohydrate in potatoes, rice, and wheat.",
+        "Digestion breaks it down toward glucose.",
+        "The giveaway: the storage carbohydrate in potatoes and grain. Formula (C6H10O5)n."
+      ],
+      "history": "Starch is a glucose polymer that plants use to store energy. Iodine turns starch blue-black.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "starch",
+      "subjects": [
+        "starch"
+      ],
+      "category": "polymers"
+    },
+    {
+      "id": "heme",
+      "name": "Heme",
+      "aliases": [
+        "haem"
+      ],
+      "formula": "C34H32FeN4O4",
+      "hints": [
+        "This iron-containing ring is the oxygen-binding part of hemoglobin.",
+        "It is a porphyrin ring with an iron ion at the center.",
+        "Its structure was worked out in the early twentieth century.",
+        "It gives blood its red color and binds oxygen.",
+        "The giveaway: the iron ring in hemoglobin."
+      ],
+      "history": "Heme is the iron-porphyrin group in hemoglobin. It binds oxygen and helps make blood red.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "heme",
+      "subjects": [
+        "heme"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "cortisol",
+      "name": "Cortisol",
+      "aliases": [
+        "hydrocortisone"
+      ],
+      "formula": "C21H30O5",
+      "hints": [
+        "This steroid hormone rises during stress and helps regulate metabolism.",
+        "It is a steroid with several hydroxyl and carbonyl groups, molar mass about 362 g/mol.",
+        "It was isolated from the adrenal cortex in the twentieth century.",
+        "It is a glucocorticoid hormone made by the adrenal glands.",
+        "The giveaway: the main stress glucocorticoid. Formula C21H30O5."
+      ],
+      "history": "Cortisol is a steroid hormone from the adrenal cortex. It helps regulate metabolism and the stress response.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "cortisol",
+      "subjects": [
+        "cortisol"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "salicylic-acid",
+      "name": "Salicylic acid",
+      "aliases": [
+        "2-hydroxybenzoic acid"
+      ],
+      "formula": "C7H6O3",
+      "hints": [
+        "Willow bark remedies contain compounds related to this acid.",
+        "It is an aromatic carboxylic acid with a neighboring hydroxyl group, molar mass 138 g/mol.",
+        "It was obtained from willow bark and later made synthetically.",
+        "Aspirin is made by acetylating this acid.",
+        "The giveaway: the acid related to willow bark. Formula C7H6O3."
+      ],
+      "history": "Salicylic acid is related to compounds in willow bark. Aspirin is its acetyl derivative.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "salicylic-acid",
+      "subjects": [
+        "salicylic-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "naphthalene",
+      "name": "Naphthalene",
+      "aliases": [
+        "tar camphor"
+      ],
+      "formula": "C10H8",
+      "hints": [
+        "Old mothballs were often made of this aromatic solid, which sublimes.",
+        "It has two fused benzene rings, molar mass 128 g/mol.",
+        "It was obtained from coal tar.",
+        "It has a strong smell and was used to deter moths.",
+        "The giveaway: the old mothball compound. Formula C10H8."
+      ],
+      "history": "Naphthalene is two fused benzene rings. It was obtained from coal tar and used in old mothballs.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "naphthalene",
+      "subjects": [
+        "naphthalene"
+      ],
+      "category": "solvents"
+    },
+    {
+      "id": "cyclohexane",
+      "name": "Cyclohexane",
+      "aliases": [
+        "hexamethylene"
+      ],
+      "formula": "C6H12",
+      "hints": [
+        "This ring can flip between chair shapes, a classic lesson in conformational chemistry.",
+        "It is a six-carbon cycloalkane, molar mass 84 g/mol.",
+        "It is made by hydrogenating benzene.",
+        "It is an industrial solvent and a starting material for nylon intermediates.",
+        "The giveaway: the chair-flipping six-carbon ring. Formula C6H12."
+      ],
+      "history": "Cyclohexane is a six-carbon ring. Its chair conformations are a standard example in organic chemistry.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "cyclohexane",
+      "subjects": [
+        "cyclohexane"
+      ],
+      "category": "solvents"
+    },
+    {
+      "id": "carbon-disulfide",
+      "name": "Carbon disulfide",
+      "aliases": [
+        "carbon bisulfide"
+      ],
+      "formula": "CS2",
+      "hints": [
+        "This volatile liquid was used to dissolve rubber and to make viscose rayon.",
+        "It is a linear molecule, the sulfur analog of carbon dioxide.",
+        "It was prepared by heating carbon with sulfur.",
+        "It is toxic and flammable, and industrial use requires strict controls.",
+        "The giveaway: the sulfur analog of carbon dioxide. Formula CS2."
+      ],
+      "history": "Carbon disulfide is CS2. It was used as a solvent in rubber and rayon manufacture. It is toxic and flammable.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "carbon-disulfide",
+      "subjects": [
+        "carbon-disulfide"
+      ],
+      "category": "solvents"
+    },
+    {
+      "id": "sulfur-trioxide",
+      "name": "Sulfur trioxide",
+      "aliases": [
+        "sulfuric anhydride"
+      ],
+      "formula": "SO3",
+      "hints": [
+        "The contact process makes sulfuric acid by first forming this oxide.",
+        "It is a trigonal planar oxide of sulfur.",
+        "It reacts vigorously with water.",
+        "It is the acid anhydride of sulfuric acid.",
+        "The giveaway: the oxide that becomes sulfuric acid in water. Formula SO3."
+      ],
+      "history": "Sulfur trioxide is SO3. In the contact process it is made and then converted into sulfuric acid.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "sulfur-trioxide",
+      "subjects": [
+        "sulfur-trioxide"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "calcium-oxide",
+      "name": "Calcium oxide",
+      "aliases": [
+        "quicklime"
+      ],
+      "formula": "CaO",
+      "hints": [
+        "Heating limestone drives off carbon dioxide and leaves this oxide.",
+        "It is an ionic oxide, molar mass 56 g/mol.",
+        "Builders have long called it quicklime.",
+        "It reacts with water to form slaked lime.",
+        "The giveaway: quicklime. Formula CaO."
+      ],
+      "history": "Calcium oxide is quicklime. It forms when limestone is heated strongly.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "calcium-oxide",
+      "subjects": [
+        "calcium-oxide"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "magnesium-oxide",
+      "name": "Magnesium oxide",
+      "aliases": [
+        "magnesia"
+      ],
+      "formula": "MgO",
+      "hints": [
+        "This white oxide has a very high melting point and is used to line furnaces.",
+        "It is an ionic oxide, molar mass 40 g/mol.",
+        "It was known as magnesia.",
+        "It is used in refractory bricks and in some antacids.",
+        "The giveaway: magnesia. Formula MgO."
+      ],
+      "history": "Magnesium oxide is magnesia. It is used in furnace linings and in some antacid products.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "magnesium-oxide",
+      "subjects": [
+        "magnesium-oxide"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "zinc-oxide",
+      "name": "Zinc oxide",
+      "aliases": [
+        "zinc white"
+      ],
+      "formula": "ZnO",
+      "hints": [
+        "This white solid is used both as a pigment and in some sunscreens.",
+        "It is an oxide of zinc, a network solid.",
+        "It was known as zinc white.",
+        "It appears in ointments, rubber, and white paints.",
+        "The giveaway: zinc white. Formula ZnO."
+      ],
+      "history": "Zinc oxide is a white solid used as a pigment and in some skin-protection products.",
+      "topic": "pigments/dyes",
+      "kind": "molecule",
+      "subject": "zinc-oxide",
+      "subjects": [
+        "zinc-oxide"
+      ],
+      "category": "pigments"
+    },
+    {
+      "id": "copper-sulfate",
+      "name": "Copper sulfate",
+      "aliases": [
+        "blue vitriol"
+      ],
+      "formula": "CuSO4",
+      "hints": [
+        "The hydrated form of this salt is a bright blue crystal once called blue vitriol.",
+        "It is an ionic sulfate of copper.",
+        "It has been used in electroplating and in some agricultural treatments.",
+        "Anhydrous copper sulfate turns blue when water is added, a classic test for water.",
+        "The giveaway: blue vitriol. Formula CuSO4."
+      ],
+      "history": "Copper sulfate is an ionic salt. The hydrate is blue, and the anhydrous form turns blue when water is added.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "copper-sulfate",
+      "subjects": [
+        "copper-sulfate"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "silver-nitrate",
+      "name": "Silver nitrate",
+      "aliases": [
+        "lunar caustic"
+      ],
+      "formula": "AgNO3",
+      "hints": [
+        "This salt darkens in light and was used in early photography.",
+        "It is an ionic nitrate of silver.",
+        "Older medical writers called it lunar caustic.",
+        "It is used in some laboratory tests for chloride ions.",
+        "The giveaway: the silver salt used in early photography. Formula AgNO3."
+      ],
+      "history": "Silver nitrate is AgNO3. It darkens in light and was used in early photography.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "silver-nitrate",
+      "subjects": [
+        "silver-nitrate"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "potassium-permanganate",
+      "name": "Potassium permanganate",
+      "aliases": [
+        "permanganate of potash"
+      ],
+      "formula": "KMnO4",
+      "hints": [
+        "A dilute solution of this salt is deep purple and was once a common laboratory oxidizer.",
+        "It is an ionic salt of potassium and permanganate.",
+        "It has been used as a disinfectant and in water treatment.",
+        "Its purple color fades as it oxidizes other substances.",
+        "The giveaway: the purple oxidizer salt. Formula KMnO4."
+      ],
+      "history": "Potassium permanganate is a purple ionic salt used as an oxidizer and disinfectant.",
+      "topic": "history/chemists",
+      "kind": "molecule",
+      "subject": "potassium-permanganate",
+      "subjects": [
+        "potassium-permanganate"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "boric-acid",
+      "name": "Boric acid",
+      "aliases": [
+        "hydrogen borate"
+      ],
+      "formula": "H3BO3",
+      "hints": [
+        "This weak acid was once common in eyewashes and as a mild antiseptic.",
+        "It is a weak boron acid, molar mass about 62 g/mol.",
+        "It occurs naturally in some volcanic waters.",
+        "It is toxic if swallowed and is no longer a casual household remedy.",
+        "The giveaway: the weak boron acid once used in eyewashes. Formula H3BO3."
+      ],
+      "history": "Boric acid is a weak acid of boron. It was once used in eyewashes, but it is toxic if swallowed.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "boric-acid",
+      "subjects": [
+        "boric-acid"
+      ],
+      "category": "acids"
+    },
+    {
+      "id": "cyanocobalamin",
+      "name": "Vitamin B12",
+      "aliases": [
+        "cobalamin"
+      ],
+      "formula": "C63H88CoN14O14P",
+      "hints": [
+        "This vitamin contains cobalt and is needed to make red blood cells.",
+        "It is a large cobalt complex, far heavier than a simple sugar.",
+        "Hodgkin determined its structure and later received a Nobel Prize.",
+        "A shortage can cause pernicious anemia.",
+        "The giveaway: vitamin B12."
+      ],
+      "history": "Vitamin B12, or cobalamin, contains cobalt. Dorothy Hodgkin determined its structure.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "cyanocobalamin",
+      "subjects": [
+        "cyanocobalamin"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "thiamine",
+      "name": "Thiamine",
+      "aliases": [
+        "vitamin B1"
+      ],
+      "formula": "C12H17N4OS+",
+      "hints": [
+        "A shortage of this vitamin caused beriberi in people eating polished rice.",
+        "It contains a pyrimidine ring and a thiazole ring.",
+        "Eijkman and Hopkins’s era of vitamin research identified its role.",
+        "It is vitamin B1.",
+        "The giveaway: vitamin B1. Formula C12H17N4OS+."
+      ],
+      "history": "Thiamine is vitamin B1. A shortage can cause beriberi.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "thiamine",
+      "subjects": [
+        "thiamine"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "riboflavin",
+      "name": "Riboflavin",
+      "aliases": [
+        "vitamin B2"
+      ],
+      "formula": "C17H20N4O6",
+      "hints": [
+        "This vitamin is yellow and can make urine brightly colored after a supplement.",
+        "It is a flavin with a ribose-like side chain.",
+        "It was isolated as a vitamin in the early twentieth century.",
+        "It is vitamin B2.",
+        "The giveaway: vitamin B2. Formula C17H20N4O6."
+      ],
+      "history": "Riboflavin is vitamin B2, a yellow vitamin involved in energy metabolism.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "riboflavin",
+      "subjects": [
+        "riboflavin"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "niacin",
+      "name": "Niacin",
+      "aliases": [
+        "nicotinic acid",
+        "vitamin B3"
+      ],
+      "formula": "C6H5NO2",
+      "hints": [
+        "A shortage of this vitamin caused pellagra.",
+        "It is a pyridine carboxylic acid.",
+        "It was connected to pellagra in the early twentieth century.",
+        "It is vitamin B3.",
+        "The giveaway: vitamin B3. Formula C6H5NO2."
+      ],
+      "history": "Niacin is vitamin B3. A shortage can cause pellagra.",
+      "topic": "biology/medicine",
+      "kind": "molecule",
+      "subject": "niacin",
+      "subjects": [
+        "niacin"
+      ],
+      "category": "biomolecules"
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "aliases": [
+        "plumbago"
+      ],
+      "formula": "C",
+      "hints": [
+        "Pencil lead is mostly this form of carbon, not lead metal.",
+        "It is stacked sheets of carbon atoms.",
+        "It has been used in writing for centuries.",
+        "It conducts electricity along its sheets.",
+        "The giveaway: the carbon in pencil lead."
+      ],
+      "history": "Graphite is a form of carbon made of stacked sheets. Pencil cores are mostly graphite and clay.",
+      "topic": "materials/inventions",
+      "kind": "molecule",
+      "subject": "graphite",
+      "subjects": [
+        "graphite"
+      ],
+      "category": "polymers"
+    },
+    {
+      "id": "aspartame",
+      "name": "Aspartame",
+      "aliases": [
+        "nutrasweet"
+      ],
+      "formula": "C14H18N2O5",
+      "hints": [
+        "This sweetener is a dipeptide methyl ester, much sweeter than table sugar.",
+        "It is built from aspartic acid and phenylalanine.",
+        "It was discovered accidentally in 1965.",
+        "It is used in many diet drinks. People with phenylketonuria must avoid it.",
+        "The giveaway: the sweetener in many diet sodas. Formula C14H18N2O5."
+      ],
+      "history": "Aspartame is a low-calorie sweetener made from two amino acids. It was discovered in 1965.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "aspartame",
+      "subjects": [
+        "aspartame"
+      ],
+      "category": "food-compounds"
+    },
+    {
+      "id": "msg",
+      "name": "Monosodium glutamate",
+      "aliases": [
+        "MSG",
+        "sodium glutamate"
+      ],
+      "formula": "C5H8NNaO4",
+      "hints": [
+        "This salt of an amino acid is responsible for the savory taste called umami.",
+        "It is the sodium salt of glutamic acid.",
+        "Ikeda identified it from kelp broth in 1908.",
+        "It is used as a flavor enhancer.",
+        "The giveaway: MSG. Formula C5H8NNaO4."
+      ],
+      "history": "Monosodium glutamate is the sodium salt of glutamic acid. Ikeda identified it as the source of umami taste.",
+      "topic": "food",
+      "kind": "molecule",
+      "subject": "msg",
+      "subjects": [
+        "msg"
+      ],
+      "category": "food-compounds"
+    },
+    {
+      "id": "aniline",
+      "name": "Aniline",
+      "aliases": [
+        "phenylamine"
+      ],
+      "formula": "C6H7N",
+      "hints": [
+        "Perkin’s mauve dye was made by oxidizing a salt of this amine.",
+        "It is an aromatic amine, a benzene ring with an amino group.",
+        "It was obtained from coal tar and indigo chemistry in the nineteenth century.",
+        "It became a starting material for synthetic dyes.",
+        "The giveaway: phenylamine. Formula C6H7N."
+      ],
+      "history": "Aniline is phenylamine. It became a key starting material for the synthetic dye industry.",
+      "topic": "pigments/dyes",
+      "kind": "molecule",
+      "subject": "aniline",
+      "subjects": [
+        "aniline"
+      ],
+      "category": "dyes"
+    },
+    {
+      "id": "calcite",
+      "name": "Calcite",
+      "aliases": [
+        "calcium carbonate crystal"
+      ],
+      "formula": "CaCO3",
+      "hints": [
+        "This crystal splits light into two rays, a property called double refraction.",
+        "It is a crystalline form of calcium carbonate.",
+        "It is the main mineral in limestone and marble.",
+        "Clear calcite is called Iceland spar.",
+        "The giveaway: the main mineral in limestone. Formula CaCO3."
+      ],
+      "history": "Calcite is crystalline calcium carbonate. It is the main mineral in limestone and marble.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "calcite",
+      "subjects": [
+        "calcite"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "fluorite",
+      "name": "Fluorite",
+      "aliases": [
+        "fluorspar"
+      ],
+      "formula": "CaF2",
+      "hints": [
+        "This mineral gave its name to fluorescence.",
+        "It is calcium fluoride, often found as cubic crystals.",
+        "It is used as a flux in steelmaking.",
+        "Ultraviolet light can make some samples glow.",
+        "The giveaway: the mineral that named fluorescence. Formula CaF2."
+      ],
+      "history": "Fluorite is calcium fluoride. Its glow under ultraviolet light gave fluorescence its name.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "fluorite",
+      "subjects": [
+        "fluorite"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "talc",
+      "name": "Talc",
+      "aliases": [
+        "soapstone mineral"
+      ],
+      "formula": "Mg3Si4O10(OH)2",
+      "hints": [
+        "This is the softest mineral on the Mohs scale.",
+        "It is a magnesium silicate hydroxide.",
+        "It feels greasy and can be scratched by a fingernail.",
+        "It is the main mineral in talcum powder.",
+        "The giveaway: the softest Mohs mineral."
+      ],
+      "history": "Talc is a very soft magnesium silicate. It is the softest mineral on the Mohs scale.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "talc",
+      "subjects": [
+        "talc"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "corundum",
+      "name": "Corundum",
+      "aliases": [
+        "aluminum oxide mineral"
+      ],
+      "formula": "Al2O3",
+      "hints": [
+        "Ruby and sapphire are gem varieties of this mineral.",
+        "It is crystalline aluminum oxide.",
+        "It is extremely hard, second only to diamond among common gems.",
+        "Trace metals give ruby its red color and sapphire its blue color.",
+        "The giveaway: the mineral of ruby and sapphire. Formula Al2O3."
+      ],
+      "history": "Corundum is crystalline aluminum oxide. Ruby and sapphire are gem forms of corundum.",
+      "topic": "minerals/biominerals",
+      "kind": "molecule",
+      "subject": "corundum",
+      "subjects": [
+        "corundum"
+      ],
+      "category": "minerals"
+    },
+    {
+      "id": "prussian-blue",
+      "name": "Prussian blue",
+      "aliases": [
+        "ferric ferrocyanide"
+      ],
+      "formula": "Fe4[Fe(CN)6]3",
+      "hints": [
+        "This deep blue pigment was discovered by accident in Berlin in the early 1700s.",
+        "It is an iron cyanide pigment.",
+        "It was one of the first modern synthetic pigments.",
+        "It has been used in paints and blueprints.",
+        "The giveaway: the early synthetic blue iron pigment."
+      ],
+      "history": "Prussian blue is an iron cyanide pigment discovered in the early 1700s.",
+      "topic": "pigments/dyes",
+      "kind": "molecule",
+      "subject": "prussian-blue",
+      "subjects": [
+        "prussian-blue"
+      ],
+      "category": "pigments"
+    },
+    {
+      "id": "alizarin",
+      "name": "Alizarin",
+      "aliases": [
+        "1,2-dihydroxyanthraquinone"
+      ],
+      "formula": "C14H8O4",
+      "hints": [
+        "This red dye was once extracted from madder root.",
+        "It is a dihydroxy anthraquinone.",
+        "Graebe and Liebermann synthesized it in 1868.",
+        "It was a major natural red dye before the synthetic route.",
+        "The giveaway: the red dye of madder. Formula C14H8O4."
+      ],
+      "history": "Alizarin is the red dye of madder root. It was synthesized in 1868.",
+      "topic": "pigments/dyes",
+      "kind": "molecule",
+      "subject": "alizarin",
+      "subjects": [
+        "alizarin"
+      ],
+      "category": "pigments"
+    },
+    {
+      "id": "carminic-acid",
+      "name": "Carminic acid",
+      "aliases": [
+        "carmine pigment"
+      ],
+      "formula": "C22H20O13",
+      "hints": [
+        "This red pigment comes from cochineal insects.",
+        "It is a hydroxyanthraquinone glycoside.",
+        "It was a major red dye in the colonial trade.",
+        "Carmine pigment is made from this acid.",
+        "The giveaway: the red pigment from cochineal. Formula C22H20O13."
+      ],
+      "history": "Carminic acid is the red pigment from cochineal insects.",
+      "topic": "pigments/dyes",
+      "kind": "molecule",
+      "subject": "carminic-acid",
+      "subjects": [
+        "carminic-acid"
+      ],
+      "category": "pigments"
+    },
+    {
+      "id": "cf4",
+      "name": "Carbon tetrafluoride",
+      "aliases": [
+        "tetrafluoromethane"
+      ],
+      "formula": "CF4",
+      "hints": [
+        "This gas is a potent greenhouse gas and is very stable in the atmosphere.",
+        "It is a tetrahedral molecule of carbon and fluorine.",
+        "It is used in some plasma etching of semiconductors.",
+        "It persists in air for a very long time.",
+        "The giveaway: tetrafluoromethane. Formula CF4."
+      ],
+      "history": "Carbon tetrafluoride is CF4, a very stable greenhouse gas used in some semiconductor processes.",
+      "topic": "environment/atmosphere",
+      "kind": "molecule",
+      "subject": "cf4",
+      "subjects": [
+        "cf4"
+      ],
+      "category": "gases"
+    },
+    {
+      "id": "bleach",
+      "name": "Sodium hypochlorite",
+      "aliases": [
+        "bleach"
+      ],
+      "formula": "NaOCl",
+      "hints": [
+        "Household bleach is usually a water solution of this salt.",
+        "It is an ionic hypochlorite.",
+        "It is made from chlorine and sodium hydroxide.",
+        "It disinfects and bleaches, and it must never be mixed with ammonia.",
+        "The giveaway: the active salt in household bleach. Formula NaOCl."
+      ],
+      "history": "Sodium hypochlorite is the active compound in household bleach. Bleach must never be mixed with ammonia.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "bleach",
+      "subjects": [
+        "bleach"
+      ],
+      "category": "everyday"
+    },
+    {
+      "id": "soap",
+      "name": "Sodium stearate",
+      "aliases": [
+        "soap"
+      ],
+      "formula": "C18H35NaO2",
+      "hints": [
+        "This salt is a classic soap, with a water-loving end and an oil-loving tail.",
+        "It is the sodium salt of a long-chain fatty acid.",
+        "It forms when fats react with a strong base.",
+        "It lifts grease into water by forming micelles.",
+        "The giveaway: a classic soap salt. Formula C18H35NaO2."
+      ],
+      "history": "Sodium stearate is a classic soap. It is made by saponifying fats with a strong base.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "soap",
+      "subjects": [
+        "soap"
+      ],
+      "category": "everyday"
+    },
+    {
+      "id": "hydrogen-chloride",
+      "name": "Hydrogen chloride",
+      "aliases": [
+        "muriatic gas"
+      ],
+      "formula": "HCl",
+      "hints": [
+        "This gas dissolves in water to make a strong acid.",
+        "It is a diatomic molecule of hydrogen and chlorine.",
+        "It fumes in moist air.",
+        "Its water solution is hydrochloric acid.",
+        "The giveaway: the gas that forms hydrochloric acid in water. Formula HCl."
+      ],
+      "history": "Hydrogen chloride is HCl gas. Dissolved in water, it forms hydrochloric acid.",
+      "topic": "everyday/kitchen chemistry",
+      "kind": "molecule",
+      "subject": "hydrogen-chloride",
+      "subjects": [
+        "hydrogen-chloride"
+      ],
+      "category": "gases"
     }
   ],
   "pinned": {
@@ -8083,7 +10467,7 @@ window.DAILY_CHALLENGE_DATA = {
         "answer": 0,
         "explain": "Chadwick’s 1932 letter described a neutral nuclear particle. The neutron explained isotopes and later made fission easier to understand.",
         "topic": "nuclear",
-        "subject": "nuclear",
+        "subject": "",
         "subjects": []
       },
       "topic": "nuclear"
@@ -8175,7 +10559,7 @@ window.DAILY_CHALLENGE_DATA = {
         "answer": 0,
         "explain": "Thomson showed that cathode rays were streams of light negative particles, later called electrons.",
         "topic": "history/chemists",
-        "subject": "history/chemists",
+        "subject": "",
         "subjects": []
       },
       "topic": "history/chemists"
@@ -8272,7 +10656,7 @@ window.DAILY_CHALLENGE_DATA = {
         "answer": 0,
         "explain": "Röntgen found X-rays in 1895 and soon used them to image the bones of a hand.",
         "topic": "nuclear",
-        "subject": "nuclear",
+        "subject": "",
         "subjects": []
       },
       "topic": "nuclear"
@@ -8328,7 +10712,7 @@ window.DAILY_CHALLENGE_DATA = {
         "answer": 0,
         "explain": "Van ’t Hoff received the 1901 chemistry prize for chemical dynamics and osmotic pressure. He had also proposed the tetrahedral carbon atom.",
         "topic": "history/chemists",
-        "subject": "history/chemists",
+        "subject": "",
         "subjects": []
       },
       "topic": "history/chemists"
@@ -8347,7 +10731,6 @@ window.DAILY_CHALLENGE_DATA = {
     "ACIDS": "Sorensen introduced the pH scale in 1909 while working at the Carlsberg Laboratory.",
     "BASES": "A base in water raises the hydroxide-ion concentration. Soap and baking soda are mild bases.",
     "SALTS": "A salt is an ionic compound. Table salt is only one example; Epsom salt is magnesium sulfate.",
-    "MOLAR": "Molar mass is the mass of one mole. Caffeine is near 194 g/mol.",
     "MOLES": "A mole counts 6.022 × 10^23 particles, a number named for Avogadro.",
     "BONDS": "Linus Pauling won the 1954 chemistry Nobel for work on the nature of the chemical bond.",
     "ORBIT": "Bohr placed electrons in allowed orbits; later quantum theory replaced orbits with orbitals.",
@@ -8372,9 +10755,7 @@ window.DAILY_CHALLENGE_DATA = {
     "QUARK": "Protons and neutrons are made of quarks. Gell-Mann shared a 1969 Nobel for that classification.",
     "REDOX": "Rusting, burning, and batteries are all redox reactions: electrons are transferred.",
     "SOLAR": "The Sun’s energy comes from nuclear fusion of hydrogen, not from ordinary burning.",
-    "COMET": "Comet tails point away from the Sun because sunlight and the solar wind push gas and dust outward.",
     "LUNAR": "Moon rocks helped show that the Moon and Earth formed from related early solar-system material.",
-    "FORCE": "The newton is the SI unit of force, named for Isaac Newton.",
     "GLASS": "Ordinary glass is mostly silica. Obsidian is natural volcanic glass.",
     "STEEL": "The Bessemer process made steel cheap enough for rails and bridges.",
     "BRASS": "Brass is copper alloyed with zinc. Bronze is copper alloyed with tin.",
@@ -8386,103 +10767,90 @@ window.DAILY_CHALLENGE_DATA = {
     "AMINO": "Amino acids are the building blocks of proteins. Insulin is a protein hormone.",
     "ESTER": "Aspirin is an ester of salicylic acid. Many fruit smells are esters too.",
     "ETHER": "Diethyl ether was demonstrated as a surgical anesthetic in 1846 and is extremely flammable.",
-    "AMINE": "Amines contain nitrogen. Many dyes and drugs are amines.",
-    "ALKYL": "An alkyl group is a hydrocarbon fragment attached to a larger molecule.",
     "VINYL": "Vinyl polymers include PVC, used in many pipes.",
     "POLAR": "Water is polar, which is why it dissolves salt but not oil.",
     "ANION": "An anion is a negative ion. Chloride, Cl−, is the anion in table salt.",
-    "YIELD": "Percent yield compares the amount actually obtained with the amount theory predicts.",
     "FLASK": "An Erlenmeyer flask is named for the chemist who designed its conical shape.",
     "PIPET": "A volumetric pipet is made to deliver one precise volume, not a range of volumes.",
     "PROBE": "A pH probe measures hydrogen-ion activity electrically.",
-    "TRACE": "A trace element is needed in tiny amounts. Iodine is a trace nutrient.",
     "GRAPH": "A graph of reaction rate can reveal whether a reaction is speeding up or slowing down.",
-    "CURVE": "The Keeling Curve tracks the rise of atmospheric carbon dioxide.",
-    "SLOPE": "The slope of a concentration-time graph is related to reaction rate.",
     "RATIO": "A chemical formula gives the ratio of atoms, not necessarily a single molecule’s picture.",
-    "UNITS": "SI units keep measurements comparable. The mole is the SI unit for amount of substance.",
     "GRAMS": "Lavoisier’s careful weighing in grams helped establish conservation of mass.",
-    "LITRE": "A litre is a volume unit. One litre of water has a mass near one kilogram.",
-    "SCALE": "The pH scale is logarithmic: one unit is a tenfold change in hydrogen-ion terms.",
     "DENSE": "Osmium and iridium are among the densest metals. Water is densest near 4 °C.",
-    "RIGID": "Diamond is rigid because each carbon is locked in a three-dimensional network.",
-    "SOLVE": "Like dissolves like: polar solvents favor polar solutes.",
-    "BLEND": "An alloy is a blend of metals. Air is a blend of gases, not a compound.",
-    "CRUDE": "Crude oil is a mixture. Distillation separates it into fractions.",
     "WATER": "Water is densest near 4 °C, which is why ice floats.",
     "STEAM": "Steam burns are severe because condensing steam releases a large amount of heat.",
-    "FROST": "Frost forms when water vapor deposits as ice without first becoming liquid.",
-    "CLOUD": "Cloud droplets form on tiny particles. Without those particles, condensation is harder.",
-    "EARTH": "Radiometric dating puts Earth’s age near 4.5 billion years.",
     "CRUST": "Oxygen is the most abundant element in Earth’s crust, mostly locked in minerals.",
     "MAGMA": "Magma is molten rock below the surface. Lava is magma that has reached the surface.",
-    "PLANT": "Plants use chlorophyll to capture light and build sugars from carbon dioxide and water.",
-    "ROOTS": "Legume roots host bacteria that fix nitrogen from air into a form plants can use.",
-    "SEEDS": "Apple seeds contain amygdalin, which can release cyanide if many seeds are crushed and eaten.",
-    "CELLS": "Hooke named cells after the box-like spaces he saw in cork.",
-    "GENES": "Mendel’s pea experiments founded genetics before anyone knew about DNA.",
-    "VIRUS": "Viruses are not treated by antibiotics. Penicillin acts on bacteria.",
-    "HEART": "Nitroglycerin is used in medicine to widen blood vessels, under medical supervision.",
     "BLOOD": "Hemoglobin carries oxygen in blood. Carbon monoxide binds it even more tightly.",
     "BONES": "Bones are strengthened by a calcium phosphate mineral called hydroxyapatite.",
-    "NERVE": "Nerves use sodium and potassium ions to send electrical signals.",
-    "BRAIN": "The brain uses a large share of the body’s glucose and oxygen.",
-    "LUNGS": "Lungs exchange oxygen and carbon dioxide across a huge surface of tiny sacs.",
-    "STARS": "Stars fuse light nuclei. Heavier elements were built in stars and stellar explosions.",
-    "WAVES": "Light, X-rays, and radio waves are all electromagnetic waves.",
-    "SOUND": "Sound needs a medium. It cannot travel through the vacuum of space.",
-    "PITCH": "Pitch depends on frequency. A higher frequency sounds higher.",
-    "TONES": "Musical tones are periodic sound waves. Noise is less regular.",
-    "FOCUS": "A lens focuses light by refraction. The eye’s lens does the same job.",
     "FUELS": "Hydrocarbon fuels release energy when they burn to carbon dioxide and water.",
-    "COALS": "Coal formed from ancient plant material buried and compressed over long times.",
-    "ALDOL": "The aldol reaction joins carbonyl compounds and is a classic way to build carbon chains.",
-    "THIOL": "Thiols are sulfur cousins of alcohols. Some give skunk spray its smell.",
-    "AMIDE": "Nylon is a polyamide. Proteins are polyamides too, built from amino acids.",
-    "IMINE": "An imine has a carbon-nitrogen double bond and appears in some biochemical reactions.",
-    "OXIME": "An oxime forms when a carbonyl compound reacts with hydroxylamine.",
-    "ETHYL": "Ethyl refers to a two-carbon group. Ethanol is the two-carbon alcohol.",
-    "BUTYL": "Butyl refers to a four-carbon group. Butane is the four-carbon alkane.",
-    "NITRO": "Nitroglycerin is a nitrate ester. The nitro name records that nitrogen-oxygen chemistry.",
-    "LEVEL": "Electrons occupy energy levels. A flame test color comes from electrons dropping between levels.",
-    "PHOTO": "Photosynthesis stores light energy in chemical bonds.",
-    "FERMI": "Fermi led Chicago Pile-1, the first controlled nuclear chain reaction, in 1942.",
     "CURIE": "Marie Curie won Nobel Prizes in physics and chemistry and named polonium after Poland.",
     "NOBEL": "Alfred Nobel’s fortune from dynamite funded the prizes first awarded in 1901.",
-    "HERTZ": "Heinrich Hertz demonstrated radio waves. The hertz counts cycles per second.",
     "JOULE": "James Joule showed that heat and mechanical work are forms of the same energy.",
-    "TESLA": "The tesla measures magnetic field strength. MRI scanners are rated in teslas.",
-    "GAUSS": "The gauss is an older magnetic-field unit. One tesla equals 10,000 gauss.",
-    "WEBER": "The weber is the SI unit of magnetic flux, named for Wilhelm Weber.",
-    "HENRY": "The henry is the SI unit of inductance, named for Joseph Henry.",
-    "FARAD": "The farad is the SI unit of capacitance, named for Michael Faraday.",
-    "LITER": "Liter is the American spelling of litre. Both name the same volume unit.",
-    "METER": "The meter was once defined by a metal bar and is now defined using the speed of light.",
-    "POWER": "Power is energy per time. The watt is one joule per second.",
     "NOBLE": "Noble gases have filled outer shells and rarely form compounds.",
-    "GROUP": "A periodic-table group is a vertical column. Group 1 metals are the alkali metals.",
     "ALPHA": "An alpha particle is a helium nucleus. Paper or skin usually stops it.",
     "GAMMA": "Gamma rays are high-energy photons and are more penetrating than alpha particles.",
     "BURET": "A buret delivers a measured volume during a titration.",
-    "APRON": "A lab apron protects clothing from spills. It does not replace goggles.",
-    "GLOVE": "Gloves must match the chemical. The wrong glove can let a solvent pass through.",
-    "SPORE": "Some bacteria form spores that survive boiling. Canning must be hot enough to kill them.",
     "ALGAE": "Some algae blooms are fed by extra nutrients such as nitrate and phosphate.",
     "FUNGI": "Penicillin came from a fungus, Penicillium.",
     "YEAST": "Yeast fermentation releases carbon dioxide, which makes bread rise.",
     "TOXIN": "Botulinum toxin is made by a bacterium and is among the most potent toxins known.",
-    "VENOM": "Venom is injected, as by a bite or sting. Poison is a broader word for a harmful substance.",
-    "ROCKS": "The oldest dated Earth rocks are more than 4 billion years old.",
-    "SMOKE": "Smoke is tiny particles and gases from incomplete burning.",
-    "STORM": "Lightning can fix nitrogen by forming nitrogen oxides in air.",
     "CORAL": "Coral skeletons are mostly calcium carbonate, which dissolves more easily in acidified seawater.",
-    "TOOTH": "Tooth enamel is mostly hydroxyapatite. Fluoride helps it resist acid.",
     "LIVER": "The liver processes many drugs and toxins. It also stores glycogen.",
-    "BOSON": "The Higgs boson, confirmed in 2012, is tied to how some particles acquire mass.",
-    "GLUON": "Gluons carry the strong force that holds quarks together inside protons and neutrons.",
-    "FIELD": "A magnetic field surrounds a moving charge. Faraday’s field idea changed physics.",
-    "MOTOR": "An electric motor turns electrical energy into motion using magnetic forces.",
-    "VENUS": "Venus is wrapped in sulfuric-acid clouds, and its surface is hot enough to melt lead."
+    "EPOXY": "Epoxy resins harden when a resin and a hardener react, forming a tough cross-linked solid.",
+    "DECAY": "Radioactive decay is the spontaneous change of an unstable nucleus into a different nucleus.",
+    "BRINE": "Brine is a concentrated salt solution. Electrolysis of brine makes chlorine, hydrogen, and sodium hydroxide.",
+    "DIOLS": "Diols are alcohols with two hydroxyl groups. Ethylene glycol, used in some antifreeze, is a diol.",
+    "TRIOL": "A triol has three hydroxyl groups. Glycerol, from fats, is a triol.",
+    "FUMES": "Fumes are fine particles or vapors from a reaction. A fume hood pulls them away from the chemist.",
+    "AMBER": "Amber is fossilized tree resin. Insects trapped in amber can be preserved for millions of years.",
+    "CHALK": "Chalk is a soft form of calcium carbonate, the same compound as limestone.",
+    "WAXES": "Waxes are esters of long-chain acids and alcohols. Beeswax and paraffin are familiar examples.",
+    "WELDS": "A weld joins metals by melting them together, often with a filler metal.",
+    "FOAMS": "A foam is a gas dispersed in a liquid or solid. Soap foams trap air in thin films.",
+    "BORAX": "Borax is a sodium borate mineral used in some glass, ceramics, and cleaning products.",
+    "ALUMS": "Alums are double sulfate salts. Potassium alum has long been used in dyeing and water treatment.",
+    "IRONS": "Iron is the main metal in steel. Cast iron has more carbon than mild steel.",
+    "FLINT": "Flint is a hard form of silica. Sparks from flint against steel can start a fire.",
+    "SHALE": "Shale is a fine layered rock. Some shales hold oil or natural gas.",
+    "SLATE": "Slate is a metamorphic rock that splits into thin sheets, once common on roofs.",
+    "CELLS": "Hooke named cells after the box-like spaces he saw in cork.",
+    "GENES": "Mendel’s pea experiments founded genetics before anyone knew that genes are carried on DNA.",
+    "VIRUS": "Viruses are not treated by antibiotics. Penicillin acts on bacteria, not viruses.",
+    "HELIX": "DNA is a double helix. Watson, Crick, and Franklin’s work revealed that twisted shape.",
+    "CARBS": "Carbohydrates such as starch and sugar store energy that cells can release.",
+    "GERMS": "Pasteur and Koch showed that many diseases are caused by germs, not by bad air alone.",
+    "MOLDS": "Penicillin was discovered from a mold, Penicillium, that stopped bacteria from growing.",
+    "TOXIC": "A toxic substance can harm living things. Dose matters: even water can be harmful in extreme amounts.",
+    "STEMS": "Plant stems carry water and sugars between roots and leaves.",
+    "COMET": "A comet’s tail points away from the Sun because sunlight and the solar wind push gas and dust outward.",
+    "STARS": "Stars fuse light nuclei. Many heavier elements were built in stars and stellar explosions.",
+    "MOONS": "Moons orbit planets. Earth’s Moon is slowly drifting farther away.",
+    "SPACE": "Space is nearly empty, so sound cannot travel there, but light and radio waves can.",
+    "EARTH": "Radiometric dating puts Earth’s age near 4.5 billion years.",
+    "OCEAN": "The ocean holds most of Earth’s water and absorbs a large share of added carbon dioxide.",
+    "CLOUD": "Cloud droplets form on tiny particles. Without those particles, condensation is harder.",
+    "FROST": "Frost forms when water vapor deposits as ice without first becoming liquid.",
+    "GEODE": "A geode is a hollow rock lined with crystals that grew inward from mineral-rich water.",
+    "PEARL": "A pearl is mostly calcium carbonate, laid down in thin layers by an oyster or mussel.",
+    "TIDES": "Tides rise and fall mainly because of the Moon’s gravity, with a smaller pull from the Sun.",
+    "STONE": "Limestone is a stone made mostly of calcium carbonate from shells and skeletons.",
+    "SANDS": "Many sands are mostly quartz grains worn down from rock.",
+    "SOILS": "Soils hold minerals, water, air, and decayed organic matter that plants need.",
+    "AGATE": "Agate is a banded form of chalcedony, a microcrystalline quartz.",
+    "QUAKE": "A quake releases energy when rocks slip along a fault.",
+    "FAULT": "A fault is a crack where blocks of crust have moved past each other.",
+    "CLIFF": "Sea cliffs retreat as waves undercut the rock and pieces fall away.",
+    "LAKES": "Lakes can turn over with the seasons, mixing oxygen down to deeper water.",
+    "FLAME": "A flame is the visible zone where fuel vapor burns. Its color depends on temperature and the substances present.",
+    "SPARK": "A spark can start a fire if it is hot enough to ignite fuel vapor mixed with air.",
+    "TORCH": "A lab torch burns gas hot enough to bend glass and heat crucibles.",
+    "BOILS": "Water boils when its vapor pressure matches the surrounding pressure. On a high mountain, that happens below 100 °C.",
+    "METER": "The meter was once defined by a metal bar and is now defined using the speed of light.",
+    "LITER": "A liter is a volume unit. One liter of water has a mass near one kilogram.",
+    "BOYLE": "Robert Boyle showed that, at constant temperature, a gas’s pressure and volume are inversely related.",
+    "RINSE": "After a spill, rinse the area as the safety instructions say. Water is not safe for every chemical.",
+    "REACT": "Substances react when bonds break and new bonds form, making different substances."
   },
   "elements": [
     {
@@ -8684,5 +11052,1620 @@ window.DAILY_CHALLENGE_DATA = {
         "uranium"
       ]
     }
-  ]
+  ],
+  "yearPlan": {
+    "01-01": {
+      "format": "trivia",
+      "index": 0
+    },
+    "01-02": {
+      "format": "wordle",
+      "word": "ACIDS"
+    },
+    "01-03": {
+      "format": "molecule",
+      "id": "vitamin-c"
+    },
+    "01-04": {
+      "format": "trivia",
+      "index": 22
+    },
+    "01-05": {
+      "format": "wordle",
+      "word": "CRUST"
+    },
+    "01-06": {
+      "format": "molecule",
+      "id": "kevlar"
+    },
+    "01-07": {
+      "format": "trivia",
+      "index": 58
+    },
+    "01-08": {
+      "format": "wordle",
+      "word": "ATOMS"
+    },
+    "01-09": {
+      "format": "molecule",
+      "id": "sucrose"
+    },
+    "01-10": {
+      "format": "trivia",
+      "index": 68
+    },
+    "01-11": {
+      "format": "wordle",
+      "word": "OZONE"
+    },
+    "01-12": {
+      "format": "molecule",
+      "id": "morphine"
+    },
+    "01-13": {
+      "format": "trivia",
+      "index": 84
+    },
+    "01-14": {
+      "format": "wordle",
+      "word": "FLAME"
+    },
+    "01-15": {
+      "format": "molecule",
+      "id": "salt"
+    },
+    "01-16": {
+      "format": "trivia",
+      "index": 106
+    },
+    "01-17": {
+      "format": "wordle",
+      "word": "FLASK"
+    },
+    "01-18": {
+      "format": "molecule",
+      "id": "acetic-acid"
+    },
+    "01-19": {
+      "format": "trivia",
+      "index": 130
+    },
+    "01-20": {
+      "format": "wordle",
+      "word": "BLOOD"
+    },
+    "01-21": {
+      "format": "molecule",
+      "id": "methane"
+    },
+    "01-22": {
+      "format": "trivia",
+      "index": 156
+    },
+    "01-23": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "insulin"
+    },
+    "01-24": {
+      "format": "molecule",
+      "id": "peroxide"
+    },
+    "01-25": {
+      "format": "trivia",
+      "index": 168
+    },
+    "01-26": {
+      "format": "wordle",
+      "word": "LASER"
+    },
+    "01-27": {
+      "format": "molecule",
+      "id": "caffeine"
+    },
+    "01-28": {
+      "format": "trivia",
+      "index": 189
+    },
+    "01-29": {
+      "format": "wordle",
+      "word": "OXIDE"
+    },
+    "01-30": {
+      "format": "molecule",
+      "id": "cisplatin"
+    },
+    "01-31": {
+      "format": "element",
+      "pinned": true,
+      "id": "argon"
+    },
+    "02-01": {
+      "format": "wordle",
+      "word": "MOLES"
+    },
+    "02-02": {
+      "format": "molecule",
+      "id": "sulfuric-acid"
+    },
+    "02-03": {
+      "format": "trivia",
+      "index": 238
+    },
+    "02-04": {
+      "format": "wordle",
+      "word": "ARGON"
+    },
+    "02-05": {
+      "format": "molecule",
+      "id": "citric-acid"
+    },
+    "02-06": {
+      "format": "trivia",
+      "index": 252
+    },
+    "02-07": {
+      "format": "wordle",
+      "word": "QUARK"
+    },
+    "02-08": {
+      "format": "molecule",
+      "id": "baking-soda"
+    },
+    "02-09": {
+      "format": "trivia",
+      "index": 274
+    },
+    "02-10": {
+      "format": "wordle",
+      "word": "LIPID"
+    },
+    "02-11": {
+      "format": "molecule",
+      "id": "ethanol"
+    },
+    "02-12": {
+      "format": "trivia",
+      "index": 295
+    },
+    "02-13": {
+      "format": "wordle",
+      "word": "NOBEL"
+    },
+    "02-14": {
+      "format": "molecule",
+      "id": "adrenaline"
+    },
+    "02-15": {
+      "format": "trivia",
+      "index": 318
+    },
+    "02-16": {
+      "format": "wordle",
+      "word": "SOLAR"
+    },
+    "02-17": {
+      "format": "molecule",
+      "id": "calcium-hydroxide"
+    },
+    "02-18": {
+      "format": "trivia",
+      "index": 336
+    },
+    "02-19": {
+      "format": "wordle",
+      "word": "PHASE"
+    },
+    "02-20": {
+      "format": "molecule",
+      "id": "formic-acid"
+    },
+    "02-21": {
+      "format": "trivia",
+      "index": 363
+    },
+    "02-22": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "urea"
+    },
+    "02-23": {
+      "format": "element",
+      "pinned": true,
+      "id": "aluminum"
+    },
+    "02-24": {
+      "format": "trivia",
+      "index": 378
+    },
+    "02-25": {
+      "format": "wordle",
+      "word": "MAGMA"
+    },
+    "02-26": {
+      "format": "molecule",
+      "id": "limestone"
+    },
+    "02-27": {
+      "format": "trivia",
+      "pinned": true
+    },
+    "02-28": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "nylon"
+    },
+    "03-01": {
+      "format": "trivia",
+      "pinned": true
+    },
+    "03-02": {
+      "format": "trivia",
+      "index": 420
+    },
+    "03-03": {
+      "format": "wordle",
+      "word": "BONES"
+    },
+    "03-04": {
+      "format": "molecule",
+      "id": "dopamine"
+    },
+    "03-05": {
+      "format": "trivia",
+      "index": 442
+    },
+    "03-06": {
+      "format": "wordle",
+      "word": "ALLOY"
+    },
+    "03-07": {
+      "format": "molecule",
+      "id": "sodium-hydroxide"
+    },
+    "03-08": {
+      "format": "trivia",
+      "index": 19
+    },
+    "03-09": {
+      "format": "wordle",
+      "word": "IONIC"
+    },
+    "03-10": {
+      "format": "molecule",
+      "id": "nitric-acid"
+    },
+    "03-11": {
+      "format": "trivia",
+      "index": 41
+    },
+    "03-12": {
+      "format": "wordle",
+      "word": "FUELS"
+    },
+    "03-13": {
+      "format": "molecule",
+      "id": "chlorophyll"
+    },
+    "03-14": {
+      "format": "trivia",
+      "index": 61
+    },
+    "03-15": {
+      "format": "wordle",
+      "word": "PIPET"
+    },
+    "03-16": {
+      "format": "molecule",
+      "id": "menthol"
+    },
+    "03-17": {
+      "format": "trivia",
+      "index": 82
+    },
+    "03-18": {
+      "format": "wordle",
+      "word": "SOLID"
+    },
+    "03-19": {
+      "format": "molecule",
+      "id": "sodium-carbonate"
+    },
+    "03-20": {
+      "format": "trivia",
+      "index": 113
+    },
+    "03-21": {
+      "format": "wordle",
+      "word": "ALGAE"
+    },
+    "03-22": {
+      "format": "molecule",
+      "id": "rust"
+    },
+    "03-23": {
+      "format": "trivia",
+      "index": 124
+    },
+    "03-24": {
+      "format": "wordle",
+      "word": "RATIO"
+    },
+    "03-25": {
+      "format": "molecule",
+      "id": "tartaric-acid"
+    },
+    "03-26": {
+      "format": "trivia",
+      "index": 150
+    },
+    "03-27": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "polyethylene"
+    },
+    "03-28": {
+      "format": "molecule",
+      "id": "hemoglobin"
+    },
+    "03-29": {
+      "format": "trivia",
+      "index": 166
+    },
+    "03-30": {
+      "format": "wordle",
+      "word": "CORAL"
+    },
+    "03-31": {
+      "format": "molecule",
+      "id": "glucose"
+    },
+    "04-01": {
+      "format": "trivia",
+      "index": 187
+    },
+    "04-02": {
+      "format": "wordle",
+      "word": "AMINO"
+    },
+    "04-03": {
+      "format": "molecule",
+      "id": "chlorine"
+    },
+    "04-04": {
+      "format": "trivia",
+      "index": 236
+    },
+    "04-05": {
+      "format": "wordle",
+      "word": "PRISM"
+    },
+    "04-06": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "teflon"
+    },
+    "04-07": {
+      "format": "trivia",
+      "index": 240
+    },
+    "04-08": {
+      "format": "trivia",
+      "pinned": true
+    },
+    "04-09": {
+      "format": "molecule",
+      "id": "quinine"
+    },
+    "04-10": {
+      "format": "trivia",
+      "index": 276
+    },
+    "04-11": {
+      "format": "wordle",
+      "word": "LUNAR"
+    },
+    "04-12": {
+      "format": "molecule",
+      "id": "vanillin"
+    },
+    "04-13": {
+      "format": "trivia",
+      "index": 279
+    },
+    "04-14": {
+      "format": "wordle",
+      "word": "AMBER"
+    },
+    "04-15": {
+      "format": "molecule",
+      "id": "acetylene"
+    },
+    "04-16": {
+      "format": "trivia",
+      "index": 292
+    },
+    "04-17": {
+      "format": "wordle",
+      "word": "ANODE"
+    },
+    "04-18": {
+      "format": "molecule",
+      "id": "atp"
+    },
+    "04-19": {
+      "format": "trivia",
+      "index": 313
+    },
+    "04-20": {
+      "format": "wordle",
+      "word": "FUNGI"
+    },
+    "04-21": {
+      "format": "molecule",
+      "id": "potassium-nitrate"
+    },
+    "04-22": {
+      "format": "trivia",
+      "index": 354
+    },
+    "04-23": {
+      "format": "wordle",
+      "word": "BASES"
+    },
+    "04-24": {
+      "format": "molecule",
+      "id": "ethylene"
+    },
+    "04-25": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "dna"
+    },
+    "04-26": {
+      "format": "wordle",
+      "word": "CURIE"
+    },
+    "04-27": {
+      "format": "molecule",
+      "id": "lactic-acid"
+    },
+    "04-28": {
+      "format": "trivia",
+      "index": 401
+    },
+    "04-29": {
+      "format": "wordle",
+      "word": "CHALK"
+    },
+    "04-30": {
+      "format": "trivia",
+      "pinned": true
+    },
+    "05-01": {
+      "format": "trivia",
+      "index": 397
+    },
+    "05-02": {
+      "format": "wordle",
+      "word": "SUGAR"
+    },
+    "05-03": {
+      "format": "molecule",
+      "id": "rna"
+    },
+    "05-04": {
+      "format": "trivia",
+      "index": 431
+    },
+    "05-05": {
+      "format": "wordle",
+      "word": "SPARK"
+    },
+    "05-06": {
+      "format": "molecule",
+      "id": "fructose"
+    },
+    "05-07": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "nitroglycerin"
+    },
+    "05-08": {
+      "format": "wordle",
+      "word": "XENON"
+    },
+    "05-09": {
+      "format": "molecule",
+      "id": "toluene"
+    },
+    "05-10": {
+      "format": "trivia",
+      "index": 17
+    },
+    "05-11": {
+      "format": "wordle",
+      "word": "BONDS"
+    },
+    "05-12": {
+      "format": "molecule",
+      "id": "cholesterol"
+    },
+    "05-13": {
+      "format": "trivia",
+      "index": 43
+    },
+    "05-14": {
+      "format": "wordle",
+      "word": "PROBE"
+    },
+    "05-15": {
+      "format": "molecule",
+      "id": "magnesium-sulfate"
+    },
+    "05-16": {
+      "format": "trivia",
+      "index": 60
+    },
+    "05-17": {
+      "format": "wordle",
+      "word": "VAPOR"
+    },
+    "05-18": {
+      "format": "molecule",
+      "id": "ammonium-chloride"
+    },
+    "05-19": {
+      "format": "trivia",
+      "index": 81
+    },
+    "05-20": {
+      "format": "wordle",
+      "word": "YEAST"
+    },
+    "05-21": {
+      "format": "molecule",
+      "id": "galactose"
+    },
+    "05-22": {
+      "format": "trivia",
+      "index": 102
+    },
+    "05-23": {
+      "format": "wordle",
+      "word": "FLINT"
+    },
+    "05-24": {
+      "format": "molecule",
+      "id": "maltose"
+    },
+    "05-25": {
+      "format": "trivia",
+      "index": 122
+    },
+    "05-26": {
+      "format": "wordle",
+      "word": "GLASS"
+    },
+    "05-27": {
+      "format": "molecule",
+      "id": "acetone"
+    },
+    "05-28": {
+      "format": "trivia",
+      "index": 143
+    },
+    "05-29": {
+      "format": "wordle",
+      "word": "GRAMS"
+    },
+    "05-30": {
+      "format": "molecule",
+      "id": "ribose"
+    },
+    "05-31": {
+      "format": "trivia",
+      "index": 165
+    },
+    "06-01": {
+      "format": "wordle",
+      "word": "ESTER"
+    },
+    "06-02": {
+      "format": "molecule",
+      "id": "phosphoric-acid"
+    },
+    "06-03": {
+      "format": "trivia",
+      "index": 190
+    },
+    "06-04": {
+      "format": "wordle",
+      "word": "TOXIN"
+    },
+    "06-05": {
+      "format": "molecule",
+      "id": "polystyrene"
+    },
+    "06-06": {
+      "format": "trivia",
+      "index": 219
+    },
+    "06-07": {
+      "format": "wordle",
+      "word": "SHALE"
+    },
+    "06-08": {
+      "format": "molecule",
+      "id": "hydrochloric-acid"
+    },
+    "06-09": {
+      "format": "trivia",
+      "index": 229
+    },
+    "06-10": {
+      "format": "wordle",
+      "word": "LIGHT"
+    },
+    "06-11": {
+      "format": "molecule",
+      "id": "lactose"
+    },
+    "06-12": {
+      "format": "trivia",
+      "index": 248
+    },
+    "06-13": {
+      "format": "wordle",
+      "word": "COMET"
+    },
+    "06-14": {
+      "format": "molecule",
+      "id": "propane"
+    },
+    "06-15": {
+      "format": "trivia",
+      "index": 269
+    },
+    "06-16": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "benzene"
+    },
+    "06-17": {
+      "format": "molecule",
+      "id": "potassium-chloride"
+    },
+    "06-18": {
+      "format": "trivia",
+      "index": 290
+    },
+    "06-19": {
+      "format": "wordle",
+      "word": "STEEL"
+    },
+    "06-20": {
+      "format": "molecule",
+      "id": "oxalic-acid"
+    },
+    "06-21": {
+      "format": "trivia",
+      "index": 361
+    },
+    "06-22": {
+      "format": "wordle",
+      "word": "SLATE"
+    },
+    "06-23": {
+      "format": "molecule",
+      "id": "calcium-sulfate"
+    },
+    "06-24": {
+      "format": "trivia",
+      "index": 332
+    },
+    "06-25": {
+      "format": "wordle",
+      "word": "ORBIT"
+    },
+    "06-26": {
+      "format": "molecule",
+      "id": "nitrous-oxide"
+    },
+    "06-27": {
+      "format": "trivia",
+      "index": 364
+    },
+    "06-28": {
+      "format": "wordle",
+      "word": "GRAPH"
+    },
+    "06-29": {
+      "format": "molecule",
+      "id": "pvc"
+    },
+    "06-30": {
+      "format": "trivia",
+      "index": 405
+    },
+    "07-01": {
+      "format": "wordle",
+      "word": "GASES"
+    },
+    "07-02": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "ammonia"
+    },
+    "07-03": {
+      "format": "trivia",
+      "index": 395
+    },
+    "07-04": {
+      "format": "wordle",
+      "word": "LIVER"
+    },
+    "07-05": {
+      "format": "molecule",
+      "id": "acetaminophen"
+    },
+    "07-06": {
+      "format": "trivia",
+      "index": 416
+    },
+    "07-07": {
+      "format": "wordle",
+      "word": "EARTH"
+    },
+    "07-08": {
+      "format": "molecule",
+      "id": "malic-acid"
+    },
+    "07-09": {
+      "format": "trivia",
+      "index": 3
+    },
+    "07-10": {
+      "format": "wordle",
+      "word": "SALTS"
+    },
+    "07-11": {
+      "format": "molecule",
+      "id": "methanol"
+    },
+    "07-12": {
+      "format": "trivia",
+      "index": 15
+    },
+    "07-13": {
+      "format": "wordle",
+      "word": "ALPHA"
+    },
+    "07-14": {
+      "format": "molecule",
+      "id": "ibuprofen"
+    },
+    "07-15": {
+      "format": "trivia",
+      "index": 45
+    },
+    "07-16": {
+      "format": "wordle",
+      "word": "DENSE"
+    },
+    "07-17": {
+      "format": "molecule",
+      "id": "butane"
+    },
+    "07-18": {
+      "format": "element",
+      "pinned": true,
+      "id": "polonium"
+    },
+    "07-19": {
+      "format": "wordle",
+      "word": "ETHER"
+    },
+    "07-20": {
+      "format": "molecule",
+      "id": "pet"
+    },
+    "07-21": {
+      "format": "trivia",
+      "index": 83
+    },
+    "07-22": {
+      "format": "wordle",
+      "word": "OCEAN"
+    },
+    "07-23": {
+      "format": "molecule",
+      "id": "glycine"
+    },
+    "07-24": {
+      "format": "trivia",
+      "index": 115
+    },
+    "07-25": {
+      "format": "wordle",
+      "word": "CELLS"
+    },
+    "07-26": {
+      "format": "molecule",
+      "id": "benzoic-acid"
+    },
+    "07-27": {
+      "format": "trivia",
+      "index": 128
+    },
+    "07-28": {
+      "format": "wordle",
+      "word": "BRASS"
+    },
+    "07-29": {
+      "format": "molecule",
+      "id": "pyrite"
+    },
+    "07-30": {
+      "format": "trivia",
+      "index": 149
+    },
+    "07-31": {
+      "format": "wordle",
+      "word": "BOYLE"
+    },
+    "08-01": {
+      "format": "element",
+      "pinned": true,
+      "id": "oxygen"
+    },
+    "08-02": {
+      "format": "trivia",
+      "index": 162
+    },
+    "08-03": {
+      "format": "wordle",
+      "word": "BRINE"
+    },
+    "08-04": {
+      "format": "molecule",
+      "id": "piperine"
+    },
+    "08-05": {
+      "format": "trivia",
+      "index": 183
+    },
+    "08-06": {
+      "format": "wordle",
+      "word": "CLOUD"
+    },
+    "08-07": {
+      "format": "molecule",
+      "id": "carbon-dioxide"
+    },
+    "08-08": {
+      "format": "trivia",
+      "index": 205
+    },
+    "08-09": {
+      "format": "wordle",
+      "word": "TORCH"
+    },
+    "08-10": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "aspirin"
+    },
+    "08-11": {
+      "format": "trivia",
+      "index": 227
+    },
+    "08-12": {
+      "format": "wordle",
+      "word": "RADON"
+    },
+    "08-13": {
+      "format": "molecule",
+      "id": "cinnamaldehyde"
+    },
+    "08-14": {
+      "format": "trivia",
+      "index": 249
+    },
+    "08-15": {
+      "format": "wordle",
+      "word": "REDOX"
+    },
+    "08-16": {
+      "format": "molecule",
+      "id": "hydrogen"
+    },
+    "08-17": {
+      "format": "trivia",
+      "index": 267
+    },
+    "08-18": {
+      "format": "wordle",
+      "word": "STARS"
+    },
+    "08-19": {
+      "format": "molecule",
+      "id": "alanine"
+    },
+    "08-20": {
+      "format": "trivia",
+      "index": 288
+    },
+    "08-21": {
+      "format": "wordle",
+      "word": "SHELL"
+    },
+    "08-22": {
+      "format": "molecule",
+      "id": "eugenol"
+    },
+    "08-23": {
+      "format": "trivia",
+      "index": 314
+    },
+    "08-24": {
+      "format": "wordle",
+      "word": "BURET"
+    },
+    "08-25": {
+      "format": "molecule",
+      "id": "polypropylene"
+    },
+    "08-26": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "mauveine"
+    },
+    "08-27": {
+      "format": "wordle",
+      "word": "FLUID"
+    },
+    "08-28": {
+      "format": "molecule",
+      "id": "silica"
+    },
+    "08-29": {
+      "format": "trivia",
+      "index": 359
+    },
+    "08-30": {
+      "format": "wordle",
+      "word": "GENES"
+    },
+    "08-31": {
+      "format": "molecule",
+      "id": "capsaicin"
+    },
+    "09-01": {
+      "format": "trivia",
+      "index": 391
+    },
+    "09-02": {
+      "format": "wordle",
+      "word": "FROST"
+    },
+    "09-03": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "penicillin"
+    },
+    "09-04": {
+      "format": "trivia",
+      "index": 398
+    },
+    "09-05": {
+      "format": "wordle",
+      "word": "RESIN"
+    },
+    "09-06": {
+      "format": "molecule",
+      "id": "glycerol"
+    },
+    "09-07": {
+      "format": "trivia",
+      "index": 415
+    },
+    "09-08": {
+      "format": "wordle",
+      "word": "JOULE"
+    },
+    "09-09": {
+      "format": "molecule",
+      "id": "indigo"
+    },
+    "09-10": {
+      "format": "trivia",
+      "index": 439
+    },
+    "09-11": {
+      "format": "wordle",
+      "word": "VINYL"
+    },
+    "09-12": {
+      "format": "molecule",
+      "id": "retinol"
+    },
+    "09-13": {
+      "format": "trivia",
+      "index": 13
+    },
+    "09-14": {
+      "format": "wordle",
+      "word": "VIRUS"
+    },
+    "09-15": {
+      "format": "molecule",
+      "id": "ozone"
+    },
+    "09-16": {
+      "format": "trivia",
+      "index": 48
+    },
+    "09-17": {
+      "format": "wordle",
+      "word": "GEODE"
+    },
+    "09-18": {
+      "format": "molecule",
+      "id": "phenol"
+    },
+    "09-19": {
+      "format": "trivia",
+      "index": 57
+    },
+    "09-20": {
+      "format": "wordle",
+      "word": "BORAX"
+    },
+    "09-21": {
+      "format": "molecule",
+      "id": "serotonin"
+    },
+    "09-22": {
+      "format": "trivia",
+      "index": 86
+    },
+    "09-23": {
+      "format": "wordle",
+      "word": "GAMMA"
+    },
+    "09-24": {
+      "format": "molecule",
+      "id": "ethylene-glycol"
+    },
+    "09-25": {
+      "format": "trivia",
+      "index": 100
+    },
+    "09-26": {
+      "format": "wordle",
+      "word": "METAL"
+    },
+    "09-27": {
+      "format": "molecule",
+      "id": "limonene"
+    },
+    "09-28": {
+      "format": "trivia",
+      "index": 129
+    },
+    "09-29": {
+      "format": "wordle",
+      "word": "FUMES"
+    },
+    "09-30": {
+      "format": "molecule",
+      "id": "histamine"
+    },
+    "10-01": {
+      "format": "trivia",
+      "index": 140
+    },
+    "10-02": {
+      "format": "wordle",
+      "word": "PEARL"
+    },
+    "10-03": {
+      "format": "molecule",
+      "id": "titanium-dioxide"
+    },
+    "10-04": {
+      "format": "trivia",
+      "index": 160
+    },
+    "10-05": {
+      "format": "wordle",
+      "word": "WATER"
+    },
+    "10-06": {
+      "format": "element",
+      "pinned": true,
+      "id": "potassium"
+    },
+    "10-07": {
+      "format": "trivia",
+      "index": 184
+    },
+    "10-08": {
+      "format": "wordle",
+      "word": "HELIX"
+    },
+    "10-09": {
+      "format": "molecule",
+      "id": "heme"
+    },
+    "10-10": {
+      "format": "trivia",
+      "index": 202
+    },
+    "10-11": {
+      "format": "wordle",
+      "word": "FIBER"
+    },
+    "10-12": {
+      "format": "molecule",
+      "id": "hematite"
+    },
+    "10-13": {
+      "format": "trivia",
+      "index": 230
+    },
+    "10-14": {
+      "format": "wordle",
+      "word": "POLAR"
+    },
+    "10-15": {
+      "format": "molecule",
+      "id": "water"
+    },
+    "10-16": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "ether"
+    },
+    "10-17": {
+      "format": "wordle",
+      "word": "TIDES"
+    },
+    "10-18": {
+      "format": "molecule",
+      "id": "cortisol"
+    },
+    "10-19": {
+      "format": "trivia",
+      "index": 282
+    },
+    "10-20": {
+      "format": "wordle",
+      "word": "MOONS"
+    },
+    "10-21": {
+      "format": "molecule",
+      "id": "nitrogen"
+    },
+    "10-22": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "graphene"
+    },
+    "10-23": {
+      "format": "wordle",
+      "word": "CARBS"
+    },
+    "10-24": {
+      "format": "molecule",
+      "id": "theobromine"
+    },
+    "10-25": {
+      "format": "trivia",
+      "index": 307
+    },
+    "10-26": {
+      "format": "wordle",
+      "word": "METER"
+    },
+    "10-27": {
+      "format": "molecule",
+      "id": "cyclohexane"
+    },
+    "10-28": {
+      "format": "trivia",
+      "index": 335
+    },
+    "10-29": {
+      "format": "wordle",
+      "word": "DIOLS"
+    },
+    "10-30": {
+      "format": "molecule",
+      "id": "pmma"
+    },
+    "10-31": {
+      "format": "trivia",
+      "index": 365
+    },
+    "11-01": {
+      "format": "wordle",
+      "word": "STONE"
+    },
+    "11-02": {
+      "format": "molecule",
+      "id": "salicylic-acid"
+    },
+    "11-03": {
+      "format": "trivia",
+      "index": 370
+    },
+    "11-04": {
+      "format": "wordle",
+      "word": "NYLON"
+    },
+    "11-05": {
+      "format": "molecule",
+      "id": "magnesium-oxide"
+    },
+    "11-06": {
+      "format": "trivia",
+      "index": 392
+    },
+    "11-07": {
+      "format": "wordle",
+      "word": "WAXES"
+    },
+    "11-08": {
+      "format": "trivia",
+      "pinned": true
+    },
+    "11-09": {
+      "format": "trivia",
+      "index": 423
+    },
+    "11-10": {
+      "format": "wordle",
+      "word": "BOILS"
+    },
+    "11-11": {
+      "format": "molecule",
+      "id": "carbon-monoxide"
+    },
+    "11-12": {
+      "format": "trivia",
+      "index": 433
+    },
+    "11-13": {
+      "format": "wordle",
+      "word": "NOBLE"
+    },
+    "11-14": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "buckyball"
+    },
+    "11-15": {
+      "format": "trivia",
+      "index": 11
+    },
+    "11-16": {
+      "format": "wordle",
+      "word": "SANDS"
+    },
+    "11-17": {
+      "format": "molecule",
+      "id": "zinc-oxide"
+    },
+    "11-18": {
+      "format": "trivia",
+      "index": 32
+    },
+    "11-19": {
+      "format": "wordle",
+      "word": "BORON"
+    },
+    "11-20": {
+      "format": "molecule",
+      "id": "beta-carotene"
+    },
+    "11-21": {
+      "format": "trivia",
+      "index": 53
+    },
+    "11-22": {
+      "format": "wordle",
+      "word": "RINSE"
+    },
+    "11-23": {
+      "format": "molecule",
+      "id": "sulfur-trioxide"
+    },
+    "11-24": {
+      "format": "trivia",
+      "index": 74
+    },
+    "11-25": {
+      "format": "wordle",
+      "word": "STEAM"
+    },
+    "11-26": {
+      "format": "molecule",
+      "id": "boric-acid"
+    },
+    "11-27": {
+      "format": "trivia",
+      "index": 114
+    },
+    "11-28": {
+      "format": "wordle",
+      "word": "GERMS"
+    },
+    "11-29": {
+      "format": "molecule",
+      "id": "cellulose"
+    },
+    "11-30": {
+      "format": "trivia",
+      "index": 126
+    },
+    "12-01": {
+      "format": "wordle",
+      "word": "SOILS"
+    },
+    "12-02": {
+      "format": "trivia",
+      "pinned": true
+    },
+    "12-03": {
+      "format": "trivia",
+      "index": 137
+    },
+    "12-04": {
+      "format": "wordle",
+      "word": "ALUMS"
+    },
+    "12-05": {
+      "format": "molecule",
+      "id": "cyanocobalamin"
+    },
+    "12-06": {
+      "format": "trivia",
+      "index": 181
+    },
+    "12-07": {
+      "format": "molecule",
+      "pinned": true,
+      "id": "bakelite"
+    },
+    "12-08": {
+      "format": "molecule",
+      "id": "aniline"
+    },
+    "12-09": {
+      "format": "trivia",
+      "index": 208
+    },
+    "12-10": {
+      "format": "trivia",
+      "pinned": true
+    },
+    "12-11": {
+      "format": "molecule",
+      "id": "calcite"
+    },
+    "12-12": {
+      "format": "trivia",
+      "index": 220
+    },
+    "12-13": {
+      "format": "wordle",
+      "word": "DECAY"
+    },
+    "12-14": {
+      "format": "molecule",
+      "id": "naphthalene"
+    },
+    "12-15": {
+      "format": "trivia",
+      "index": 241
+    },
+    "12-16": {
+      "format": "wordle",
+      "word": "AGATE"
+    },
+    "12-17": {
+      "format": "molecule",
+      "id": "hydrogen-sulfide"
+    },
+    "12-18": {
+      "format": "trivia",
+      "index": 251
+    },
+    "12-19": {
+      "format": "wordle",
+      "word": "MOLDS"
+    },
+    "12-20": {
+      "format": "molecule",
+      "id": "starch"
+    },
+    "12-21": {
+      "format": "trivia",
+      "index": 263
+    },
+    "12-22": {
+      "format": "wordle",
+      "word": "EPOXY"
+    },
+    "12-23": {
+      "format": "molecule",
+      "id": "carbon-disulfide"
+    },
+    "12-24": {
+      "format": "trivia",
+      "index": 284
+    },
+    "12-25": {
+      "format": "wordle",
+      "word": "ANION"
+    },
+    "12-26": {
+      "format": "element",
+      "pinned": true,
+      "id": "radium"
+    },
+    "12-27": {
+      "format": "trivia",
+      "index": 319
+    },
+    "12-28": {
+      "format": "wordle",
+      "word": "SPACE"
+    },
+    "12-29": {
+      "format": "molecule",
+      "id": "prussian-blue"
+    },
+    "12-30": {
+      "format": "trivia",
+      "index": 357
+    },
+    "12-31": {
+      "format": "wordle",
+      "word": "LITER"
+    },
+    "02-29": {
+      "format": "trivia",
+      "index": 1
+    }
+  },
+  "wordThemes": {
+    "ATOMS": "elements",
+    "IONIC": "elements",
+    "ACIDS": "acids",
+    "BASES": "acids",
+    "SALTS": "acids",
+    "MOLES": "measure",
+    "BONDS": "elements",
+    "ORBIT": "elements",
+    "SHELL": "elements",
+    "METAL": "elements",
+    "OXIDE": "materials",
+    "OZONE": "everyday",
+    "ARGON": "noble",
+    "XENON": "noble",
+    "RADON": "noble",
+    "BORON": "elements",
+    "ALLOY": "materials",
+    "ANODE": "materials",
+    "PHASE": "states",
+    "SOLID": "states",
+    "VAPOR": "states",
+    "GASES": "states",
+    "FLUID": "states",
+    "LASER": "light",
+    "PRISM": "light",
+    "LIGHT": "light",
+    "QUARK": "nuclear",
+    "REDOX": "light",
+    "SOLAR": "space",
+    "LUNAR": "space",
+    "GLASS": "materials",
+    "STEEL": "materials",
+    "BRASS": "materials",
+    "RESIN": "materials",
+    "FIBER": "materials",
+    "NYLON": "materials",
+    "SUGAR": "everyday",
+    "LIPID": "organic",
+    "AMINO": "organic",
+    "ESTER": "organic",
+    "ETHER": "organic",
+    "VINYL": "organic",
+    "POLAR": "light",
+    "ANION": "light",
+    "FLASK": "lab",
+    "PIPET": "lab",
+    "PROBE": "lab",
+    "GRAPH": "lab",
+    "RATIO": "measure",
+    "GRAMS": "measure",
+    "DENSE": "measure",
+    "WATER": "states",
+    "STEAM": "states",
+    "CRUST": "earth",
+    "MAGMA": "earth",
+    "BLOOD": "life",
+    "BONES": "life",
+    "FUELS": "earth",
+    "CURIE": "nuclear",
+    "NOBEL": "people",
+    "JOULE": "measure",
+    "NOBLE": "noble",
+    "ALPHA": "nuclear",
+    "GAMMA": "nuclear",
+    "BURET": "lab",
+    "ALGAE": "life",
+    "FUNGI": "life",
+    "YEAST": "life",
+    "TOXIN": "life",
+    "CORAL": "earth",
+    "LIVER": "life",
+    "EPOXY": "materials",
+    "DECAY": "nuclear",
+    "BRINE": "everyday",
+    "DIOLS": "organic",
+    "TRIOL": "organic",
+    "FUMES": "lab",
+    "AMBER": "earth",
+    "CHALK": "earth",
+    "WAXES": "everyday",
+    "WELDS": "materials",
+    "FOAMS": "states",
+    "BORAX": "acids",
+    "ALUMS": "acids",
+    "IRONS": "elements",
+    "FLINT": "earth",
+    "SHALE": "earth",
+    "SLATE": "earth",
+    "CELLS": "life",
+    "GENES": "life",
+    "VIRUS": "life",
+    "HELIX": "life",
+    "CARBS": "life",
+    "GERMS": "life",
+    "MOLDS": "life",
+    "TOXIC": "life",
+    "STEMS": "life",
+    "COMET": "space",
+    "STARS": "space",
+    "MOONS": "space",
+    "SPACE": "space",
+    "EARTH": "earth",
+    "OCEAN": "earth",
+    "CLOUD": "earth",
+    "FROST": "earth",
+    "GEODE": "earth",
+    "PEARL": "earth",
+    "TIDES": "earth",
+    "STONE": "earth",
+    "SANDS": "earth",
+    "SOILS": "earth",
+    "AGATE": "earth",
+    "QUAKE": "earth",
+    "FAULT": "earth",
+    "CLIFF": "earth",
+    "LAKES": "earth",
+    "FLAME": "heat",
+    "SPARK": "heat",
+    "TORCH": "heat",
+    "BOILS": "heat",
+    "METER": "measure",
+    "LITER": "measure",
+    "BOYLE": "people",
+    "RINSE": "lab",
+    "REACT": "lab"
+  }
 };
