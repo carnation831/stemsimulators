@@ -6888,9 +6888,7 @@ window.DAILY_CHALLENGE_DATA = {
     "QUARK",
     "REDOX",
     "SOLAR",
-    "COMET",
     "LUNAR",
-    "FORCE",
     "GLASS",
     "STEEL",
     "BRASS",
@@ -6902,78 +6900,30 @@ window.DAILY_CHALLENGE_DATA = {
     "AMINO",
     "ESTER",
     "ETHER",
-    "AMINE",
-    "ALKYL",
     "VINYL",
     "POLAR",
     "ANION",
-    "YIELD",
     "FLASK",
     "PIPET",
     "PROBE",
-    "TRACE",
     "GRAPH",
-    "CURVE",
-    "SLOPE",
     "RATIO",
-    "UNITS",
     "GRAMS",
-    "LITRE",
-    "SCALE",
     "DENSE",
-    "RIGID",
-    "SOLVE",
-    "BLEND",
-    "CRUDE",
     "WATER",
     "STEAM",
-    "FROST",
-    "CLOUD",
-    "EARTH",
     "CRUST",
     "MAGMA",
-    "PLANT",
-    "ROOTS",
-    "SEEDS",
-    "CELLS",
-    "GENES",
-    "VIRUS",
-    "HEART",
     "BLOOD",
     "BONES",
-    "NERVE",
-    "BRAIN",
-    "LUNGS",
-    "STARS",
-    "WAVES",
-    "SOUND",
-    "PITCH",
-    "TONES",
-    "FOCUS",
     "FUELS",
     "COALS",
-    "ALDOL",
-    "THIOL",
     "AMIDE",
-    "IMINE",
-    "OXIME",
     "ETHYL",
-    "BUTYL",
-    "NITRO",
-    "LEVEL",
-    "PHOTO",
     "FERMI",
     "CURIE",
     "NOBEL",
-    "HERTZ",
     "JOULE",
-    "TESLA",
-    "GAUSS",
-    "WEBER",
-    "HENRY",
-    "FARAD",
-    "LITER",
-    "METER",
     "POWER",
     "NOBLE",
     "GROUP",
@@ -6998,7 +6948,41 @@ window.DAILY_CHALLENGE_DATA = {
     "GLUON",
     "FIELD",
     "MOTOR",
-    "VENUS"
+    "VENUS",
+    "ALLYL",
+    "ARENE",
+    "EPOXY",
+    "DECAY",
+    "BORIC",
+    "NITRE",
+    "MOLAL",
+    "ASSAY",
+    "SOAPS",
+    "IMIDE",
+    "AZIDE",
+    "DIMER",
+    "BRINE",
+    "ENOLS",
+    "DIOLS",
+    "TRIOL",
+    "HALON",
+    "FUMES",
+    "ASHES",
+    "AMBER",
+    "CHALK",
+    "CLAYS",
+    "WAXES",
+    "RUSTS",
+    "SLAGS",
+    "WELDS",
+    "FOAMS",
+    "BORAX",
+    "ALUMS",
+    "ZINCS",
+    "IRONS",
+    "FLINT",
+    "SHALE",
+    "SLATE"
   ],
   "molecules": [
     {
@@ -10772,9 +10756,7 @@ window.DAILY_CHALLENGE_DATA = {
     "QUARK": "Protons and neutrons are made of quarks. Gell-Mann shared a 1969 Nobel for that classification.",
     "REDOX": "Rusting, burning, and batteries are all redox reactions: electrons are transferred.",
     "SOLAR": "The Sun’s energy comes from nuclear fusion of hydrogen, not from ordinary burning.",
-    "COMET": "Comet tails point away from the Sun because sunlight and the solar wind push gas and dust outward.",
     "LUNAR": "Moon rocks helped show that the Moon and Earth formed from related early solar-system material.",
-    "FORCE": "The newton is the SI unit of force, named for Isaac Newton.",
     "GLASS": "Ordinary glass is mostly silica. Obsidian is natural volcanic glass.",
     "STEEL": "The Bessemer process made steel cheap enough for rails and bridges.",
     "BRASS": "Brass is copper alloyed with zinc. Bronze is copper alloyed with tin.",
@@ -10786,78 +10768,30 @@ window.DAILY_CHALLENGE_DATA = {
     "AMINO": "Amino acids are the building blocks of proteins. Insulin is a protein hormone.",
     "ESTER": "Aspirin is an ester of salicylic acid. Many fruit smells are esters too.",
     "ETHER": "Diethyl ether was demonstrated as a surgical anesthetic in 1846 and is extremely flammable.",
-    "AMINE": "Amines contain nitrogen. Many dyes and drugs are amines.",
-    "ALKYL": "An alkyl group is a hydrocarbon fragment attached to a larger molecule.",
     "VINYL": "Vinyl polymers include PVC, used in many pipes.",
     "POLAR": "Water is polar, which is why it dissolves salt but not oil.",
     "ANION": "An anion is a negative ion. Chloride, Cl−, is the anion in table salt.",
-    "YIELD": "Percent yield compares the amount actually obtained with the amount theory predicts.",
     "FLASK": "An Erlenmeyer flask is named for the chemist who designed its conical shape.",
     "PIPET": "A volumetric pipet is made to deliver one precise volume, not a range of volumes.",
     "PROBE": "A pH probe measures hydrogen-ion activity electrically.",
-    "TRACE": "A trace element is needed in tiny amounts. Iodine is a trace nutrient.",
     "GRAPH": "A graph of reaction rate can reveal whether a reaction is speeding up or slowing down.",
-    "CURVE": "The Keeling Curve tracks the rise of atmospheric carbon dioxide.",
-    "SLOPE": "The slope of a concentration-time graph is related to reaction rate.",
     "RATIO": "A chemical formula gives the ratio of atoms, not necessarily a single molecule’s picture.",
-    "UNITS": "SI units keep measurements comparable. The mole is the SI unit for amount of substance.",
     "GRAMS": "Lavoisier’s careful weighing in grams helped establish conservation of mass.",
-    "LITRE": "A litre is a volume unit. One litre of water has a mass near one kilogram.",
-    "SCALE": "The pH scale is logarithmic: one unit is a tenfold change in hydrogen-ion terms.",
     "DENSE": "Osmium and iridium are among the densest metals. Water is densest near 4 °C.",
-    "RIGID": "Diamond is rigid because each carbon is locked in a three-dimensional network.",
-    "SOLVE": "Like dissolves like: polar solvents favor polar solutes.",
-    "BLEND": "An alloy is a blend of metals. Air is a blend of gases, not a compound.",
-    "CRUDE": "Crude oil is a mixture. Distillation separates it into fractions.",
     "WATER": "Water is densest near 4 °C, which is why ice floats.",
     "STEAM": "Steam burns are severe because condensing steam releases a large amount of heat.",
-    "FROST": "Frost forms when water vapor deposits as ice without first becoming liquid.",
-    "CLOUD": "Cloud droplets form on tiny particles. Without those particles, condensation is harder.",
-    "EARTH": "Radiometric dating puts Earth’s age near 4.5 billion years.",
     "CRUST": "Oxygen is the most abundant element in Earth’s crust, mostly locked in minerals.",
     "MAGMA": "Magma is molten rock below the surface. Lava is magma that has reached the surface.",
-    "PLANT": "Plants use chlorophyll to capture light and build sugars from carbon dioxide and water.",
-    "ROOTS": "Legume roots host bacteria that fix nitrogen from air into a form plants can use.",
-    "SEEDS": "Apple seeds contain amygdalin, which can release cyanide if many seeds are crushed and eaten.",
-    "CELLS": "Hooke named cells after the box-like spaces he saw in cork.",
-    "GENES": "Mendel’s pea experiments founded genetics before anyone knew about DNA.",
-    "VIRUS": "Viruses are not treated by antibiotics. Penicillin acts on bacteria.",
-    "HEART": "Nitroglycerin is used in medicine to widen blood vessels, under medical supervision.",
     "BLOOD": "Hemoglobin carries oxygen in blood. Carbon monoxide binds it even more tightly.",
     "BONES": "Bones are strengthened by a calcium phosphate mineral called hydroxyapatite.",
-    "NERVE": "Nerves use sodium and potassium ions to send electrical signals.",
-    "BRAIN": "The brain uses a large share of the body’s glucose and oxygen.",
-    "LUNGS": "Lungs exchange oxygen and carbon dioxide across a huge surface of tiny sacs.",
-    "STARS": "Stars fuse light nuclei. Heavier elements were built in stars and stellar explosions.",
-    "WAVES": "Light, X-rays, and radio waves are all electromagnetic waves.",
-    "SOUND": "Sound needs a medium. It cannot travel through the vacuum of space.",
-    "PITCH": "Pitch depends on frequency. A higher frequency sounds higher.",
-    "TONES": "Musical tones are periodic sound waves. Noise is less regular.",
-    "FOCUS": "A lens focuses light by refraction. The eye’s lens does the same job.",
     "FUELS": "Hydrocarbon fuels release energy when they burn to carbon dioxide and water.",
     "COALS": "Coal formed from ancient plant material buried and compressed over long times.",
-    "ALDOL": "The aldol reaction joins carbonyl compounds and is a classic way to build carbon chains.",
-    "THIOL": "Thiols are sulfur cousins of alcohols. Some give skunk spray its smell.",
     "AMIDE": "Nylon is a polyamide. Proteins are polyamides too, built from amino acids.",
-    "IMINE": "An imine has a carbon-nitrogen double bond and appears in some biochemical reactions.",
-    "OXIME": "An oxime forms when a carbonyl compound reacts with hydroxylamine.",
     "ETHYL": "Ethyl refers to a two-carbon group. Ethanol is the two-carbon alcohol.",
-    "BUTYL": "Butyl refers to a four-carbon group. Butane is the four-carbon alkane.",
-    "NITRO": "Nitroglycerin is a nitrate ester. The nitro name records that nitrogen-oxygen chemistry.",
-    "LEVEL": "Electrons occupy energy levels. A flame test color comes from electrons dropping between levels.",
-    "PHOTO": "Photosynthesis stores light energy in chemical bonds.",
     "FERMI": "Fermi led Chicago Pile-1, the first controlled nuclear chain reaction, in 1942.",
     "CURIE": "Marie Curie won Nobel Prizes in physics and chemistry and named polonium after Poland.",
     "NOBEL": "Alfred Nobel’s fortune from dynamite funded the prizes first awarded in 1901.",
-    "HERTZ": "Heinrich Hertz demonstrated radio waves. The hertz counts cycles per second.",
     "JOULE": "James Joule showed that heat and mechanical work are forms of the same energy.",
-    "TESLA": "The tesla measures magnetic field strength. MRI scanners are rated in teslas.",
-    "GAUSS": "The gauss is an older magnetic-field unit. One tesla equals 10,000 gauss.",
-    "WEBER": "The weber is the SI unit of magnetic flux, named for Wilhelm Weber.",
-    "HENRY": "The henry is the SI unit of inductance, named for Joseph Henry.",
-    "FARAD": "The farad is the SI unit of capacitance, named for Michael Faraday.",
-    "LITER": "Liter is the American spelling of litre. Both name the same volume unit.",
-    "METER": "The meter was once defined by a metal bar and is now defined using the speed of light.",
     "POWER": "Power is energy per time. The watt is one joule per second.",
     "NOBLE": "Noble gases have filled outer shells and rarely form compounds.",
     "GROUP": "A periodic-table group is a vertical column. Group 1 metals are the alkali metals.",
@@ -10882,7 +10816,41 @@ window.DAILY_CHALLENGE_DATA = {
     "GLUON": "Gluons carry the strong force that holds quarks together inside protons and neutrons.",
     "FIELD": "A magnetic field surrounds a moving charge. Faraday’s field idea changed physics.",
     "MOTOR": "An electric motor turns electrical energy into motion using magnetic forces.",
-    "VENUS": "Venus is wrapped in sulfuric-acid clouds, and its surface is hot enough to melt lead."
+    "VENUS": "Venus is wrapped in sulfuric-acid clouds, and its surface is hot enough to melt lead.",
+    "ALLYL": "An allyl group is a three-carbon fragment with a double bond. Garlic aroma compounds include allyl sulfides.",
+    "ARENE": "An arene is an aromatic hydrocarbon. Benzene and toluene are arenes.",
+    "EPOXY": "Epoxy resins harden when a resin and a hardener react, forming a tough cross-linked solid.",
+    "DECAY": "Radioactive decay is the spontaneous change of an unstable nucleus into a different nucleus.",
+    "BORIC": "Boric acid is a weak boron acid. It is toxic if swallowed, so it is not a home remedy.",
+    "NITRE": "Nitre is another name for saltpeter, potassium nitrate, once used in gunpowder.",
+    "MOLAL": "Molality counts moles of solute per kilogram of solvent, so it does not change with temperature the way molarity can.",
+    "ASSAY": "An assay measures how much of a substance is present in a sample.",
+    "SOAPS": "Soaps are salts of fatty acids, made by reacting fats or oils with a base.",
+    "IMIDE": "An imide has two carbonyl groups attached to the same nitrogen atom.",
+    "AZIDE": "An azide contains the N3 group. Sodium azide has been used in some older airbag inflators.",
+    "DIMER": "A dimer is a molecule made from two smaller units joined together.",
+    "BRINE": "Brine is a concentrated salt solution. Electrolysis of brine makes chlorine, hydrogen, and sodium hydroxide.",
+    "ENOLS": "Enols have a hydroxyl group on a carbon-carbon double bond and can rearrange into carbonyl compounds.",
+    "DIOLS": "Diols are alcohols with two hydroxyl groups. Ethylene glycol, used in some antifreeze, is a diol.",
+    "TRIOL": "A triol has three hydroxyl groups. Glycerol, from fats, is a triol.",
+    "HALON": "Halons are bromine-containing compounds once used in fire extinguishers and later restricted.",
+    "FUMES": "Fumes are fine particles or vapors from a reaction. A fume hood pulls them away from the chemist.",
+    "ASHES": "Wood ashes are rich in potassium carbonate, which was once leached out to make lye.",
+    "AMBER": "Amber is fossilized tree resin. Insects trapped in amber can be preserved for millions of years.",
+    "CHALK": "Chalk is a soft form of calcium carbonate, the same compound as limestone.",
+    "CLAYS": "Clays are fine aluminosilicate minerals. Fired clay becomes pottery and brick.",
+    "WAXES": "Waxes are esters of long-chain acids and alcohols. Beeswax and paraffin are familiar examples.",
+    "RUSTS": "Iron rusts when it reacts with oxygen and water, forming hydrated iron oxides.",
+    "SLAGS": "Slags are glassy leftovers from smelting, formed when impurities combine with flux.",
+    "WELDS": "A weld joins metals by melting them together, often with a filler metal.",
+    "FOAMS": "A foam is a gas dispersed in a liquid or solid. Soap foams trap air in thin films.",
+    "BORAX": "Borax is a sodium borate mineral used in some glass, ceramics, and cleaning products.",
+    "ALUMS": "Alums are double sulfate salts. Potassium alum has long been used in dyeing and water treatment.",
+    "ZINCS": "Zinc coatings protect iron from rust. Galvanized steel is coated with zinc.",
+    "IRONS": "Iron is the main metal in steel. Cast iron has more carbon than mild steel.",
+    "FLINT": "Flint is a hard form of silica. Sparks from flint against steel can start a fire.",
+    "SHALE": "Shale is a fine layered rock. Some shales hold oil or natural gas.",
+    "SLATE": "Slate is a metamorphic rock that splits into thin sheets, once common on roofs."
   },
   "elements": [
     {
@@ -11092,7 +11060,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "01-02": {
       "format": "wordle",
-      "word": "ATOMS"
+      "word": "ACIDS"
     },
     "01-03": {
       "format": "molecule",
@@ -11104,7 +11072,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "01-05": {
       "format": "wordle",
-      "word": "IONIC"
+      "word": "CRUST"
     },
     "01-06": {
       "format": "molecule",
@@ -11116,7 +11084,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "01-08": {
       "format": "wordle",
-      "word": "ACIDS"
+      "word": "ATOMS"
     },
     "01-09": {
       "format": "molecule",
@@ -11128,7 +11096,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "01-11": {
       "format": "wordle",
-      "word": "BASES"
+      "word": "OZONE"
     },
     "01-12": {
       "format": "molecule",
@@ -11140,7 +11108,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "01-14": {
       "format": "wordle",
-      "word": "SALTS"
+      "word": "FLASK"
     },
     "01-15": {
       "format": "molecule",
@@ -11152,7 +11120,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "01-17": {
       "format": "wordle",
-      "word": "MOLAR"
+      "word": "BLOOD"
     },
     "01-18": {
       "format": "molecule",
@@ -11164,7 +11132,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "01-20": {
       "format": "wordle",
-      "word": "MOLES"
+      "word": "LASER"
     },
     "01-21": {
       "format": "molecule",
@@ -11189,7 +11157,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "01-26": {
       "format": "wordle",
-      "word": "BONDS"
+      "word": "OXIDE"
     },
     "01-27": {
       "format": "molecule",
@@ -11201,7 +11169,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "01-29": {
       "format": "wordle",
-      "word": "ORBIT"
+      "word": "MOLAR"
     },
     "01-30": {
       "format": "molecule",
@@ -11214,7 +11182,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "02-01": {
       "format": "wordle",
-      "word": "SHELL"
+      "word": "ARGON"
     },
     "02-02": {
       "format": "molecule",
@@ -11226,7 +11194,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "02-04": {
       "format": "wordle",
-      "word": "METAL"
+      "word": "QUARK"
     },
     "02-05": {
       "format": "molecule",
@@ -11238,7 +11206,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "02-07": {
       "format": "wordle",
-      "word": "OXIDE"
+      "word": "LIPID"
     },
     "02-08": {
       "format": "molecule",
@@ -11250,7 +11218,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "02-10": {
       "format": "wordle",
-      "word": "OZONE"
+      "word": "POWER"
     },
     "02-11": {
       "format": "molecule",
@@ -11262,7 +11230,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "02-13": {
       "format": "wordle",
-      "word": "ARGON"
+      "word": "NOBEL"
     },
     "02-14": {
       "format": "molecule",
@@ -11274,7 +11242,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "02-16": {
       "format": "wordle",
-      "word": "XENON"
+      "word": "SOLAR"
     },
     "02-17": {
       "format": "molecule",
@@ -11286,7 +11254,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "02-19": {
       "format": "wordle",
-      "word": "RADON"
+      "word": "PHASE"
     },
     "02-20": {
       "format": "molecule",
@@ -11312,7 +11280,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "02-25": {
       "format": "wordle",
-      "word": "BORON"
+      "word": "AMINO"
     },
     "02-26": {
       "format": "molecule",
@@ -11337,7 +11305,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "03-03": {
       "format": "wordle",
-      "word": "ALLOY"
+      "word": "MAGMA"
     },
     "03-04": {
       "format": "molecule",
@@ -11349,7 +11317,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "03-06": {
       "format": "wordle",
-      "word": "ANODE"
+      "word": "ALLOY"
     },
     "03-07": {
       "format": "molecule",
@@ -11361,7 +11329,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "03-09": {
       "format": "wordle",
-      "word": "PHASE"
+      "word": "IONIC"
     },
     "03-10": {
       "format": "molecule",
@@ -11373,7 +11341,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "03-12": {
       "format": "wordle",
-      "word": "SOLID"
+      "word": "BONES"
     },
     "03-13": {
       "format": "molecule",
@@ -11385,7 +11353,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "03-15": {
       "format": "wordle",
-      "word": "VAPOR"
+      "word": "PIPET"
     },
     "03-16": {
       "format": "molecule",
@@ -11397,7 +11365,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "03-18": {
       "format": "wordle",
-      "word": "GASES"
+      "word": "FERMI"
     },
     "03-19": {
       "format": "molecule",
@@ -11409,7 +11377,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "03-21": {
       "format": "wordle",
-      "word": "FLUID"
+      "word": "SOLID"
     },
     "03-22": {
       "format": "molecule",
@@ -11421,7 +11389,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "03-24": {
       "format": "wordle",
-      "word": "LASER"
+      "word": "ESTER"
     },
     "03-25": {
       "format": "molecule",
@@ -11446,7 +11414,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "03-30": {
       "format": "wordle",
-      "word": "PRISM"
+      "word": "BASES"
     },
     "03-31": {
       "format": "molecule",
@@ -11458,7 +11426,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "04-02": {
       "format": "wordle",
-      "word": "LIGHT"
+      "word": "SUGAR"
     },
     "04-03": {
       "format": "molecule",
@@ -11470,7 +11438,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "04-05": {
       "format": "wordle",
-      "word": "QUARK"
+      "word": "MOLES"
     },
     "04-06": {
       "format": "molecule",
@@ -11495,7 +11463,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "04-11": {
       "format": "wordle",
-      "word": "REDOX"
+      "word": "FUELS"
     },
     "04-12": {
       "format": "molecule",
@@ -11507,7 +11475,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "04-14": {
       "format": "wordle",
-      "word": "SOLAR"
+      "word": "ANODE"
     },
     "04-15": {
       "format": "molecule",
@@ -11519,7 +11487,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "04-17": {
       "format": "wordle",
-      "word": "COMET"
+      "word": "PRISM"
     },
     "04-18": {
       "format": "molecule",
@@ -11531,7 +11499,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "04-20": {
       "format": "wordle",
-      "word": "LUNAR"
+      "word": "BONDS"
     },
     "04-21": {
       "format": "molecule",
@@ -11543,7 +11511,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "04-23": {
       "format": "wordle",
-      "word": "FORCE"
+      "word": "SPORE"
     },
     "04-24": {
       "format": "molecule",
@@ -11556,7 +11524,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "04-26": {
       "format": "wordle",
-      "word": "GLASS"
+      "word": "ETHER"
     },
     "04-27": {
       "format": "molecule",
@@ -11568,7 +11536,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "04-29": {
       "format": "wordle",
-      "word": "STEEL"
+      "word": "COALS"
     },
     "04-30": {
       "format": "trivia",
@@ -11580,7 +11548,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-02": {
       "format": "wordle",
-      "word": "BRASS"
+      "word": "PROBE"
     },
     "05-03": {
       "format": "molecule",
@@ -11592,7 +11560,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-05": {
       "format": "wordle",
-      "word": "RESIN"
+      "word": "GLASS"
     },
     "05-06": {
       "format": "molecule",
@@ -11605,7 +11573,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-08": {
       "format": "wordle",
-      "word": "FIBER"
+      "word": "XENON"
     },
     "05-09": {
       "format": "molecule",
@@ -11617,7 +11585,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-11": {
       "format": "wordle",
-      "word": "NYLON"
+      "word": "CURIE"
     },
     "05-12": {
       "format": "molecule",
@@ -11629,7 +11597,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-14": {
       "format": "wordle",
-      "word": "SUGAR"
+      "word": "VAPOR"
     },
     "05-15": {
       "format": "molecule",
@@ -11641,7 +11609,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-17": {
       "format": "wordle",
-      "word": "LIPID"
+      "word": "VINYL"
     },
     "05-18": {
       "format": "molecule",
@@ -11653,7 +11621,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-20": {
       "format": "wordle",
-      "word": "AMINO"
+      "word": "SALTS"
     },
     "05-21": {
       "format": "molecule",
@@ -11665,7 +11633,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-23": {
       "format": "wordle",
-      "word": "ESTER"
+      "word": "SOAPS"
     },
     "05-24": {
       "format": "molecule",
@@ -11677,7 +11645,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-26": {
       "format": "wordle",
-      "word": "ETHER"
+      "word": "RATIO"
     },
     "05-27": {
       "format": "molecule",
@@ -11689,7 +11657,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "05-29": {
       "format": "wordle",
-      "word": "AMINE"
+      "word": "ROCKS"
     },
     "05-30": {
       "format": "molecule",
@@ -11701,7 +11669,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "06-01": {
       "format": "wordle",
-      "word": "ALKYL"
+      "word": "ORBIT"
     },
     "06-02": {
       "format": "molecule",
@@ -11713,7 +11681,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "06-04": {
       "format": "wordle",
-      "word": "VINYL"
+      "word": "ALGAE"
     },
     "06-05": {
       "format": "molecule",
@@ -11725,7 +11693,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "06-07": {
       "format": "wordle",
-      "word": "POLAR"
+      "word": "STEEL"
     },
     "06-08": {
       "format": "molecule",
@@ -11737,7 +11705,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "06-10": {
       "format": "wordle",
-      "word": "ANION"
+      "word": "FIELD"
     },
     "06-11": {
       "format": "molecule",
@@ -11749,7 +11717,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "06-13": {
       "format": "wordle",
-      "word": "YIELD"
+      "word": "LUNAR"
     },
     "06-14": {
       "format": "molecule",
@@ -11774,7 +11742,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "06-19": {
       "format": "wordle",
-      "word": "FLASK"
+      "word": "LIGHT"
     },
     "06-20": {
       "format": "molecule",
@@ -11786,7 +11754,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "06-22": {
       "format": "wordle",
-      "word": "PIPET"
+      "word": "GRAPH"
     },
     "06-23": {
       "format": "molecule",
@@ -11798,7 +11766,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "06-25": {
       "format": "wordle",
-      "word": "PROBE"
+      "word": "AMIDE"
     },
     "06-26": {
       "format": "molecule",
@@ -11810,7 +11778,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "06-28": {
       "format": "wordle",
-      "word": "TRACE"
+      "word": "SMOKE"
     },
     "06-29": {
       "format": "molecule",
@@ -11822,7 +11790,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-01": {
       "format": "wordle",
-      "word": "GRAPH"
+      "word": "ALPHA"
     },
     "07-02": {
       "format": "molecule",
@@ -11835,7 +11803,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-04": {
       "format": "wordle",
-      "word": "CURVE"
+      "word": "GASES"
     },
     "07-05": {
       "format": "molecule",
@@ -11847,7 +11815,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-07": {
       "format": "wordle",
-      "word": "SLOPE"
+      "word": "BRASS"
     },
     "07-08": {
       "format": "molecule",
@@ -11859,7 +11827,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-10": {
       "format": "wordle",
-      "word": "RATIO"
+      "word": "SHELL"
     },
     "07-11": {
       "format": "molecule",
@@ -11871,7 +11839,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-13": {
       "format": "wordle",
-      "word": "UNITS"
+      "word": "FUNGI"
     },
     "07-14": {
       "format": "molecule",
@@ -11883,7 +11851,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-16": {
       "format": "wordle",
-      "word": "GRAMS"
+      "word": "ETHYL"
     },
     "07-17": {
       "format": "molecule",
@@ -11896,7 +11864,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-19": {
       "format": "wordle",
-      "word": "LITRE"
+      "word": "BORIC"
     },
     "07-20": {
       "format": "molecule",
@@ -11908,7 +11876,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-22": {
       "format": "wordle",
-      "word": "SCALE"
+      "word": "BRINE"
     },
     "07-23": {
       "format": "molecule",
@@ -11920,7 +11888,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-25": {
       "format": "wordle",
-      "word": "DENSE"
+      "word": "GRAMS"
     },
     "07-26": {
       "format": "molecule",
@@ -11932,7 +11900,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-28": {
       "format": "wordle",
-      "word": "RIGID"
+      "word": "STORM"
     },
     "07-29": {
       "format": "molecule",
@@ -11944,7 +11912,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "07-31": {
       "format": "wordle",
-      "word": "SOLVE"
+      "word": "BURET"
     },
     "08-01": {
       "format": "element",
@@ -11957,7 +11925,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-03": {
       "format": "wordle",
-      "word": "BLEND"
+      "word": "RESIN"
     },
     "08-04": {
       "format": "molecule",
@@ -11969,7 +11937,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-06": {
       "format": "wordle",
-      "word": "CRUDE"
+      "word": "ALLYL"
     },
     "08-07": {
       "format": "molecule",
@@ -11981,7 +11949,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-09": {
       "format": "wordle",
-      "word": "WATER"
+      "word": "RADON"
     },
     "08-10": {
       "format": "molecule",
@@ -11994,7 +11962,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-12": {
       "format": "wordle",
-      "word": "STEAM"
+      "word": "REDOX"
     },
     "08-13": {
       "format": "molecule",
@@ -12006,7 +11974,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-15": {
       "format": "wordle",
-      "word": "FROST"
+      "word": "GAMMA"
     },
     "08-16": {
       "format": "molecule",
@@ -12018,7 +11986,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-18": {
       "format": "wordle",
-      "word": "CLOUD"
+      "word": "FLUID"
     },
     "08-19": {
       "format": "molecule",
@@ -12030,7 +11998,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-21": {
       "format": "wordle",
-      "word": "EARTH"
+      "word": "METAL"
     },
     "08-22": {
       "format": "molecule",
@@ -12042,7 +12010,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-24": {
       "format": "wordle",
-      "word": "CRUST"
+      "word": "YEAST"
     },
     "08-25": {
       "format": "molecule",
@@ -12055,7 +12023,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-27": {
       "format": "wordle",
-      "word": "MAGMA"
+      "word": "CORAL"
     },
     "08-28": {
       "format": "molecule",
@@ -12067,7 +12035,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "08-30": {
       "format": "wordle",
-      "word": "PLANT"
+      "word": "ARENE"
     },
     "08-31": {
       "format": "molecule",
@@ -12079,7 +12047,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-02": {
       "format": "wordle",
-      "word": "ROOTS"
+      "word": "FIBER"
     },
     "09-03": {
       "format": "molecule",
@@ -12092,7 +12060,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-05": {
       "format": "wordle",
-      "word": "SEEDS"
+      "word": "APRON"
     },
     "09-06": {
       "format": "molecule",
@@ -12104,7 +12072,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-08": {
       "format": "wordle",
-      "word": "CELLS"
+      "word": "NITRE"
     },
     "09-09": {
       "format": "molecule",
@@ -12116,7 +12084,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-11": {
       "format": "wordle",
-      "word": "GENES"
+      "word": "HALON"
     },
     "09-12": {
       "format": "molecule",
@@ -12128,7 +12096,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-14": {
       "format": "wordle",
-      "word": "VIRUS"
+      "word": "DENSE"
     },
     "09-15": {
       "format": "molecule",
@@ -12140,7 +12108,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-17": {
       "format": "wordle",
-      "word": "HEART"
+      "word": "AMBER"
     },
     "09-18": {
       "format": "molecule",
@@ -12152,7 +12120,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-20": {
       "format": "wordle",
-      "word": "BLOOD"
+      "word": "BORON"
     },
     "09-21": {
       "format": "molecule",
@@ -12164,7 +12132,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-23": {
       "format": "wordle",
-      "word": "BONES"
+      "word": "TOXIN"
     },
     "09-24": {
       "format": "molecule",
@@ -12176,7 +12144,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-26": {
       "format": "wordle",
-      "word": "NERVE"
+      "word": "IMIDE"
     },
     "09-27": {
       "format": "molecule",
@@ -12188,7 +12156,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "09-29": {
       "format": "wordle",
-      "word": "BRAIN"
+      "word": "NYLON"
     },
     "09-30": {
       "format": "molecule",
@@ -12200,7 +12168,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-02": {
       "format": "wordle",
-      "word": "LUNGS"
+      "word": "BOSON"
     },
     "10-03": {
       "format": "molecule",
@@ -12212,7 +12180,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-05": {
       "format": "wordle",
-      "word": "STARS"
+      "word": "WATER"
     },
     "10-06": {
       "format": "element",
@@ -12225,7 +12193,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-08": {
       "format": "wordle",
-      "word": "WAVES"
+      "word": "CHALK"
     },
     "10-09": {
       "format": "molecule",
@@ -12237,7 +12205,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-11": {
       "format": "wordle",
-      "word": "SOUND"
+      "word": "MOTOR"
     },
     "10-12": {
       "format": "molecule",
@@ -12249,7 +12217,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-14": {
       "format": "wordle",
-      "word": "PITCH"
+      "word": "VENUS"
     },
     "10-15": {
       "format": "molecule",
@@ -12262,7 +12230,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-17": {
       "format": "wordle",
-      "word": "TONES"
+      "word": "POLAR"
     },
     "10-18": {
       "format": "molecule",
@@ -12274,7 +12242,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-20": {
       "format": "wordle",
-      "word": "FOCUS"
+      "word": "GLOVE"
     },
     "10-21": {
       "format": "molecule",
@@ -12287,7 +12255,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-23": {
       "format": "wordle",
-      "word": "FUELS"
+      "word": "AZIDE"
     },
     "10-24": {
       "format": "molecule",
@@ -12299,7 +12267,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-26": {
       "format": "wordle",
-      "word": "COALS"
+      "word": "EPOXY"
     },
     "10-27": {
       "format": "molecule",
@@ -12311,7 +12279,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "10-29": {
       "format": "wordle",
-      "word": "ALDOL"
+      "word": "GROUP"
     },
     "10-30": {
       "format": "molecule",
@@ -12323,7 +12291,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-01": {
       "format": "wordle",
-      "word": "THIOL"
+      "word": "VENOM"
     },
     "11-02": {
       "format": "molecule",
@@ -12335,7 +12303,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-04": {
       "format": "wordle",
-      "word": "AMIDE"
+      "word": "BORAX"
     },
     "11-05": {
       "format": "molecule",
@@ -12347,7 +12315,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-07": {
       "format": "wordle",
-      "word": "IMINE"
+      "word": "ASHES"
     },
     "11-08": {
       "format": "trivia",
@@ -12359,7 +12327,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-10": {
       "format": "wordle",
-      "word": "OXIME"
+      "word": "JOULE"
     },
     "11-11": {
       "format": "molecule",
@@ -12371,7 +12339,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-13": {
       "format": "wordle",
-      "word": "ETHYL"
+      "word": "CLAYS"
     },
     "11-14": {
       "format": "molecule",
@@ -12384,7 +12352,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-16": {
       "format": "wordle",
-      "word": "BUTYL"
+      "word": "DIMER"
     },
     "11-17": {
       "format": "molecule",
@@ -12396,7 +12364,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-19": {
       "format": "wordle",
-      "word": "NITRO"
+      "word": "NOBLE"
     },
     "11-20": {
       "format": "molecule",
@@ -12408,7 +12376,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-22": {
       "format": "wordle",
-      "word": "LEVEL"
+      "word": "GLUON"
     },
     "11-23": {
       "format": "molecule",
@@ -12420,7 +12388,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-25": {
       "format": "wordle",
-      "word": "PHOTO"
+      "word": "STEAM"
     },
     "11-26": {
       "format": "molecule",
@@ -12432,7 +12400,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "11-28": {
       "format": "wordle",
-      "word": "FERMI"
+      "word": "RUSTS"
     },
     "11-29": {
       "format": "molecule",
@@ -12444,7 +12412,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "12-01": {
       "format": "wordle",
-      "word": "CURIE"
+      "word": "ASSAY"
     },
     "12-02": {
       "format": "trivia",
@@ -12456,7 +12424,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "12-04": {
       "format": "wordle",
-      "word": "NOBEL"
+      "word": "FLINT"
     },
     "12-05": {
       "format": "molecule",
@@ -12493,7 +12461,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "12-13": {
       "format": "wordle",
-      "word": "HERTZ"
+      "word": "ZINCS"
     },
     "12-14": {
       "format": "molecule",
@@ -12505,7 +12473,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "12-16": {
       "format": "wordle",
-      "word": "JOULE"
+      "word": "TOOTH"
     },
     "12-17": {
       "format": "molecule",
@@ -12517,7 +12485,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "12-19": {
       "format": "wordle",
-      "word": "TESLA"
+      "word": "ENOLS"
     },
     "12-20": {
       "format": "molecule",
@@ -12529,7 +12497,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "12-22": {
       "format": "wordle",
-      "word": "GAUSS"
+      "word": "ANION"
     },
     "12-23": {
       "format": "molecule",
@@ -12541,7 +12509,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "12-25": {
       "format": "wordle",
-      "word": "WEBER"
+      "word": "SLAGS"
     },
     "12-26": {
       "format": "element",
@@ -12554,7 +12522,7 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "12-28": {
       "format": "wordle",
-      "word": "HENRY"
+      "word": "WAXES"
     },
     "12-29": {
       "format": "molecule",
@@ -12566,11 +12534,138 @@ window.DAILY_CHALLENGE_DATA = {
     },
     "12-31": {
       "format": "wordle",
-      "word": "FARAD"
+      "word": "MOLAL"
     },
     "02-29": {
       "format": "trivia",
       "index": 1
     }
+  },
+  "wordThemes": {
+    "ATOMS": "elements",
+    "IONIC": "elements",
+    "ACIDS": "acids",
+    "BASES": "acids",
+    "SALTS": "acids",
+    "MOLAR": "measure",
+    "MOLES": "measure",
+    "BONDS": "elements",
+    "ORBIT": "elements",
+    "SHELL": "elements",
+    "METAL": "elements",
+    "OXIDE": "materials",
+    "OZONE": "everyday",
+    "ARGON": "noble",
+    "XENON": "noble",
+    "RADON": "noble",
+    "BORON": "elements",
+    "ALLOY": "materials",
+    "ANODE": "materials",
+    "PHASE": "states",
+    "SOLID": "states",
+    "VAPOR": "states",
+    "GASES": "states",
+    "FLUID": "states",
+    "LASER": "light",
+    "PRISM": "light",
+    "LIGHT": "light",
+    "QUARK": "nuclear",
+    "REDOX": "light",
+    "SOLAR": "space",
+    "LUNAR": "space",
+    "GLASS": "materials",
+    "STEEL": "materials",
+    "BRASS": "materials",
+    "RESIN": "materials",
+    "FIBER": "materials",
+    "NYLON": "materials",
+    "SUGAR": "everyday",
+    "LIPID": "organic",
+    "AMINO": "organic",
+    "ESTER": "organic",
+    "ETHER": "organic",
+    "VINYL": "organic",
+    "POLAR": "light",
+    "ANION": "light",
+    "FLASK": "lab",
+    "PIPET": "lab",
+    "PROBE": "lab",
+    "GRAPH": "lab",
+    "RATIO": "measure",
+    "GRAMS": "measure",
+    "DENSE": "measure",
+    "WATER": "states",
+    "STEAM": "states",
+    "CRUST": "earth",
+    "MAGMA": "earth",
+    "BLOOD": "life",
+    "BONES": "life",
+    "FUELS": "earth",
+    "COALS": "earth",
+    "AMIDE": "organic",
+    "ETHYL": "organic",
+    "FERMI": "nuclear",
+    "CURIE": "nuclear",
+    "NOBEL": "people",
+    "JOULE": "measure",
+    "POWER": "other",
+    "NOBLE": "noble",
+    "GROUP": "elements",
+    "ALPHA": "nuclear",
+    "GAMMA": "nuclear",
+    "BURET": "lab",
+    "APRON": "lab",
+    "GLOVE": "lab",
+    "SPORE": "life",
+    "ALGAE": "life",
+    "FUNGI": "life",
+    "YEAST": "life",
+    "TOXIN": "life",
+    "VENOM": "life",
+    "ROCKS": "earth",
+    "SMOKE": "earth",
+    "STORM": "earth",
+    "CORAL": "earth",
+    "TOOTH": "life",
+    "LIVER": "life",
+    "BOSON": "nuclear",
+    "GLUON": "nuclear",
+    "FIELD": "other",
+    "MOTOR": "other",
+    "VENUS": "space",
+    "ALLYL": "organic",
+    "ARENE": "organic",
+    "EPOXY": "materials",
+    "DECAY": "nuclear",
+    "BORIC": "acids",
+    "NITRE": "acids",
+    "MOLAL": "measure",
+    "ASSAY": "lab",
+    "SOAPS": "everyday",
+    "IMIDE": "organic",
+    "AZIDE": "organic",
+    "DIMER": "organic",
+    "BRINE": "everyday",
+    "ENOLS": "organic",
+    "DIOLS": "organic",
+    "TRIOL": "organic",
+    "HALON": "everyday",
+    "FUMES": "lab",
+    "ASHES": "everyday",
+    "AMBER": "earth",
+    "CHALK": "earth",
+    "CLAYS": "earth",
+    "WAXES": "everyday",
+    "RUSTS": "materials",
+    "SLAGS": "materials",
+    "WELDS": "materials",
+    "FOAMS": "states",
+    "BORAX": "acids",
+    "ALUMS": "acids",
+    "ZINCS": "elements",
+    "IRONS": "elements",
+    "FLINT": "earth",
+    "SHALE": "earth",
+    "SLATE": "earth"
   }
 };

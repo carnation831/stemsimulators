@@ -3,6 +3,7 @@
    Windows: 2027-01-01..2027-12-31 and 2027-01-02..2028-01-01.
    No trivia question, Chemdle word, or mystery item may repeat.
    Same topic must be at least 7 days apart.
+   Same Chemdle theme must be at least 14 days apart.
    Same subject must be at least 21 days apart.
    An earlier item must not spoil a later answer within 21 days.
    Pinned dates stay on their calendar days. */
@@ -109,6 +110,16 @@ function check(rows, label) {
       const a = rows[i];
       const b = rows[j];
       const bothPinned = a.pinned && b.pinned;
+      if (a.ch.format === "wordle" && b.ch.format === "wordle") {
+        const themes = sandbox.DAILY_CHALLENGE_DATA.wordThemes || {};
+        const themeA = themes[a.ch.word];
+        const themeB = themes[b.ch.word];
+        if (!themeA || !themeB) {
+          problems.push({ bothPinned: false, text: "chemdle theme missing " + a.ch.word + " " + b.ch.word });
+        } else if (themeA === themeB && gap < 14) {
+          problems.push({ bothPinned: false, text: "chemdle theme " + themeA + " " + a.key + " " + b.key + " gap " + gap });
+        }
+      }
       if (a.ch.format !== "wordle" && b.ch.format !== "wordle") {
         const topicA = itemTopic(a.ch);
         const topicB = itemTopic(b.ch);
@@ -142,6 +153,21 @@ const sandbox = loadScheduler();
 if (!sandbox.DAILY_CHALLENGE_DATA.yearPlan) {
   console.log("CHECK FAILED missing yearPlan");
   process.exit(1);
+}
+const bank = sandbox.DAILY_CHALLENGE_DATA;
+if (!Array.isArray(bank.words) || bank.words.length < 125) {
+  console.log("CHECK FAILED Chemdle word count " + ((bank.words && bank.words.length) || 0));
+  process.exit(1);
+}
+for (const word of bank.words) {
+  if (!bank.wordNotes || !bank.wordNotes[word]) {
+    console.log("CHECK FAILED missing note " + word);
+    process.exit(1);
+  }
+  if (!bank.wordThemes || !bank.wordThemes[word]) {
+    console.log("CHECK FAILED missing theme " + word);
+    process.exit(1);
+  }
 }
 const windows = [
   ["2027-01-01..2027-12-31", new Date(2027, 0, 1), new Date(2027, 11, 31)],
