@@ -160,31 +160,56 @@
   }
 
   function pinnedMoleculeNearby(id, idx) {
-    for (var d = 1; d <= 21; d++) {
+    for (var d = 1; d < 60; d++) {
       var future = DATA.pinned[infoFromIndex(idx + d).mmdd];
       if (future && future.moleculeId === id) return true;
     }
     return false;
   }
 
-  function pickTrivia(idx, lastTopic, cursor) {
+  function pinnedTopicSoon(topic, idx) {
+    if (!topic) return false;
+    for (var d = 1; d < 10; d++) {
+      var pin = DATA.pinned[infoFromIndex(idx + d).mmdd];
+      if (pin && pin.format === "trivia" && pin.trivia && pin.trivia.topic === topic) return true;
+    }
+    return false;
+  }
+
+  function pinnedCategorySoon(category, idx) {
+    if (!category) return false;
+    for (var d = 1; d < 10; d++) {
+      var pin = DATA.pinned[infoFromIndex(idx + d).mmdd];
+      if (!pin || !pin.moleculeId) continue;
+      var mol = moleculeById(pin.moleculeId);
+      if (mol && mol.category === category) return true;
+    }
+    return false;
+  }
+
+  function pickTrivia(idx, lastTopic, lastSubject, cursor) {
     var n = DATA.trivia.length;
     for (var step = 0; step < n; step++) {
       var item = DATA.trivia[(cursor + step) % n];
-      if (!topicRecent(lastTopic, item.topic, idx, 21)) return { item: item, cursor: (cursor + step + 1) % n };
+      if (topicRecent(lastTopic, item.topic, idx, 10)) continue;
+      if (pinnedTopicSoon(item.topic, idx)) continue;
+      if (topicRecent(lastSubject, item.subject || item.topic, idx, 21)) continue;
+      return { item: item, cursor: (cursor + step + 1) % n };
     }
     var fallback = DATA.trivia[cursor % n];
     return { item: fallback, cursor: (cursor + 1) % n };
   }
 
-  function pickMolecule(idx, lastMol, lastTopic) {
+  function pickMolecule(idx, lastMol, lastSubject, lastCategory) {
     var best = null;
     var bestAge = -1;
     for (var i = 0; i < DATA.molecules.length; i++) {
       var mol = DATA.molecules[i];
       var age = lastMol[mol.id] == null ? 9999 : idx - lastMol[mol.id];
       if (age < 60) continue;
-      if (topicRecent(lastTopic, mol.topic || mol.id, idx, 21)) continue;
+      if (topicRecent(lastSubject, mol.subject || mol.id, idx, 21)) continue;
+      if (topicRecent(lastCategory, mol.category, idx, 10)) continue;
+      if (pinnedCategorySoon(mol.category, idx)) continue;
       if (pinnedMoleculeNearby(mol.id, idx)) continue;
       if (age > bestAge) {
         best = mol;
@@ -194,7 +219,7 @@
     return best || DATA.molecules[positiveMod(idx, DATA.molecules.length)];
   }
 
-  function buildChallenge(info, lastTopic, lastMol, triviaCursor) {
+  function buildChallenge(info, lastTopic, lastSubject, lastMol, lastCategory, triviaCursor) {
     var pin = DATA.pinned[info.mmdd];
     if (pin && pin.format === "trivia") {
       return {
@@ -212,7 +237,7 @@
     }
     var format = FORMATS[((info.dayIndex % 3) + 3) % 3];
     if (format === "trivia") {
-      var picked = pickTrivia(info.dayIndex, lastTopic, triviaCursor);
+      var picked = pickTrivia(info.dayIndex, lastTopic, lastSubject, triviaCursor);
       return {
         challenge: { format: "trivia", trivia: picked.item, label: FORMAT_LABEL.trivia },
         triviaCursor: picked.cursor
@@ -225,7 +250,7 @@
         triviaCursor: triviaCursor
       };
     }
-    var mol = pickMolecule(info.dayIndex, lastMol, lastTopic);
+    var mol = pickMolecule(info.dayIndex, lastMol, lastSubject, lastCategory);
     return {
       challenge: { format: "molecule", molecule: mol, label: FORMAT_LABEL.molecule },
       triviaCursor: triviaCursor
@@ -235,18 +260,26 @@
   function challengeFor(info) {
     if (scheduleMemo[info.key]) return scheduleMemo[info.key];
     var lastTopic = {};
+    var lastSubject = {};
     var lastMol = {};
+    var lastCategory = {};
     var triviaCursor = 0;
     var end = Math.max(info.dayIndex, 0);
     for (var idx = 0; idx <= end; idx++) {
       var day = infoFromIndex(idx);
-      var built = buildChallenge(day, lastTopic, lastMol, triviaCursor);
+      var built = buildChallenge(day, lastTopic, lastSubject, lastMol, lastCategory, triviaCursor);
       triviaCursor = built.triviaCursor;
       var ch = built.challenge;
       scheduleMemo[day.key] = ch;
-      var topic = ch.format === "trivia" ? (ch.trivia.topic || "") : (ch.format === "molecule" ? (ch.molecule.topic || ch.molecule.id) : "");
-      if (topic) lastTopic[topic] = idx;
-      if (ch.format === "molecule") lastMol[ch.molecule.id] = idx;
+      if (ch.format === "trivia") {
+        if (ch.trivia.topic) lastTopic[ch.trivia.topic] = idx;
+        if (ch.trivia.subject) lastSubject[ch.trivia.subject] = idx;
+      }
+      if (ch.format === "molecule") {
+        lastMol[ch.molecule.id] = idx;
+        if (ch.molecule.subject || ch.molecule.id) lastSubject[ch.molecule.subject || ch.molecule.id] = idx;
+        if (ch.molecule.category) lastCategory[ch.molecule.category] = idx;
+      }
     }
     scheduleBuiltTo = end;
     return scheduleMemo[info.key];
