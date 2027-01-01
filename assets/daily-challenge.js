@@ -22,6 +22,8 @@
     yesterday: document.getElementById("yesterday-answer"),
     streak: document.getElementById("stat-streak"),
     maxStreak: document.getElementById("stat-max"),
+    schoolStreak: document.getElementById("stat-school"),
+    schoolMax: document.getElementById("stat-school-max"),
     played: document.getElementById("stat-played"),
     won: document.getElementById("stat-won"),
     previewNote: document.getElementById("preview-note")
@@ -53,7 +55,7 @@
         previewMode = true;
         if (els.previewNote) {
           els.previewNote.hidden = false;
-          els.previewNote.textContent = "Previewing " + raw + ". This preview does not change your real streak.";
+          els.previewNote.textContent = "Previewing " + raw + ". This preview does not change your real streaks.";
         }
       }
     } else {
@@ -186,7 +188,7 @@
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return emptyStore();
       parsed.days = parsed.days || {};
-      parsed.stats = parsed.stats || emptyStore().stats;
+      parsed.stats = migrateStats(parsed.stats || emptyStore().stats, parsed.days);
       return parsed;
     } catch (e) {
       return emptyStore();
@@ -195,7 +197,12 @@
 
   function emptyStore() {
     return {
-      stats: { played: 0, won: 0, currentStreak: 0, maxStreak: 0, lastPlayed: "", lastWin: "" },
+      stats: {
+        played: 0, won: 0,
+        currentStreak: 0, maxStreak: 0, lastPlayed: "", lastWin: "",
+        dailyCurrent: 0, dailyBest: 0, lastDailyWin: "",
+        schoolCurrent: 0, schoolBest: 0, lastSchoolWin: ""
+      },
       days: {}
     };
   }
@@ -204,15 +211,88 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
   }
 
+  function weekdayOf(key) {
+    var p = key.split("-").map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+  }
+
+  function isSchoolDay(key) {
+    var day = weekdayOf(key);
+    return day >= 1 && day <= 5;
+  }
+
+  function previousSchoolDay(key) {
+    var cursor = shiftKey(key, -1);
+    while (!isSchoolDay(cursor)) cursor = shiftKey(cursor, -1);
+    return cursor;
+  }
+
+  function migrateStats(stats, days) {
+    stats = stats || {};
+    stats.played = stats.played || 0;
+    stats.won = stats.won || 0;
+    stats.currentStreak = stats.currentStreak || 0;
+    stats.maxStreak = stats.maxStreak || 0;
+    stats.lastPlayed = stats.lastPlayed || "";
+    stats.lastWin = stats.lastWin || "";
+    if (stats.dailyCurrent == null) stats.dailyCurrent = stats.currentStreak;
+    if (stats.dailyBest == null) stats.dailyBest = stats.maxStreak;
+    if (!stats.lastDailyWin) stats.lastDailyWin = stats.lastWin || "";
+    if (stats.schoolCurrent == null || stats.schoolBest == null || stats.lastSchoolWin == null) {
+      var rebuilt = rebuildSchoolStreak(days || {});
+      if (stats.schoolCurrent == null) stats.schoolCurrent = rebuilt.current;
+      if (stats.schoolBest == null) stats.schoolBest = rebuilt.best;
+      if (stats.lastSchoolWin == null) stats.lastSchoolWin = rebuilt.last;
+    }
+    stats.currentStreak = stats.dailyCurrent || 0;
+    stats.maxStreak = stats.dailyBest || 0;
+    stats.lastWin = stats.lastDailyWin || "";
+    return stats;
+  }
+
+  function rebuildSchoolStreak(days) {
+    var keys = Object.keys(days).filter(function (key) {
+      return /^\d{4}-\d{2}-\d{2}$/.test(key) && days[key] && days[key].done && days[key].won && isSchoolDay(key);
+    }).sort();
+    var current = 0;
+    var best = 0;
+    var last = "";
+    keys.forEach(function (key) {
+      if (last && previousSchoolDay(key) === last) current += 1;
+      else current = 1;
+      if (current > best) best = current;
+      last = key;
+    });
+    return { current: current, best: best, last: last };
+  }
+
   function refreshStreakIfMissed(s, info) {
     if (previewMode) return;
-    var last = s.stats.lastPlayed;
-    if (!last) return;
-    var yest = shiftKey(info.key, -1);
-    if (last !== info.key && last !== yest) {
-      s.stats.currentStreak = 0;
-      saveStore();
+    var changed = false;
+    var lastDaily = s.stats.lastDailyWin || s.stats.lastWin;
+    if (lastDaily && s.stats.dailyCurrent) {
+      var yest = shiftKey(info.key, -1);
+      if (lastDaily !== info.key && lastDaily !== yest) {
+        s.stats.dailyCurrent = 0;
+        s.stats.currentStreak = 0;
+        changed = true;
+      }
+    } else if (s.stats.lastPlayed) {
+      var yesterday = shiftKey(info.key, -1);
+      if (s.stats.lastPlayed !== info.key && s.stats.lastPlayed !== yesterday && s.stats.currentStreak) {
+        s.stats.currentStreak = 0;
+        s.stats.dailyCurrent = 0;
+        changed = true;
+      }
     }
+    if (s.stats.lastSchoolWin && s.stats.schoolCurrent) {
+      var needed = isSchoolDay(info.key) ? previousSchoolDay(info.key) : previousSchoolDay(info.key);
+      if (s.stats.lastSchoolWin !== info.key && s.stats.lastSchoolWin !== needed) {
+        s.stats.schoolCurrent = 0;
+        changed = true;
+      }
+    }
+    if (changed) saveStore();
   }
 
   function shiftKey(key, delta) {
@@ -245,8 +325,10 @@
   }
 
   function renderStats() {
-    els.streak.textContent = String(store.stats.currentStreak || 0);
-    els.maxStreak.textContent = String(store.stats.maxStreak || 0);
+    els.streak.textContent = String(store.stats.dailyCurrent || 0);
+    els.maxStreak.textContent = String(store.stats.dailyBest || 0);
+    if (els.schoolStreak) els.schoolStreak.textContent = String(store.stats.schoolCurrent || 0);
+    if (els.schoolMax) els.schoolMax.textContent = String(store.stats.schoolBest || 0);
     els.played.textContent = String(store.stats.played || 0);
     els.won.textContent = String(store.stats.won || 0);
   }
@@ -332,7 +414,7 @@
   }
 
   function shareTrivia(won) {
-    return "Daily Chemistry Challenge " + today.key + "\nTrivia " + (won ? "✅" : "❌") + "\n🔥 " + store.stats.currentStreak;
+    return "Daily Chemistry Challenge " + today.key + "\nTrivia " + (won ? "✅" : "❌") + "\n" + shareStreakLine();
   }
 
   function renderWordle() {
@@ -482,7 +564,7 @@
         return m === "correct" ? "🟩" : m === "present" ? "🟨" : "⬛";
       }).join(""));
     });
-    lines.push("🔥 " + store.stats.currentStreak);
+    lines.push(shareStreakLine());
     return lines.join("\n");
   }
 
@@ -619,11 +701,15 @@
     var stars = dayState.stars || 0;
     var grid = "";
     for (var i = 0; i < 5; i++) grid += i < stars ? "★" : "☆";
-    return "Daily Chemistry Challenge " + today.key + "\nMystery Molecule " + (won ? grid : "☆☆☆☆☆") + "\nHints " + (dayState.hints || 1) + "/5\n🔥 " + store.stats.currentStreak;
+    return "Daily Chemistry Challenge " + today.key + "\nMystery Molecule " + (won ? grid : "☆☆☆☆☆") + "\nHints " + (dayState.hints || 1) + "/5\n" + shareStreakLine();
+  }
+
+  function shareStreakLine() {
+    return "🔥 Daily " + (store.stats.dailyCurrent || 0) + " · School-day " + (store.stats.schoolCurrent || 0);
   }
 
   function persistOpen() {
-    store.days[today.key] = dayState;
+    store.days[today.key] = JSON.parse(JSON.stringify(dayState));
     saveStore();
   }
 
@@ -635,13 +721,23 @@
       if (state.won) {
         store.stats.won = (store.stats.won || 0) + 1;
         var yest = shiftKey(today.key, -1);
-        if (store.stats.lastWin === yest) store.stats.currentStreak = (store.stats.currentStreak || 0) + 1;
-        else store.stats.currentStreak = 1;
-        store.stats.lastWin = today.key;
-        if (store.stats.currentStreak > (store.stats.maxStreak || 0)) store.stats.maxStreak = store.stats.currentStreak;
+        if (store.stats.lastDailyWin === yest) store.stats.dailyCurrent = (store.stats.dailyCurrent || 0) + 1;
+        else store.stats.dailyCurrent = 1;
+        store.stats.lastDailyWin = today.key;
+        if (store.stats.dailyCurrent > (store.stats.dailyBest || 0)) store.stats.dailyBest = store.stats.dailyCurrent;
+        if (isSchoolDay(today.key)) {
+          if (store.stats.lastSchoolWin === previousSchoolDay(today.key)) store.stats.schoolCurrent = (store.stats.schoolCurrent || 0) + 1;
+          else store.stats.schoolCurrent = 1;
+          store.stats.lastSchoolWin = today.key;
+          if (store.stats.schoolCurrent > (store.stats.schoolBest || 0)) store.stats.schoolBest = store.stats.schoolCurrent;
+        }
       } else {
-        store.stats.currentStreak = 0;
+        store.stats.dailyCurrent = 0;
+        if (isSchoolDay(today.key)) store.stats.schoolCurrent = 0;
       }
+      store.stats.currentStreak = store.stats.dailyCurrent || 0;
+      store.stats.maxStreak = store.stats.dailyBest || 0;
+      store.stats.lastWin = store.stats.lastDailyWin || "";
       store.stats.lastPlayed = today.key;
     }
     saveStore();
